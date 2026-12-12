@@ -86,6 +86,9 @@ revision checks, durable roll recording
 before display, and pending turn recovery.
 Support repeated model-tool exchanges
 within one turn with a scripted narrator.
+The player always types a free-form turn;
+a setting shows none or up to four
+suggested actions, a tap filling the box.
 
 **Done when:** The sneak-then-shoot
 fixture can branch on the first roll.
@@ -122,7 +125,9 @@ The last committed save stays visible.
 
 **Scope:** Add a direct provider adapter
 behind a feature switch, starting with
-the official ChatGPT plan-use spike.
+the official ChatGPT plan-use spike. The
+model reads free-form turns and suggests
+up to four next actions.
 Test a same-model fresh review call,
 consent, usage, and failure recovery.
 Keep the scripted app available.

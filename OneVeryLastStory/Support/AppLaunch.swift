@@ -79,7 +79,7 @@ struct AppLaunch {
     else { return }
     SeedData.insert(
       into: container.mainContext,
-      damaged: screen == .campaignUnreadable
+      kind: screen.seed
     )
   }
 

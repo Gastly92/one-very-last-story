@@ -1,6 +1,18 @@
 {
   "sourceLanguage": "en",
   "strings": {
+    "%@ +%lld": {
+      "comment": "An item gained, e.g. Rope +1."
+    },
+    "%@ −%lld": {
+      "comment": "An item used, e.g. Arrow −1."
+    },
+    "%@: rolled %lld, needed %lld: failure": {
+      "comment": "A roll in the story: the action, the result and the target."
+    },
+    "%@: rolled %lld, needed %lld: success": {
+      "comment": "A roll in the story: the action, the result and the target."
+    },
     "%lld of %lld": {
       "comment": "Health, e.g. 8 of 10."
     },
@@ -36,45 +48,68 @@
     "Can’t open this adventure": {},
     "Character": {},
     "Climb the stairs": {},
-    "Couldn’t save that turn. Nothing changed, so try again.": {},
+    "Couldn’t finish that turn. It’s kept up to its last saved step, so try again.": {},
     "Dagger": {},
     "Daily reminder": {},
     "Delete": {},
     "Dice": {},
+    "Discard turn": {},
     "Draw your dagger": {},
+    "Finish turn": {},
     "Gold": {},
+    "Gold +%lld": {},
+    "Gold −%lld": {},
     "Health": {},
+    "Health +%lld": {},
+    "Health −%lld": {},
+    "Ideas for your next turn, to tap and edit. You can always type your own.": {},
     "Inventory": {},
     "It may be from a newer version of the app, or damaged. It’s kept as it was, so update the app and try again.": {},
     "Lantern": {},
+    "Leave the tower": {},
     "Listen to the story": {},
     "Lockpicks": {},
+    "Lucky charm": {},
     "New adventure": {},
     "No adventures yet": {},
     "No rolls yet.": {},
+    "Nothing comes of that. This scripted sample only follows its suggestions, so try one of those.": {},
+    "Off": {},
+    "Offer them a gold coin": {},
     "Pick the chest’s lock": {},
     "Rain drums on the roof of an old watchtower. By the cold hearth sits an iron chest, and stairs climb into the dark.": {},
     "Rolled %lld, needed %lld: failure": {},
     "Rolled %lld, needed %lld: success": {},
     "Rope": {},
+    "Search the hearth": {},
+    "Send": {},
     "Settings": {},
     "Story": {},
+    "Suggested actions": {},
     "Tap + to start the sample adventure.": {},
     "The Watchtower": {},
     "The lock clicks open. Inside are five gold coins and a coil of rope. You take them and climb the stairs.": {},
     "The sample ends here. Tap + in the list to play it again.": {},
     "The stranger laughs, blows out the candle, and is gone.": {},
     "The tower is quiet. Only the rain is left.": {},
+    "They bite the coin, smile, and press a lucky charm into your hand. Then they are gone.": {},
     "They tell of a lantern that never goes out. When you look up, they are gone, and three gold coins glint on their chair.": {},
     "Time": {},
     "Time for one very last story.": {},
     "Turn %lld: %@": {
       "comment": "A roll's turn and what was tried."
     },
+    "Type your turn": {},
+    "Under the cold ashes you find two gold coins. Then you climb the stairs.": {},
+    "Wait out the rain": {},
     "What do you do?": {},
+    "You don’t have what that takes.": {},
+    "You doze by the hearth until the rain eases, then climb the stairs.": {},
     "You leave the chest and climb the creaking stairs.": {},
     "You lunge, slip on the top step and fall hard. When you get up, the stranger is gone.": {},
-    "Your data is safe. Close the app and open it again. If this keeps happening, free up some storage on your iPhone.": {}
+    "You step back out into the rain and leave the stranger to their candle.": {},
+    "Your data is safe. Close the app and open it again. If this keeps happening, free up some storage on your iPhone.": {},
+    "Your last turn didn’t finish. Finish it to carry on.": {}
   },
   "version": "1.0"
 }

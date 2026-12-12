@@ -36,11 +36,12 @@ struct ScreenHost: View {
         )
       }
     case .campaign, .campaignFailed,
-      .campaignUnreadable:
+      .campaignPending, .campaignUnreadable:
       NavigationStack {
         FirstCampaign {
           CampaignView(
             campaign: $0,
+            defaults: defaults,
             failed: screen == .campaignFailed
           )
         }

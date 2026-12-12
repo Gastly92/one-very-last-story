@@ -52,7 +52,7 @@ final class StoreTests: XCTestCase {
   func testVersion2StoreOpens() throws {
     defer { removeStore() }
     let config = ModelConfiguration(url: url)
-    let save = Save.start().taking(0) { 3 }
+    let save = SeedData.played()
     try autoreleasepool {
       let old = try AppStore.open(config)
       let campaign = Campaign.sample(

@@ -22,7 +22,7 @@ struct CharacterView: View {
       Section("Inventory") {
         ForEach(save.items) { stack in
           let count = stack.count
-          LabeledContent(stack.gear.name) {
+          LabeledContent(stack.name) {
             Text(count, format: .number)
           }
         }

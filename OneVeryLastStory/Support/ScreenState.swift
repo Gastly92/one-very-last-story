@@ -8,11 +8,23 @@ extension ScreenID {
   var isSeeded: Bool {
     switch self {
     case .campaigns, .campaign,
-      .campaignFailed, .campaignUnreadable,
-      .character, .dice:
+      .campaignFailed, .campaignPending,
+      .campaignUnreadable, .character, .dice:
       true
     default:
       false
+    }
+  }
+
+  /// How the seeded campaign is set up.
+  var seed: SeedData.Kind {
+    switch self {
+    case .campaignPending:
+      .pending
+    case .campaignUnreadable:
+      .damaged
+    default:
+      .played
     }
   }
 

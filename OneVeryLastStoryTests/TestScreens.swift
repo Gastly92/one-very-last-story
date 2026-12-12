@@ -32,12 +32,10 @@ enum TestScreens {
     )
     stores.append(store)
     if screen.isSeeded {
-      let damaged =
-        screen == .campaignUnreadable
       SeedData.insert(
         into: store.mainContext,
         now: now,
-        damaged: damaged
+        kind: screen.seed
       )
     }
     let suite = "snapshot.\(screen.rawValue)"

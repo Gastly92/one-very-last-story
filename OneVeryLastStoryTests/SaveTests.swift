@@ -2,11 +2,7 @@
 import XCTest
 
 final class SaveTests: XCTestCase {
-  /// A die that must not be rolled.
-  private func noRoll() -> Int {
-    XCTFail("Rolled without a check")
-    return 0
-  }
+  private let played = SeedData.played()
 
   func testStart() {
     let save = Save.start()
@@ -15,16 +11,8 @@ final class SaveTests: XCTestCase {
     )
     XCTAssertEqual(save.gold, 5)
     XCTAssertEqual(
-      save.items.map(\.id),
-      [.lantern, .lockpicks, .dagger]
-    )
-    XCTAssertFalse(save.isOver)
-    XCTAssertEqual(
-      save.choices,
-      [
-        "Pick the chest’s lock",
-        "Climb the stairs",
-      ]
+      save.suggestions.first,
+      "Pick the chest’s lock"
     )
     XCTAssertEqual(
       save.rollSummary, "No rolls yet."
@@ -37,142 +25,184 @@ final class SaveTests: XCTestCase {
     XCTAssertEqual(save.story.count, 1)
   }
 
-  func testPassedCheck() {
-    let save = Save.start().taking(0) { 10 }
-    XCTAssertEqual(save.gold, 10)
-    XCTAssertEqual(save.scene, 1)
+  func testStory() {
+    let story = played.story
     XCTAssertEqual(
-      save.items.last,
-      Stack(gear: .rope, count: 1)
+      story.map(\.kind),
+      [
+        .narration, .player, .detail,
+        .narration, .narration,
+        .detail, .detail,
+      ]
     )
     XCTAssertEqual(
-      save.turns,
-      [Turn(scene: 0, choice: 0, roll: 10)]
-    )
-    let roll = save.rolls.first
-    XCTAssertEqual(
-      roll?.title,
-      "Turn 1: Pick the chest’s lock"
+      story.map(\.id), Array(0..<7)
     )
     XCTAssertEqual(
-      roll?.detail,
-      "Rolled 10, needed 10: success"
+      story[2].text,
+      "Pick the chest’s lock: rolled 14, "
+        + "needed 10: success"
     )
-    XCTAssertEqual(roll?.id, 1)
     XCTAssertEqual(
-      save.rollSummary, "1 roll"
+      story[5...].map(\.text),
+      ["Gold +5", "Rope +1"]
     )
   }
 
-  func testFailedCheckTakesGear() {
-    let once = Save.start().taking(0) { 9 }
-    XCTAssertEqual(once.gold, 5)
-    XCTAssertEqual(once.items[1].count, 1)
-    XCTAssertEqual(
-      once.rolls.first?.detail,
-      "Rolled 9, needed 10: failure"
+  func testPendingTurnInStoryAndDice() {
+    var save = played
+    let roll = Roll(
+      action: "dagger",
+      label: "Draw your dagger",
+      target: 12,
+      result: 3
     )
-    var again = once
-    again.scene = 0
-    let twice = again.taking(0) { 1 }
-    XCTAssertEqual(
-      twice.items.map(\.id),
-      [.lantern, .dagger]
-    )
-    XCTAssertEqual(
-      twice.rolls.map(\.turn), [2, 1]
+    save.pending = Pending(
+      id: "p",
+      start: 1,
+      message: "Draw your dagger",
+      rolls: [roll]
     )
     XCTAssertEqual(
-      twice.rollSummary, "2 rolls"
+      save.story.suffix(2).map(\.text),
+      [
+        "Draw your dagger",
+        "Draw your dagger: rolled 3, "
+          + "needed 12: failure",
+      ]
     )
+    let rows = save.rolls
+    XCTAssertEqual(rows.map(\.turn), [2, 1])
+    XCTAssertEqual(rows[0].id, "2-dagger")
+    XCTAssertEqual(
+      rows[0].title,
+      "Turn 2: Draw your dagger"
+    )
+    XCTAssertEqual(
+      rows[0].detail,
+      "Rolled 3, needed 12: failure"
+    )
+    XCTAssertEqual(
+      rows[1].detail,
+      "Rolled 14, needed 10: success"
+    )
+    XCTAssertEqual(
+      save.rollSummary, "2 rolls"
+    )
+    XCTAssertEqual(
+      played.rollSummary, "1 roll"
+    )
+    XCTAssertFalse(save.canSend("Go"))
   }
 
-  func testNoCheckRollsNothing() {
-    let save = Save.start()
-      .taking(1, roll: noRoll)
-    XCTAssertEqual(save.scene, 1)
-    XCTAssertNil(save.turns.first?.roll)
-    XCTAssertTrue(save.rolls.isEmpty)
-    let story = save.story
-    XCTAssertEqual(story.count, 4)
+  func testCanSend() {
+    XCTAssertTrue(played.canSend(" Go "))
+    XCTAssertFalse(played.canSend(" \n"))
+    var over = played
+    over.suggestions = []
+    XCTAssertTrue(over.isOver)
+    XCTAssertFalse(over.canSend("Go"))
     XCTAssertEqual(
-      story.map(\.isChoice),
-      [false, true, false, false]
-    )
-    XCTAssertEqual(
-      story.map(\.id), [0, 1, 2, 3]
-    )
-    XCTAssertEqual(
-      story[1].text, "Climb the stairs"
-    )
-    XCTAssertTrue(
-      story[3].text.contains("stranger")
-    )
-  }
-
-  func testMissingChoiceChangesNothing() {
-    let save = Save.start()
-    XCTAssertEqual(
-      save.taking(5, roll: noRoll), save
-    )
-    XCTAssertEqual(
-      save.taking(-1, roll: noRoll), save
-    )
-  }
-
-  func testHurtAndTheEnd() {
-    var save = Save.start()
-    save.scene = 1
-    save.health = 1
-    let hurt = save.taking(1) { 11 }
-    XCTAssertEqual(hurt.health, 0)
-    XCTAssertEqual(
-      hurt.healthLabel, "0 of 10"
-    )
-    XCTAssertTrue(hurt.isOver)
-    XCTAssertTrue(hurt.choices.isEmpty)
-    XCTAssertEqual(
-      hurt.footer,
+      over.footer,
       "The sample ends here. Tap + in the "
         + "list to play it again."
     )
-    let safe = save.taking(1) { 12 }
-    XCTAssertEqual(safe.health, 1)
-    let listened = save.taking(
-      0, roll: noRoll
-    )
-    XCTAssertEqual(listened.gold, 8)
-    XCTAssertTrue(listened.isOver)
   }
 
-  func testMissingSceneIsTheEnd() {
-    var save = Save.start()
-    save.scene = 99
-    XCTAssertTrue(save.isOver)
-    save.scene = -1
-    XCTAssertFalse(save.isOver)
-  }
-
-  /// A turn the story no longer has (a
-  /// newer save, say) is skipped.
-  func testUnknownTurnIsSkipped() {
-    var save = Save.start()
-    save.turns = [
-      Turn(scene: 0, choice: 7, roll: 3),
-      Turn(scene: 0, choice: 1, roll: 3),
+  func testReceipts() {
+    let effects: [Effect] = [
+      .gainGold(2), .spendGold(1),
+      .add(item: "rope", count: 1),
+      .use(item: "arrow", count: 3),
+      .hurt(2), .heal(1),
     ]
-    XCTAssertTrue(save.rolls.isEmpty)
-    XCTAssertEqual(save.story.count, 4)
+    XCTAssertEqual(
+      effects.map(\.receipt),
+      [
+        "Gold +2", "Gold −1", "Rope +1",
+        "arrow −3", "Health −2", "Health +1",
+      ]
+    )
   }
 
-  func testGearNames() {
+  func testGear() {
     XCTAssertEqual(
       Gear.allCases.map(\.name),
       [
-        "Lantern", "Lockpicks",
-        "Dagger", "Rope",
+        "Lantern", "Lockpicks", "Dagger",
+        "Rope", "Lucky charm",
       ]
     )
+    XCTAssertEqual(
+      Stack(item: "arrow", count: 1).name,
+      "arrow"
+    )
+  }
+
+  func testSuggestionsShown() {
+    let all = ["A", "B", "C", "D"]
+    XCTAssertEqual(
+      Suggestions.shown(all, count: 0), []
+    )
+    XCTAssertEqual(
+      Suggestions.shown(all, count: 2),
+      ["A", "B"]
+    )
+    XCTAssertEqual(
+      Suggestions.shown(all, count: 9), all
+    )
+    XCTAssertEqual(
+      Suggestions.shown(all, count: -1), []
+    )
+  }
+
+  func testRoundTrip() throws {
+    var save = played
+    save.pending = Pending(
+      id: "p", start: 1, message: "Go"
+    )
+    let json = try JSONEncoder().encode(save)
+    XCTAssertEqual(
+      try JSONDecoder().decode(
+        Save.self, from: json
+      ),
+      save
+    )
+  }
+
+  /// A 0.2.0 save opens, its story rebuilt
+  /// from the sample.
+  func testVersion020SaveOpens() throws {
+    let json = Data("""
+      {"health":10,"maxHealth":10,"gold":10,
+      "items":[{"gear":"lantern","count":1},
+      {"gear":"lockpicks","count":2},
+      {"gear":"dagger","count":1},
+      {"gear":"rope","count":1}],
+      "turns":[
+      {"scene":0,"choice":0,"roll":14},
+      {"scene":1,"choice":7}],
+      "scene":1}
+      """.utf8)
+    let save = try JSONDecoder().decode(
+      Save.self, from: json
+    )
+    XCTAssertEqual(save.log, played.log.map {
+      Entry(
+        id: "v1-0",
+        message: $0.message,
+        rolls: $0.rolls,
+        text: $0.text,
+        effects: $0.effects
+      )
+    })
+    XCTAssertEqual(save.items, played.items)
+    XCTAssertEqual(
+      save.suggestions, Sample.labels(1)
+    )
+    XCTAssertEqual(save.revision, 2)
+    XCTAssertNil(save.pending)
+    XCTAssertEqual(save.intro, played.intro)
   }
 
   func testD20() {

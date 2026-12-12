@@ -40,28 +40,4 @@ extension Campaign {
       .encode(save)
     data = json ?? data
   }
-
-  /// Takes choice `index` and keeps it with
-  /// `store`. If the save can't be read, or
-  /// keeping fails, the campaign is left as
-  /// it was and this returns false.
-  @MainActor
-  func play(
-    _ index: Int,
-    saving store: any Saving,
-    roll: () -> Int = Dice.d20
-  ) -> Bool {
-    guard let save else {
-      return false
-    }
-    let before = data
-    keep(save.taking(index, roll: roll))
-    do {
-      try store.save()
-      return true
-    } catch {
-      data = before
-      return false
-    }
-  }
 }

@@ -1,10 +1,12 @@
 import SwiftUI
 
-/// The daily reminder: a switch, and its
-/// time. Changes schedule it at once.
+/// The daily reminder (a switch, and its
+/// time; changes schedule it at once), and
+/// how many suggested actions a turn shows.
 struct SettingsView: View {
   @AppStorage private var isOn: Bool
   @AppStorage private var minutes: Int
+  @AppStorage private var suggestions: Int
   @Environment(\.now)
   private var now
 
@@ -23,6 +25,11 @@ struct SettingsView: View {
     _minutes = AppStorage(
       wrappedValue: Reminder.defaultMinutes,
       Reminder.minutesKey,
+      store: defaults
+    )
+    _suggestions = AppStorage(
+      wrappedValue: Suggestions.standard,
+      Suggestions.key,
       store: defaults
     )
   }
@@ -46,10 +53,35 @@ struct SettingsView: View {
           time.
           """)
       }
+      ideas
     }
     .navigationTitle("Settings")
     .onChange(of: reminder) {
       schedule()
+    }
+  }
+
+  /// How many suggested actions a turn
+  /// shows.
+  private var ideas: some View {
+    Section {
+      Picker(
+        "Suggested actions",
+        selection: $suggestions
+      ) {
+        Text("Off").tag(0)
+        ForEach(
+          1...Suggestions.most, id: \.self
+        ) {
+          Text($0, format: .number).tag($0)
+        }
+      }
+    } footer: {
+      Text("""
+        Ideas for your next turn, to tap \
+        and edit. You can always type \
+        your own.
+        """)
     }
   }
 

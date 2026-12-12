@@ -1,0 +1,214 @@
+import Foundation
+
+/// One line of the story so far.
+struct Line: Identifiable, Equatable {
+  enum Kind {
+    /// What happened.
+    case narration
+    /// What the player did.
+    case player
+    /// A roll or a change, in small print.
+    case detail
+  }
+
+  let id: Int
+  let text: String
+  let kind: Kind
+}
+
+/// A roll for the dice history.
+struct RollRow: Identifiable, Equatable {
+  let turn: Int
+  let roll: Roll
+
+  var id: String { "\(turn)-\(roll.action)" }
+
+  /// E.g. "Turn 1: Pick the lock".
+  var title: String {
+    let label = roll.label
+    return String(
+      localized: "Turn \(turn): \(label)"
+    )
+  }
+
+  /// E.g. "Rolled 14, needed 10: success".
+  var detail: String {
+    let result = roll.result
+    let target = roll.target
+    return roll.passed
+      ? String(localized: """
+        Rolled \(result), needed \(target): \
+        success
+        """)
+      : String(localized: """
+        Rolled \(result), needed \(target): \
+        failure
+        """)
+  }
+}
+
+extension Roll {
+  /// E.g. "Pick the lock: rolled 14, needed
+  /// 10: success".
+  var summary: String {
+    passed
+      ? String(localized: """
+        \(label): rolled \(result), needed \
+        \(target): success
+        """)
+      : String(localized: """
+        \(label): rolled \(result), needed \
+        \(target): failure
+        """)
+  }
+}
+
+extension Effect {
+  /// What the change did, e.g. "Rope +1".
+  var receipt: String {
+    switch self {
+    case .gainGold(let amount):
+      String(localized: "Gold +\(amount)")
+    case .spendGold(let amount):
+      String(localized: "Gold −\(amount)")
+    case let .add(item, count):
+      String(
+        localized: """
+          \(Stack.name(of: item)) +\(count)
+          """
+      )
+    case let .use(item, count):
+      String(
+        localized: """
+          \(Stack.name(of: item)) −\(count)
+          """
+      )
+    case .hurt(let amount):
+      String(localized: "Health −\(amount)")
+    case .heal(let amount):
+      String(localized: "Health +\(amount)")
+    }
+  }
+}
+
+extension Save {
+  /// The recap: the opening, then each turn
+  /// (what the player did, its rolls, what
+  /// happened and what changed), then the
+  /// unfinished turn so far.
+  var story: [Line] {
+    var lines: [Line] = []
+    func add(
+      _ text: String,
+      _ kind: Line.Kind
+    ) {
+      lines.append(
+        Line(
+          id: lines.count,
+          text: text,
+          kind: kind
+        )
+      )
+    }
+    for text in intro {
+      add(text, .narration)
+    }
+    for entry in log {
+      add(entry.message, .player)
+      for roll in entry.rolls {
+        add(roll.summary, .detail)
+      }
+      for text in entry.text {
+        add(text, .narration)
+      }
+      for effect in entry.effects {
+        add(effect.receipt, .detail)
+      }
+    }
+    if let pending {
+      add(pending.message, .player)
+      for roll in pending.rolls {
+        add(roll.summary, .detail)
+      }
+    }
+    return lines
+  }
+
+  /// Every d20 rolled, newest first.
+  var rolls: [RollRow] {
+    var turns = log.map(\.rolls)
+    if let pending {
+      turns.append(pending.rolls)
+    }
+    var rows: [RollRow] = []
+    for (index, list) in turns.enumerated() {
+      for roll in list {
+        rows.insert(
+          RollRow(
+            turn: index + 1, roll: roll
+          ),
+          at: 0
+        )
+      }
+    }
+    return rows
+  }
+
+  /// Whether the story has ended.
+  var isOver: Bool { suggestions.isEmpty }
+
+  /// Whether `draft` can be sent as a turn.
+  func canSend(_ draft: String) -> Bool {
+    let text = draft.trimmingCharacters(
+      in: .whitespacesAndNewlines
+    )
+    return pending == nil && !isOver
+      && !text.isEmpty
+  }
+
+  /// E.g. "8 of 10".
+  var healthLabel: String {
+    String(
+      localized: "\(health) of \(maxHealth)"
+    )
+  }
+
+  /// How many dice were rolled.
+  var rollSummary: String {
+    let count = rolls.count
+    return rolls.isEmpty
+      ? String(localized: "No rolls yet.")
+      : String(localized: "\(count) rolls")
+  }
+
+  /// Under the turn.
+  var footer: String {
+    isOver
+      ? String(localized: """
+        The sample ends here. Tap + in the \
+        list to play it again.
+        """)
+      : String(localized: """
+        A scripted sample: it needs no AI \
+        and no internet.
+        """)
+  }
+}
+
+/// How many suggested actions to show
+/// (Settings): none, or up to four.
+enum Suggestions {
+  /// UserDefaults key.
+  static let key = "suggestions"
+  static let standard = 3
+  static let most = 4
+
+  /// The first `count` of `all`.
+  static func shown(
+    _ all: [String],
+    count: Int
+  ) -> [String] {
+    let kept = min(max(count, 0), most)
+    return Array(all.prefix(kept))
+  }
+}

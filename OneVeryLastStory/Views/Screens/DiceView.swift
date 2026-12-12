@@ -21,7 +21,7 @@ struct DiceView: View {
   }
 
   private func row(
-    _ roll: Roll
+    _ roll: RollRow
   ) -> some View {
     VStack(alignment: .leading) {
       Text(roll.title)

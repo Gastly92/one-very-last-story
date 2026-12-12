@@ -44,7 +44,9 @@ struct CampaignListView: View {
     .navigationDestination(
       for: Campaign.self
     ) {
-      CampaignView(campaign: $0)
+      CampaignView(
+        campaign: $0, defaults: defaults
+      )
     }
     .toolbar { toolbar }
   }

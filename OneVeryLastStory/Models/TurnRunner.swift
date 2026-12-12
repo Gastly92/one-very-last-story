@@ -1,0 +1,255 @@
+import Foundation
+
+/// Why a turn couldn't be played.
+enum TurnError: Error, Equatable {
+  /// The save can't be read.
+  case unreadable
+  /// Another turn hasn't finished.
+  case busy
+  /// The player wrote nothing.
+  case empty
+  /// There's no turn to finish or discard.
+  case noTurn
+  /// The save changed since the turn began,
+  /// or while the narrator answered.
+  case stale
+  /// A roll is saved, so it can't be undone.
+  case rolled
+  /// The narrator took too many steps.
+  case endless
+}
+
+/// Plays turns: asks the narrator for each
+/// step, rolls and stages what it asks for,
+/// and commits the turn in one save. Each
+/// step is saved before the next, so a turn
+/// cut short resumes with the same rolls; a
+/// roll that couldn't be saved is never
+/// shown.
+@MainActor
+struct TurnRunner {
+  /// The most steps one turn may take.
+  static let limit = 20
+
+  let narrator: any Narrator
+  let store: any Saving
+  var roll: @MainActor () -> Int = Dice.d20
+  var newID: @MainActor () -> String = {
+    UUID().uuidString
+  }
+
+  /// Runs `work`, saying whether it failed:
+  /// the screen shows a problem then.
+  static func fails(
+    _ work: @MainActor () async throws
+      -> Void
+  ) async -> Bool {
+    do {
+      try await work()
+      return false
+    } catch {
+      return true
+    }
+  }
+
+  /// Starts a turn with what the player
+  /// wrote, and plays it.
+  func play(
+    _ message: String,
+    in campaign: Campaign
+  ) async throws {
+    let text = message.trimmingCharacters(
+      in: .whitespacesAndNewlines
+    )
+    guard !text.isEmpty else {
+      throw TurnError.empty
+    }
+    var save = try read(campaign)
+    guard save.pending == nil else {
+      throw TurnError.busy
+    }
+    save.pending = Pending(
+      id: newID(),
+      start: save.revision,
+      message: text
+    )
+    try keep(save, in: campaign)
+    try await resume(campaign)
+  }
+
+  /// Plays the unfinished turn to its end,
+  /// reusing the rolls it saved.
+  func resume(
+    _ campaign: Campaign
+  ) async throws {
+    for _ in 0..<Self.limit {
+      var save = try read(campaign)
+      guard let pending = save.pending else {
+        throw TurnError.noTurn
+      }
+      let staged = try save.applying(
+        pending.effects
+      )
+      let step = try await narrator.next(
+        TurnContext(
+          save: save,
+          pending: pending,
+          staged: staged
+        )
+      )
+      // The save may have changed while the
+      // narrator answered (a discard, or
+      // another turn): its answer is stale.
+      guard campaign.save == save else {
+        throw TurnError.stale
+      }
+      let next: Pending?
+      switch step {
+      case .roll(let request):
+        next = try rolling(
+          request, pending, staged: staged
+        )
+      case let .stage(action, effects):
+        next = try staging(
+          action,
+          effects,
+          pending,
+          staged: staged
+        )
+      case .finish(let ending):
+        try commit(
+          ending, save, in: campaign
+        )
+        return
+      }
+      guard let next else { continue }
+      save.pending = next
+      try keep(save, in: campaign)
+    }
+    throw TurnError.endless
+  }
+
+  /// Drops the unfinished turn, if no roll
+  /// was saved for it.
+  func discard(_ campaign: Campaign) throws {
+    var save = try read(campaign)
+    guard let pending = save.pending else {
+      throw TurnError.noTurn
+    }
+    guard pending.rolls.isEmpty else {
+      throw TurnError.rolled
+    }
+    save.pending = nil
+    try keep(save, in: campaign)
+  }
+
+  /// The turn with `request` rolled (its
+  /// cost, if any, staged with it), or `nil`
+  /// if it was already rolled. Its cost is
+  /// always paid: changes staged for the
+  /// same action don't stand in for it.
+  private func rolling(
+    _ request: Request,
+    _ pending: Pending,
+    staged: Save
+  ) throws -> Pending? {
+    let action = request.action
+    guard pending.roll(for: action) == nil
+    else { return nil }
+    var next = pending
+    let cost = request.cost
+    if !cost.isEmpty {
+      _ = try staged.applying(cost)
+      next.stages.append(
+        Stage(
+          action: action,
+          effects: cost,
+          isCost: true
+        )
+      )
+    }
+    next.rolls.append(
+      Roll(
+        action: action,
+        label: request.label,
+        target: request.target,
+        result: roll()
+      )
+    )
+    return next
+  }
+
+  /// The turn with `effects` staged for
+  /// `action`, or `nil` if it already has
+  /// changes staged.
+  private func staging(
+    _ action: String,
+    _ effects: [Effect],
+    _ pending: Pending,
+    staged: Save
+  ) throws -> Pending? {
+    guard !pending.isStaged(action) else {
+      return nil
+    }
+    _ = try staged.applying(effects)
+    var next = pending
+    next.stages.append(
+      Stage(action: action, effects: effects)
+    )
+    return next
+  }
+
+  /// Applies the turn's changes and adds it
+  /// to the story, in one save.
+  private func commit(
+    _ ending: Ending,
+    _ save: Save,
+    in campaign: Campaign
+  ) throws {
+    guard let pending = save.pending,
+      pending.start == save.revision
+    else { throw TurnError.stale }
+    var next = try save.applying(
+      pending.effects
+    )
+    next.log.append(
+      Entry(
+        id: pending.id,
+        message: pending.message,
+        rolls: pending.rolls,
+        text: ending.text,
+        effects: pending.effects
+      )
+    )
+    next.suggestions = ending.suggestions
+    next.scene = ending.scene
+    next.pending = nil
+    next.revision += 1
+    try keep(next, in: campaign)
+  }
+
+  private func read(
+    _ campaign: Campaign
+  ) throws -> Save {
+    guard let save = campaign.save else {
+      throw TurnError.unreadable
+    }
+    return save
+  }
+
+  /// Saves `save`. If that fails, the
+  /// campaign goes back to what was saved.
+  private func keep(
+    _ save: Save,
+    in campaign: Campaign
+  ) throws {
+    let before = campaign.data
+    campaign.keep(save)
+    do {
+      try store.save()
+    } catch {
+      campaign.data = before
+      throw error
+    }
+  }
+}

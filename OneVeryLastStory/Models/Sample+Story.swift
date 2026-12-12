@@ -1,0 +1,237 @@
+import Foundation
+
+/// The sample's scenes and what each option
+/// does.
+extension Sample {
+  static var tower: Beat {
+    Beat(
+      text: String(localized: """
+        Rain drums on the roof of an old \
+        watchtower. By the cold hearth \
+        sits an iron chest, and stairs \
+        climb into the dark.
+        """),
+      options: [lock, stairs, hearth, rest]
+    )
+  }
+
+  static var stranger: Beat {
+    Beat(
+      text: String(localized: """
+        At the top, a stranger sits by a \
+        candle. “Stay,” they say. “Let me \
+        tell you one very last story.”
+        """),
+      options: [listen, dagger, offer, leave]
+    )
+  }
+
+  static var end: Beat {
+    Beat(
+      text: String(localized: """
+        The tower is quiet. Only the rain \
+        is left.
+        """)
+    )
+  }
+
+  private static var lock: Option {
+    Option(
+      id: "lock",
+      label: String(
+        localized: "Pick the chest’s lock"
+      ),
+      words: [
+        "lock", "pick", "chest", "open",
+      ],
+      pass: Outcome(
+        text: String(localized: """
+          The lock clicks open. Inside are \
+          five gold coins and a coil of \
+          rope. You take them and climb the \
+          stairs.
+          """),
+        effects: [
+          .gainGold(5),
+          .add(
+            item: Gear.rope.rawValue,
+            count: 1
+          ),
+        ],
+        next: 1
+      ),
+      check: Check(
+        target: 10,
+        fail: Outcome(
+          text: String(localized: """
+            A lockpick snaps and the chest \
+            stays shut. You give up and \
+            climb the stairs.
+            """),
+          effects: [
+            .use(
+              item: Gear.lockpicks.rawValue,
+              count: 1
+            ),
+          ],
+          next: 1
+        )
+      )
+    )
+  }
+
+  private static var stairs: Option {
+    Option(
+      id: "stairs",
+      label: String(
+        localized: "Climb the stairs"
+      ),
+      words: ["stair", "climb", "up"],
+      pass: Outcome(
+        text: String(localized: """
+          You leave the chest and climb the \
+          creaking stairs.
+          """),
+        next: 1
+      )
+    )
+  }
+
+  private static var hearth: Option {
+    Option(
+      id: "hearth",
+      label: String(
+        localized: "Search the hearth"
+      ),
+      words: [
+        "search", "hearth", "ash", "look",
+      ],
+      pass: Outcome(
+        text: String(localized: """
+          Under the cold ashes you find two \
+          gold coins. Then you climb the \
+          stairs.
+          """),
+        effects: [.gainGold(2)],
+        next: 1
+      )
+    )
+  }
+
+  private static var rest: Option {
+    Option(
+      id: "rest",
+      label: String(
+        localized: "Wait out the rain"
+      ),
+      words: [
+        "wait", "rest", "rain", "sleep",
+      ],
+      pass: Outcome(
+        text: String(localized: """
+          You doze by the hearth until the \
+          rain eases, then climb the stairs.
+          """),
+        next: 1
+      )
+    )
+  }
+
+  private static var listen: Option {
+    Option(
+      id: "listen",
+      label: String(
+        localized: "Listen to the story"
+      ),
+      words: [
+        "listen", "story", "stay", "sit",
+      ],
+      pass: Outcome(
+        text: String(localized: """
+          They tell of a lantern that never \
+          goes out. When you look up, they \
+          are gone, and three gold coins \
+          glint on their chair.
+          """),
+        effects: [.gainGold(3)],
+        next: 2
+      )
+    )
+  }
+
+  private static var dagger: Option {
+    Option(
+      id: "dagger",
+      label: String(
+        localized: "Draw your dagger"
+      ),
+      words: [
+        "dagger", "draw", "attack", "fight",
+      ],
+      pass: Outcome(
+        text: String(localized: """
+          The stranger laughs, blows out \
+          the candle, and is gone.
+          """),
+        next: 2
+      ),
+      check: Check(
+        target: 12,
+        fail: Outcome(
+          text: String(localized: """
+            You lunge, slip on the top step \
+            and fall hard. When you get up, \
+            the stranger is gone.
+            """),
+          effects: [.hurt(2)],
+          next: 2
+        )
+      )
+    )
+  }
+
+  private static var offer: Option {
+    Option(
+      id: "offer",
+      label: String(
+        localized: "Offer them a gold coin"
+      ),
+      words: [
+        "offer", "coin", "pay", "give",
+      ],
+      pass: Outcome(
+        text: String(localized: """
+          They bite the coin, smile, and \
+          press a lucky charm into your \
+          hand. Then they are gone.
+          """),
+        effects: [
+          .spendGold(1),
+          .add(
+            item: Gear.charm.rawValue,
+            count: 1
+          ),
+        ],
+        next: 2
+      )
+    )
+  }
+
+  private static var leave: Option {
+    Option(
+      id: "leave",
+      label: String(
+        localized: "Leave the tower"
+      ),
+      words: ["leave", "exit", "depart"],
+      pass: Outcome(
+        text: String(localized: """
+          You step back out into the rain \
+          and leave the stranger to their \
+          candle.
+          """),
+        next: 2
+      )
+    )
+  }
+}

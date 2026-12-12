@@ -1,58 +1,211 @@
 import Foundation
 
 /// A campaign's state: the character, what
-/// they carry, each turn taken and the scene
-/// they're in. Stored as JSON in
-/// `Campaign.data`. It holds no text, only
-/// what was chosen and rolled, so a save
-/// reads in the phone's current language.
-struct Save: Codable, Equatable {
+/// they carry, the story so far and any turn
+/// still being played. Stored as JSON in
+/// `Campaign.data`.
+struct Save: Codable, Equatable, Sendable {
+  enum CodingKeys: String, CodingKey {
+    case health, maxHealth, gold, items
+    case intro, log, scene, suggestions
+    case revision, pending
+  }
+
+  /// The one key only 0.2.0 saves have.
+  private enum Legacy: String, CodingKey {
+    case turns
+  }
+
   var health: Int
   var maxHealth: Int
   var gold: Int
   var items: [Stack]
-  var turns: [Turn]
+  /// How the story opened.
+  var intro: [String]
+  /// Every finished turn, oldest first.
+  var log: [Entry]
+  /// Where the scripted sample is.
   var scene: Int
+  /// What the narrator suggests next. None
+  /// means the story has ended.
+  var suggestions: [String]
+  /// Goes up with each finished turn, so a
+  /// turn started on an older save can't
+  /// finish over a newer one.
+  var revision: Int
+  /// The turn being played, if any.
+  var pending: Pending?
 
-  /// A new character at the first scene.
+  init(
+    health: Int,
+    maxHealth: Int,
+    gold: Int,
+    items: [Stack],
+    intro: [String],
+    log: [Entry],
+    scene: Int,
+    suggestions: [String],
+    revision: Int,
+    pending: Pending? = nil
+  ) {
+    self.health = health
+    self.maxHealth = maxHealth
+    self.gold = gold
+    self.items = items
+    self.intro = intro
+    self.log = log
+    self.scene = scene
+    self.suggestions = suggestions
+    self.revision = revision
+    self.pending = pending
+  }
+
+  /// Reads this version's saves, and 0.2.0's
+  /// (sample turns as scene and choice
+  /// numbers), rebuilding their story from
+  /// the sample.
+  init(from decoder: any Decoder) throws {
+    let keys = try decoder.container(
+      keyedBy: CodingKeys.self
+    )
+    health = try keys.decode(
+      Int.self, forKey: .health
+    )
+    maxHealth = try keys.decode(
+      Int.self, forKey: .maxHealth
+    )
+    gold = try keys.decode(
+      Int.self, forKey: .gold
+    )
+    items = try keys.decode(
+      [Stack].self, forKey: .items
+    )
+    scene = try keys.decode(
+      Int.self, forKey: .scene
+    )
+    guard keys.contains(.log) else {
+      let old = try decoder.container(
+        keyedBy: Legacy.self
+      )
+      let turns = try old.decode(
+        [Turn].self, forKey: .turns
+      )
+      intro = [Sample.beat(0).text]
+      log = turns.enumerated().compactMap {
+        Sample.entry(for: $1, id: "v1-\($0)")
+      }
+      suggestions = Sample.labels(scene)
+      revision = turns.count
+      pending = nil
+      return
+    }
+    intro = try keys.decode(
+      [String].self, forKey: .intro
+    )
+    log = try keys.decode(
+      [Entry].self, forKey: .log
+    )
+    suggestions = try keys.decode(
+      [String].self, forKey: .suggestions
+    )
+    revision = try keys.decode(
+      Int.self, forKey: .revision
+    )
+    pending = try keys.decodeIfPresent(
+      Pending.self, forKey: .pending
+    )
+  }
+
+  /// A new character at the sample's first
+  /// scene.
   static func start() -> Self {
     Self(
       health: 10,
       maxHealth: 10,
       gold: 5,
       items: [
-        Stack(gear: .lantern, count: 1),
-        Stack(gear: .lockpicks, count: 2),
-        Stack(gear: .dagger, count: 1),
+        Stack(.lantern, count: 1),
+        Stack(.lockpicks, count: 2),
+        Stack(.dagger, count: 1),
       ],
-      turns: [],
-      scene: 0
+      intro: [Sample.beat(0).text],
+      log: [],
+      scene: 0,
+      suggestions: Sample.labels(0),
+      revision: 0
     )
   }
 }
 
-/// Some of one kind of gear: what the
-/// character carries, or what an outcome
-/// adds (or, counted below zero, takes).
+/// Some of one kind of item.
 struct Stack: Codable, Equatable,
-  Identifiable {
-  let gear: Gear
+  Identifiable, Sendable {
+  private enum CodingKeys: String,
+    CodingKey {
+    case item, count
+    /// 0.2.0's name for `item`.
+    case gear
+  }
+
+  /// A `Gear` raw value, or the narrator's
+  /// own name for the item.
+  let item: String
   var count: Int
 
-  var id: Gear { gear }
+  var id: String { item }
+
+  /// The item's name to show.
+  var name: String { Self.name(of: item) }
+
+  init(item: String, count: Int) {
+    self.item = item
+    self.count = count
+  }
+
+  init(_ gear: Gear, count: Int) {
+    self.init(
+      item: gear.rawValue, count: count
+    )
+  }
+
+  init(from decoder: any Decoder) throws {
+    let keys = try decoder.container(
+      keyedBy: CodingKeys.self
+    )
+    let named = try keys.decodeIfPresent(
+      String.self, forKey: .item
+    )
+    item = try named ?? keys.decode(
+      String.self, forKey: .gear
+    )
+    count = try keys.decode(
+      Int.self, forKey: .count
+    )
+  }
+
+  func encode(
+    to encoder: any Encoder
+  ) throws {
+    var keys = encoder.container(
+      keyedBy: CodingKeys.self
+    )
+    try keys.encode(item, forKey: .item)
+    try keys.encode(count, forKey: .count)
+  }
+
+  /// `item`'s name: the gear's, translated,
+  /// or the narrator's as it wrote it.
+  static func name(
+    of item: String
+  ) -> String {
+    Gear(rawValue: item)?.name ?? item
+  }
 }
 
-/// One turn taken: the choice, and the d20
-/// rolled for it if it had a check.
-struct Turn: Codable, Equatable {
-  let scene: Int
-  let choice: Int
-  let roll: Int?
-}
-
-/// Things a character can carry.
+/// Things the sample's character can carry.
 enum Gear: String, Codable, CaseIterable {
   case lantern, lockpicks, dagger, rope
+  case charm
 
   var name: String {
     switch self {
@@ -64,8 +217,94 @@ enum Gear: String, Codable, CaseIterable {
       String(localized: "Dagger")
     case .rope:
       String(localized: "Rope")
+    case .charm:
+      String(localized: "Lucky charm")
     }
   }
+}
+
+/// A change to the character, as the ledger
+/// applies it (see `Save.applying`).
+enum Effect: Codable, Equatable, Sendable {
+  case gainGold(Int)
+  case spendGold(Int)
+  case add(item: String, count: Int)
+  case use(item: String, count: Int)
+  case hurt(Int)
+  case heal(Int)
+}
+
+/// A d20 rolled for an action, saved before
+/// anyone sees it.
+struct Roll: Codable, Equatable, Sendable {
+  /// The action it settles, unique within
+  /// its turn.
+  let action: String
+  let label: String
+  let target: Int
+  let result: Int
+
+  var passed: Bool { result >= target }
+}
+
+/// A finished turn.
+struct Entry: Codable, Equatable, Sendable {
+  let id: String
+  /// What the player did.
+  let message: String
+  let rolls: [Roll]
+  /// The narration, a paragraph each.
+  let text: [String]
+  /// What changed, as committed.
+  let effects: [Effect]
+}
+
+/// A turn being played: its rolls and the
+/// changes staged so far. None of it touches
+/// the character until the turn finishes.
+struct Pending: Codable, Equatable,
+  Sendable {
+  let id: String
+  /// The save's revision when it began.
+  let start: Int
+  let message: String
+  var rolls: [Roll] = []
+  var stages: [Stage] = []
+
+  /// Every staged change, in order.
+  var effects: [Effect] {
+    stages.flatMap(\.effects)
+  }
+
+  /// The roll that settled `action`, if any.
+  func roll(for action: String) -> Roll? {
+    rolls.first { $0.action == action }
+  }
+
+  /// Whether `action`'s changes are staged.
+  /// A roll's cost doesn't count: it's paid
+  /// with the roll, apart from them.
+  func isStaged(_ action: String) -> Bool {
+    stages.contains {
+      $0.action == action && !$0.isCost
+    }
+  }
+}
+
+/// Changes staged for one action, or the
+/// cost of its roll.
+struct Stage: Codable, Equatable, Sendable {
+  let action: String
+  let effects: [Effect]
+  var isCost = false
+}
+
+/// A turn as 0.2.0 saved it: a sample
+/// choice and its roll.
+struct Turn: Codable, Equatable, Sendable {
+  let scene: Int
+  let choice: Int
+  let roll: Int?
 }
 
 /// The dice.
