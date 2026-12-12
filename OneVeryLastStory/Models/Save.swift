@@ -282,15 +282,21 @@ struct Pending: Codable, Equatable,
   }
 
   /// Whether `action`'s changes are staged.
+  /// A roll's cost doesn't count: it's paid
+  /// with the roll, apart from them.
   func isStaged(_ action: String) -> Bool {
-    stages.contains { $0.action == action }
+    stages.contains {
+      $0.action == action && !$0.isCost
+    }
   }
 }
 
-/// Changes staged for one action.
+/// Changes staged for one action, or the
+/// cost of its roll.
 struct Stage: Codable, Equatable, Sendable {
   let action: String
   let effects: [Effect]
+  var isCost = false
 }
 
 /// A turn as 0.2.0 saved it: a sample

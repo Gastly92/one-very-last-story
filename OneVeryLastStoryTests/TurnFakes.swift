@@ -101,6 +101,44 @@ actor ScriptNarrator: Narrator {
   }
 }
 
+/// Holds its answer until `open()`, so a
+/// test can change the save meanwhile.
+actor GateNarrator: Narrator {
+  private let step: Step
+  private var held:
+    CheckedContinuation<Void, Never>?
+  private var waiter:
+    CheckedContinuation<Void, Never>?
+
+  init(_ step: Step) {
+    self.step = step
+  }
+
+  func next(_: TurnContext) async -> Step {
+    await withCheckedContinuation {
+      held = $0
+      waiter?.resume()
+      waiter = nil
+    }
+    return step
+  }
+
+  /// Returns once `next` is held.
+  func reached() async {
+    guard held == nil else {
+      return
+    }
+    await withCheckedContinuation {
+      waiter = $0
+    }
+  }
+
+  func open() {
+    held?.resume()
+    held = nil
+  }
+}
+
 /// Never finishes.
 struct LoopNarrator: Narrator {
   func next(_: TurnContext) -> Step {
@@ -115,6 +153,16 @@ struct TurnKit {
     text: ["Done."],
     suggestions: ["Go"],
     scene: 0
+  )
+
+  /// A shot at the guard, costing an arrow.
+  let shot = Step.roll(
+    Request(
+      action: "shoot",
+      label: "Shoot",
+      target: 5,
+      cost: [ShootNarrator.arrow]
+    )
   )
 
   /// The sample, with five arrows.

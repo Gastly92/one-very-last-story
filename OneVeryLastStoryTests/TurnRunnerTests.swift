@@ -110,29 +110,44 @@ final class TurnRunnerTests: XCTestCase {
     XCTAssertEqual(game.save?.gold, 8)
   }
 
-  /// A roll's cost already staged under its
-  /// action isn't staged again.
-  func testCostStagedOnce() async throws {
+  /// Changes staged under a roll's action
+  /// don't pay its cost: both are spent.
+  func testStageDoesNotPayCost()
+    async throws {
     let game = kit.campaign()
     let arrow = ShootNarrator.arrow
     let script = ScriptNarrator([
       .stage(
         action: "shoot", effects: [arrow]
       ),
-      .roll(
-        Request(
-          action: "shoot",
-          label: "Shoot",
-          target: 5,
-          cost: [arrow]
-        )
-      ),
+      kit.shot,
       .finish(kit.done),
     ])
     try await kit
       .runner(script, FakeDie([9]))
       .play("Shoot", in: game)
-    XCTAssertEqual(kit.arrows(game), 4)
+    XCTAssertEqual(kit.arrows(game), 3)
+  }
+
+  /// With no arrows, an empty stage under
+  /// the shot's action can't buy a roll.
+  func testEmptyStageThenCostlyRoll() async {
+    let game = Campaign.sample(
+      at: .distantPast
+    )
+    let script = ScriptNarrator([
+      .stage(action: "shoot", effects: []),
+      kit.shot,
+    ])
+    let die = FakeDie([9])
+    await kit.refuse(
+      "Shoot",
+      in: game,
+      with: script,
+      as: LedgerError.missing("arrow"),
+      die: die
+    )
+    XCTAssertEqual(die.rolls, 0)
   }
 
   /// A roll with no cost stages nothing, so

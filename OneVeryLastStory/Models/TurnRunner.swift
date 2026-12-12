@@ -10,7 +10,8 @@ enum TurnError: Error, Equatable {
   case empty
   /// There's no turn to finish or discard.
   case noTurn
-  /// The save changed since the turn began.
+  /// The save changed since the turn began,
+  /// or while the narrator answered.
   case stale
   /// A roll is saved, so it can't be undone.
   case rolled
@@ -96,6 +97,12 @@ struct TurnRunner {
           staged: staged
         )
       )
+      // The save may have changed while the
+      // narrator answered (a discard, or
+      // another turn): its answer is stale.
+      guard campaign.save == save else {
+        throw TurnError.stale
+      }
       let next: Pending?
       switch step {
       case .roll(let request):
@@ -137,8 +144,10 @@ struct TurnRunner {
   }
 
   /// The turn with `request` rolled (its
-  /// cost, if any, staged first), or `nil`
-  /// if it was already rolled.
+  /// cost, if any, staged with it), or `nil`
+  /// if it was already rolled. Its cost is
+  /// always paid: changes staged for the
+  /// same action don't stand in for it.
   private func rolling(
     _ request: Request,
     _ pending: Pending,
@@ -149,13 +158,13 @@ struct TurnRunner {
     else { return nil }
     var next = pending
     let cost = request.cost
-    if !cost.isEmpty,
-      !pending.isStaged(action) {
+    if !cost.isEmpty {
       _ = try staged.applying(cost)
       next.stages.append(
         Stage(
           action: action,
-          effects: cost
+          effects: cost,
+          isCost: true
         )
       )
     }

@@ -159,4 +159,61 @@ final class TurnRecoveryTests: XCTestCase {
       )
     }
   }
+
+  /// Plays a turn whose narrator is held,
+  /// runs `meanwhile`, then lets the
+  /// narrator answer: the answer is stale,
+  /// so it can't roll or write the save.
+  private func hold(
+    _ meanwhile: (Campaign) async throws
+      -> Void
+  ) async throws {
+    let game = kit.campaign()
+    let gate = GateNarrator(kit.shot)
+    let die = FakeDie([9])
+    let runner = kit.runner(gate, die)
+    let turn = Task {
+      try await runner.play(
+        "Shoot", in: game
+      )
+    }
+    await gate.reached()
+    try await meanwhile(game)
+    let after = game.data
+    await gate.open()
+    do {
+      try await turn.value
+      XCTFail("Played")
+    } catch {
+      XCTAssertEqual(
+        error as? TurnError, .stale
+      )
+    }
+    XCTAssertEqual(die.rolls, 0)
+    XCTAssertEqual(game.data, after)
+  }
+
+  /// Discarded while the narrator answered.
+  func testAnswerAfterDiscard()
+    async throws {
+    try await hold { game in
+      try kit.runner(LoopNarrator())
+        .discard(game)
+      XCTAssertNil(game.save?.pending)
+    }
+  }
+
+  /// Replaced by a newer turn while the
+  /// narrator answered.
+  func testAnswerAfterNewTurn()
+    async throws {
+    try await hold { game in
+      let runner = kit.runner(
+        ScriptNarrator([.finish(kit.done)])
+      )
+      try runner.discard(game)
+      try await runner.play("Go", in: game)
+      XCTAssertEqual(game.save?.revision, 1)
+    }
+  }
 }
