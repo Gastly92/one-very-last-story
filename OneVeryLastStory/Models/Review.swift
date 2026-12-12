@@ -36,14 +36,6 @@ protocol Reviewer: Sendable {
   ) async throws -> Review
 }
 
-/// Where the narrator's changes and the
-/// reviewer's reading differ.
-struct Mismatch: Equatable, Sendable {
-  let proposed: [Effect]
-  let reviewed: [Effect]
-  let evidence: String
-}
-
 /// The narrator's answer to a mismatch: the
 /// changes to stage in place of its own (a
 /// roll's cost stays as it was), and the

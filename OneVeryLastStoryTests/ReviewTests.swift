@@ -49,7 +49,6 @@ final class ReviewTests: XCTestCase {
       seen,
       [
         Mismatch(
-          proposed: [],
           reviewed: [spend],
           evidence: paid
         ),

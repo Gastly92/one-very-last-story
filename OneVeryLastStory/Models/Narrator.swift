@@ -54,9 +54,13 @@ protocol Narrator: Sendable {
   /// Corrects a finished turn the reviewer
   /// read differently: its changes (rolls
   /// and their costs stay) and its text.
+  /// `reviewed` is what the reviewer says
+  /// changed, and `evidence` the words it
+  /// read that in.
   func reconcile(
     _ context: TurnContext,
-    _ mismatch: Mismatch
+    reviewed: [Effect],
+    evidence: String
   ) async throws -> Correction
 }
 
@@ -65,7 +69,8 @@ extension Narrator {
   /// reviewer's reading stands against it.
   func reconcile(
     _ context: TurnContext,
-    _: Mismatch
+    reviewed _: [Effect],
+    evidence _: String
   ) -> Correction {
     .keeping(context)
   }

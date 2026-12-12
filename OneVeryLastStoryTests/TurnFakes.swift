@@ -94,6 +94,8 @@ struct ShootNarrator: Narrator {
 actor ScriptNarrator: Narrator {
   private var steps: [Step]
   private var fixes: [Correction]
+  /// What each reconcile was told: the
+  /// reviewer's changes and evidence.
   private(set) var mismatches:
     [Mismatch] = []
 
@@ -111,13 +113,26 @@ actor ScriptNarrator: Narrator {
 
   func reconcile(
     _ context: TurnContext,
-    _ mismatch: Mismatch
+    reviewed: [Effect],
+    evidence: String
   ) -> Correction {
-    mismatches.append(mismatch)
+    mismatches.append(
+      Mismatch(
+        reviewed: reviewed,
+        evidence: evidence
+      )
+    )
     return fixes.isEmpty
       ? .keeping(context)
       : fixes.removeFirst()
   }
+}
+
+/// What the reviewer read differently, as
+/// the narrator is told it.
+struct Mismatch: Equatable {
+  let reviewed: [Effect]
+  let evidence: String
 }
 
 /// Holds whoever passes until `open()`, so a
@@ -176,7 +191,8 @@ struct SlowFixNarrator: Narrator {
 
   func reconcile(
     _ context: TurnContext,
-    _: Mismatch
+    reviewed _: [Effect],
+    evidence _: String
   ) async -> Correction {
     await gate.pass()
     return .keeping(context)

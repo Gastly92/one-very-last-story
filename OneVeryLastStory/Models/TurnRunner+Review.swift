@@ -67,8 +67,8 @@ extension TurnRunner {
       try keep(next, in: campaign)
       return true
     case let .changes(effects, evidence):
-      let proposed = pending.effects
-      if Net(effects) == Net(proposed) {
+      let proposed = Net(pending.effects)
+      if Net(effects) == proposed {
         try commit(
           draft,
           of: pending,
@@ -83,13 +83,15 @@ extension TurnRunner {
       corrected = true
       try await correct(
         draft,
-        of: pending,
-        Mismatch(
-          proposed: proposed,
-          reviewed: effects,
-          evidence: evidence
+        TurnContext(
+          save: save,
+          pending: pending,
+          staged: try save.applying(
+            pending.effects
+          )
         ),
-        save,
+        reviewed: effects,
+        evidence: evidence,
         in: campaign
       )
       return false
@@ -101,22 +103,19 @@ extension TurnRunner {
   /// rolls and their costs stay as saved.
   private func correct(
     _ draft: Ending,
-    of pending: Pending,
-    _ mismatch: Mismatch,
-    _ save: Save,
+    _ context: TurnContext,
+    reviewed: [Effect],
+    evidence: String,
     in campaign: Campaign
   ) async throws {
     let correction = try await narrator
       .reconcile(
-        TurnContext(
-          save: save,
-          pending: pending,
-          staged: try save.applying(
-            pending.effects
-          )
-        ),
-        mismatch
+        context,
+        reviewed: reviewed,
+        evidence: evidence
       )
+    let save = context.save
+    let pending = context.pending
     guard campaign.save == save else {
       throw TurnError.stale
     }

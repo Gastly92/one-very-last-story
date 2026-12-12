@@ -145,11 +145,8 @@ final class ReviewEdgeTests: XCTestCase {
         pending: pending,
         staged: save
       ),
-      Mismatch(
-        proposed: [],
-        reviewed: [],
-        evidence: ""
-      )
+      reviewed: [],
+      evidence: ""
     )
     XCTAssertEqual(
       fix,
