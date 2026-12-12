@@ -44,16 +44,10 @@ final class ReviewTests: XCTestCase {
     XCTAssertEqual(
       game.save?.log.last?.effects, [spend]
     )
-    let seen = await narrator.mismatches
-    XCTAssertEqual(
-      seen,
-      [
-        Mismatch(
-          reviewed: [spend],
-          evidence: paid
-        ),
-      ]
-    )
+    let reviewed = await narrator.reviewed
+    XCTAssertEqual(reviewed, [[spend]])
+    let evidence = await narrator.evidence
+    XCTAssertEqual(evidence, [paid])
   }
 
   /// A change the story doesn't show is

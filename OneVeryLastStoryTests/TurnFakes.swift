@@ -96,8 +96,8 @@ actor ScriptNarrator: Narrator {
   private var fixes: [Correction]
   /// What each reconcile was told: the
   /// reviewer's changes and evidence.
-  private(set) var mismatches:
-    [Mismatch] = []
+  private(set) var reviewed: [[Effect]] = []
+  private(set) var evidence: [String] = []
 
   init(
     _ steps: [Step],
@@ -116,23 +116,12 @@ actor ScriptNarrator: Narrator {
     reviewed: [Effect],
     evidence: String
   ) -> Correction {
-    mismatches.append(
-      Mismatch(
-        reviewed: reviewed,
-        evidence: evidence
-      )
-    )
+    self.reviewed.append(reviewed)
+    self.evidence.append(evidence)
     return fixes.isEmpty
       ? .keeping(context)
       : fixes.removeFirst()
   }
-}
-
-/// What the reviewer read differently, as
-/// the narrator is told it.
-struct Mismatch: Equatable {
-  let reviewed: [Effect]
-  let evidence: String
 }
 
 /// Holds whoever passes until `open()`, so a
