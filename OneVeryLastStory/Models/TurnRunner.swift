@@ -183,3 +183,127 @@ struct TurnRunner {
       return drafted
     }
   }
+
+  /// Drops the unfinished turn, if no roll
+  /// was saved for it.
+  func discard(_ campaign: Campaign) throws {
+    var save = try read(campaign)
+    guard let pending = save.pending else {
+      throw TurnError.noTurn
+    }
+    guard pending.rolls.isEmpty else {
+      throw TurnError.rolled
+    }
+    save.pending = nil
+    try keep(save, in: campaign)
+  }
+
+  /// The turn with `request` rolled (its
+  /// cost, if any, staged with it), or `nil`
+  /// if it was already rolled. Its cost is
+  /// always paid: changes staged for the
+  /// same action don't stand in for it.
+  private func rolling(
+    _ request: Request,
+    _ pending: Pending,
+    staged: Save
+  ) throws -> Pending? {
+    let action = request.action
+    guard pending.roll(for: action) == nil
+    else { return nil }
+    var next = pending
+    let cost = request.cost
+    if !cost.isEmpty {
+      _ = try staged.applying(cost)
+      next.stages.append(
+        Stage(
+          action: action,
+          effects: cost,
+          isCost: true
+        )
+      )
+    }
+    next.rolls.append(
+      Roll(
+        action: action,
+        label: request.label,
+        target: request.target,
+        result: roll()
+      )
+    )
+    return next
+  }
+
+  /// The turn with `effects` staged for
+  /// `action`, or `nil` if it already has
+  /// changes staged.
+  private func staging(
+    _ action: String,
+    _ effects: [Effect],
+    _ pending: Pending,
+    staged: Save
+  ) throws -> Pending? {
+    guard !pending.isStaged(action) else {
+      return nil
+    }
+    _ = try staged.applying(effects)
+    var next = pending
+    next.stages.append(
+      Stage(action: action, effects: effects)
+    )
+    return next
+  }
+
+  /// Applies the turn's changes and adds it
+  /// to the story, in one save. The caller
+  /// checked the turn isn't stale.
+  func commit(
+    _ ending: Ending,
+    of pending: Pending,
+    _ save: Save,
+    in campaign: Campaign
+  ) throws {
+    var next = try save.applying(
+      pending.effects
+    )
+    next.log.append(
+      Entry(
+        id: pending.id,
+        message: pending.message,
+        rolls: pending.rolls,
+        text: ending.text,
+        effects: pending.effects
+      )
+    )
+    next.suggestions = ending.suggestions
+    next.scene = ending.scene
+    next.pending = nil
+    next.revision += 1
+    try keep(next, in: campaign)
+  }
+
+  func read(
+    _ campaign: Campaign
+  ) throws -> Save {
+    guard let save = campaign.save else {
+      throw TurnError.unreadable
+    }
+    return save
+  }
+
+  /// Saves `save`. If that fails, the
+  /// campaign goes back to what was saved.
+  func keep(
+    _ save: Save,
+    in campaign: Campaign
+  ) throws {
+    let before = campaign.data
+    campaign.keep(save)
+    do {
+      try store.save()
+    } catch {
+      campaign.data = before
+      throw error
+    }
+  }
+}
