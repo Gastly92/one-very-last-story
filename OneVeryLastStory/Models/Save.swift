@@ -259,17 +259,31 @@ struct Entry: Codable, Equatable, Sendable {
   let effects: [Effect]
 }
 
-/// A turn being played: its rolls and the
-/// changes staged so far. None of it touches
-/// the character until the turn finishes.
+/// A turn being played: its rolls, the
+/// changes staged so far, and once the
+/// narrator finishes, its draft for review.
+/// None of it touches the character until
+/// the turn is committed.
 struct Pending: Codable, Equatable,
   Sendable {
+  enum CodingKeys: String, CodingKey {
+    case id, start, message, rolls, stages
+    case draft, question, answers
+  }
+
   let id: String
   /// The save's revision when it began.
   let start: Int
   let message: String
   var rolls: [Roll] = []
   var stages: [Stage] = []
+  /// The narration, waiting for review.
+  var draft: Ending?
+  /// The reviewer's question for the
+  /// player, waiting for an answer.
+  var question: String?
+  /// The player's answers so far.
+  var answers: [String] = []
 
   /// Every staged change, in order.
   var effects: [Effect] {

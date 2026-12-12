@@ -78,8 +78,9 @@ struct SettingsView: View {
       }
     } footer: {
       Text("""
-        Ideas for your next turn, to tap \
-        and edit. You can always type \
+        Ideas for your next turn: tap one \
+        to play it, or touch and hold to \
+        edit it first. You can always type \
         your own.
         """)
     }

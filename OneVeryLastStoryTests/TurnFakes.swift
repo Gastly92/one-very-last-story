@@ -88,42 +88,56 @@ struct ShootNarrator: Narrator {
   }
 }
 
-/// Steps given in advance.
+/// Steps given in advance, and corrections
+/// for a disputed turn (none: it keeps the
+/// turn as written).
 actor ScriptNarrator: Narrator {
   private var steps: [Step]
+  private var fixes: [Correction]
+  private(set) var mismatches:
+    [Mismatch] = []
 
-  init(_ steps: [Step]) {
+  init(
+    _ steps: [Step],
+    fixes: [Correction] = []
+  ) {
     self.steps = steps
+    self.fixes = fixes
   }
 
   func next(_: TurnContext) -> Step {
     steps.removeFirst()
   }
+
+  func reconcile(
+    _ context: TurnContext,
+    _ mismatch: Mismatch
+  ) -> Correction {
+    mismatches.append(mismatch)
+    return fixes.isEmpty
+      ? .keeping(context)
+      : fixes.removeFirst()
+  }
 }
 
-/// Holds its answer until `open()`, so a
+/// Holds whoever passes until `open()`, so a
 /// test can change the save meanwhile.
-actor GateNarrator: Narrator {
-  private let step: Step
+actor Gate {
   private var held:
     CheckedContinuation<Void, Never>?
   private var waiter:
     CheckedContinuation<Void, Never>?
 
-  init(_ step: Step) {
-    self.step = step
-  }
-
-  func next(_: TurnContext) async -> Step {
+  /// Returns once the test opens the gate.
+  func pass() async {
     await withCheckedContinuation {
       held = $0
       waiter?.resume()
       waiter = nil
     }
-    return step
   }
 
-  /// Returns once `next` is held.
+  /// Returns once someone is held.
   func reached() async {
     guard held == nil else {
       return
@@ -139,6 +153,104 @@ actor GateNarrator: Narrator {
   }
 }
 
+/// Answers `step`, once let through.
+struct GateNarrator: Narrator {
+  let step: Step
+  let gate: Gate
+
+  func next(_: TurnContext) async -> Step {
+    await gate.pass()
+    return step
+  }
+}
+
+/// Finishes at once, then holds its
+/// correction at the gate.
+struct SlowFixNarrator: Narrator {
+  let ending: Ending
+  let gate: Gate
+
+  func next(_: TurnContext) -> Step {
+    .finish(ending)
+  }
+
+  func reconcile(
+    _ context: TurnContext,
+    _: Mismatch
+  ) async -> Correction {
+    await gate.pass()
+    return .keeping(context)
+  }
+}
+
+/// Reviews `review`, once let through.
+struct GateReviewer: Reviewer {
+  let answer: Review
+  let gate: Gate
+
+  func review(
+    _: ReviewRequest
+  ) async -> Review {
+    await gate.pass()
+    return answer
+  }
+}
+
+/// A reviewer that can't be reached.
+struct ReviewDown: Error, Equatable {}
+
+/// Reviews from a script, keeping what it
+/// was asked. `nil` fails (`ReviewDown`).
+actor ScriptReviewer: Reviewer {
+  private var reviews: [Review?]
+  private(set) var requests:
+    [ReviewRequest] = []
+
+  init(_ reviews: [Review?]) {
+    self.reviews = reviews
+  }
+
+  func review(
+    _ request: ReviewRequest
+  ) throws -> Review {
+    requests.append(request)
+    guard let review = reviews.removeFirst()
+    else { throw ReviewDown() }
+    return review
+  }
+}
+
+/// The campaign `TurnKit.campaign()` made
+/// last. Not main-actor-only, so the kit
+/// can make one as a property.
+final class Watch {
+  var campaign: Campaign?
+}
+
+/// Agrees with whatever the watched turn
+/// staged: for tests about the narrator and
+/// the ledger, not review. It peeks at the
+/// proposals, which a real reviewer never
+/// sees.
+@MainActor
+final class Agreeing {
+  private let watch: Watch
+
+  init(_ watch: Watch) {
+    self.watch = watch
+  }
+
+  func review(_: ReviewRequest) -> Review {
+    .changes(
+      watch.campaign?.save?.pending?.effects
+        ?? [],
+      evidence: ""
+    )
+  }
+}
+
+extension Agreeing: Reviewer {}
+
 /// Never finishes.
 struct LoopNarrator: Narrator {
   func next(_: TurnContext) -> Step {
@@ -149,6 +261,7 @@ struct LoopNarrator: Narrator {
 /// What the turn tests share.
 struct TurnKit {
   let store = FakeStore()
+  let watch = Watch()
   let done = Ending(
     text: ["Done."],
     suggestions: ["Go"],
@@ -176,16 +289,21 @@ struct TurnKit {
       Stack(item: "arrow", count: 5)
     )
     campaign.keep(save)
+    watch.campaign = campaign
     return campaign
   }
 
+  /// A runner whose reviewer agrees, unless
+  /// a test gives one.
   @MainActor
   func runner(
     _ narrator: any Narrator,
-    _ die: FakeDie = FakeDie([])
+    _ die: FakeDie = FakeDie([]),
+    reviewer: (any Reviewer)? = nil
   ) -> TurnRunner {
     TurnRunner(
       narrator: narrator,
+      reviewer: reviewer ?? Agreeing(watch),
       store: store,
       roll: die.roll
     ) { "turn" }
@@ -206,12 +324,15 @@ struct TurnKit {
     with narrator: any Narrator,
     as expected: Expected,
     die: FakeDie = FakeDie([]),
+    reviewer: (any Reviewer)? = nil,
     file: StaticString = #filePath,
     line: UInt = #line
   ) async where Expected: Error & Equatable {
     do {
-      try await runner(narrator, die)
-        .play(message, in: campaign)
+      try await runner(
+        narrator, die, reviewer: reviewer
+      )
+      .play(message, in: campaign)
       XCTFail(
         "Played", file: file, line: line
       )

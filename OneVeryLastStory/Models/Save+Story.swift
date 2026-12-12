@@ -130,6 +130,9 @@ extension Save {
       for roll in pending.rolls {
         add(roll.summary, .detail)
       }
+      for text in pending.draft?.text ?? [] {
+        add(text, .narration)
+      }
     }
     return lines
   }
@@ -157,13 +160,15 @@ extension Save {
   /// Whether the story has ended.
   var isOver: Bool { suggestions.isEmpty }
 
-  /// Whether `draft` can be sent as a turn.
+  /// Whether `draft` can be sent: as a turn,
+  /// or as the answer to a question.
   func canSend(_ draft: String) -> Bool {
     let text = draft.trimmingCharacters(
       in: .whitespacesAndNewlines
     )
-    return pending == nil && !isOver
-      && !text.isEmpty
+    let open = pending == nil && !isOver
+    let asked = pending?.question != nil
+    return (open || asked) && !text.isEmpty
   }
 
   /// E.g. "8 of 10".

@@ -46,12 +46,13 @@ final class TurnRecoveryTests: XCTestCase {
     )
   }
 
-  /// Cut off committing: resuming reuses
-  /// both saved rolls and spends the arrow
-  /// once.
+  /// Cut off committing: the draft was
+  /// saved, so resuming reviews it again,
+  /// reuses both saved rolls and spends the
+  /// arrow once.
   func testCutAtCommit() async throws {
     let game = kit.campaign()
-    kit.store.failing = [4]
+    kit.store.failing = [5]
     await kit.refuse(
       "Sneak and shoot",
       in: game,
@@ -62,6 +63,10 @@ final class TurnRecoveryTests: XCTestCase {
     XCTAssertEqual(kit.arrows(game), 5)
     XCTAssertEqual(
       game.save?.pending?.rolls.count, 2
+    )
+    XCTAssertEqual(
+      game.save?.pending?.draft?.text,
+      ["Miss."]
     )
     let none = FakeDie([])
     try await kit
@@ -169,9 +174,14 @@ final class TurnRecoveryTests: XCTestCase {
       async throws -> Void
   ) async throws {
     let game = kit.campaign()
-    let gate = GateNarrator(kit.shot)
+    let gate = Gate()
     let die = FakeDie([9])
-    let runner = kit.runner(gate, die)
+    let runner = kit.runner(
+      GateNarrator(
+        step: kit.shot, gate: gate
+      ),
+      die
+    )
     let turn = Task {
       try await runner.play(
         "Shoot", in: game

@@ -17,28 +17,32 @@ CampaignListView.swift
   context.insert(
   Campaign.sample(at: now)
 
-# Taps: sending, finishing or dropping a
-# turn plays it (UI tests).
+# Taps: sending, picking, finishing or
+# dropping a turn plays it, and Edit in a
+# suggestion's long-press menu fills the
+# box (UI tests).
 CampaignView.swift
+  draft = idea
   private var runner: TurnRunner {
   TurnRunner(
   narrator: SampleNarrator(),
+  reviewer: SampleReviewer(),
   store: context
   private func send() {
-  let message = draft
-  guard campaign.save?.canSend(message)
-  == true else { return }
+  let text = draft
   run {
-  try await runner.play(
-  message, in: campaign
+  try await runner.submit(
+  text, in: campaign
   draft = ""
+  private func pick(_ idea: String) {
+  idea, in: campaign
   private func resume() {
   run { try await runner.resume(campaign) }
   private func discard() {
   run { try runner.discard(campaign) }
   busy = true
   Task {
-  failed = await TurnRunner.fails(work)
+  problem = await TurnRunner.run(work)
   busy = false
 
 # Changes: the switch and the time picker

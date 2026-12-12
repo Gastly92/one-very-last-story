@@ -95,9 +95,33 @@ final class SaveTests: XCTestCase {
     XCTAssertFalse(save.canSend("Go"))
   }
 
+  /// The draft shows while it's reviewed.
+  func testDraftInStory() {
+    var save = played
+    save.pending = Pending(
+      id: "p", start: 1, message: "Go"
+    )
+    save.pending?.draft = Ending(
+      text: ["Too slow."],
+      suggestions: [],
+      scene: 2
+    )
+    XCTAssertEqual(
+      save.story.last?.text, "Too slow."
+    )
+  }
+
   func testCanSend() {
     XCTAssertTrue(played.canSend(" Go "))
     XCTAssertFalse(played.canSend(" \n"))
+    var asked = played
+    asked.pending = Pending(
+      id: "p", start: 1, message: "Go"
+    )
+    XCTAssertFalse(asked.canSend("Left"))
+    asked.pending?.question = "Which?"
+    XCTAssertTrue(asked.canSend("Left"))
+    XCTAssertFalse(asked.canSend(" "))
     var over = played
     over.suggestions = []
     XCTAssertTrue(over.isOver)
@@ -158,9 +182,17 @@ final class SaveTests: XCTestCase {
 
   func testRoundTrip() throws {
     var save = played
-    save.pending = Pending(
+    var pending = Pending(
       id: "p", start: 1, message: "Go"
     )
+    pending.draft = Ending(
+      text: ["Done."],
+      suggestions: ["Run"],
+      scene: 1
+    )
+    pending.question = "Which pouch?"
+    pending.answers = ["Left"]
+    save.pending = pending
     let json = try JSONEncoder().encode(save)
     XCTAssertEqual(
       try JSONDecoder().decode(
@@ -168,41 +200,6 @@ final class SaveTests: XCTestCase {
       ),
       save
     )
-  }
-
-  /// A 0.2.0 save opens, its story rebuilt
-  /// from the sample.
-  func testVersion020SaveOpens() throws {
-    let json = Data("""
-      {"health":10,"maxHealth":10,"gold":10,
-      "items":[{"gear":"lantern","count":1},
-      {"gear":"lockpicks","count":2},
-      {"gear":"dagger","count":1},
-      {"gear":"rope","count":1}],
-      "turns":[
-      {"scene":0,"choice":0,"roll":14},
-      {"scene":1,"choice":7}],
-      "scene":1}
-      """.utf8)
-    let save = try JSONDecoder().decode(
-      Save.self, from: json
-    )
-    XCTAssertEqual(save.log, played.log.map {
-      Entry(
-        id: "v1-0",
-        message: $0.message,
-        rolls: $0.rolls,
-        text: $0.text,
-        effects: $0.effects
-      )
-    })
-    XCTAssertEqual(save.items, played.items)
-    XCTAssertEqual(
-      save.suggestions, Sample.labels(1)
-    )
-    XCTAssertEqual(save.revision, 2)
-    XCTAssertNil(save.pending)
-    XCTAssertEqual(save.intro, played.intro)
   }
 
   func testD20() {

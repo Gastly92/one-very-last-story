@@ -3,12 +3,22 @@ import SwiftData
 
 /// A campaign for tests and screenshots: the
 /// sample one turn in, with or without a
-/// second turn left unfinished, or one whose
-/// save can't be read.
+/// second turn left unfinished (just begun,
+/// drafted for review, or waiting on the
+/// reviewer's question), or one whose save
+/// can't be read.
 enum SeedData {
   enum Kind {
-    case played, pending, damaged
+    case played, pending, drafted, question
+    case damaged
   }
+
+  /// The reviewer's question. It stands for
+  /// what an AI wrote, so it isn't
+  /// translated (`LocalizationTests` lets
+  /// it through).
+  static let question =
+    "Which pouch holds the coins?"
 
   /// The d20 the first turn rolled.
   static let roll = 14
@@ -47,17 +57,57 @@ enum SeedData {
   ) {
     let campaign = Campaign.sample(at: now)
     var save = played()
-    if kind == .pending {
+    switch kind {
+    case .pending:
       save.pending = Pending(
         id: "seed-pending",
         start: save.revision,
         message: Sample.labels(1)[1]
       )
+    case .drafted, .question:
+      save.pending = drafted(
+        save, asking: kind == .question
+      )
+    case .played, .damaged:
+      break
     }
     campaign.keep(save)
     if kind == .damaged {
       campaign.data = unreadable
     }
     context.insert(campaign)
+  }
+
+  /// Listening to the stranger's story,
+  /// drafted and waiting for review.
+  private static func drafted(
+    _ save: Save,
+    asking: Bool
+  ) -> Pending? {
+    let turn = Turn(
+      scene: 1, choice: 0, roll: nil
+    )
+    guard let entry = Sample.entry(
+      for: turn, id: "seed-draft"
+    ) else { return nil }
+    var pending = Pending(
+      id: entry.id,
+      start: save.revision,
+      message: entry.message
+    )
+    pending.stages = [
+      Stage(
+        action: "outcome",
+        effects: entry.effects
+      ),
+    ]
+    pending.draft = Ending(
+      text: entry.text,
+      suggestions: Sample.labels(2),
+      scene: 2
+    )
+    pending.question = asking
+      ? question : nil
+    return pending
   }
 }

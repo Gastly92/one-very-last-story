@@ -15,7 +15,8 @@
 enum ScreenID: String, CaseIterable {
   case campaigns, campaignsEmpty
   case campaign, campaignFailed
-  case campaignPending, campaignUnreadable
+  case campaignPending, campaignQuestion
+  case campaignDisputed, campaignUnreadable
   case character, dice
   case settings, settingsOn
   case storeError

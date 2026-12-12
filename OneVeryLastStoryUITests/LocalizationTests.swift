@@ -12,7 +12,12 @@ final class LocalizationTests: XCTestCase {
     let check = LocalizationCheck(
       // The system's own text: an error
       // description.
-      systemIDs: ["errorDetails"]
+      systemIDs: ["errorDetails"],
+      // The reviewer's question stands for
+      // what an AI wrote (`SeedData`).
+      userText: [
+        "Which pouch holds the coins?",
+      ]
     )
     check.run(ScreenID.allCases)
   }

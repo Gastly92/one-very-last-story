@@ -24,7 +24,8 @@ struct Request: Equatable, Sendable {
 
 /// How a turn ends: the narration, the next
 /// suggestions, and where the sample is.
-struct Ending: Equatable, Sendable {
+struct Ending: Codable, Equatable,
+  Sendable {
   let text: [String]
   let suggestions: [String]
   let scene: Int
@@ -49,6 +50,25 @@ protocol Narrator: Sendable {
   func next(
     _ context: TurnContext
   ) async throws -> Step
+
+  /// Corrects a finished turn the reviewer
+  /// read differently: its changes (rolls
+  /// and their costs stay) and its text.
+  func reconcile(
+    _ context: TurnContext,
+    _ mismatch: Mismatch
+  ) async throws -> Correction
+}
+
+extension Narrator {
+  /// Keeps the turn as written: the
+  /// reviewer's reading stands against it.
+  func reconcile(
+    _ context: TurnContext,
+    _: Mismatch
+  ) -> Correction {
+    .keeping(context)
+  }
 }
 
 /// The scripted sample (`Sample`), standing

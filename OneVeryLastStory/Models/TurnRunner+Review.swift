@@ -1,0 +1,163 @@
+import Foundation
+
+extension TurnRunner {
+  /// What the player sent: an answer if the
+  /// reviewer asked something, else a turn.
+  func submit(
+    _ text: String,
+    in campaign: Campaign
+  ) async throws {
+    let asked = campaign.save?.pending?
+      .question != nil
+    if asked {
+      try await answer(text, in: campaign)
+    } else {
+      try await play(text, in: campaign)
+    }
+  }
+
+  /// Answers the reviewer's question with
+  /// what the player wrote, and carries on.
+  func answer(
+    _ text: String,
+    in campaign: Campaign
+  ) async throws {
+    let answer = text.trimmingCharacters(
+      in: .whitespacesAndNewlines
+    )
+    guard !answer.isEmpty else {
+      throw TurnError.empty
+    }
+    var save = try read(campaign)
+    guard var pending = save.pending,
+      pending.question != nil
+    else { throw TurnError.noQuestion }
+    pending.answers.append(answer)
+    pending.question = nil
+    save.pending = pending
+    try keep(save, in: campaign)
+    try await resume(campaign)
+  }
+
+  /// Has the reviewer read `draft`. If it
+  /// reads the same changes, commits the
+  /// turn; if it asks something, saves the
+  /// question for the player. Either way
+  /// the turn is settled (`true`). If it
+  /// reads other changes, the narrator may
+  /// correct the turn once (`false`: review
+  /// it again); after that it's disputed.
+  func settle(
+    _ draft: Ending,
+    of pending: Pending,
+    _ save: Save,
+    corrected: inout Bool,
+    in campaign: Campaign
+  ) async throws -> Bool {
+    let review = try await reviewer.review(
+      request(draft, save, pending)
+    )
+    guard campaign.save == save else {
+      throw TurnError.stale
+    }
+    switch review {
+    case .unclear(let question):
+      var next = save
+      next.pending?.question = question
+      try keep(next, in: campaign)
+      return true
+    case let .changes(effects, evidence):
+      let proposed = pending.effects
+      if Net(effects) == Net(proposed) {
+        try commit(
+          draft,
+          of: pending,
+          save,
+          in: campaign
+        )
+        return true
+      }
+      guard !corrected else {
+        throw TurnError.disputed
+      }
+      corrected = true
+      try await correct(
+        draft,
+        of: pending,
+        Mismatch(
+          proposed: proposed,
+          reviewed: effects,
+          evidence: evidence
+        ),
+        save,
+        in: campaign
+      )
+      return false
+    }
+  }
+
+  /// Asks the narrator to correct the turn,
+  /// and saves its changes and text. The
+  /// rolls and their costs stay as saved.
+  private func correct(
+    _ draft: Ending,
+    of pending: Pending,
+    _ mismatch: Mismatch,
+    _ save: Save,
+    in campaign: Campaign
+  ) async throws {
+    let correction = try await narrator
+      .reconcile(
+        TurnContext(
+          save: save,
+          pending: pending,
+          staged: try save.applying(
+            pending.effects
+          )
+        ),
+        mismatch
+      )
+    guard campaign.save == save else {
+      throw TurnError.stale
+    }
+    var next = pending
+    next.stages = pending.stages.filter(
+      \.isCost
+    )
+    if !correction.effects.isEmpty {
+      next.stages.append(
+        Stage(
+          action: "correction",
+          effects: correction.effects
+        )
+      )
+    }
+    _ = try save.applying(next.effects)
+    next.draft = Ending(
+      text: correction.text,
+      suggestions: draft.suggestions,
+      scene: draft.scene
+    )
+    var saved = save
+    saved.pending = next
+    try keep(saved, in: campaign)
+  }
+
+  /// What the reviewer gets: no proposals,
+  /// receipts or roll costs.
+  private func request(
+    _ draft: Ending,
+    _ save: Save,
+    _ pending: Pending
+  ) -> ReviewRequest {
+    ReviewRequest(
+      message: pending.message,
+      gold: save.gold,
+      health: save.health,
+      items: save.items,
+      rolls: pending.rolls,
+      text: draft.text,
+      answers: pending.answers
+    )
+  }
+}

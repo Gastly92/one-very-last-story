@@ -174,15 +174,19 @@ final class TurnRunnerTests: XCTestCase {
     XCTAssertEqual(game.save?.gold, 8)
   }
 
-  func testFails() async {
-    let failed = await TurnRunner.fails {
+  func testProblem() async {
+    let failed = await TurnRunner.run {
       throw TurnError.busy
     }
-    XCTAssertTrue(failed)
-    let done = await TurnRunner.fails {
+    XCTAssertEqual(failed, .failed)
+    let disputed = await TurnRunner.run {
+      throw TurnError.disputed
+    }
+    XCTAssertEqual(disputed, .disputed)
+    let done = await TurnRunner.run {
       // Nothing to do: it succeeds.
     }
-    XCTAssertFalse(done)
+    XCTAssertNil(done)
   }
 
   func testRefusedStage() async {

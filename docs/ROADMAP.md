@@ -109,6 +109,10 @@ Compare effects before saving, preserve
 rolls, retry reconciliation once, and ask
 the player when evidence is ambiguous.
 See [Inventory and turns](INVENTORY.md).
+From TestFlight feedback: a bigger turn
+box that grows as the player types, and
+a tap on a suggestion plays it, with
+touch and hold to edit it first.
 
 **Done when:** Tests catch a narrated
 spend with no tool call, a wrong or extra
@@ -127,7 +131,11 @@ The last committed save stays visible.
 behind a feature switch, starting with
 the official ChatGPT plan-use spike. The
 model reads free-form turns and suggests
-up to four next actions.
+up to four next actions. It rolls through
+the app's dice tool mid-response, as the
+MCP server does today; the narration
+streams in and each roll shows as it
+happens, so the story never stalls.
 Test a same-model fresh review call,
 consent, usage, and failure recovery.
 Keep the scripted app available.
