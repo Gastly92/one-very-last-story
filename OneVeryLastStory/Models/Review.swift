@@ -58,38 +58,33 @@ struct Correction: Equatable, Sendable {
   }
 }
 
-/// What a save holds: gold, health, and
-/// items by their exact names, as the
-/// ledger keeps them.
-struct Holdings: Equatable {
-  let gold: Int
-  let health: Int
-  let items: [String: Int]
-
-  init(_ save: Save) {
-    gold = save.gold
-    health = save.health
-    items = Dictionary(
-      save.items.map { ($0.item, $0.count) },
-      uniquingKeysWith: +
-    )
-  }
-
-  /// Whether `reviewed` leaves `save`
+extension Save {
+  /// Whether `reviewed` leaves the save
   /// holding what `proposed` does, by the
   /// ledger's rules (a heal stops at full
-  /// health). Changes the ledger refuses
+  /// health; items match by exact name, in
+  /// any order). Changes the ledger refuses
   /// never agree.
-  static func agree(
+  func agrees(
     _ reviewed: [Effect],
-    _ proposed: [Effect],
-    on save: Save
+    with proposed: [Effect]
   ) -> Bool {
-    let ours = try? save.applying(proposed)
-    let theirs = try? save.applying(reviewed)
-    return ours != nil
-      && ours.map(Self.init)
-        == theirs.map(Self.init)
+    let ours = try? applying(proposed)
+    let theirs = try? applying(reviewed)
+    guard let ours, let theirs else {
+      return false
+    }
+    return ours.gold == theirs.gold
+      && ours.health == theirs.health
+      && ours.stock == theirs.stock
+  }
+
+  /// How many of each item, by name.
+  private var stock: [String: Int] {
+    Dictionary(
+      items.map { ($0.item, $0.count) },
+      uniquingKeysWith: +
+    )
   }
 }
 

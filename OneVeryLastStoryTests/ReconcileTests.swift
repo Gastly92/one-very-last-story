@@ -118,42 +118,38 @@ final class ReconcileTests: XCTestCase {
     XCTAssertEqual(game.save?.log, [])
   }
 
-  func testHoldingsFollowTheLedger() {
+  func testAgreementFollowsTheLedger() {
     let save = Save.start()
     let rope = Effect.add(
       item: "rope", count: 1
     )
     XCTAssertTrue(
-      Holdings.agree(
+      save.agrees(
         [.spendGold(2)],
-        [.spendGold(1), .spendGold(1)],
-        on: save
+        with: [.spendGold(1), .spendGold(1)]
       )
     )
     XCTAssertTrue(
-      Holdings.agree(
+      save.agrees(
         [rope, arrow],
-        [arrow, rope],
-        on: save
+        with: [arrow, rope]
       )
     )
     XCTAssertFalse(
-      Holdings.agree(
+      save.agrees(
         [.add(item: "Rope", count: 1)],
-        [rope],
-        on: save
+        with: [rope]
       )
     )
     XCTAssertFalse(
-      Holdings.agree(
-        [], [.heal(2), .hurt(2)], on: save
+      save.agrees(
+        [], with: [.heal(2), .hurt(2)]
       )
     )
     XCTAssertFalse(
-      Holdings.agree(
+      save.agrees(
         [.spendGold(9)],
-        [.spendGold(9)],
-        on: save
+        with: [.spendGold(9)]
       )
     )
   }

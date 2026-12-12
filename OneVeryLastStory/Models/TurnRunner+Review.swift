@@ -66,8 +66,8 @@ extension TurnRunner {
       try keep(next, in: campaign)
       return true
     case let .changes(effects, evidence):
-      let agreed = Holdings.agree(
-        effects, pending.effects, on: save
+      let agreed = save.agrees(
+        effects, with: pending.effects
       )
       if agreed {
         try commit(
