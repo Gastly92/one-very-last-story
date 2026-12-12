@@ -8,8 +8,9 @@ import XCTest
 final class ReviewEdgeTests: XCTestCase {
   private let kit = TurnKit()
 
-  /// A question waits for the player; the
-  /// answer goes to the next review.
+  /// A question waits for the player; what
+  /// the player sends next is the answer,
+  /// and goes to the next review.
   func testQuestionThenAnswer()
     async throws {
     let game = kit.campaign()
@@ -21,14 +22,14 @@ final class ReviewEdgeTests: XCTestCase {
       ScriptNarrator([.finish(kit.done)]),
       reviewer: reviewer
     )
-    try await runner.play("Loot", in: game)
+    try await runner.submit("Loot", in: game)
     XCTAssertEqual(
       game.save?.pending?.question,
       "Which pouch?"
     )
     try await runner.resume(game)
     XCTAssertNotNil(game.save?.pending)
-    try await runner.answer(
+    try await runner.submit(
       " The left one ", in: game
     )
     XCTAssertNil(game.save?.pending)
