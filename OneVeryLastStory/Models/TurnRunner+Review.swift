@@ -51,7 +51,6 @@ extension TurnRunner {
     _ draft: Ending,
     of pending: Pending,
     _ save: Save,
-    corrected: inout Bool,
     in campaign: Campaign
   ) async throws -> Bool {
     let review = try await reviewer.review(
@@ -67,8 +66,10 @@ extension TurnRunner {
       try keep(next, in: campaign)
       return true
     case let .changes(effects, evidence):
-      let proposed = Net(pending.effects)
-      if Net(effects) == proposed {
+      let agreed = Holdings.agree(
+        effects, pending.effects, on: save
+      )
+      if agreed {
         try commit(
           draft,
           of: pending,
@@ -77,10 +78,9 @@ extension TurnRunner {
         )
         return true
       }
-      guard !corrected else {
+      guard !pending.corrected else {
         throw TurnError.disputed
       }
-      corrected = true
       try await correct(
         draft,
         TurnContext(
@@ -120,17 +120,11 @@ extension TurnRunner {
       throw TurnError.stale
     }
     var next = pending
-    next.stages = pending.stages.filter(
-      \.isCost
+    next.stages = Self.stages(
+      pending.stages,
+      fixed: correction.effects
     )
-    if !correction.effects.isEmpty {
-      next.stages.append(
-        Stage(
-          action: "correction",
-          effects: correction.effects
-        )
-      )
-    }
+    next.corrected = true
     _ = try save.applying(next.effects)
     next.draft = Ending(
       text: correction.text,
@@ -140,6 +134,30 @@ extension TurnRunner {
     var saved = save
     saved.pending = next
     try keep(saved, in: campaign)
+  }
+
+  /// The turn's stages with the narrator's
+  /// changes replaced by `effects`, staged
+  /// where its first change was. Roll costs
+  /// keep their order around it, so a cost
+  /// paid with something picked up earlier
+  /// still comes after it.
+  static func stages(
+    _ stages: [Stage],
+    fixed effects: [Effect]
+  ) -> [Stage] {
+    let costs = stages.filter(\.isCost)
+    let first = stages.firstIndex {
+      !$0.isCost
+    } ?? stages.count
+    let fix = effects.isEmpty ? [] : [
+      Stage(
+        action: "correction",
+        effects: effects
+      ),
+    ]
+    return Array(costs.prefix(first)) + fix
+      + costs.dropFirst(first)
   }
 
   /// What the reviewer gets: no proposals,

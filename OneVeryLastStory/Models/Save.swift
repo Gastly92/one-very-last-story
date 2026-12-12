@@ -269,6 +269,7 @@ struct Pending: Codable, Equatable,
   enum CodingKeys: String, CodingKey {
     case id, start, message, rolls, stages
     case draft, question, answers
+    case corrected
   }
 
   let id: String
@@ -284,6 +285,10 @@ struct Pending: Codable, Equatable,
   var question: String?
   /// The player's answers so far.
   var answers: [String] = []
+  /// Whether the narrator already corrected
+  /// the draft: it gets one try, so another
+  /// disagreement is disputed.
+  var corrected = false
 
   /// Every staged change, in order.
   var effects: [Effect] {

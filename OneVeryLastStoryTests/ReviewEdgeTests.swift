@@ -2,8 +2,8 @@
 import XCTest
 
 /// The reviewer's questions, review cut
-/// short by a discard, the default
-/// correction, and comparing changes.
+/// short by a discard, and the default
+/// correction.
 @MainActor
 final class ReviewEdgeTests: XCTestCase {
   private let kit = TurnKit()
@@ -155,31 +155,6 @@ final class ReviewEdgeTests: XCTestCase {
         effects: [.gainGold(1)],
         text: ["Done."]
       )
-    )
-  }
-
-  func testNetComparesResults() {
-    XCTAssertEqual(
-      Net([.spendGold(1), .spendGold(1)]),
-      Net([.spendGold(2)])
-    )
-    XCTAssertEqual(
-      Net([.add(item: "Rope", count: 1)]),
-      Net([.add(item: " rope", count: 1)])
-    )
-    XCTAssertEqual(
-      Net([
-        .add(item: "rope", count: 1),
-        .use(item: "rope", count: 1),
-        .hurt(2),
-        .heal(2),
-        .gainGold(3),
-        .spendGold(3),
-      ]),
-      Net([])
-    )
-    XCTAssertNotEqual(
-      Net([.hurt(1)]), Net([.heal(1)])
     )
   }
 }

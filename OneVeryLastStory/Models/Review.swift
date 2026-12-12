@@ -58,47 +58,38 @@ struct Correction: Equatable, Sendable {
   }
 }
 
-/// What a set of changes adds up to, so two
-/// readings of a turn compare by result: two
-/// coins spent once each match two at once,
-/// and item names ignore case.
-struct Net: Equatable {
-  private(set) var gold = 0
-  private(set) var health = 0
-  private(set) var items: [String: Int] = [:]
+/// What a save holds: gold, health, and
+/// items by their exact names, as the
+/// ledger keeps them.
+struct Holdings: Equatable {
+  let gold: Int
+  let health: Int
+  let items: [String: Int]
 
-  init(_ effects: [Effect]) {
-    for effect in effects {
-      add(effect)
-    }
-    items = items.filter { $0.value != 0 }
-  }
-
-  private mutating func add(
-    _ effect: Effect
-  ) {
-    switch effect {
-    case .gainGold(let count):
-      gold += count
-    case .spendGold(let count):
-      gold -= count
-    case let .add(item, count):
-      items[key(item), default: 0] += count
-    case let .use(item, count):
-      items[key(item), default: 0] -= count
-    case .hurt(let count):
-      health -= count
-    case .heal(let count):
-      health += count
-    }
-  }
-
-  private func key(
-    _ item: String
-  ) -> String {
-    item.lowercased().trimmingCharacters(
-      in: .whitespaces
+  init(_ save: Save) {
+    gold = save.gold
+    health = save.health
+    items = Dictionary(
+      save.items.map { ($0.item, $0.count) },
+      uniquingKeysWith: +
     )
+  }
+
+  /// Whether `reviewed` leaves `save`
+  /// holding what `proposed` does, by the
+  /// ledger's rules (a heal stops at full
+  /// health). Changes the ledger refuses
+  /// never agree.
+  static func agree(
+    _ reviewed: [Effect],
+    _ proposed: [Effect],
+    on save: Save
+  ) -> Bool {
+    let ours = try? save.applying(proposed)
+    let theirs = try? save.applying(reviewed)
+    return ours != nil
+      && ours.map(Self.init)
+        == theirs.map(Self.init)
   }
 }
 

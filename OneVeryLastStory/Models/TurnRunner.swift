@@ -109,7 +109,6 @@ struct TurnRunner {
   func resume(
     _ campaign: Campaign
   ) async throws {
-    var corrected = false
     for _ in 0..<Self.limit {
       var save = try read(campaign)
       guard let pending = save.pending else {
@@ -125,7 +124,6 @@ struct TurnRunner {
           draft,
           of: pending,
           save,
-          corrected: &corrected,
           in: campaign
         )
         guard settled else { continue }

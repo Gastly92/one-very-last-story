@@ -1,7 +1,7 @@
 extension Pending {
   /// Reads a turn, including one 0.3.0
   /// saved before review existed (no draft,
-  /// question or answers yet).
+  /// question, answers or correction yet).
   init(from decoder: any Decoder) throws {
     let keys = try decoder.container(
       keyedBy: CodingKeys.self
@@ -30,5 +30,8 @@ extension Pending {
     answers = try keys.decodeIfPresent(
       [String].self, forKey: .answers
     ) ?? []
+    corrected = try keys.decodeIfPresent(
+      Bool.self, forKey: .corrected
+    ) ?? false
   }
 }
