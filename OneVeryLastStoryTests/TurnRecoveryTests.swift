@@ -165,8 +165,8 @@ final class TurnRecoveryTests: XCTestCase {
   /// narrator answer: the answer is stale,
   /// so it can't roll or write the save.
   private func hold(
-    _ meanwhile: (Campaign) async throws
-      -> Void
+    _ meanwhile: @MainActor (Campaign)
+      async throws -> Void
   ) async throws {
     let game = kit.campaign()
     let gate = GateNarrator(kit.shot)
