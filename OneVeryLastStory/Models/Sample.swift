@@ -211,7 +211,7 @@ enum Sample {
     )
   }
 
-  private static var beats: [Beat] {
+  static var beats: [Beat] {
     [tower, stranger, end]
   }
 }

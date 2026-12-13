@@ -4,25 +4,29 @@ import SwiftUI
 /// One adventure: the story so far, then the
 /// player's turn, typed or picked from the
 /// suggestions (as many as Settings asks
-/// for). Each step of a turn is saved as it
+/// for): a tap plays one, and touching and
+/// holding one offers to edit it first.
+/// Each step of a turn is saved as it
 /// happens; an unfinished turn can be
 /// finished, or dropped if nothing was
-/// rolled. A save that can't be read shows
-/// an error and is left alone.
+/// rolled. The reviewer's question waits
+/// for the player's answer. A save that
+/// can't be read shows an error and is left
+/// alone.
 struct CampaignView: View {
   @Environment(\.modelContext)
   private var context
   @AppStorage private var count: Int
   @State private var draft = ""
   @State private var busy = false
-  @State private var failed: Bool
+  @State private var problem: TurnProblem?
 
   let campaign: Campaign
 
   init(
     campaign: Campaign,
     defaults: UserDefaults,
-    failed: Bool = false
+    problem: TurnProblem? = nil
   ) {
     self.campaign = campaign
     _count = AppStorage(
@@ -30,7 +34,7 @@ struct CampaignView: View {
       Suggestions.key,
       store: defaults
     )
-    _failed = State(initialValue: failed)
+    _problem = State(initialValue: problem)
   }
 
   var body: some View {
@@ -80,7 +84,8 @@ struct CampaignView: View {
       )
   }
 
-  /// The suggestions: a tap fills the box.
+  /// The suggestions: a tap plays one;
+  /// touch and hold to edit it first.
   private func ideas(
     _ save: Save
   ) -> some View {
@@ -91,52 +96,69 @@ struct CampaignView: View {
         ),
         id: \.self
       ) { idea in
-        Button(idea) { draft = idea }
+        Button(idea) { pick(idea) }
+          .contextMenu {
+            Button(
+              "Edit", systemImage: "pencil"
+            ) {
+              draft = idea
+            }
+          }
       }
     }
     .disabled(busy)
   }
 
   /// Pinned under the story: a problem, if
-  /// the last try failed, then the text box
-  /// or what to do with an unfinished turn.
+  /// the last try stopped, then the text
+  /// box, the reviewer's question, or what
+  /// to do with an unfinished turn.
   private func bar(
     _ save: Save
   ) -> some View {
     VStack(spacing: 0) {
-      if failed {
-        problem
+      if let problem {
+        TurnNotice(problem: problem)
       }
       if let pending = save.pending {
-        unfinished(pending)
+        if let question = pending.question {
+          asking(question, save)
+        } else {
+          unfinished(pending)
+        }
       } else if !save.isOver {
-        input(save)
+        input("Type your turn", save)
       }
     }
   }
 
   private func input(
+    _ prompt: LocalizedStringKey,
     _ save: Save
   ) -> some View {
-    HStack {
-      TextField(
-        "Type your turn", text: $draft
-      )
-        .textFieldStyle(.roundedBorder)
-        .testID("turnField")
-        .onSubmit(send)
-      Button(
-        "Send",
-        systemImage: "arrow.up.circle.fill",
-        action: send
-      )
-      .labelStyle(.iconOnly)
-      .font(.title2)
-      .disabled(!save.canSend(draft))
-    }
-    .padding()
-    .background(.bar)
+    TurnBox(
+      prompt: prompt,
+      text: $draft,
+      canSend: save.canSend(draft),
+      send: send
+    )
     .disabled(busy)
+  }
+
+  /// The reviewer's question, and the box
+  /// for the answer.
+  private func asking(
+    _ question: String,
+    _ save: Save
+  ) -> some View {
+    VStack(spacing: 0) {
+      Text(question)
+        .wrapsText()
+        .padding([.horizontal, .top])
+        .fullWidth(.leading)
+        .background(.bar)
+      input("Your answer", save)
+    }
   }
 
   private func unfinished(
@@ -165,22 +187,6 @@ struct CampaignView: View {
     .fullWidth()
     .background(.bar)
     .disabled(busy)
-  }
-
-  private var problem: some View {
-    Label(
-      """
-      Couldn’t finish that turn. It’s kept \
-      up to its last saved step, so try \
-      again.
-      """,
-      systemImage: "exclamationmark.triangle"
-    )
-    .foregroundStyle(.red)
-    .wrapsText()
-    .padding([.horizontal, .top])
-    .fullWidth(.leading)
-    .background(.bar)
   }
 
   /// A save this version can't read: kept
@@ -228,19 +234,29 @@ struct CampaignView: View {
   private var runner: TurnRunner {
     TurnRunner(
       narrator: SampleNarrator(),
+      reviewer: SampleReviewer(),
       store: context
     )
   }
 
+  /// Sends the box: a turn, or the answer
+  /// to the reviewer's question.
   private func send() {
-    let message = draft
-    guard campaign.save?.canSend(message)
-      == true else { return }
+    let text = draft
     run {
-      try await runner.play(
-        message, in: campaign
+      try await runner.submit(
+        text, in: campaign
       )
       draft = ""
+    }
+  }
+
+  /// Plays a suggestion as it is.
+  private func pick(_ idea: String) {
+    run {
+      try await runner.submit(
+        idea, in: campaign
+      )
     }
   }
 
@@ -260,7 +276,7 @@ struct CampaignView: View {
   ) {
     busy = true
     Task {
-      failed = await TurnRunner.fails(work)
+      problem = await TurnRunner.run(work)
       busy = false
     }
   }

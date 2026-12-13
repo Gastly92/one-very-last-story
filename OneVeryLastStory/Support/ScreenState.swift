@@ -9,6 +9,7 @@ extension ScreenID {
     switch self {
     case .campaigns, .campaign,
       .campaignFailed, .campaignPending,
+      .campaignQuestion, .campaignDisputed,
       .campaignUnreadable, .character, .dice:
       true
     default:
@@ -21,10 +22,26 @@ extension ScreenID {
     switch self {
     case .campaignPending:
       .pending
+    case .campaignQuestion:
+      .question
+    case .campaignDisputed:
+      .drafted
     case .campaignUnreadable:
       .damaged
     default:
       .played
+    }
+  }
+
+  /// The problem the campaign screen shows.
+  var problem: TurnProblem? {
+    switch self {
+    case .campaignFailed:
+      .failed
+    case .campaignDisputed:
+      .disputed
+    default:
+      nil
     }
   }
 

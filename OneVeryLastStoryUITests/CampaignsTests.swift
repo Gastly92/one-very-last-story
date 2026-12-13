@@ -36,10 +36,8 @@ final class CampaignsTests: XCTestCase {
     )
     app.button("New adventure").tap()
     app.button(title).tap()
-    // A suggestion fills the box; Send plays
-    // it.
+    // A tap plays a suggestion.
     app.button("Climb the stairs").tap()
-    app.button("Send").tap()
     let stranger = text(
       app, containing: "a stranger sits"
     )
@@ -75,6 +73,17 @@ final class CampaignsTests: XCTestCase {
     XCTAssertTrue(health.appears())
   }
 
+  /// The turn box, a text field or, as it
+  /// grows, a text view.
+  @MainActor
+  private func field(
+    _ app: App
+  ) -> XCUIElement {
+    app.descendants(matching: .any)
+      .matching(identifier: "turnField")
+      .firstMatch
+  }
+
   /// A turn with a check plays; its roll
   /// shows in the dice history, and the
   /// sample ends. No typing: a tap on the
@@ -84,15 +93,11 @@ final class CampaignsTests: XCTestCase {
   @MainActor
   func testCheckRolls() {
     let app = App.start(screen: .campaign)
-    let field = app.textFields["turnField"]
+    let field = field(app)
     // The story is long: scroll its ideas
     // out from under the text box first.
     app.swipeUp()
-    let idea = "Draw your dagger"
-    app.button(idea).tap()
-    let typed = field.value as? String
-    XCTAssertEqual(typed, idea)
-    app.button("Send").tap()
+    app.button("Draw your dagger").tap()
     // The story ends, so the box goes.
     XCTAssertTrue(field.disappears())
     app.button("Dice").tap()
@@ -108,11 +113,39 @@ final class CampaignsTests: XCTestCase {
       screen: .campaignPending
     )
     app.button("Discard turn").tap()
-    let field = app.textFields["turnField"]
-    XCTAssertTrue(field.appears())
+    XCTAssertTrue(field(app).appears())
     XCTAssertFalse(
       app.button("Finish turn").exists
     )
+  }
+
+  /// Touch and hold a suggestion to edit
+  /// it in the box before sending. A press
+  /// read as a tap plays it: launching
+  /// again starts the screen afresh (its
+  /// store is in memory).
+  @MainActor
+  func testEditsAnIdea() {
+    let app = App.start(screen: .campaign)
+    app.swipeUp()
+    let idea = "Listen to the story"
+    let played = text(
+      app, containing: "three gold coins"
+    )
+    app.menuItem(
+      "Edit",
+      on: app.button(idea),
+      ifTapped: Tapped(opens: played) {
+        app.launch()
+        app.swipeUp()
+      }
+    )
+    .tap()
+    let typed = field(app).value as? String
+    XCTAssertEqual(typed, idea)
+    XCTAssertFalse(played.exists)
+    app.button("Send").tap()
+    XCTAssertTrue(played.appears())
   }
 
   /// An unfinished turn plays to its end.
