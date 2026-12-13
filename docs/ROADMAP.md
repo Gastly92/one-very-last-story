@@ -13,6 +13,76 @@ The maintainer handles merges, hosting
 approvals, external invitations, source
 visibility and distribution.
 
+## Where things stand
+
+As of 2026-12-13:
+- PRs 0–1: done before the repo's rename
+  (TestFlight `v0.0.1-build1`).
+- PR 2: #13, `v0.2.0-build2`.
+- PR 3: #14, `v0.3.0-build3`.
+- PR 4: #15, `v0.4.0-build4`. It also
+  took TestFlight feedback: a growing turn
+  box, and suggestions that play on tap
+  (touch and hold to edit).
+- Next: PR 5. Settle the decisions below
+  before writing it.
+
+### Decide before PR 5
+
+PR 5 needs two separate answers: the
+maintainer's go-ahead, and the provider's
+own eligibility rules.
+
+1. **Which provider, and go ahead?** Only
+   the maintainer decides.
+   [The plan](PLAN.md) proposes the ChatGPT
+   plan-use spike (Sign in with ChatGPT,
+   on-device tool calls). The alternatives
+   are native Claude through API
+   credentials, or a user's own key. The
+   first session on PR 5 asks this.
+2. **Is this exact build eligible?** The
+   maintainer's go-ahead doesn't settle it.
+   The plan-use preview documents locally
+   run apps, with a separate inquiry for
+   paid or remotely hosted ones. It doesn't
+   say whether an internal TestFlight build
+   of this private repo qualifies. Verify
+   that against the provider's current docs
+   (or its inquiry) before turning the
+   adapter on in 5b. Until then it stays
+   off behind its feature switch.
+3. **Split PR 5 (recommended).** PR 5a
+   builds what needs no provider:
+   streaming narration, each roll shown as
+   it happens, and the model's dice and
+   inventory tool loop, all against a
+   scripted streaming narrator. It doesn't
+   wait on 1 or 2. PR 5b adds the chosen
+   provider's adapter behind the switch,
+   then the live turn on an iPhone once 2
+   is settled.
+
+The engine is ready for a live narrator:
+`Narrator.next` returns one step at a time
+(roll, stage changes, finish), and
+`reconcile` gets the reviewer's changes and
+evidence. Nothing streams yet.
+
+### Open notes
+
+- **Possible template fix (not filed):**
+  on Gastly92/ios-template#48, the
+  simulator refused the first UI test's
+  launch ("is installing or uninstalling,
+  and cannot be launched"), then XCTest
+  failed with "Failed to get launch
+  progress". Like the stalls #47 and #48
+  retry, it happens before any test runs
+  and isn't the app's fault, so it could
+  join `launch-stall.py`'s retry cases.
+  That's a template PR, then a release.
+
 ## PR 0: Prepare existing docs for iOS CI
 
 **Scope:** Rewrap existing Markdown to the
