@@ -13,6 +13,70 @@ The maintainer handles merges, hosting
 approvals, external invitations, source
 visibility and distribution.
 
+## Where things stand
+
+As of 2026-12-13:
+- PRs 0–1: done before the repo's rename
+  (TestFlight `v0.0.1-build1`).
+- PR 2: #13, `v0.2.0-build2`.
+- PR 3: #14, `v0.3.0-build3`.
+- PR 4: #15, `v0.4.0-build4`. It also
+  took TestFlight feedback: a growing turn
+  box, and suggestions that play on tap
+  (touch and hold to edit).
+- Next: PR 5. Settle the decisions below
+  before writing it.
+
+### Decide before PR 5
+
+PR 5 depends on provider approval, which
+only the maintainer can give. The first
+session on it starts by asking:
+
+1. **Which provider for the first live
+   turn?** [The plan](PLAN.md) proposes
+   the ChatGPT plan-use spike (Sign in with
+   ChatGPT, on-device tool calls). Its
+   alternatives are native Claude through
+   API credentials, or a user's own key.
+2. **Is that route allowed for an internal
+   TestFlight build?** The plan-use preview
+   documents locally run apps; App Store
+   use has a separate inquiry path, and the
+   open-source route needs a decision on
+   this private repo's visibility and
+   license. Without an answer, keep the
+   adapter off behind its feature switch.
+3. **Split PR 5?** Recommended: PR 5a
+   builds what needs no provider. That is
+   streaming narration, each roll shown as
+   it happens, and the model's dice and
+   inventory tool loop, all against a
+   scripted streaming narrator. PR 5b then
+   adds the approved provider's adapter
+   behind the switch, and the live turn on
+   an iPhone.
+
+The engine is ready for a live narrator:
+`Narrator.next` returns one step at a time
+(roll, stage changes, finish), and
+`reconcile` gets the reviewer's changes and
+evidence. Nothing streams yet.
+
+### Open notes
+
+- **Possible template fix (not filed):**
+  on Gastly92/ios-template#48, the
+  simulator refused the first UI test's
+  launch ("is installing or uninstalling,
+  and cannot be launched"), then XCTest
+  failed with "Failed to get launch
+  progress". Like the stalls #47 and #48
+  retry, it happens before any test runs
+  and isn't the app's fault, so it could
+  join `launch-stall.py`'s retry cases.
+  That's a template PR, then a release.
+
 ## PR 0: Prepare existing docs for iOS CI
 
 **Scope:** Rewrap existing Markdown to the
