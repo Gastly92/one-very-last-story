@@ -29,33 +29,39 @@ As of 2026-12-13:
 
 ### Decide before PR 5
 
-PR 5 depends on provider approval, which
-only the maintainer can give. The first
-session on it starts by asking:
+PR 5 needs two separate answers: the
+maintainer's go-ahead, and the provider's
+own eligibility rules.
 
-1. **Which provider for the first live
-   turn?** [The plan](PLAN.md) proposes
-   the ChatGPT plan-use spike (Sign in with
-   ChatGPT, on-device tool calls). Its
-   alternatives are native Claude through
-   API credentials, or a user's own key.
-2. **Is that route allowed for an internal
-   TestFlight build?** The plan-use preview
-   documents locally run apps; App Store
-   use has a separate inquiry path, and the
-   open-source route needs a decision on
-   this private repo's visibility and
-   license. Without an answer, keep the
-   adapter off behind its feature switch.
-3. **Split PR 5?** Recommended: PR 5a
-   builds what needs no provider. That is
+1. **Which provider, and go ahead?** Only
+   the maintainer decides.
+   [The plan](PLAN.md) proposes the ChatGPT
+   plan-use spike (Sign in with ChatGPT,
+   on-device tool calls). The alternatives
+   are native Claude through API
+   credentials, or a user's own key. The
+   first session on PR 5 asks this.
+2. **Is this exact build eligible?** The
+   maintainer's go-ahead doesn't settle it.
+   The plan-use preview documents locally
+   run apps, with a separate inquiry for
+   paid or remotely hosted ones. It doesn't
+   say whether an internal TestFlight build
+   of this private repo qualifies. Verify
+   that against the provider's current docs
+   (or its inquiry) before turning the
+   adapter on in 5b. Until then it stays
+   off behind its feature switch.
+3. **Split PR 5 (recommended).** PR 5a
+   builds what needs no provider:
    streaming narration, each roll shown as
    it happens, and the model's dice and
    inventory tool loop, all against a
-   scripted streaming narrator. PR 5b then
-   adds the approved provider's adapter
-   behind the switch, and the live turn on
-   an iPhone.
+   scripted streaming narrator. It doesn't
+   wait on 1 or 2. PR 5b adds the chosen
+   provider's adapter behind the switch,
+   then the live turn on an iPhone once 2
+   is settled.
 
 The engine is ready for a live narrator:
 `Narrator.next` returns one step at a time
