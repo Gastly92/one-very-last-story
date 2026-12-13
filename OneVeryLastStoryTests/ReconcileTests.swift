@@ -1,7 +1,8 @@
 @testable import OneVeryLastStory
 import XCTest
 
-/// A correction keeps what pays for a roll,
+/// A correction keeps what pays for a roll
+/// and the order around roll costs,
 /// readings agree by the ledger's rules,
 /// and the narrator corrects a turn once.
 @MainActor
@@ -10,6 +11,32 @@ final class ReconcileTests: XCTestCase {
   private let arrow = Effect.add(
     item: "arrow", count: 1
   )
+
+  /// Gold, then a climb costing 2 HP, then
+  /// a 2 HP rest.
+  private let climb: [Step] = [
+    .stage(
+      action: "loot", effects: [.gainGold(1)]
+    ),
+    .roll(
+      Request(
+        action: "climb",
+        label: "Climb",
+        target: 5,
+        cost: [.hurt(2)]
+      )
+    ),
+    .stage(
+      action: "rest", effects: [.heal(2)]
+    ),
+    .finish(
+      Ending(
+        text: ["Done."],
+        suggestions: [],
+        scene: 0
+      )
+    ),
+  ]
 
   /// An arrow picked up, then shot: the
   /// correction stays before the shot's
@@ -51,6 +78,67 @@ final class ReconcileTests: XCTestCase {
     XCTAssertEqual(
       reviewed, [[.gainGold(1)]]
     )
+  }
+
+  /// Gold picked up, a climb that costs 2
+  /// HP, then a 2 HP rest: a correction of
+  /// the story alone keeps every stage
+  /// where it was, so the turn still ends
+  /// at full health.
+  func testStoryCorrectionKeepsStages()
+    async throws {
+    let game = kit.campaign()
+    let narrator = ScriptNarrator(climb)
+    let reviewer = ScriptReviewer([
+      .changes([.gainGold(5)], evidence: ""),
+      .changes([.gainGold(1)], evidence: ""),
+    ])
+    let die = FakeDie([9])
+    let runner = kit.runner(
+      narrator, die, reviewer: reviewer
+    )
+    try await runner.play("Climb", in: game)
+    XCTAssertEqual(
+      game.save?.log.last?.effects,
+      [.gainGold(1), .hurt(2), .heal(2)]
+    )
+    XCTAssertEqual(game.save?.health, 10)
+    XCTAssertEqual(game.save?.gold, 6)
+    XCTAssertEqual(die.rolls, 1)
+  }
+
+  /// The same turn, corrected to drop the
+  /// rest: whether new changes go before or
+  /// after the climb's cost is unclear, so
+  /// the correction is refused and nothing
+  /// is saved.
+  func testUnclearCorrectionIsRefused()
+    async throws {
+    let game = kit.campaign()
+    let narrator = ScriptNarrator(
+      climb,
+      fixes: [
+        Correction(
+          effects: [.gainGold(1)],
+          text: ["Done."]
+        ),
+      ]
+    )
+    await kit.refuse(
+      "Climb",
+      in: game,
+      with: narrator,
+      as: TurnError.disputed,
+      die: FakeDie([9]),
+      reviewer: ScriptReviewer([
+        .changes([], evidence: ""),
+      ])
+    )
+    let pending = try XCTUnwrap(
+      game.save?.pending
+    )
+    XCTAssertFalse(pending.corrected)
+    XCTAssertEqual(pending.stages.count, 3)
   }
 
   /// After a correction, an answer to the

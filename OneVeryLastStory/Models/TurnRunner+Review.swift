@@ -120,7 +120,7 @@ extension TurnRunner {
       throw TurnError.stale
     }
     var next = pending
-    next.stages = Self.stages(
+    next.stages = try Self.stages(
       pending.stages,
       fixed: correction.effects
     )
@@ -137,15 +137,29 @@ extension TurnRunner {
   }
 
   /// The turn's stages with the narrator's
-  /// changes replaced by `effects`, staged
-  /// where its first change was. Roll costs
-  /// keep their order around it, so a cost
-  /// paid with something picked up earlier
-  /// still comes after it.
+  /// changes replaced by `effects`. The same
+  /// changes keep their stages. Others are
+  /// staged where its first change was, roll
+  /// costs keeping their order around them
+  /// (a cost paid with something picked up
+  /// earlier still comes after it). If its
+  /// changes sit on both sides of a cost,
+  /// where new ones go is unclear, so the
+  /// correction is refused.
   static func stages(
     _ stages: [Stage],
     fixed effects: [Effect]
-  ) -> [Stage] {
+  ) throws -> [Stage] {
+    let own = stages.filter { !$0.isCost }
+    if own.flatMap(\.effects) == effects {
+      return stages
+    }
+    let split = stages.indices.contains {
+      Self.splits(stages, at: $0)
+    }
+    guard !split else {
+      throw TurnError.disputed
+    }
     let costs = stages.filter(\.isCost)
     let first = stages.firstIndex {
       !$0.isCost
@@ -158,6 +172,21 @@ extension TurnRunner {
     ]
     return Array(costs.prefix(first)) + fix
       + costs.dropFirst(first)
+  }
+
+  /// Whether `slot` is a roll cost with the
+  /// narrator's changes on both sides.
+  private static func splits(
+    _ stages: [Stage],
+    at slot: Int
+  ) -> Bool {
+    stages[slot].isCost
+      && stages[..<slot].contains {
+        !$0.isCost
+      }
+      && stages[slot...].contains {
+        !$0.isCost
+      }
   }
 
   /// What the reviewer gets: no proposals,
