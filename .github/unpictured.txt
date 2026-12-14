@@ -23,7 +23,7 @@ CampaignListView.swift
 # box (UI tests).
 CampaignView.swift
   draft = idea
-  private var runner: TurnRunner {
+  var runner: TurnRunner {
   TurnRunner(
   narrator: Narrators.make(live: live),
   reviewer: SampleReviewer(),

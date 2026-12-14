@@ -34,11 +34,11 @@ enum ChatGPTError: Error, Equatable {
   case failed(String)
 
   init(status: Int, code: String?) {
-    let code = code ?? ""
-    let mapped = Self.known[code]
+    let key = code ?? ""
+    let mapped = Self.known[key]
       ?? Self(status: status)
     self = mapped ?? .failed(
-      code.isEmpty ? "\(status)" : code
+      key.isEmpty ? "\(status)" : key
     )
   }
 

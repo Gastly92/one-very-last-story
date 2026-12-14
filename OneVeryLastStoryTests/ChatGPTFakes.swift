@@ -137,9 +137,9 @@ enum SSE {
         "type": "function_call",
         "name": call.name,
         "arguments": String(
-          decoding: call.arguments,
-          as: UTF8.self
-        ),
+          bytes: call.arguments,
+          encoding: .utf8
+        ) ?? "",
       ]
     )
   }
@@ -163,10 +163,11 @@ enum SSE {
     let data = try? JSONSerialization.data(
       withJSONObject: event
     )
-    return "data: " + String(
-      decoding: data ?? Data(),
-      as: UTF8.self
+    let json = String(
+      bytes: data ?? Data(),
+      encoding: .utf8
     )
+    return "data: " + (json ?? "")
   }
 }
 
