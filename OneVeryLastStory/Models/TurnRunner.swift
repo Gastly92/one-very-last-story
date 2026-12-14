@@ -242,7 +242,8 @@ struct TurnRunner {
         action: action,
         label: request.label,
         target: request.target,
-        result: roll()
+        result: roll(),
+        after: next.told.count
       )
     )
     return next

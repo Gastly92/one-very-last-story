@@ -48,6 +48,10 @@ struct RollRow: Identifiable, Equatable {
 }
 
 extension Roll {
+  /// Where it goes in its turn's story:
+  /// before paragraph `place`.
+  var place: Int { after ?? 0 }
+
   /// E.g. "Pick the lock: rolled 14, needed
   /// 10: success".
   var summary: String {
@@ -93,8 +97,9 @@ extension Effect {
 
 extension Save {
   /// The recap: the opening, then each turn
-  /// (what the player did, its rolls, what
-  /// happened and what changed), then the
+  /// (what the player did, what happened
+  /// with its rolls in the order they came,
+  /// and what changed), then the
   /// unfinished turn so far (its draft, or
   /// the words told).
   var story: [Line] {
@@ -114,27 +119,38 @@ extension Save {
     for text in intro {
       add(text, .narration)
     }
-    for entry in log {
-      add(entry.message, .player)
-      for roll in entry.rolls {
+    // Each roll before the paragraph told
+    // after it; any rolled after the last
+    // one, at the end.
+    func tell(
+      _ rolls: [Roll],
+      _ text: [String]
+    ) {
+      for place in text.indices {
+        for roll in rolls
+        where roll.place == place {
+          add(roll.summary, .detail)
+        }
+        add(text[place], .narration)
+      }
+      for roll in rolls
+      where roll.place >= text.count {
         add(roll.summary, .detail)
       }
-      for text in entry.text {
-        add(text, .narration)
-      }
+    }
+    for entry in log {
+      add(entry.message, .player)
+      tell(entry.rolls, entry.text)
       for effect in entry.effects {
         add(effect.receipt, .detail)
       }
     }
     if let pending {
       add(pending.message, .player)
-      for roll in pending.rolls {
-        add(roll.summary, .detail)
-      }
-      let draft = pending.draft?.text
-      for text in draft ?? pending.told {
-        add(text, .narration)
-      }
+      tell(
+        pending.rolls,
+        pending.draft?.text ?? pending.told
+      )
     }
     return lines
   }

@@ -37,6 +37,15 @@ final class StreamingTests: XCTestCase {
     XCTAssertEqual(
       entry.rolls.map(\.result), [3]
     )
+    let shot = try roll(save)
+    XCTAssertEqual(
+      try told(save, after: "Shoot"),
+      [
+        "You loose the arrow.",
+        shot,
+        "It flies wide.",
+      ]
+    )
     XCTAssertEqual(kit.arrows(game), 4)
     XCTAssertEqual(save.suggestions, ["Go"])
   }
@@ -132,9 +141,10 @@ final class StreamingTests: XCTestCase {
       save.pending?.told,
       ["You loose the arrow."]
     )
+    let shot = try roll(save)
     XCTAssertEqual(
-      save.story.last?.text,
-      "You loose the arrow."
+      try told(save, after: "Shoot"),
+      ["You loose the arrow.", shot]
     )
     try await kit.runner(
       [
@@ -145,9 +155,38 @@ final class StreamingTests: XCTestCase {
     )
     .resume(game)
     XCTAssertEqual(die.rolls, 1)
+    let done = try XCTUnwrap(game.save)
     XCTAssertEqual(
-      game.save?.log.last?.text,
-      ["You loose the arrow.", "It hits."]
+      try told(done, after: "Shoot"),
+      [
+        "You loose the arrow.",
+        shot,
+        "It hits.",
+      ]
+    )
+  }
+
+  /// Rolls saved before 0.5.0 have no
+  /// place, so they come first.
+  func testOldRollsComeFirst() throws {
+    var save = SeedData.played()
+    var pending = Pending(
+      id: "p", start: 1, message: "Go"
+    )
+    pending.told = ["So far."]
+    pending.rolls = [
+      Roll(
+        action: "a",
+        label: "Look",
+        target: 5,
+        result: 6
+      ),
+    ]
+    save.pending = pending
+    let look = try roll(save)
+    XCTAssertEqual(
+      try told(save, after: "Go"),
+      [look, "So far."]
     )
   }
 
@@ -256,5 +295,38 @@ final class StreamingTests: XCTestCase {
       "  One\n\n\n\nTwo \n\n".paragraphs,
       ["One", "Two"]
     )
+  }
+
+  /// The story's lines after the player's
+  /// last `message`, leaving out what a
+  /// finished turn changed.
+  private func told(
+    _ save: Save,
+    after message: String
+  ) throws -> [String] {
+    let lines = save.story.map(\.text)
+    let start = try XCTUnwrap(
+      lines.lastIndex(of: message)
+    )
+    var changes = 0
+    if save.pending == nil {
+      changes = save.log.last?.effects
+        .count ?? 0
+    }
+    return Array(
+      lines[(start + 1)...]
+        .dropLast(changes)
+    )
+  }
+
+  /// The summary of the last roll, saved
+  /// or pending.
+  private func roll(
+    _ save: Save
+  ) throws -> String {
+    let rolls = save.pending?.rolls
+      ?? save.log.last?.rolls
+    return try XCTUnwrap(rolls?.last)
+      .summary
   }
 }

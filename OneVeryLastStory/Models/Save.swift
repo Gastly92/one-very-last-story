@@ -243,6 +243,11 @@ struct Roll: Codable, Equatable, Sendable {
   let label: String
   let target: Int
   let result: Int
+  /// How many paragraphs of the turn's
+  /// narration were told before it, so the
+  /// story keeps its place. `nil` before
+  /// 0.5.0: those rolls come first.
+  var after: Int?
 
   var passed: Bool { result >= target }
 }
