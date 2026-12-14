@@ -1,11 +1,14 @@
 /// What the narrator sees when asked for
 /// its next step: the saved state, the turn
 /// so far, and the character with the turn's
-/// changes staged.
+/// changes staged. It writes the story as
+/// it goes to `telling`, which the screen
+/// shows and the engine saves with the step.
 struct TurnContext: Sendable {
   let save: Save
   let pending: Pending
   let staged: Save
+  let telling: Telling
 
   /// What the player did.
   var message: String { pending.message }
@@ -23,7 +26,10 @@ struct Request: Equatable, Sendable {
 }
 
 /// How a turn ends: the narration, the next
-/// suggestions, and where the sample is.
+/// suggestions, and where the sample is. A
+/// narrator that writes as it goes adds
+/// only what it didn't write (see
+/// `TurnContext.telling`).
 struct Ending: Codable, Equatable,
   Sendable {
   let text: [String]
@@ -73,13 +79,5 @@ extension Narrator {
     evidence _: String
   ) -> Correction {
     .keeping(context)
-  }
-}
-
-/// The scripted sample (`Sample`), standing
-/// in for the AI.
-struct SampleNarrator: Narrator {
-  func next(_ context: TurnContext) -> Step {
-    Sample.step(context)
   }
 }

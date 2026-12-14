@@ -243,6 +243,11 @@ struct Roll: Codable, Equatable, Sendable {
   let label: String
   let target: Int
   let result: Int
+  /// How many paragraphs of the turn's
+  /// narration were told before it, so the
+  /// story keeps its place. `nil` before
+  /// 0.5.0: those rolls come first.
+  var after: Int?
 
   var passed: Bool { result >= target }
 }
@@ -268,7 +273,7 @@ struct Pending: Codable, Equatable,
   Sendable {
   enum CodingKeys: String, CodingKey {
     case id, start, message, rolls, stages
-    case draft, question, answers
+    case told, draft, question, answers
     case corrected
   }
 
@@ -278,6 +283,9 @@ struct Pending: Codable, Equatable,
   let message: String
   var rolls: [Roll] = []
   var stages: [Stage] = []
+  /// The narration written so far, a
+  /// paragraph each, saved with each step.
+  var told: [String] = []
   /// The narration, waiting for review.
   var draft: Ending?
   /// The reviewer's question for the

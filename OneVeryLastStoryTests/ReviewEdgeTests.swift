@@ -140,15 +140,17 @@ final class ReviewEdgeTests: XCTestCase {
     ]
     pending.draft = kit.done
     let save = Save.start()
-    let fix = SampleNarrator().reconcile(
-      TurnContext(
-        save: save,
-        pending: pending,
-        staged: save
-      ),
-      reviewed: [],
-      evidence: ""
-    )
+    let fix = ModelNarrator.sample()
+      .reconcile(
+        TurnContext(
+          save: save,
+          pending: pending,
+          staged: save,
+          telling: Telling()
+        ),
+        reviewed: [],
+        evidence: ""
+      )
     XCTAssertEqual(
       fix,
       Correction(

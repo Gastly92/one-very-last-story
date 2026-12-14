@@ -190,6 +190,7 @@ final class SaveTests: XCTestCase {
       suggestions: ["Run"],
       scene: 1
     )
+    pending.told = ["So far."]
     pending.question = "Which pouch?"
     pending.answers = ["Left"]
     save.pending = pending

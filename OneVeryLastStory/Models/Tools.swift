@@ -1,0 +1,247 @@
+import Foundation
+
+/// A call to one of the app's tools
+/// (`Tools`), as a model sends it
+/// mid-answer: the tool's name and JSON
+/// arguments.
+struct ToolCall: Equatable, Sendable {
+  let name: String
+  let arguments: Data
+}
+
+/// What a narrator model sends as it
+/// answers: words of the story, or a call
+/// to one of the app's tools.
+enum ModelEvent: Equatable, Sendable {
+  case text(String)
+  case call(ToolCall)
+}
+
+/// Why a tool call was refused.
+enum ToolError: Error, Equatable {
+  /// No tool has this name.
+  case unknown(String)
+  /// The arguments don't fit the tool (its
+  /// name), or a change of this kind.
+  case invalid(String)
+}
+
+/// The tools a narrator model calls, each
+/// ending its step of the turn:
+/// - `roll`: a d20 for an action, `{action,
+///   label, target, cost?}`. The cost is
+///   what the action takes whatever the
+///   roll, staged before rolling.
+/// - `change`: an action's changes to the
+///   character, `{action, effects}`.
+/// - `finish`: ends the turn, `{suggestions,
+///   scene?}` (the scripted sample's scene;
+///   others keep the current one).
+///
+/// A change is `{kind, amount, item?}`:
+/// `gainGold`, `spendGold`, `hurt` or `heal`
+/// by `amount`, or `add` or `use` `amount`
+/// of `item`. Only the engine rolls and
+/// writes the save; the ledger checks every
+/// change (see `Save.applying`).
+enum Tools {
+  /// The tools' names.
+  enum Name: String {
+    case roll, change, finish
+  }
+
+  /// The step `call` asks for. A finish
+  /// with no scene keeps `scene`.
+  static func step(
+    for call: ToolCall,
+    scene: Int
+  ) throws -> Step {
+    guard let name = Name(
+      rawValue: call.name
+    ) else {
+      throw ToolError.unknown(call.name)
+    }
+    do {
+      return try step(
+        name, call.arguments, scene: scene
+      )
+    } catch is DecodingError {
+      throw ToolError.invalid(call.name)
+    }
+  }
+
+  private static func step(
+    _ name: Name,
+    _ json: Data,
+    scene: Int
+  ) throws -> Step {
+    let decoder = JSONDecoder()
+    switch name {
+    case .roll:
+      let roll = try decoder.decode(
+        RollCall.self, from: json
+      )
+      return .roll(try roll.request())
+    case .change:
+      let change = try decoder.decode(
+        ChangeCall.self, from: json
+      )
+      return .stage(
+        action: change.action,
+        effects: try change.effects.map {
+          try $0.effect()
+        }
+      )
+    case .finish:
+      let finish = try decoder.decode(
+        FinishCall.self, from: json
+      )
+      return .finish(
+        Ending(
+          text: [],
+          suggestions: finish.suggestions,
+          scene: finish.scene ?? scene
+        )
+      )
+    }
+  }
+
+  /// The call that asks for `step`, as a
+  /// model would make it. A finish's text
+  /// isn't part of it: a model writes that
+  /// as it goes.
+  static func call(
+    for step: Step
+  ) -> ToolCall {
+    switch step {
+    case .roll(let request):
+      call(.roll, RollCall(request))
+    case let .stage(action, effects):
+      call(
+        .change,
+        ChangeCall(
+          action: action,
+          effects: effects.map(
+            ToolEffect.init
+          )
+        )
+      )
+    case .finish(let ending):
+      call(
+        .finish,
+        FinishCall(
+          suggestions: ending.suggestions,
+          scene: ending.scene
+        )
+      )
+    }
+  }
+
+  private static func call(
+    _ name: Name,
+    _ arguments: some Encodable
+  ) -> ToolCall {
+    let json = try? JSONEncoder()
+      .encode(arguments)
+    return ToolCall(
+      name: name.rawValue,
+      arguments: json ?? Data()
+    )
+  }
+}
+
+/// A change as the tools write it (see
+/// `Tools`).
+private struct ToolEffect: Codable {
+  let kind: String
+  let amount: Int
+  var item: String?
+
+  init(_ effect: Effect) {
+    switch effect {
+    case .gainGold(let amount):
+      kind = "gainGold"
+      self.amount = amount
+    case .spendGold(let amount):
+      kind = "spendGold"
+      self.amount = amount
+    case let .add(item, count):
+      kind = "add"
+      amount = count
+      self.item = item
+    case let .use(item, count):
+      kind = "use"
+      amount = count
+      self.item = item
+    case .hurt(let amount):
+      kind = "hurt"
+      self.amount = amount
+    case .heal(let amount):
+      kind = "heal"
+      self.amount = amount
+    }
+  }
+
+  /// The change, or `ToolError.invalid`
+  /// naming its kind if there's no such
+  /// change (or `item` is missing or
+  /// extra).
+  func effect() throws -> Effect {
+    switch (kind, item) {
+    case ("gainGold", nil):
+      .gainGold(amount)
+    case ("spendGold", nil):
+      .spendGold(amount)
+    case let ("add", item?):
+      .add(item: item, count: amount)
+    case let ("use", item?):
+      .use(item: item, count: amount)
+    case ("hurt", nil):
+      .hurt(amount)
+    case ("heal", nil):
+      .heal(amount)
+    default:
+      throw ToolError.invalid(kind)
+    }
+  }
+}
+
+/// `roll`'s arguments.
+private struct RollCall: Codable {
+  let action: String
+  let label: String
+  let target: Int
+  var cost: [ToolEffect]?
+
+  init(_ request: Request) {
+    action = request.action
+    label = request.label
+    target = request.target
+    cost = request.cost.map(
+      ToolEffect.init
+    )
+  }
+
+  func request() throws -> Request {
+    Request(
+      action: action,
+      label: label,
+      target: target,
+      cost: try (cost ?? []).map {
+        try $0.effect()
+      }
+    )
+  }
+}
+
+/// `change`'s arguments.
+private struct ChangeCall: Codable {
+  let action: String
+  let effects: [ToolEffect]
+}
+
+/// `finish`'s arguments.
+private struct FinishCall: Codable {
+  let suggestions: [String]
+  var scene: Int?
+}

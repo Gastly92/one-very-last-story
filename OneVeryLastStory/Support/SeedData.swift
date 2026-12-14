@@ -4,13 +4,14 @@ import SwiftData
 /// A campaign for tests and screenshots: the
 /// sample one turn in, with or without a
 /// second turn left unfinished (just begun,
-/// drafted for review, or waiting on the
-/// reviewer's question), or one whose save
-/// can't be read.
+/// rolled and half told, drafted for
+/// review, or waiting on the reviewer's
+/// question), or one whose save can't be
+/// read.
 enum SeedData {
   enum Kind {
-    case played, pending, drafted, question
-    case damaged
+    case played, pending, telling, drafted
+    case question, damaged
   }
 
   /// The reviewer's question. It stands for
@@ -64,6 +65,8 @@ enum SeedData {
         start: save.revision,
         message: Sample.labels(1)[1]
       )
+    case .telling:
+      save.pending = telling(save)
     case .drafted, .question:
       save.pending = drafted(
         save, asking: kind == .question
@@ -76,6 +79,27 @@ enum SeedData {
       campaign.data = unreadable
     }
     context.insert(campaign)
+  }
+
+  /// Drawing the dagger on the stranger:
+  /// rolled, and its outcome told so far.
+  private static func telling(
+    _ save: Save
+  ) -> Pending? {
+    let turn = Turn(
+      scene: 1, choice: 1, roll: roll
+    )
+    guard let entry = Sample.entry(
+      for: turn, id: "seed-telling"
+    ) else { return nil }
+    var pending = Pending(
+      id: entry.id,
+      start: save.revision,
+      message: entry.message
+    )
+    pending.rolls = entry.rolls
+    pending.told = [entry.text[0]]
+    return pending
   }
 
   /// Listening to the stranger's story,

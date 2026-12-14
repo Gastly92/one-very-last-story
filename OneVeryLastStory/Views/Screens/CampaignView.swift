@@ -6,6 +6,8 @@ import SwiftUI
 /// suggestions (as many as Settings asks
 /// for): a tap plays one, and touching and
 /// holding one offers to edit it first.
+/// The story is written out as it's told,
+/// and each roll shows once it's saved.
 /// Each step of a turn is saved as it
 /// happens; an unfinished turn can be
 /// finished, or dropped if nothing was
@@ -18,15 +20,19 @@ struct CampaignView: View {
   private var context
   @AppStorage private var count: Int
   @State private var draft = ""
-  @State private var busy = false
+  @State private var busy: Bool
   @State private var problem: TurnProblem?
+  @State private var telling = Telling()
 
   let campaign: Campaign
 
+  /// `playing`: a turn is being played (for
+  /// screenshots of one).
   init(
     campaign: Campaign,
     defaults: UserDefaults,
-    problem: TurnProblem? = nil
+    problem: TurnProblem? = nil,
+    playing: Bool = false
   ) {
     self.campaign = campaign
     _count = AppStorage(
@@ -35,6 +41,7 @@ struct CampaignView: View {
       store: defaults
     )
     _problem = State(initialValue: problem)
+    _busy = State(initialValue: playing)
   }
 
   var body: some View {
@@ -53,7 +60,9 @@ struct CampaignView: View {
   ) -> some View {
     List {
       Section {
-        ForEach(save.story) { line($0) }
+        ForEach(
+          save.story(writing: telling.words)
+        ) { line($0) }
       } header: {
         Text("Story")
       } footer: {
@@ -111,8 +120,9 @@ struct CampaignView: View {
 
   /// Pinned under the story: a problem, if
   /// the last try stopped, then the text
-  /// box, the reviewer's question, or what
-  /// to do with an unfinished turn.
+  /// box, the reviewer's question, what to
+  /// do with an unfinished turn, or that
+  /// it's being played.
   private func bar(
     _ save: Save
   ) -> some View {
@@ -120,7 +130,9 @@ struct CampaignView: View {
       if let problem {
         TurnNotice(problem: problem)
       }
-      if let pending = save.pending {
+      if busy, save.pending != nil {
+        writing
+      } else if let pending = save.pending {
         if let question = pending.question {
           asking(question, save)
         } else {
@@ -189,6 +201,16 @@ struct CampaignView: View {
     .disabled(busy)
   }
 
+  /// While a turn plays, written out above.
+  private var writing: some View {
+    Text("The narrator is writing…")
+      .foregroundStyle(.secondary)
+      .wrapsText()
+      .padding()
+      .fullWidth()
+      .background(.bar)
+  }
+
   /// A save this version can't read: kept
   /// as it is, with nothing to tap.
   private var unreadable: some View {
@@ -233,9 +255,10 @@ struct CampaignView: View {
 
   private var runner: TurnRunner {
     TurnRunner(
-      narrator: SampleNarrator(),
+      narrator: ModelNarrator.sample(),
       reviewer: SampleReviewer(),
-      store: context
+      store: context,
+      telling: telling
     )
   }
 

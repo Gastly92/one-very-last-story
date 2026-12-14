@@ -25,9 +25,10 @@ CampaignView.swift
   draft = idea
   private var runner: TurnRunner {
   TurnRunner(
-  narrator: SampleNarrator(),
+  narrator: ModelNarrator.sample(),
   reviewer: SampleReviewer(),
-  store: context
+  store: context,
+  telling: telling
   private func send() {
   let text = draft
   run {
