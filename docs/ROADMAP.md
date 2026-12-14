@@ -24,12 +24,16 @@ As of 2026-12-14:
   took TestFlight feedback: a growing turn
   box, and suggestions that play on tap
   (touch and hold to edit).
-- PR 5a (`v0.5.0`): streaming and the
-  tool loop against the scripted sample,
-  in review. It needs neither decision
-  below.
-- Next: PR 5b. Settle decisions 1 and 2
-  below before writing it.
+- PR 5a: #17, `v0.5.0`. Streaming and
+  the tool loop against the scripted
+  sample.
+- PR 5b (in review): the ChatGPT adapter
+  (decision 1: Sign in with ChatGPT), off
+  behind its switch. No version bump:
+  nothing changes on the phone.
+- Next: PR 5c, sign-in on the iPhone and
+  its errors on screen. Decision 2 is
+  still open.
 
 ### Decide before PR 5
 
@@ -37,8 +41,10 @@ PR 5 needs two separate answers: the
 maintainer's go-ahead, and the provider's
 own eligibility rules.
 
-1. **Which provider, and go ahead?** Only
-   the maintainer decides.
+1. **Which provider, and go ahead?**
+   Decided 2026-12-14: Sign in with
+   ChatGPT (Claude doesn't work for this
+   app).
    [The plan](PLAN.md) proposes the ChatGPT
    plan-use spike (Sign in with ChatGPT,
    on-device tool calls). The alternatives
@@ -54,8 +60,17 @@ own eligibility rules.
    of this private repo qualifies. Verify
    that against the provider's current docs
    (or its inquiry) before turning the
-   adapter on in 5b. Until then it stays
-   off behind its feature switch.
+   adapter on. Until then it stays off
+   behind its feature switch. Checked
+   2026-12-14: the docs and terms name
+   open-source projects, personal apps
+   that run locally, and "selected private
+   apps"; paid or hosted apps go through
+   the interest form. Nothing mentions
+   iOS, the App Store or TestFlight, so
+   only OpenAI can answer (the form).
+   Their native-app page covers identity
+   sign-in, not plan use.
 3. **Split PR 5 (recommended).** PR 5a
    builds what needs no provider:
    streaming narration, each roll shown as
@@ -77,7 +92,15 @@ answer through `ModelNarrator`
 come and are saved with its step, and its
 first call to `roll`, `change` or `finish`
 (`Models/Tools.swift`) is the step. 5b's
-adapter conforms to `NarratorModel`.
+adapter, `ChatGPTModel`, conforms to
+`NarratorModel`: one streamed, unstored
+Responses request per answer
+(`Models/ChatGPT.swift`), over a
+`Transport` that tests fake. It reads its
+token from `ChatGPTAccess`; until 5c,
+`NoAccess` refuses, so turning the
+`liveNarrator` switch on (`Narrators`)
+fails every turn as signed out.
 
 ### Open notes
 
