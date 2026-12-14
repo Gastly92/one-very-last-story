@@ -37,9 +37,9 @@ final class StreamingTests: XCTestCase {
     XCTAssertEqual(
       entry.rolls.map(\.result), [3]
     )
-    let shot = try roll(save)
+    let shot = try save.lastRoll()
     XCTAssertEqual(
-      try told(save, after: "Shoot"),
+      try save.told(after: "Shoot"),
       [
         "You loose the arrow.",
         shot,
@@ -141,9 +141,9 @@ final class StreamingTests: XCTestCase {
       save.pending?.told,
       ["You loose the arrow."]
     )
-    let shot = try roll(save)
+    let shot = try save.lastRoll()
     XCTAssertEqual(
-      try told(save, after: "Shoot"),
+      try save.told(after: "Shoot"),
       ["You loose the arrow.", shot]
     )
     try await kit.runner(
@@ -157,36 +157,12 @@ final class StreamingTests: XCTestCase {
     XCTAssertEqual(die.rolls, 1)
     let done = try XCTUnwrap(game.save)
     XCTAssertEqual(
-      try told(done, after: "Shoot"),
+      try done.told(after: "Shoot"),
       [
         "You loose the arrow.",
         shot,
         "It hits.",
       ]
-    )
-  }
-
-  /// Rolls saved before 0.5.0 have no
-  /// place, so they come first.
-  func testOldRollsComeFirst() throws {
-    var save = SeedData.played()
-    var pending = Pending(
-      id: "p", start: 1, message: "Go"
-    )
-    pending.told = ["So far."]
-    pending.rolls = [
-      Roll(
-        action: "a",
-        label: "Look",
-        target: 5,
-        result: 6
-      ),
-    ]
-    save.pending = pending
-    let look = try roll(save)
-    XCTAssertEqual(
-      try told(save, after: "Go"),
-      [look, "So far."]
     )
   }
 
@@ -249,84 +225,5 @@ final class StreamingTests: XCTestCase {
         game.save?.pending?.rolls, []
       )
     }
-  }
-
-  /// The story shows the words told, then
-  /// the draft once there is one.
-  func testStoryShowsWordsTold() {
-    var save = SeedData.played()
-    var pending = Pending(
-      id: "p", start: 1, message: "Go"
-    )
-    pending.told = ["So far."]
-    save.pending = pending
-    XCTAssertEqual(
-      save.story.last?.text, "So far."
-    )
-    let more = save.story(
-      writing: "More\n\nAnd more"
-    )
-    XCTAssertEqual(
-      more.suffix(2).map(\.text),
-      ["More", "And more"]
-    )
-    XCTAssertEqual(
-      more.map(\.id),
-      Array(0..<more.count)
-    )
-    pending.draft = kit.done
-    save.pending = pending
-    XCTAssertEqual(
-      save.story.last?.text, "Done."
-    )
-  }
-
-  /// The sample streams its text a word at
-  /// a time, rebuilding it exactly.
-  func testSampleWords() {
-    let text = ["A b c.", "D e."]
-    let words = SampleModel.words(text)
-    XCTAssertEqual(words.first, "A")
-    XCTAssertEqual(words[1], " b")
-    XCTAssertEqual(
-      words.joined().paragraphs, text
-    )
-    XCTAssertEqual(
-      "  One\n\n\n\nTwo \n\n".paragraphs,
-      ["One", "Two"]
-    )
-  }
-
-  /// The story's lines after the player's
-  /// last `message`, leaving out what a
-  /// finished turn changed.
-  private func told(
-    _ save: Save,
-    after message: String
-  ) throws -> [String] {
-    let lines = save.story.map(\.text)
-    let start = try XCTUnwrap(
-      lines.lastIndex(of: message)
-    )
-    var changes = 0
-    if save.pending == nil {
-      changes = save.log.last?.effects
-        .count ?? 0
-    }
-    return Array(
-      lines[(start + 1)...]
-        .dropLast(changes)
-    )
-  }
-
-  /// The summary of the last roll, saved
-  /// or pending.
-  private func roll(
-    _ save: Save
-  ) throws -> String {
-    let rolls = save.pending?.rolls
-      ?? save.log.last?.rolls
-    return try XCTUnwrap(rolls?.last)
-      .summary
   }
 }

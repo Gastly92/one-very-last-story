@@ -109,3 +109,34 @@ extension TurnKit {
     return made
   }
 }
+
+extension Save {
+  /// The story's lines after the player's
+  /// last `message`, leaving out what a
+  /// finished turn changed.
+  func told(
+    after message: String
+  ) throws -> [String] {
+    let lines = story.map(\.text)
+    let start = try XCTUnwrap(
+      lines.lastIndex(of: message)
+    )
+    var changes = 0
+    if pending == nil {
+      changes = log.last?.effects.count ?? 0
+    }
+    return Array(
+      lines[(start + 1)...]
+        .dropLast(changes)
+    )
+  }
+
+  /// The summary of the last roll, saved
+  /// or pending.
+  func lastRoll() throws -> String {
+    let rolls = pending?.rolls
+      ?? log.last?.rolls
+    return try XCTUnwrap(rolls?.last)
+      .summary
+  }
+}
