@@ -15,7 +15,7 @@ visibility and distribution.
 
 ## Where things stand
 
-As of 2026-12-13:
+As of 2026-12-14:
 - PRs 0–1: done before the repo's rename
   (TestFlight `v0.0.1-build1`).
 - PR 2: #13, `v0.2.0-build2`.
@@ -24,8 +24,12 @@ As of 2026-12-13:
   took TestFlight feedback: a growing turn
   box, and suggestions that play on tap
   (touch and hold to edit).
-- Next: PR 5. Settle the decisions below
-  before writing it.
+- PR 5a (`v0.5.0`): streaming and the
+  tool loop against the scripted sample,
+  in review. It needs neither decision
+  below.
+- Next: PR 5b. Settle decisions 1 and 2
+  below before writing it.
 
 ### Decide before PR 5
 
@@ -67,7 +71,13 @@ The engine is ready for a live narrator:
 `Narrator.next` returns one step at a time
 (roll, stage changes, finish), and
 `reconcile` gets the reviewer's changes and
-evidence. Nothing streams yet.
+evidence. Since 5a, a model streams each
+answer through `ModelNarrator`
+(`NarratorModel`): its words show as they
+come and are saved with its step, and its
+first call to `roll`, `change` or `finish`
+(`Models/Tools.swift`) is the step. 5b's
+adapter conforms to `NarratorModel`.
 
 ### Open notes
 

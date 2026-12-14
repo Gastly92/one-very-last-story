@@ -95,7 +95,8 @@ extension Save {
   /// The recap: the opening, then each turn
   /// (what the player did, its rolls, what
   /// happened and what changed), then the
-  /// unfinished turn so far.
+  /// unfinished turn so far (its draft, or
+  /// the words told).
   var story: [Line] {
     var lines: [Line] = []
     func add(
@@ -130,9 +131,28 @@ extension Save {
       for roll in pending.rolls {
         add(roll.summary, .detail)
       }
-      for text in pending.draft?.text ?? [] {
+      let draft = pending.draft?.text
+      for text in draft ?? pending.told {
         add(text, .narration)
       }
+    }
+    return lines
+  }
+
+  /// The recap, ending with the `words` the
+  /// narrator is writing now.
+  func story(
+    writing words: String
+  ) -> [Line] {
+    var lines = story
+    for text in words.paragraphs {
+      lines.append(
+        Line(
+          id: lines.count,
+          text: text,
+          kind: .narration
+        )
+      )
     }
     return lines
   }

@@ -43,10 +43,11 @@ enum TurnProblem: Equatable {
 /// step, rolls and stages what it asks for,
 /// has the reviewer read the finished draft,
 /// and commits the turn in one save. Each
-/// step is saved before the next, so a turn
-/// cut short resumes with the same rolls and
-/// draft; a roll that couldn't be saved is
-/// never shown.
+/// step is saved before the next, with the
+/// words the narrator wrote on the way to
+/// it, so a turn cut short resumes with the
+/// same rolls, words and draft; a roll that
+/// couldn't be saved is never shown.
 @MainActor
 struct TurnRunner {
   /// The most steps one turn may take.
@@ -55,6 +56,10 @@ struct TurnRunner {
   let narrator: any Narrator
   let reviewer: any Reviewer
   let store: any Saving
+  /// The narrator's words as it writes
+  /// them, for the screen, until they're
+  /// saved with their step.
+  var telling = Telling()
   var roll: @MainActor () -> Int = Dice.d20
   var newID: @MainActor () -> String = {
     UUID().uuidString
@@ -109,6 +114,9 @@ struct TurnRunner {
   func resume(
     _ campaign: Campaign
   ) async throws {
+    // Words not saved with a step are
+    // written again when it's played again.
+    defer { telling.clear() }
     for _ in 0..<Self.limit {
       var save = try read(campaign)
       guard let pending = save.pending else {
@@ -140,8 +148,9 @@ struct TurnRunner {
   }
 
   /// The turn after the narrator's next
-  /// step, or `nil` if that step was taken
-  /// already.
+  /// step, with the words it wrote on the
+  /// way, or `nil` if that step was taken
+  /// already (its words are dropped).
   private func advance(
     _ pending: Pending,
     _ save: Save,
@@ -154,7 +163,8 @@ struct TurnRunner {
       TurnContext(
         save: save,
         pending: pending,
-        staged: staged
+        staged: staged,
+        telling: telling
       )
     )
     // The save may have changed while the
@@ -163,21 +173,27 @@ struct TurnRunner {
     guard campaign.save == save else {
       throw TurnError.stale
     }
+    var turn = pending
+    turn.told += telling.take()
     switch step {
     case .roll(let request):
       return try rolling(
-        request, pending, staged: staged
+        request, turn, staged: staged
       )
     case let .stage(action, effects):
       return try staging(
         action,
         effects,
-        pending,
+        turn,
         staged: staged
       )
     case .finish(let ending):
-      var drafted = pending
-      drafted.draft = ending
+      var drafted = turn
+      drafted.draft = Ending(
+        text: turn.told + ending.text,
+        suggestions: ending.suggestions,
+        scene: ending.scene
+      )
       return drafted
     }
   }

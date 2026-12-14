@@ -40,7 +40,9 @@ The plan for the app is in
   [docs/INVENTORY.md](docs/INVENTORY.md)).
   For now it plays a scripted sample
   (`Models/Sample.swift`) in place of the
-  AI (roadmap PR 2).
+  AI (roadmap PR 2), streamed a word at a
+  time through the model tools
+  (`Models/ModelNarrator.swift`).
 - Bundle ID
   `com.gastly92.oneverylaststory`.
 

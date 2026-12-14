@@ -268,7 +268,7 @@ struct Pending: Codable, Equatable,
   Sendable {
   enum CodingKeys: String, CodingKey {
     case id, start, message, rolls, stages
-    case draft, question, answers
+    case told, draft, question, answers
     case corrected
   }
 
@@ -278,6 +278,9 @@ struct Pending: Codable, Equatable,
   let message: String
   var rolls: [Roll] = []
   var stages: [Stage] = []
+  /// The narration written so far, a
+  /// paragraph each, saved with each step.
+  var told: [String] = []
   /// The narration, waiting for review.
   var draft: Ending?
   /// The reviewer's question for the

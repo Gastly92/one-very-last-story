@@ -9,7 +9,8 @@ extension ScreenID {
     switch self {
     case .campaigns, .campaign,
       .campaignFailed, .campaignPending,
-      .campaignQuestion, .campaignDisputed,
+      .campaignTelling, .campaignQuestion,
+      .campaignDisputed,
       .campaignUnreadable, .character, .dice:
       true
     default:
@@ -22,6 +23,8 @@ extension ScreenID {
     switch self {
     case .campaignPending:
       .pending
+    case .campaignTelling:
+      .telling
     case .campaignQuestion:
       .question
     case .campaignDisputed:
@@ -31,6 +34,12 @@ extension ScreenID {
     default:
       .played
     }
+  }
+
+  /// Whether the campaign screen shows a
+  /// turn being played.
+  var isPlaying: Bool {
+    self == .campaignTelling
   }
 
   /// The problem the campaign screen shows.

@@ -16,7 +16,9 @@ final class SampleTests: XCTestCase {
     let game = Campaign.sample(at: .now)
     game.keep(save)
     let runner = TurnRunner(
-      narrator: SampleNarrator(),
+      narrator: ModelNarrator.sample(
+        pace: .zero
+      ),
       reviewer: SampleReviewer(),
       store: store,
       roll: FakeDie(die).roll

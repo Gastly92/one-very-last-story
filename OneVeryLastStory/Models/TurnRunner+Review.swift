@@ -88,7 +88,8 @@ extension TurnRunner {
           pending: pending,
           staged: try save.applying(
             pending.effects
-          )
+          ),
+          telling: telling
         ),
         reviewed: effects,
         evidence: evidence,

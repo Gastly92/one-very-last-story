@@ -1,7 +1,9 @@
 extension Pending {
   /// Reads a turn, including one 0.3.0
   /// saved before review existed (no draft,
-  /// question, answers or correction yet).
+  /// question, answers or correction yet),
+  /// and one saved before 0.5.0 wrote as it
+  /// went (no words told).
   init(from decoder: any Decoder) throws {
     let keys = try decoder.container(
       keyedBy: CodingKeys.self
@@ -21,6 +23,9 @@ extension Pending {
     stages = try keys.decode(
       [Stage].self, forKey: .stages
     )
+    told = try keys.decodeIfPresent(
+      [String].self, forKey: .told
+    ) ?? []
     draft = try keys.decodeIfPresent(
       Ending.self, forKey: .draft
     )
