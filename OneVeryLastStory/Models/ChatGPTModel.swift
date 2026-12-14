@@ -102,7 +102,16 @@ private struct Failure: Decodable {
 struct ChatGPTModel: NarratorModel {
   let access: any ChatGPTAccess
   let transport: any Transport
-  let choice = ModelChoice()
+  private let choice: ModelChoice
+
+  init(
+    access: any ChatGPTAccess,
+    transport: any Transport
+  ) {
+    self.access = access
+    self.transport = transport
+    choice = ModelChoice()
+  }
 
   func respond(
     _ context: TurnContext
@@ -166,7 +175,9 @@ struct ChatGPTModel: NarratorModel {
   ) async throws -> String {
     var body = ""
     let status = try await transport.send(
-      ChatGPT.request("models", token: token)
+      try ChatGPT.request(
+        "models", token: token
+      )
     ) { _, line in
       body += line + "\n"
     }

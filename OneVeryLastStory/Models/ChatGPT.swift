@@ -8,9 +8,17 @@ import Foundation
 /// the turn so far.
 enum ChatGPT {
   /// The API's base address.
-  static let api = URL(
-    string: "https://api.openai.com/v1"
-  ) ?? .temporaryDirectory
+  static let api = "https://api.openai.com/v1/"
+
+  /// The address in `text`.
+  static func url(
+    _ text: String
+  ) throws -> URL {
+    guard let url = URL(string: text) else {
+      throw ChatGPTError.failed(text)
+    }
+    return url
+  }
 
   /// A request to `path` with `token`, a
   /// POST if it has a JSON `body`.
@@ -18,9 +26,9 @@ enum ChatGPT {
     _ path: String,
     token: String,
     body: Data? = nil
-  ) -> URLRequest {
+  ) throws -> URLRequest {
     var request = URLRequest(
-      url: api.appending(path: path)
+      url: try url(api + path)
     )
     request.setValue(
       "Bearer \(token)",
@@ -58,7 +66,7 @@ enum ChatGPT {
       "store": false,
       "stream": true,
     ]
-    return request(
+    return try request(
       "responses",
       token: token,
       body: try JSONSerialization.data(

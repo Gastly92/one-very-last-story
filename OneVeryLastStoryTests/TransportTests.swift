@@ -18,7 +18,7 @@ final class StubProtocol: URLProtocol {
 
   override func startLoading() {
     let answer = HTTPURLResponse(
-      url: request.url ?? ChatGPT.api,
+      url: request.url ?? URL(filePath: "/"),
       statusCode: 429,
       httpVersion: nil,
       headerFields: nil
@@ -60,7 +60,9 @@ final class TransportTests: XCTestCase {
     var lines: [String] = []
     var statuses: Set<Int> = []
     let status = try await session.send(
-      ChatGPT.request("models", token: "t")
+      try ChatGPT.request(
+        "models", token: "t"
+      )
     ) { code, line in
       statuses.insert(code)
       lines.append(line)
@@ -68,5 +70,17 @@ final class TransportTests: XCTestCase {
     XCTAssertEqual(status, 429)
     XCTAssertEqual(statuses, [429])
     XCTAssertEqual(lines, ["one", "two"])
+  }
+
+  /// An address that can't be read fails
+  /// the request.
+  func testBadAddress() {
+    XCTAssertThrowsError(
+      try ChatGPT.url("")
+    ) { error in
+      XCTAssertEqual(
+        error as? ChatGPTError, .failed("")
+      )
+    }
   }
 }
