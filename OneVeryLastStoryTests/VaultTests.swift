@@ -45,8 +45,9 @@ final class VaultTests: XCTestCase {
     let request = URLRequest(
       url: URL(filePath: "/")
     )
+    let transport: any Transport = Offline()
     do {
-      _ = try await Offline().send(
+      _ = try await transport.send(
         request
       ) { _, _ in
         // Nothing comes.
