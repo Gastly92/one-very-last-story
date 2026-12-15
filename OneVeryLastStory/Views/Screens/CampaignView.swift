@@ -25,6 +25,9 @@ struct CampaignView: View {
   @State private var telling = Telling()
 
   let campaign: Campaign
+  /// Whether the live narrator's switch is
+  /// on (see `Narrators`).
+  private let live: Bool
 
   /// `playing`: a turn is being played (for
   /// screenshots of one).
@@ -42,6 +45,9 @@ struct CampaignView: View {
     )
     _problem = State(initialValue: problem)
     _busy = State(initialValue: playing)
+    live = defaults.bool(
+      forKey: Narrators.liveKey
+    )
   }
 
   var body: some View {
@@ -253,15 +259,6 @@ struct CampaignView: View {
     }
   }
 
-  private var runner: TurnRunner {
-    TurnRunner(
-      narrator: ModelNarrator.sample(),
-      reviewer: SampleReviewer(),
-      store: context,
-      telling: telling
-    )
-  }
-
   /// Sends the box: a turn, or the answer
   /// to the reviewer's question.
   private func send() {
@@ -302,5 +299,19 @@ struct CampaignView: View {
       problem = await TurnRunner.run(work)
       busy = false
     }
+  }
+}
+
+private extension CampaignView {
+  /// Plays the campaign's turns: the live
+  /// narrator if its switch is on, else the
+  /// scripted sample.
+  var runner: TurnRunner {
+    TurnRunner(
+      narrator: Narrators.make(live: live),
+      reviewer: SampleReviewer(),
+      store: context,
+      telling: telling
+    )
   }
 }

@@ -1,0 +1,222 @@
+import Foundation
+
+/// The ChatGPT plan-use route (see
+/// docs/PLAN.md): the Responses API, paid
+/// from the signed-in user's ChatGPT plan.
+/// Requests must be streamed and not stored
+/// (`store: false`), so each one carries
+/// the turn so far.
+enum ChatGPT {
+  /// The API's base address.
+  static let api = "https://api.openai.com/v1/"
+
+  /// The address in `text`.
+  static func url(
+    _ text: String
+  ) throws -> URL {
+    guard let url = URL(string: text) else {
+      throw ChatGPTError.failed(text)
+    }
+    return url
+  }
+
+  /// A request to `path` with `token`, a
+  /// POST if it has a JSON `body`.
+  static func request(
+    _ path: String,
+    token: String,
+    body: Data? = nil
+  ) throws -> URLRequest {
+    var request = URLRequest(
+      url: try url(api + path)
+    )
+    request.setValue(
+      "Bearer \(token)",
+      forHTTPHeaderField: Header.auth
+    )
+    if let body {
+      request.httpMethod = "POST"
+      request.httpBody = body
+      request.setValue(
+        "application/json",
+        forHTTPHeaderField: Header.type
+      )
+    }
+    return request
+  }
+
+  /// The request for the narrator's next
+  /// answer in `context`.
+  static func answer(
+    _ context: TurnContext,
+    model: String,
+    token: String
+  ) throws -> URLRequest {
+    let functions = try JSONSerialization
+      .jsonObject(with: Data(tools.utf8))
+    // Plan use takes function tools only in
+    // a namespace (or as input items).
+    let story: [String: Any] = [
+      "type": "namespace",
+      "name": namespace,
+      "description": "the game's dice, "
+        + "character and turn.",
+      "tools": functions,
+    ]
+    let message = [
+      "role": "user",
+      "content": prompt(context),
+    ]
+    let body: [String: Any] = [
+      "model": model,
+      "instructions": instructions,
+      "input": [message],
+      "tools": [story],
+      "store": false,
+      "stream": true,
+    ]
+    return try request(
+      "responses",
+      token: token,
+      body: try JSONSerialization.data(
+        withJSONObject: body
+      )
+    )
+  }
+
+  /// What the narrator is told about the
+  /// game, every request.
+  static let instructions = """
+    You narrate a solo tabletop adventure. \
+    The player writes what their character \
+    does; tell what happens next, in the \
+    second person and the player's \
+    language, in a paragraph or two. Keep \
+    to the story so far and the \
+    character's sheet.
+
+    Only the app rolls dice and changes the \
+    character, through your tools. Before \
+    telling the outcome of an action that \
+    could fail, call `roll`. Call `change` \
+    for anything the character gains, \
+    spends, uses, loses or suffers. Call \
+    `finish` once the turn is told, with up \
+    to four short things the player could \
+    do next (none if the story has ended). \
+    Call one tool at a time: its result \
+    comes back in the turn so far, with \
+    the words you already wrote. Never \
+    make up a roll.
+    """
+
+  /// The game as the narrator sees it: the
+  /// end of the story so far, the
+  /// character with the turn's changes
+  /// staged, and the turn so far.
+  static func prompt(
+    _ context: TurnContext
+  ) -> String {
+    var past = context.save
+    past.pending = nil
+    let story = past.story.suffix(recap)
+      .map(\.text)
+    let sheet = context.staged
+    let items = sheet.items.map {
+      "\($0.item) ×\($0.count)"
+    }
+    let pending = context.pending
+    let rolls = pending.rolls.map(\.summary)
+    let changes = pending.effects
+      .map(\.receipt)
+    let told = pending.told
+      .joined(separator: "\n\n")
+    return """
+      The story so far:
+      \(story.joined(separator: "\n\n"))
+
+      The character: health \
+      \(sheet.health) of \
+      \(sheet.maxHealth), gold \
+      \(sheet.gold), items: \
+      \(items.joined(separator: ", ")).
+
+      The player: \(context.message)
+
+      The turn so far:
+      Rolls: \(rolls.joined(separator: "; "))
+      Changes: \
+      \(changes.joined(separator: "; "))
+      You wrote: \
+      \(told)
+      """
+  }
+
+  /// How many of the story's last lines
+  /// each request carries.
+  static let recap = 24
+
+  /// The namespace the tools are in; the
+  /// model's calls come back with it.
+  static let namespace = "story"
+
+  /// The tools (`Tools`) as the Responses
+  /// API takes them.
+  static let tools = """
+    [{"type": "function", "name": "roll",
+    "description": "roll a d20 for an \
+    action that could fail. Cost is what \
+    the action takes whatever the roll.",
+    "parameters": {"type": "object",
+    "properties": {
+    "action": {"type": "string",
+    "description": "a short id, unique \
+    this turn."},
+    "label": {"type": "string",
+    "description": "what's attempted, in \
+    the player's language."},
+    "target": {"type": "integer",
+    "minimum": 2, "maximum": 20},
+    "cost": {"type": "array",
+    "items": \(change)}},
+    "required": ["action", "label",
+    "target"]}},
+    {"type": "function", "name": "change",
+    "description": "change the character \
+    for an action.",
+    "parameters": {"type": "object",
+    "properties": {
+    "action": {"type": "string"},
+    "effects": {"type": "array",
+    "items": \(change)}},
+    "required": ["action", "effects"]}},
+    {"type": "function", "name": "finish",
+    "description": "end the turn.",
+    "parameters": {"type": "object",
+    "properties": {
+    "suggestions": {"type": "array",
+    "maxItems": 4,
+    "items": {"type": "string"}}},
+    "required": ["suggestions"]}}]
+    """
+
+  /// Header names.
+  private enum Header {
+    static let auth = "Authorization"
+    static let type = "Content-Type"
+  }
+
+  /// One change's schema (`ToolEffect`).
+  private static let change = """
+    {"type": "object", "properties": {
+    "kind": {"type": "string", "enum": [
+    "gainGold", "spendGold", "hurt",
+    "heal", "add", "use"]},
+    "amount": {"type": "integer",
+    "minimum": 1},
+    "item": {"type": "string",
+    "description": "only for add and \
+    use."}},
+    "required": ["kind", "amount"]}
+    """
+}
