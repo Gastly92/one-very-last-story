@@ -1,4 +1,5 @@
 @testable import OneVeryLastStory
+import SwiftUI
 import XCTest
 
 /// Turns the live narrator plays on the
@@ -180,13 +181,21 @@ final class ChatGPTTests: XCTestCase {
   }
 
   /// The live narrator plays only once
-  /// signed in, which comes later.
+  /// signed in.
   func testLiveNeedsSignIn() async {
     await kit.refuse(
       "Go",
       in: kit.campaign(),
-      with: Narrators.make(live: true),
+      with: Narrators.make(
+        live: true, access: NoAccess()
+      ),
       as: ChatGPTError.signedOut
+    )
+    // Screens have no account unless one
+    // is passed in.
+    XCTAssertTrue(
+      EnvironmentValues().chatGPT
+        is NoAccess
     )
   }
 }

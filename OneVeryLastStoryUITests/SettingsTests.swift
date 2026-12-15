@@ -45,4 +45,59 @@ final class SettingsTests: XCTestCase {
     XCTAssertTrue(wheel.appears())
     wheel.adjust(toPickerWheelValue: "10")
   }
+
+  /// Sign in opens ChatGPT's page through
+  /// the system's sign-in prompt; closing
+  /// it leaves Settings as it was.
+  @MainActor
+  func testSignInOpensChatGPT() {
+    continueAfterFailure = false
+    let app = App.start(screen: .settings)
+    let signIn = app.button(
+      "Sign in with ChatGPT"
+    )
+    XCTAssertTrue(signIn.appears())
+    signIn.tap()
+    let system = XCUIApplication(
+      bundleIdentifier:
+        "com.apple.springboard"
+    )
+    let cancel = system.buttons["Cancel"]
+    XCTAssertTrue(cancel.appears(within: 10))
+    cancel.tap()
+    XCTAssertTrue(signIn.appears())
+    let failed = app.text(
+      "Couldn’t sign in with ChatGPT. Try "
+        + "again."
+    )
+    XCTAssertFalse(failed.exists)
+  }
+
+  /// Sign Out leaves the sign-in button;
+  /// offline, ChatGPT can't confirm it.
+  @MainActor
+  func testSignOut() {
+    continueAfterFailure = false
+    let app = App.start(
+      screen: .settingsSignedIn
+    )
+    XCTAssertTrue(
+      app.switches["Live narrator"].appears()
+    )
+    app.button("Sign Out").tap()
+    XCTAssertTrue(
+      app.button("Sign in with ChatGPT")
+        .appears()
+    )
+    XCTAssertTrue(
+      app.staticTexts.matching(
+        NSPredicate(
+          format: "label BEGINSWITH %@",
+          "Signed out on this iPhone"
+        )
+      )
+      .firstMatch
+      .appears()
+    )
+  }
 }

@@ -1,22 +1,37 @@
 import SwiftUI
 
 /// The daily reminder (a switch, and its
-/// time; changes schedule it at once), and
-/// how many suggested actions a turn shows.
+/// time; changes schedule it at once), how
+/// many suggested actions a turn shows, and
+/// the narrator's ChatGPT sign-in.
 struct SettingsView: View {
   @AppStorage private var isOn: Bool
   @AppStorage private var minutes: Int
   @AppStorage private var suggestions: Int
   @Environment(\.now)
   private var now
+  @State private var link: ChatGPTLink
 
   let notifier: any Notifier
+  private let defaults: UserDefaults
 
+  /// `problem`: what the sign-in shows
+  /// first (for screenshots of one).
   init(
     notifier: any Notifier,
-    defaults: UserDefaults
+    defaults: UserDefaults,
+    account: ChatGPTAccount,
+    problem: SignInProblem?
   ) {
     self.notifier = notifier
+    self.defaults = defaults
+    _link = State(
+      initialValue: ChatGPTLink(
+        account: account,
+        defaults: defaults,
+        problem: problem
+      )
+    )
     _isOn = AppStorage(
       wrappedValue: false,
       Reminder.onKey,
@@ -54,6 +69,9 @@ struct SettingsView: View {
           """)
       }
       ideas
+      ChatGPTSection(
+        link: link, defaults: defaults
+      )
     }
     .navigationTitle("Settings")
     .onChange(of: reminder) {

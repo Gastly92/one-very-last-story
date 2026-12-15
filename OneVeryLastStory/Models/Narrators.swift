@@ -2,25 +2,27 @@ import Foundation
 
 /// Which narrator plays: the scripted
 /// sample, or the live one on the user's
-/// ChatGPT plan. The live one stays behind
-/// a switch, off, until sign-in lands and
-/// the provider confirms this app may use
-/// plan usage (roadmap PR 5b).
+/// ChatGPT plan, behind a switch in
+/// Settings that shows once signed in.
+/// Whether this app's builds may use plan
+/// usage is still the provider's to
+/// confirm (roadmap, decision 2).
 enum Narrators {
-  /// The switch's key. Nothing in the app
-  /// turns it on yet.
+  /// The switch's key.
   static let liveKey = "liveNarrator"
 
-  /// The narrator, live if `live`.
+  /// The narrator, live if `live`, on
+  /// `access`'s account.
   static func make(
-    live: Bool
+    live: Bool,
+    access: any ChatGPTAccess
   ) -> any Narrator {
     guard live else {
       return ModelNarrator.sample()
     }
     return ModelNarrator(
       model: ChatGPTModel(
-        access: NoAccess(),
+        access: access,
         transport: URLSession.shared
       )
     )

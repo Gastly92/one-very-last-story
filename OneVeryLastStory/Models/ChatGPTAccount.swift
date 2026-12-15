@@ -1,0 +1,230 @@
+import Foundation
+
+/// The user's ChatGPT sign-in, kept in a
+/// `Vault`: finishes a sign-in, hands the
+/// narrator a fresh access token
+/// (refreshing one at a time), and signs
+/// out.
+actor ChatGPTAccount: ChatGPTAccess {
+  nonisolated let vault: any Vault
+  let transport: any Transport
+  let now: @Sendable () -> Date
+  /// The refresh under way, which other
+  /// callers wait for.
+  private var refreshing:
+    Task<Session, any Error>?
+
+  init(
+    vault: any Vault,
+    transport: any Transport,
+    now: @escaping @Sendable () -> Date
+  ) {
+    self.vault = vault
+    self.transport = transport
+    self.now = now
+  }
+
+  /// What's kept, giving this install its
+  /// ID the first time.
+  nonisolated func stored() -> Credentials {
+    let kept = vault.read().flatMap {
+      try? JSONDecoder().decode(
+        Credentials.self, from: $0
+      )
+    }
+    if let kept {
+      return kept
+    }
+    let fresh = Credentials(
+      host: UUID().uuidString
+    )
+    save(fresh)
+    return fresh
+  }
+
+  nonisolated func save(
+    _ credentials: Credentials
+  ) {
+    vault.write(
+      try? JSONEncoder().encode(credentials)
+    )
+  }
+
+  /// Who's signed in, if anyone.
+  nonisolated var session: Session? {
+    stored().session
+  }
+
+  /// A new try at signing in.
+  func attempt() -> Attempt {
+    let kept = stored()
+    return Attempt(
+      client: kept.client, host: kept.host
+    )
+  }
+
+  /// Finishes `attempt` with the answer the
+  /// browser came back to, `url`.
+  func finish(
+    _ url: URL,
+    _ attempt: Attempt
+  ) async throws {
+    let grant = try attempt.grant(from: url)
+    var kept = stored()
+    kept.client = grant.client
+    save(kept)
+    let reply = try await post(
+      SignIn.exchange(grant, attempt)
+    )
+    guard reply.grants(SignIn.planScope)
+    else {
+      throw SignInError.notAllowed
+    }
+    guard let id = reply.idToken,
+      let refresh = reply.refreshToken
+    else {
+      throw SignInError.badToken
+    }
+    let who = try SignIn.identity(
+      id,
+      client: grant.client,
+      nonce: attempt.nonce,
+      now: now()
+    )
+    kept.session = Session(
+      client: grant.client,
+      access: reply.accessToken,
+      refresh: refresh,
+      expiry: expiry(reply),
+      subject: who.subject,
+      email: who.email
+    )
+    save(kept)
+  }
+
+  /// An access token good for at least a
+  /// minute more.
+  func token() async throws -> String {
+    guard let session else {
+      throw ChatGPTError.signedOut
+    }
+    let left = session.expiry
+      .timeIntervalSince(now())
+    guard left < 60 else {
+      return session.access
+    }
+    if let refreshing {
+      return try await refreshing.value
+        .access
+    }
+    let task = Task {
+      try await refresh(session)
+    }
+    refreshing = task
+    defer { refreshing = nil }
+    return try await task.value.access
+  }
+
+  /// Signs out: forgets the tokens (keeping
+  /// the IDs) and revokes the refresh
+  /// token. Whether ChatGPT confirmed it.
+  func signOut() async -> Bool {
+    var kept = stored()
+    guard let session = kept.session else {
+      return true
+    }
+    kept.session = nil
+    save(kept)
+    let revoked = try? await revoke(session)
+    return revoked == true
+  }
+
+  /// `old`, refreshed. Tokens that are gone
+  /// for good are forgotten: sign in again.
+  private func refresh(
+    _ old: Session
+  ) async throws -> Session {
+    let reply: TokenReply
+    do {
+      reply = try await post(
+        SignIn.refresh(
+          old.refresh, client: old.client
+        )
+      )
+    } catch SignInError.expired {
+      var kept = stored()
+      kept.session = nil
+      save(kept)
+      throw ChatGPTError.signedOut
+    }
+    var session = old
+    session.access = reply.accessToken
+    session.refresh = reply.refreshToken
+      ?? old.refresh
+    session.expiry = expiry(reply)
+    var kept = stored()
+    kept.session = session
+    save(kept)
+    return session
+  }
+
+  private func revoke(
+    _ session: Session
+  ) async throws -> Bool {
+    let (_, listed) = try await fetch(
+      URLRequest(
+        url: ChatGPT.url(
+          SignIn.auth + SignIn.discovery
+        )
+      )
+    )
+    let found = try SignIn.decoder.decode(
+      Discovery.self, from: Data(listed.utf8)
+    )
+    let (status, _) = try await fetch(
+      SignIn.revoke(
+        session.refresh,
+        client: session.client,
+        at: found.revocationEndpoint
+      )
+    )
+    return status == 200
+  }
+
+  private func expiry(
+    _ reply: TokenReply
+  ) -> Date {
+    now().addingTimeInterval(reply.expiresIn)
+  }
+
+  /// The token endpoint's answer to
+  /// `request`.
+  private func post(
+    _ request: URLRequest
+  ) async throws -> TokenReply {
+    let (status, body) = try await fetch(
+      request
+    )
+    guard (200..<300).contains(status) else {
+      throw SignIn.failure(
+        status: status, body: body
+      )
+    }
+    return try SignIn.decoder.decode(
+      TokenReply.self, from: Data(body.utf8)
+    )
+  }
+
+  /// The answer's status and body.
+  private func fetch(
+    _ request: URLRequest
+  ) async throws -> (Int, String) {
+    var body = ""
+    let status = try await transport.send(
+      request
+    ) { _, line in
+      body += line + "\n"
+    }
+    return (status, body)
+  }
+}

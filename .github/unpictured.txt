@@ -25,7 +25,8 @@ CampaignView.swift
   draft = idea
   var runner: TurnRunner {
   TurnRunner(
-  narrator: Narrators.make(live: live),
+  narrator: Narrators.make(
+  live: live, access: chatGPT
   reviewer: SampleReviewer(),
   store: context,
   telling: telling
@@ -54,6 +55,23 @@ SettingsView.swift
   private func schedule() {
   Task {
   await reminder.apply(to: notifier)
+
+# Taps: Sign in opens ChatGPT's page (a UI
+# test closes it), Sign Out signs out (UI
+# test).
+ChatGPTSection.swift
+  signIn()
+  private func signIn() {
+  let browser = browser
+  Task {
+  await link.signIn { page in
+  _ = try await browser.authenticate(
+  using: page,
+  callbackURLScheme: SignIn.scheme,
+  preferredBrowserSession: .shared
+  signOut()
+  private func signOut() {
+  await link.signOut()
 
 # UI tests open the store error through the
 # real failure (AppLaunch); snapshots use

@@ -31,6 +31,9 @@ struct AppLaunch {
   let notifier: any Notifier
   /// Where settings are kept.
   let defaults: UserDefaults
+  /// The ChatGPT sign-in: in the Keychain,
+  /// or in UI tests the screen's own.
+  let chatGPT: ChatGPTAccount
 
   /// Opens the store as configured.
   typealias Opener = (ModelConfiguration)
@@ -57,6 +60,8 @@ struct AppLaunch {
     screen = shown ?? .campaigns
     defaults = testing
       ? Self.cleanDefaults() : .standard
+    chatGPT = testing
+      ? screen.account() : Self.account()
     if shown == .storeError {
       // The store-error screen opens through
       // the real failure path (a full disk).
@@ -106,6 +111,20 @@ struct AppLaunch {
     }
     return ModelConfiguration(url: testStore)
   }
+
+  /// The ChatGPT sign-in in the Keychain.
+  private static func account()
+    -> ChatGPTAccount {
+    ChatGPTAccount(
+      vault: Keychain(service: keychain),
+      transport: URLSession.shared,
+      now: Date.init
+    )
+  }
+
+  /// The Keychain service it's kept under.
+  static let keychain =
+    "com.gastly92.oneverylaststory.chatgpt"
 
   /// UI tests' settings, emptied.
   private static func cleanDefaults()

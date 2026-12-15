@@ -97,7 +97,7 @@ final class ChatGPTErrorTests: XCTestCase {
               + "usage_unavailable",
           ]
         ),
-        .usageLimit
+        .unavailable
       ),
     ]
     for (event, error) in cases {
@@ -125,7 +125,11 @@ final class ChatGPTErrorTests: XCTestCase {
       sharing + "usage_limit_exceeded":
         .usageLimit,
       sharing + "usage_unavailable":
-        .usageLimit,
+        .unavailable,
+      sharing + "user_unavailable":
+        .unavailable,
+      sharing + "user_not_eligible":
+        .notAllowed,
       sharing + "invalid_user": .signedOut,
       scope + "scope_not_authorized":
         .notAllowed,
@@ -144,6 +148,7 @@ final class ChatGPTErrorTests: XCTestCase {
       401: .signedOut,
       403: .notAllowed,
       429: .usageLimit,
+      503: .unavailable,
       502: .failed("502"),
     ]
     for (status, error) in statuses {

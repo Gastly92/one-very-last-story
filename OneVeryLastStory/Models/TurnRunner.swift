@@ -24,21 +24,6 @@ enum TurnError: Error, Equatable {
   case noQuestion
 }
 
-/// What the screen says when a turn stops.
-enum TurnProblem: Equatable {
-  /// Something failed: try again.
-  case failed
-  /// The narrator and the reviewer still
-  /// disagree about what changed.
-  case disputed
-
-  init(_ error: any Error) {
-    let disputed = error as? TurnError
-      == .disputed
-    self = disputed ? .disputed : .failed
-  }
-}
-
 /// Plays turns: asks the narrator for each
 /// step, rolls and stages what it asks for,
 /// has the reviewer read the finished draft,

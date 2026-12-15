@@ -1,0 +1,161 @@
+@testable import OneVeryLastStory
+import AuthenticationServices
+import XCTest
+
+/// Settings' sign-in, with a browser that
+/// does what the user would.
+@MainActor
+final class ChatGPTLinkTests: XCTestCase {
+  private let defaults = UserDefaults(
+    suiteName: "ChatGPTLinkTests"
+  ) ?? .standard
+
+  private func link(
+    _ account: ChatGPTAccount,
+    problem: SignInProblem? = nil
+  ) -> ChatGPTLink {
+    ChatGPTLink(
+      account: account,
+      defaults: defaults,
+      problem: problem
+    )
+  }
+
+  /// The user signs in on ChatGPT's page,
+  /// which sends the browser back to the
+  /// phone; the app closes the page.
+  func testSignIn() async throws {
+    let transport = FakeTransport([])
+    let account = ChatGPTAccount.fake(
+      nil, transport
+    )
+    let settings = link(
+      account, problem: .failed
+    )
+    XCTAssertNil(settings.session)
+    let closed = Flag()
+    await settings.signIn { page in
+      let asked = query(page)
+      let nonce = asked["nonce"] ?? ""
+      let state = asked["state"] ?? ""
+      await transport.replies.add(
+        .tokens(nonce: nonce)
+      )
+      _ = await visit(
+        "/auth/callback?code=c"
+          + "&state=\(state)"
+          + "&client_id=oaiapp_test"
+      )
+      do {
+        // The page stays open until the
+        // app closes it.
+        try await Task.sleep(
+          for: .seconds(30)
+        )
+      } catch {
+        closed.isOn = true
+        throw error
+      }
+    }
+    XCTAssertTrue(closed.isOn)
+    XCTAssertNil(settings.problem)
+    XCTAssertFalse(settings.isBusy)
+    XCTAssertEqual(
+      settings.session?.name,
+      "player@example.com"
+    )
+  }
+
+  /// Closing the page, or saying no, isn't
+  /// a problem; anything else is.
+  func testClosed() async {
+    let settings = link(.fake())
+    await settings.signIn { _ in
+      throw ASWebAuthenticationSessionError(
+        .canceledLogin
+      )
+    }
+    XCTAssertNil(settings.problem)
+    await settings.signIn { _ in
+      // The page closed by itself.
+    }
+    XCTAssertNil(settings.problem)
+    await settings.signIn { _ in
+      throw URLError(.badServerResponse)
+    }
+    XCTAssertEqual(settings.problem, .failed)
+    XCTAssertNil(settings.session)
+  }
+
+  /// An answer that doesn't finish the
+  /// sign-in.
+  func testRefused() async {
+    let settings = link(.fake())
+    await settings.signIn { _ in
+      _ = await visit("/auth/callback?a=b")
+      try await Task.sleep(for: .seconds(30))
+    }
+    XCTAssertEqual(settings.problem, .failed)
+  }
+
+  /// Signing out turns the live narrator
+  /// off, and says if ChatGPT didn't
+  /// confirm it.
+  func testSignOut() async {
+    defaults.set(
+      true, forKey: Narrators.liveKey
+    )
+    let settings = link(
+      .fake(
+        .signedIn(),
+        FakeTransport(
+          [.discovery, Reply(lines: [])]
+        )
+      )
+    )
+    XCTAssertNotNil(settings.session)
+    await settings.signOut()
+    XCTAssertNil(settings.session)
+    XCTAssertNil(settings.problem)
+    let live = defaults.bool(
+      forKey: Narrators.liveKey
+    )
+    XCTAssertFalse(live)
+    let offline = link(.fake(.signedIn()))
+    await offline.signOut()
+    XCTAssertEqual(
+      offline.problem, .unconfirmed
+    )
+  }
+
+  /// What each problem means, and says.
+  func testProblems() {
+    let quiet: [any Error] = [
+      CancellationError(),
+      SignInError.declined,
+    ]
+    for error in quiet {
+      XCTAssertNil(SignInProblem(error))
+    }
+    XCTAssertEqual(
+      SignInProblem(SignInError.notAllowed),
+      .notAllowed
+    )
+    XCTAssertEqual(
+      SignInProblem(SignInError.badState),
+      .failed
+    )
+    let all: [SignInProblem] = [
+      .failed, .notAllowed, .unconfirmed,
+    ]
+    XCTAssertEqual(
+      Set(all.map(\.message)).count, 3
+    )
+  }
+}
+
+/// Whether something happened.
+@MainActor
+private final class Flag {
+  var isOn = false
+}

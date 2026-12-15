@@ -47,8 +47,14 @@
     "Can't open your data": {},
     "Can’t open this adventure": {},
     "Character": {},
+    "ChatGPT can’t play this turn right now. It’s kept up to its last saved step, so try again in a little while.": {
+      "comment": "A turn stopped because ChatGPT is unavailable for now."
+    },
     "Climb the stairs": {},
     "Couldn’t finish that turn. It’s kept up to its last saved step, so try again.": {},
+    "Couldn’t sign in with ChatGPT. Try again.": {
+      "comment": "Settings: signing in with ChatGPT failed."
+    },
     "Dagger": {},
     "Daily reminder": {},
     "Delete": {},
@@ -69,8 +75,14 @@
     "Lantern": {},
     "Leave the tower": {},
     "Listen to the story": {},
+    "Live narrator": {
+      "comment": "Settings: a switch that plays turns with ChatGPT instead of the scripted sample."
+    },
     "Lockpicks": {},
     "Lucky charm": {},
+    "Narrator": {
+      "comment": "Settings: the heading over the ChatGPT sign-in."
+    },
     "New adventure": {},
     "No adventures yet": {},
     "No rolls yet.": {},
@@ -85,10 +97,28 @@
     "Search the hearth": {},
     "Send": {},
     "Settings": {},
+    "Sign Out": {
+      "comment": "Settings: signs out of ChatGPT."
+    },
+    "Sign in with ChatGPT": {
+      "comment": "Settings: opens ChatGPT’s sign-in page."
+    },
+    "Signed in as": {
+      "comment": "Settings: names the ChatGPT account that’s signed in, e.g. an email address."
+    },
+    "Signed out on this iPhone, but ChatGPT didn’t confirm it. You can also disconnect the app in ChatGPT’s settings.": {
+      "comment": "Settings: signed out, but ChatGPT didn’t confirm it revoked the app’s access."
+    },
     "Story": {},
     "Suggested actions": {},
     "Tap + to start the sample adventure.": {},
     "The Watchtower": {},
+    "The live narrator needs you to sign in with ChatGPT again. Sign in under Settings, then try the turn again.": {
+      "comment": "A turn stopped because the ChatGPT sign-in ended."
+    },
+    "The live narrator plays turns on your ChatGPT plan. Each turn sends the story so far and your character to OpenAI.": {
+      "comment": "Settings: under the ChatGPT sign-in."
+    },
     "The lock clicks open. Inside are five gold coins and a coil of rope. You take them and climb the stairs.": {},
     "The narrator is writing…": {},
     "The sample ends here. Tap + in the list to play it again.": {},
@@ -111,9 +141,24 @@
     "You leave the chest and climb the creaking stairs.": {},
     "You lunge, slip on the top step and fall hard. When you get up, the stranger is gone.": {},
     "You step back out into the rain and leave the stranger to their candle.": {},
+    "Your ChatGPT account can’t be used for this app. Check your plan, or your workspace’s settings in ChatGPT.": {
+      "comment": "A turn stopped because the ChatGPT account can’t use its plan here."
+    },
+    "Your ChatGPT account didn’t allow plan use for this app, so you’re not signed in.": {
+      "comment": "Settings: the sign-in didn’t grant use of the ChatGPT plan."
+    },
+    "Your ChatGPT plan has no usage left for this app for now. Check Usage in ChatGPT’s settings, or try again later.": {
+      "comment": "A turn stopped because the ChatGPT plan’s usage ran out."
+    },
     "Your answer": {},
     "Your data is safe. Close the app and open it again. If this keeps happening, free up some storage on your iPhone.": {},
-    "Your last turn didn’t finish. Finish it to carry on.": {}
+    "Your last turn didn’t finish. Finish it to carry on.": {},
+    "You’re signed in. Close this page to go back to One Very Last Story.": {
+      "comment": "The web page the browser shows once ChatGPT’s sign-in is done."
+    },
+    "your ChatGPT account": {
+      "comment": "Settings: who’s signed in when ChatGPT gives no email address, after “Signed in as”."
+    }
   },
   "version": "1.0"
 }

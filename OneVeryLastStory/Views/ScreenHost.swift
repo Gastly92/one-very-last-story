@@ -15,18 +15,28 @@ struct ScreenHost: View {
   let screen: ScreenID
   let notifier: any Notifier
   let defaults: UserDefaults
+  /// The ChatGPT sign-in, for Settings and
+  /// the live narrator.
+  let chatGPT: ChatGPTAccount
 
   init(
     screen: ScreenID,
     notifier: any Notifier,
-    defaults: UserDefaults
+    defaults: UserDefaults,
+    chatGPT: ChatGPTAccount
   ) {
     self.screen = screen
     self.notifier = notifier
     self.defaults = defaults
+    self.chatGPT = chatGPT
   }
 
   var body: some View {
+    page.environment(\.chatGPT, chatGPT)
+  }
+
+  @ViewBuilder
+  private var page: some View {
     switch screen {
     case .campaigns, .campaignsEmpty:
       NavigationStack {
@@ -65,11 +75,15 @@ struct ScreenHost: View {
           }
         }
       }
-    case .settings, .settingsOn:
+    case .settings, .settingsOn,
+      .settingsSignedIn,
+      .settingsSignInFailed:
       NavigationStack {
         SettingsView(
           notifier: notifier,
-          defaults: defaults
+          defaults: defaults,
+          account: chatGPT,
+          problem: screen.signInProblem
         )
       }
     case .storeError:

@@ -14,9 +14,12 @@ final class LocalizationTests: XCTestCase {
       // description.
       systemIDs: ["errorDetails"],
       // The reviewer's question stands for
-      // what an AI wrote (`SeedData`).
+      // what an AI wrote (`SeedData`),
+      // and the signed-in account's email
+      // address.
       userText: [
         "Which pouch holds the coins?",
+        "player@example.com",
       ]
     )
     check.run(ScreenID.allCases)

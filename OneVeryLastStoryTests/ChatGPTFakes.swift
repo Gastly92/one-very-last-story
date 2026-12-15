@@ -53,6 +53,12 @@ actor Replies {
     queue = replies
   }
 
+  /// Answers the next request not yet
+  /// answered with `reply`.
+  func add(_ reply: Reply) {
+    queue.append(reply)
+  }
+
   func next(_ request: URLRequest) -> Reply {
     requests.append(request)
     return queue.isEmpty

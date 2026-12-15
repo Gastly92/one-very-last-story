@@ -6,8 +6,8 @@ protocol ChatGPTAccess: Sendable {
   func token() async throws -> String
 }
 
-/// No account yet: sign-in comes in a later
-/// PR (roadmap PR 5b).
+/// No account: what a screen has when none
+/// is passed in (`EnvironmentValues`).
 struct NoAccess: ChatGPTAccess {
   func token() throws -> String {
     throw ChatGPTError.signedOut
@@ -22,6 +22,9 @@ enum ChatGPTError: Error, Equatable {
   /// The plan's usage (or the app's limit
   /// in ChatGPT's settings) ran out.
   case usageLimit
+  /// ChatGPT can't serve plan use for now:
+  /// try again later.
+  case unavailable
   /// The sign-in didn't grant plan use.
   case notAllowed
   /// The account offers no model.
@@ -52,7 +55,11 @@ enum ChatGPTError: Error, Equatable {
     sharing + "usage_limit_exceeded":
       .usageLimit,
     sharing + "usage_unavailable":
-      .usageLimit,
+      .unavailable,
+    sharing + "user_unavailable":
+      .unavailable,
+    sharing + "user_not_eligible":
+      .notAllowed,
     sharing + "invalid_user": .signedOut,
     scope + "scope_not_authorized":
       .notAllowed,
@@ -73,6 +80,8 @@ enum ChatGPTError: Error, Equatable {
       self = .notAllowed
     case 429:
       self = .usageLimit
+    case 503:
+      self = .unavailable
     default:
       return nil
     }
