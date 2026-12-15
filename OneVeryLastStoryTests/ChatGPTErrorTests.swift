@@ -179,23 +179,28 @@ final class ChatGPTErrorTests: XCTestCase {
           ]
         )
       ),
-      .text("")
+      ""
     )
+    let bare = SSE.item(
+      [
+        "type": "function_call",
+        "name": "finish",
+      ]
+    )
+    XCTAssertNil(try reader.read(bare))
     XCTAssertEqual(
-      try reader.read(
-        SSE.item(
-          [
-            "type": "function_call",
-            "name": "finish",
-          ]
-        )
-      ),
-      .call(
-        ToolCall(
-          name: "finish", arguments: Data()
-        )
+      reader.call,
+      ToolCall(
+        name: "finish", arguments: Data()
       )
     )
+    XCTAssertThrowsError(
+      try reader.read(bare)
+    ) { error in
+      XCTAssertEqual(
+        error as? ChatGPTError, .manyCalls
+      )
+    }
     XCTAssertFalse(reader.isDone)
   }
 }

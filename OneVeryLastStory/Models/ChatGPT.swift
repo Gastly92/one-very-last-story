@@ -54,6 +54,15 @@ enum ChatGPT {
   ) throws -> URLRequest {
     let functions = try JSONSerialization
       .jsonObject(with: Data(tools.utf8))
+    // Plan use takes function tools only in
+    // a namespace (or as input items).
+    let story: [String: Any] = [
+      "type": "namespace",
+      "name": namespace,
+      "description": "the game's dice, "
+        + "character and turn.",
+      "tools": functions,
+    ]
     let message = [
       "role": "user",
       "content": prompt(context),
@@ -62,7 +71,7 @@ enum ChatGPT {
       "model": model,
       "instructions": instructions,
       "input": [message],
-      "tools": functions,
+      "tools": [story],
       "store": false,
       "stream": true,
     ]
@@ -146,6 +155,10 @@ enum ChatGPT {
   /// How many of the story's last lines
   /// each request carries.
   static let recap = 24
+
+  /// The namespace the tools are in; the
+  /// model's calls come back with it.
+  static let namespace = "story"
 
   /// The tools (`Tools`) as the Responses
   /// API takes them.

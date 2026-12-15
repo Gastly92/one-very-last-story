@@ -29,6 +29,9 @@ enum ChatGPTError: Error, Equatable {
   /// The answer stopped before it was
   /// complete.
   case cutOff
+  /// The answer called more than one tool
+  /// (each answer is one step).
+  case manyCalls
   /// Anything else, by its error code (or
   /// HTTP status).
   case failed(String)
@@ -155,8 +158,8 @@ struct ChatGPTModel: NarratorModel {
         reader.body += line
         return
       }
-      if let event = try reader.read(line) {
-        yield(event)
+      if let words = try reader.read(line) {
+        yield(.text(words))
       }
     }
     guard Self.isOK(status) else {
@@ -166,6 +169,12 @@ struct ChatGPTModel: NarratorModel {
     }
     guard reader.isDone else {
       throw ChatGPTError.cutOff
+    }
+    // The step only once the answer has
+    // succeeded, so a failed one saves
+    // nothing.
+    if let call = reader.call {
+      yield(.call(call))
     }
   }
 
@@ -235,19 +244,23 @@ private struct ModelList: Decodable {
 }
 
 /// Reads a streamed answer's events, one
-/// `data:` line each, into the narrator's.
+/// `data:` line each: its words as they
+/// come, and its one tool call, held until
+/// the answer completes.
 struct EventReader {
   /// Whether the answer completed.
   private(set) var isDone = false
+  /// The answer's tool call, if any.
+  private(set) var call: ToolCall?
   /// A failed answer's body, as read.
   var body = ""
 
-  /// The narrator's event in `line`, if any
-  /// (other lines, like `event:` or
-  /// `[DONE]`, are skipped).
+  /// The words in `line`, if any (other
+  /// lines, like `event:` or `[DONE]`, are
+  /// skipped).
   mutating func read(
     _ line: String
-  ) throws -> ModelEvent? {
+  ) throws -> String? {
     let event = try? JSONDecoder().decode(
       StreamEvent.self,
       from: Data(line.dropFirst(5).utf8)
@@ -257,9 +270,10 @@ struct EventReader {
     else { return nil }
     switch event.type {
     case "response.output_text.delta":
-      return .text(event.delta ?? "")
+      return event.delta ?? ""
     case "response.output_item.done":
-      return event.item?.call
+      try hold(event.item?.call)
+      return nil
     case "response.completed":
       isDone = true
       return nil
@@ -278,6 +292,20 @@ struct EventReader {
       return nil
     }
   }
+
+  /// Holds `found`, the answer's call; a
+  /// second one fails the answer.
+  private mutating func hold(
+    _ found: ToolCall?
+  ) throws {
+    guard let found else {
+      return
+    }
+    guard call == nil else {
+      throw ChatGPTError.manyCalls
+    }
+    call = found
+  }
 }
 
 /// One event of a streamed answer (the
@@ -286,19 +314,25 @@ private struct StreamEvent: Decodable {
   struct Item: Decodable {
     let type: String
     let name: String?
+    let namespace: String?
     let arguments: String?
 
     /// The tool call this item is, if any.
-    var call: ModelEvent? {
+    /// A call from another namespace keeps
+    /// it in its name, so it's unknown.
+    var call: ToolCall? {
       guard type == "function_call",
         let name
       else { return nil }
-      return .call(
-        ToolCall(
-          name: name,
-          arguments: Data(
-            (arguments ?? "").utf8
-          )
+      var full = name
+      if let namespace,
+        namespace != ChatGPT.namespace {
+        full = namespace + "." + name
+      }
+      return ToolCall(
+        name: full,
+        arguments: Data(
+          (arguments ?? "").utf8
         )
       )
     }

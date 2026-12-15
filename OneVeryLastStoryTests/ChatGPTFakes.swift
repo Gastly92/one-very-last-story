@@ -129,12 +129,17 @@ enum SSE {
     )
   }
 
-  /// The tool call for `step`.
-  static func call(_ step: Step) -> String {
+  /// The tool call for `step`, from the
+  /// app's tools' namespace unless given.
+  static func call(
+    _ step: Step,
+    namespace: String = ChatGPT.namespace
+  ) -> String {
     let call = Tools.call(for: step)
     return item(
       [
         "type": "function_call",
+        "namespace": namespace,
         "name": call.name,
         "arguments": String(
           bytes: call.arguments,

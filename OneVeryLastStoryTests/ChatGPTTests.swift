@@ -58,18 +58,23 @@ final class ChatGPTTests: XCTestCase {
     XCTAssertEqual(save.suggestions, ["Go"])
   }
 
-  /// The models are listed once; each
-  /// answer is a streamed, unstored request
-  /// with the first listed model and the
-  /// app's tools.
-  func testRequests() async throws {
+  /// Plays a shot, then the turn's end,
+  /// returning what was sent.
+  private func requests() async throws
+    -> [URLRequest] {
     let transport = shotThenDone()
     try await kit.runner(
       kit.chatGPT(transport), FakeDie([3])
     )
     .play("Shoot", in: kit.campaign())
-    let sent = await transport.replies
-      .requests
+    return await transport.replies.requests
+  }
+
+  /// The models are listed once; each
+  /// answer is a JSON request with the
+  /// account's token.
+  func testRequests() async throws {
+    let sent = try await requests()
     XCTAssertEqual(
       sent.map(\.url?.lastPathComponent),
       ["models", "responses", "responses"]
@@ -91,7 +96,15 @@ final class ChatGPTTests: XCTestCase {
       ),
       "application/json"
     )
-    let body = try answer.json()
+  }
+
+  /// Each answer is streamed and unstored,
+  /// with the first listed model and the
+  /// app's tools in their namespace.
+  func testBody() async throws {
+    let sent = try await requests()
+    let body = try XCTUnwrap(sent.last)
+      .json()
     XCTAssertEqual(
       body["model"] as? String, "gpt-test"
     )
@@ -105,11 +118,24 @@ final class ChatGPTTests: XCTestCase {
       body["instructions"] as? String,
       ChatGPT.instructions
     )
-    let tools = body["tools"]
-      as? [[String: Any]]
+    let tools = try XCTUnwrap(
+      body["tools"] as? [[String: Any]]
+    )
+    XCTAssertEqual(tools.count, 1)
+    let story = try XCTUnwrap(tools.first)
     XCTAssertEqual(
-      tools?.map { $0["name"] as? String },
-      ["roll", "change", "finish"]
+      story["type"] as? String, "namespace"
+    )
+    XCTAssertEqual(
+      story["name"] as? String, "story"
+    )
+    let functions = story["tools"]
+      as? [[String: Any]]
+    let names = functions?.map {
+      $0["name"] as? String
+    }
+    XCTAssertEqual(
+      names, ["roll", "change", "finish"]
     )
   }
 
