@@ -42,7 +42,8 @@ struct ScreenHost: View {
       NavigationStack {
         CampaignListView(
           notifier: notifier,
-          defaults: defaults
+          defaults: defaults,
+          account: chatGPT
         )
       }
     case .campaign, .campaignFailed,

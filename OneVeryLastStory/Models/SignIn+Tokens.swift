@@ -24,10 +24,10 @@ extension SignIn {
 
   /// Reads the token endpoint's answers.
   static let decoder = {
-    let decoder = JSONDecoder()
-    decoder.keyDecodingStrategy =
+    let made = JSONDecoder()
+    made.keyDecodingStrategy =
       .convertFromSnakeCase
-    return decoder
+    return made
   }()
 
   /// Trades `grant` for tokens.

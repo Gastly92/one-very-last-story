@@ -1,5 +1,5 @@
-@testable import OneVeryLastStory
 import AuthenticationServices
+@testable import OneVeryLastStory
 import XCTest
 
 /// Settings' sign-in, with a browser that
@@ -24,7 +24,7 @@ final class ChatGPTLinkTests: XCTestCase {
   /// The user signs in on ChatGPT's page,
   /// which sends the browser back to the
   /// phone; the app closes the page.
-  func testSignIn() async throws {
+  func testSignIn() async {
     let transport = FakeTransport([])
     let account = ChatGPTAccount.fake(
       nil, transport

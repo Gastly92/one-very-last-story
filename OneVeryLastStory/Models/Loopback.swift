@@ -41,9 +41,9 @@ final class Loopback: Sendable {
       }
       report.finish(throwing: end)
     }
-    let feed = feed
+    let sink = feed
     listener.newConnectionHandler = {
-      Self.serve($0, feed: feed)
+      Self.serve($0, feed: sink)
     }
     listener.start(queue: .global())
     var states = ready.makeAsyncIterator()

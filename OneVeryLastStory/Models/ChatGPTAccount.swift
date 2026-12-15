@@ -130,12 +130,12 @@ actor ChatGPTAccount: ChatGPTAccess {
   /// token. Whether ChatGPT confirmed it.
   func signOut() async -> Bool {
     var kept = stored()
-    guard let session = kept.session else {
+    guard let ending = kept.session else {
       return true
     }
     kept.session = nil
     save(kept)
-    let revoked = try? await revoke(session)
+    let revoked = try? await revoke(ending)
     return revoked == true
   }
 
@@ -157,15 +157,15 @@ actor ChatGPTAccount: ChatGPTAccess {
       save(kept)
       throw ChatGPTError.signedOut
     }
-    var session = old
-    session.access = reply.accessToken
-    session.refresh = reply.refreshToken
+    var fresh = old
+    fresh.access = reply.accessToken
+    fresh.refresh = reply.refreshToken
       ?? old.refresh
-    session.expiry = expiry(reply)
+    fresh.expiry = expiry(reply)
     var kept = stored()
-    kept.session = session
+    kept.session = fresh
     save(kept)
-    return session
+    return fresh
   }
 
   private func revoke(

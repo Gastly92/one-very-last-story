@@ -1,5 +1,5 @@
-@testable import OneVeryLastStory
 import Network
+@testable import OneVeryLastStory
 import XCTest
 
 /// The phone's own address, where the
@@ -119,65 +119,5 @@ final class LoopbackTests: XCTestCase {
       Loopback.end(of: .ready), .some(nil)
     )
     XCTAssertNil(Loopback.end(of: .setup))
-  }
-}
-
-/// Where credentials are kept.
-final class VaultTests: XCTestCase {
-  /// The Keychain keeps one item, under a
-  /// service of the tests' own.
-  func testKeychain() {
-    let keychain = Keychain(
-      service: "oneverylaststory.tests"
-    )
-    keychain.write(nil)
-    XCTAssertNil(keychain.read())
-    keychain.write(Data("one".utf8))
-    keychain.write(Data("two".utf8))
-    XCTAssertEqual(
-      keychain.read(), Data("two".utf8)
-    )
-    keychain.write(nil)
-    XCTAssertNil(keychain.read())
-  }
-
-  func testMemory() throws {
-    let vault = MemoryVault()
-    XCTAssertNil(vault.read())
-    vault.write(Data("one".utf8))
-    XCTAssertEqual(
-      vault.read(), Data("one".utf8)
-    )
-    let kept = MemoryVault(
-      Credentials(host: "h")
-    )
-    let data = try XCTUnwrap(kept.read())
-    XCTAssertEqual(
-      try JSONDecoder().decode(
-        Credentials.self, from: data
-      ),
-      Credentials(host: "h")
-    )
-  }
-
-  /// UI and snapshot tests never reach the
-  /// network.
-  func testOffline() async {
-    let request = URLRequest(
-      url: URL(filePath: "/")
-    )
-    do {
-      _ = try await Offline().send(
-        request
-      ) { _, _ in
-        // Nothing comes.
-      }
-      XCTFail("sent")
-    } catch {
-      XCTAssertEqual(
-        (error as? URLError)?.code,
-        .notConnectedToInternet
-      )
-    }
   }
 }

@@ -78,7 +78,7 @@ final class ChatGPTAccountTests: XCTestCase {
 
   /// Sign-ins that don't finish keep no
   /// tokens, but keep the issued ID.
-  func testRefusedFinish() async throws {
+  func testRefusedFinish() async {
     let cases: [(Reply, SignInError)] = [
       (
         .tokens(
@@ -207,7 +207,7 @@ final class ChatGPTAccountTests: XCTestCase {
   /// Signing out forgets the tokens, keeps
   /// the IDs, and says whether ChatGPT
   /// confirmed it.
-  func testSignOut() async throws {
+  func testSignOut() async {
     let transport = FakeTransport(
       [.discovery, Reply(lines: [])]
     )

@@ -1,5 +1,5 @@
-@testable import OneVeryLastStory
 import Network
+@testable import OneVeryLastStory
 import XCTest
 
 /// The moment tests treat as now.
@@ -27,7 +27,7 @@ extension Reply {
     if withID {
       json["id_token"] = IDToken.make(
         IDToken.claims(
-          client: client, nonce: nonce
+          nonce: nonce, client: client
         )
       )
     }
@@ -73,8 +73,8 @@ extension Reply {
 enum IDToken {
   /// Claims that check out.
   static func claims(
-    client: String = "oaiapp_test",
-    nonce: String
+    nonce: String,
+    client: String = "oaiapp_test"
   ) -> [String: Any] {
     [
       "iss": SignIn.issuer,
@@ -120,9 +120,8 @@ extension ChatGPTAccount {
       ?? MemoryVault()
     return ChatGPTAccount(
       vault: vault,
-      transport: transport,
-      now: { testNow }
-    )
+      transport: transport
+    ) { testNow }
   }
 }
 
