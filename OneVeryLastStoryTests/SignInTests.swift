@@ -7,8 +7,8 @@ final class SignInTests: XCTestCase {
   private let attempt = Attempt(
     client: nil,
     host: "host",
-    verifier: "dBjftJeZ4CVP-mJ92K1qUiZ4"
-      + "D1NLuT5O1ohGh5FjQ4s",
+    verifier: "dBjftJeZ4CVP-mB92K27uhbU"
+      + "JU1p1r_wW1gFWFOEjXk",
     state: "state",
     nonce: "nonce"
   )

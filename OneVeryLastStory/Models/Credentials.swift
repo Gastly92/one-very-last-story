@@ -66,13 +66,24 @@ struct Keychain: Vault {
   }
 
   func write(_ data: Data?) {
-    SecItemDelete(item as CFDictionary)
+    save(data)
+  }
+
+  /// Keeps `data`, or forgets it if `nil`:
+  /// what the Keychain answered.
+  @discardableResult
+  func save(_ data: Data?) -> OSStatus {
+    let gone = SecItemDelete(
+      item as CFDictionary
+    )
     guard let data else {
-      return
+      return gone
     }
     var added = item
     added[kSecValueData as String] = data
-    SecItemAdd(added as CFDictionary, nil)
+    return SecItemAdd(
+      added as CFDictionary, nil
+    )
   }
 }
 

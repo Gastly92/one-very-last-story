@@ -11,6 +11,11 @@ final class Loopback: Sendable {
   private let answers: AsyncStream<URL>
   private let feed: AsyncStream<URL>
     .Continuation
+  /// Ends once the listener has stopped
+  /// and the port is free again.
+  private let stopped: AsyncStream<Void>
+  private let stop: AsyncStream<Void>
+    .Continuation
 
   init(port: UInt16 = SignIn.port) throws {
     let parameters = NWParameters.tcp
@@ -27,6 +32,8 @@ final class Loopback: Sendable {
     )
     (answers, feed) = AsyncStream
       .makeStream()
+    (stopped, stop) = AsyncStream
+      .makeStream()
   }
 
   /// Starts listening; returns once it is.
@@ -34,7 +41,11 @@ final class Loopback: Sendable {
     let (ready, report) =
       AsyncThrowingStream<Void, any Error>
         .makeStream()
+    let done = stop
     listener.stateUpdateHandler = { state in
+      if case .cancelled = state {
+        done.finish()
+      }
       guard let end = Self.end(of: state)
       else {
         return
@@ -69,21 +80,38 @@ final class Loopback: Sendable {
 
   /// The answer: the first visit to the
   /// callback page. Stops listening once
-  /// it comes, or if cancelled.
+  /// it comes, or if cancelled, and returns
+  /// once the port is free.
   func callback() async throws -> URL {
-    defer { listener.cancel() }
-    return try await
-      withTaskCancellationHandler {
-        var visits = answers
-          .makeAsyncIterator()
-        guard let url = await visits.next()
-        else {
-          throw CancellationError()
-        }
-        return url
-      } onCancel: {
-        feed.finish()
-      }
+    let url = await answer()
+    await close()
+    guard let url else {
+      throw CancellationError()
+    }
+    return url
+  }
+
+  /// The first answer, or `nil` if
+  /// cancelled first.
+  private func answer() async -> URL? {
+    await withTaskCancellationHandler {
+      var visits = answers
+        .makeAsyncIterator()
+      return await visits.next()
+    } onCancel: {
+      feed.finish()
+    }
+  }
+
+  /// Stops listening, and waits (even if
+  /// cancelled) until it has.
+  private func close() async {
+    listener.cancel()
+    let ends = stopped
+    await Task {
+      var states = ends.makeAsyncIterator()
+      _ = await states.next()
+    }.value
   }
 
   /// Answers one browser request: the
