@@ -62,14 +62,10 @@ SettingsView.swift
 ChatGPTSection.swift
   signIn()
   private func signIn() {
-  let web = browser
-  let browse: ChatGPTLink.Browse = {
-  _ = try await web.authenticate(
-  using: $0,
+  let browse = ChatGPTLink.browse(
+  in: browser
   Task {
   await link.signIn(with: browse)
-  callbackURLScheme: SignIn.scheme,
-  preferredBrowserSession: .shared
   signOut()
   private func signOut() {
   await link.signOut()

@@ -128,6 +128,22 @@ final class ChatGPTLinkTests: XCTestCase {
     )
   }
 
+  /// The real browser sheet gets ChatGPT's
+  /// page and the app's scheme.
+  func testBrowse() async throws {
+    let browser = FakeBrowser()
+    let page = try XCTUnwrap(
+      URL(string: SignIn.home)
+    )
+    try await ChatGPTLink.browse(
+      in: browser
+    )(page)
+    XCTAssertEqual(browser.pages, [page])
+    XCTAssertEqual(
+      browser.schemes, [SignIn.scheme]
+    )
+  }
+
   /// What each problem means, and says.
   func testProblems() {
     let quiet: [any Error] = [
@@ -151,6 +167,24 @@ final class ChatGPTLinkTests: XCTestCase {
     XCTAssertEqual(
       Set(all.map(\.message)).count, 3
     )
+  }
+}
+
+/// A browser sheet that returns at once.
+@MainActor
+private final class FakeBrowser: Browser {
+  var pages: [URL] = []
+  var schemes: [String] = []
+
+  func authenticate(
+    using url: URL,
+    callbackURLScheme: String,
+    preferredBrowserSession _:
+      BrowserSession?
+  ) -> URL {
+    pages.append(url)
+    schemes.append(callbackURLScheme)
+    return url
   }
 }
 

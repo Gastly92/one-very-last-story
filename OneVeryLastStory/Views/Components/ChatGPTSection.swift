@@ -65,14 +65,9 @@ struct ChatGPTSection: View {
   }
 
   private func signIn() {
-    let web = browser
-    let browse: ChatGPTLink.Browse = {
-      _ = try await web.authenticate(
-        using: $0,
-        callbackURLScheme: SignIn.scheme,
-        preferredBrowserSession: .shared
-      )
-    }
+    let browse = ChatGPTLink.browse(
+      in: browser
+    )
     Task {
       await link.signIn(with: browse)
     }
