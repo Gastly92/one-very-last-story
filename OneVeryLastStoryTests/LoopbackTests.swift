@@ -118,6 +118,8 @@ final class LoopbackTests: XCTestCase {
     XCTAssertEqual(
       Loopback.end(of: .ready), .some(nil)
     )
-    XCTAssertNil(Loopback.end(of: .setup))
+    let starting: NWError?? =
+      Loopback.end(of: .setup)
+    XCTAssertEqual(starting, .none)
   }
 }
