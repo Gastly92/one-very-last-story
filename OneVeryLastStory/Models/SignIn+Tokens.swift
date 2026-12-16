@@ -135,12 +135,10 @@ extension SignIn {
       ? .expired : .failed(code)
   }
 
-  /// Who the ID token names, once it checks
-  /// out for `client` and `nonce`. Its
-  /// signature isn't checked: it came
-  /// straight from the token endpoint over
-  /// TLS, which OpenID Connect accepts in
-  /// its place.
+  /// Who the ID token names, once its
+  /// claims check out for `client` and
+  /// `nonce` (`verify` checks its
+  /// signature).
   static func identity(
     _ token: String,
     client: String,
@@ -200,9 +198,11 @@ struct Identity: Equatable, Sendable {
   let email: String?
 }
 
-/// Where ChatGPT revokes tokens.
+/// Where ChatGPT revokes tokens and
+/// publishes its signing keys.
 struct Discovery: Decodable {
   let revocationEndpoint: URL
+  let jwksUri: URL
 }
 
 /// A failed token answer's body.

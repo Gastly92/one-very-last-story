@@ -100,4 +100,59 @@ final class SettingsTests: XCTestCase {
       .appears()
     )
   }
+
+  /// Turning the live narrator on asks
+  /// first; Cancel leaves it off.
+  @MainActor
+  func testLiveAsksFirst() {
+    continueAfterFailure = false
+    let app = App.start(
+      screen: .settingsSignedIn
+    )
+    let live = app.switches["Live narrator"]
+      .switches.firstMatch
+    XCTAssertTrue(live.appears())
+    slide(live, from: 0.75, to: 0.25)
+    XCTAssertEqual(
+      live.value as? String, "0"
+    )
+    let ask = app.alerts[
+      "Use your ChatGPT plan for turns?"
+    ]
+    slide(live, from: 0.25, to: 0.75)
+    XCTAssertTrue(ask.appears())
+    ask.buttons["Cancel"].tap()
+    XCTAssertTrue(ask.disappears())
+    XCTAssertEqual(
+      live.value as? String, "0"
+    )
+    slide(live, from: 0.25, to: 0.75)
+    XCTAssertTrue(ask.appears())
+    ask.buttons["Turn On"].tap()
+    XCTAssertTrue(ask.disappears())
+    XCTAssertEqual(
+      live.value as? String, "1"
+    )
+  }
+
+  /// Slides `toggle`'s thumb across its
+  /// track (taps proved unreliable).
+  @MainActor
+  private func slide(
+    _ toggle: XCUIElement,
+    from start: CGFloat,
+    to end: CGFloat
+  ) {
+    let first = toggle.coordinate(
+      withNormalizedOffset:
+        CGVector(dx: start, dy: 0.5)
+    )
+    let last = toggle.coordinate(
+      withNormalizedOffset:
+        CGVector(dx: end, dy: 0.5)
+    )
+    first.press(
+      forDuration: 0.1, thenDragTo: last
+    )
+  }
 }

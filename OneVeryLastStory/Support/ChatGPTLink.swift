@@ -16,17 +16,22 @@ final class ChatGPTLink {
   private(set) var session: Session?
   private(set) var isBusy = false
   private(set) var problem: SignInProblem?
+  /// The name of the model turns use, once
+  /// looked up.
+  private(set) var model: String?
   private let account: ChatGPTAccount
   private let defaults: UserDefaults
 
   init(
     account: ChatGPTAccount,
     defaults: UserDefaults,
-    problem: SignInProblem?
+    problem: SignInProblem?,
+    model: String?
   ) {
     self.account = account
     self.defaults = defaults
     self.problem = problem
+    self.model = model
     session = account.session
   }
 
@@ -61,6 +66,7 @@ final class ChatGPTLink {
       }
       try await account.finish(url, attempt)
       session = account.session
+      await loadModel()
     } catch {
       problem = SignInProblem(error)
     }
@@ -76,7 +82,17 @@ final class ChatGPTLink {
     )
     let confirmed = await account.signOut()
     session = nil
+    model = nil
     problem = confirmed ? nil : .unconfirmed
+  }
+
+  /// Looks up the model's name, keeping
+  /// the last one found if it can't.
+  func loadModel() async {
+    let found = try? await account.model()
+    if let found {
+      model = found
+    }
   }
 }
 

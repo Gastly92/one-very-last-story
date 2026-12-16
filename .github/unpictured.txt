@@ -70,6 +70,20 @@ ChatGPTSection.swift
   private func signOut() {
   await link.signOut()
 
+# Taps: the live narrator's switch asks
+# before it turns on, and the question's
+# buttons answer it (UI test).
+ChatGPTSection.swift
+  turn($0)
+  private func turn(_ isOn: Bool) {
+  asking = isOn
+  live = isOn && live
+  Button("Turn On") {
+  live = true
+  Button("Cancel", role: .cancel) {
+  asking = false
+  Text("""
+
 # UI tests open the store error through the
 # real failure (AppLaunch); snapshots use
 # this case.

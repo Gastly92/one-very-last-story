@@ -45,10 +45,16 @@
     "Adventures": {},
     "At the top, a stranger sits by a candle. “Stay,” they say. “Let me tell you one very last story.”": {},
     "Can't open your data": {},
+    "Cancel": {
+      "comment": "Settings: keeps the live narrator off."
+    },
     "Can’t open this adventure": {},
     "Character": {},
     "ChatGPT can’t play this turn right now. It’s kept up to its last saved step, so try again in a little while.": {
       "comment": "A turn stopped because ChatGPT is unavailable for now."
+    },
+    "ChatGPT turned this turn down for your account. Try again, and if it keeps happening, sign out and sign in again under Settings.": {
+      "comment": "A turn stopped because ChatGPT refused the signed-in account’s token for it."
     },
     "Climb the stairs": {},
     "Couldn’t finish that turn. It’s kept up to its last saved step, so try again.": {},
@@ -61,6 +67,9 @@
     "Dice": {},
     "Discard turn": {},
     "Draw your dagger": {},
+    "Each turn sends the story so far and your character to OpenAI, and counts toward your ChatGPT plan’s usage limits.": {
+      "comment": "Settings: explains what turning the live narrator on means."
+    },
     "Edit": {},
     "Finish turn": {},
     "Gold": {},
@@ -80,6 +89,9 @@
     },
     "Lockpicks": {},
     "Lucky charm": {},
+    "Model": {
+      "comment": "Settings: names the ChatGPT model the live narrator plays turns with."
+    },
     "Narrator": {
       "comment": "Settings: the heading over the ChatGPT sign-in."
     },
@@ -116,7 +128,7 @@
     "The live narrator needs you to sign in with ChatGPT again. Sign in under Settings, then try the turn again.": {
       "comment": "A turn stopped because the ChatGPT sign-in ended."
     },
-    "The live narrator plays turns on your ChatGPT plan. Each turn sends the story so far and your character to OpenAI.": {
+    "The live narrator plays turns on your ChatGPT plan. They count toward the same usage limits as your other ChatGPT apps, and each sends the story so far and your character to OpenAI.": {
       "comment": "Settings: under the ChatGPT sign-in."
     },
     "The lock clicks open. Inside are five gold coins and a coil of rope. You take them and climb the stairs.": {},
@@ -132,8 +144,17 @@
     "Turn %lld: %@": {
       "comment": "A roll's turn and what was tried."
     },
+    "Turn On": {
+      "comment": "Settings: confirms turning the live narrator on."
+    },
     "Type your turn": {},
     "Under the cold ashes you find two gold coins. Then you climb the stairs.": {},
+    "Usage in ChatGPT": {
+      "comment": "Settings: opens ChatGPT’s page showing how much of the plan’s usage is left."
+    },
+    "Use your ChatGPT plan for turns?": {
+      "comment": "Settings: asks before turning the live narrator on."
+    },
     "Wait out the rain": {},
     "What do you do?": {},
     "You don’t have what that takes.": {},

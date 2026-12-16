@@ -79,7 +79,8 @@ struct CampaignListView: View {
           notifier: notifier,
           defaults: defaults,
           account: account,
-          problem: nil
+          problem: nil,
+          model: nil
         )
       } label: {
         Label(

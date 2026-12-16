@@ -16,12 +16,15 @@ struct SettingsView: View {
   private let defaults: UserDefaults
 
   /// `problem`: what the sign-in shows
-  /// first (for screenshots of one).
+  /// first (for screenshots of one);
+  /// `model`: the model name it shows
+  /// before looking it up.
   init(
     notifier: any Notifier,
     defaults: UserDefaults,
     account: ChatGPTAccount,
-    problem: SignInProblem?
+    problem: SignInProblem?,
+    model: String?
   ) {
     self.notifier = notifier
     self.defaults = defaults
@@ -29,7 +32,8 @@ struct SettingsView: View {
       initialValue: ChatGPTLink(
         account: account,
         defaults: defaults,
-        problem: problem
+        problem: problem,
+        model: model
       )
     )
     _isOn = AppStorage(

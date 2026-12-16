@@ -1,5 +1,6 @@
 import Network
 @testable import OneVeryLastStory
+import Security
 import XCTest
 
 /// The moment tests treat as now.
@@ -52,9 +53,17 @@ extension Reply {
     lines: [
       #"{"revocation_endpoint": "#
         + #""https://auth.openai.com/"#
-        + #"api/accounts/oauth/revoke"}"#,
+        + #"api/accounts/oauth/revoke", "#
+        + #""jwks_uri": "#
+        + #""https://auth.openai.com/"#
+        + #".well-known/jwks.json"}"#,
     ]
   )
+
+  /// The signing keys: the test key.
+  static var keys: Self {
+    Self(lines: [TestKey.shared.jwks])
+  }
 
   /// A token endpoint error, by `code`.
   static func oauth(
@@ -69,7 +78,7 @@ extension Reply {
 }
 
 /// ID tokens, as the token endpoint sends
-/// them (unsigned here).
+/// them (signed with the test key).
 enum IDToken {
   /// Claims that check out.
   static func claims(
@@ -87,12 +96,22 @@ enum IDToken {
     ]
   }
 
-  /// A token carrying `claims`.
+  /// A token carrying `claims`, signed
+  /// with `alg` by the test key.
   static func make(
-    _ claims: [String: Any]
+    _ claims: [String: Any],
+    alg: String = "RS256"
   ) -> String {
-    let body = Data(text(claims).utf8)
-    return "e30." + body.base64URL + ".sig"
+    let header = text(
+      ["alg": alg, "kid": TestKey.kid]
+    )
+    let signed = Data(header.utf8)
+      .base64URL + "."
+      + Data(text(claims).utf8).base64URL
+    let signature = TestKey.shared
+      .sign(signed)
+    return signed + "."
+      + signature.base64URL
   }
 
   /// `json` as text.
@@ -105,6 +124,107 @@ enum IDToken {
     return String(
       bytes: data ?? Data(), encoding: .utf8
     ) ?? ""
+  }
+}
+
+/// The key test ID tokens are signed with,
+/// made once a run.
+struct TestKey: @unchecked Sendable {
+  static let kid = "test-key"
+  static let shared = TestKey()
+
+  private let secret: SecKey?
+  /// The public half's JWK parts.
+  let modulus: String
+  let exponent: String
+
+  private init() {
+    let about: [String: Any] = [
+      kSecAttrKeyType as String:
+        kSecAttrKeyTypeRSA,
+      kSecAttrKeySizeInBits as String:
+        2048,
+    ]
+    secret = SecKeyCreateRandomKey(
+      about as CFDictionary, nil
+    )
+    let half = secret.flatMap(
+      SecKeyCopyPublicKey
+    )
+    let der = half.flatMap {
+      SecKeyCopyExternalRepresentation(
+        $0, nil
+      ) as Data?
+    }
+    let parts = Self.integers(
+      [UInt8](der ?? Data())
+    )
+    modulus = Data(
+      (parts.first ?? []).drop { $0 == 0 }
+    ).base64URL
+    exponent = Data(parts.last ?? [])
+      .base64URL
+  }
+
+  /// The JWKS listing this key.
+  var jwks: String {
+    IDToken.text(
+      [
+        "keys": [
+          [
+            "kty": "RSA",
+            "kid": Self.kid,
+            "alg": "RS256",
+            "use": "sig",
+            "n": modulus,
+            "e": exponent,
+          ],
+        ],
+      ]
+    )
+  }
+
+  /// `text`'s RS256 signature.
+  func sign(_ text: String) -> Data {
+    guard let secret else {
+      return Data()
+    }
+    let signature = SecKeyCreateSignature(
+      secret,
+      .rsaSignatureMessagePKCS1v15SHA256,
+      Data(text.utf8) as CFData,
+      nil
+    )
+    return signature as Data? ?? Data()
+  }
+
+  /// The INTEGERs in PKCS #1 `der` (the
+  /// SEQUENCE around them is stepped
+  /// into).
+  static func integers(
+    _ der: [UInt8]
+  ) -> [[UInt8]] {
+    var found: [[UInt8]] = []
+    var index = 0
+    while index + 1 < der.count {
+      let tag = der[index]
+      var size = Int(der[index + 1])
+      index += 2
+      if size >= 0x80 {
+        let count = size & 0x7F
+        size = der[index..<index + count]
+          .reduce(0) { $0 << 8 | Int($1) }
+        index += count
+      }
+      guard tag != 0x30 else {
+        continue
+      }
+      found.append(
+        Array(der[index..<index + size])
+      )
+      index += size
+    }
+    return found
   }
 }
 

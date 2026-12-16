@@ -12,12 +12,14 @@ final class ChatGPTLinkTests: XCTestCase {
 
   private func link(
     _ account: ChatGPTAccount,
-    problem: SignInProblem? = nil
+    problem: SignInProblem? = nil,
+    model: String? = nil
   ) -> ChatGPTLink {
     ChatGPTLink(
       account: account,
       defaults: defaults,
-      problem: problem
+      problem: problem,
+      model: model
     )
   }
 
@@ -38,9 +40,12 @@ final class ChatGPTLinkTests: XCTestCase {
       let asked = query(page)
       let nonce = asked["nonce"] ?? ""
       let state = asked["state"] ?? ""
-      await transport.replies.add(
-        .tokens(nonce: nonce)
-      )
+      for reply in [
+        .tokens(nonce: nonce),
+        .discovery, .keys, .models,
+      ] as [Reply] {
+        await transport.replies.add(reply)
+      }
       _ = await visit(
         "/auth/callback?code=c"
           + "&state=\(state)"
@@ -64,6 +69,19 @@ final class ChatGPTLinkTests: XCTestCase {
       settings.session?.name,
       "player@example.com"
     )
+    XCTAssertEqual(
+      settings.model, "GPT Test"
+    )
+  }
+
+  /// A model name that can't be looked up
+  /// keeps the last one.
+  func testLoadModel() async {
+    let settings = link(
+      .fake(), model: "Kept"
+    )
+    await settings.loadModel()
+    XCTAssertEqual(settings.model, "Kept")
   }
 
   /// Closing the page, or saying no, isn't
@@ -111,11 +129,13 @@ final class ChatGPTLinkTests: XCTestCase {
         FakeTransport(
           [.discovery, Reply(lines: [])]
         )
-      )
+      ),
+      model: "GPT Test"
     )
     XCTAssertNotNil(settings.session)
     await settings.signOut()
     XCTAssertNil(settings.session)
+    XCTAssertNil(settings.model)
     XCTAssertNil(settings.problem)
     let live = defaults.bool(
       forKey: Narrators.liveKey

@@ -7,13 +7,15 @@ struct Reply: Sendable {
   let lines: [String]
 
   /// The account's models: one hidden, then
-  /// `gpt-test`.
+  /// `gpt-test` ("GPT Test").
   static let models = Self(
     lines: [
       """
       {"models": [{"slug": "hidden", \
+      "display_name": "Hidden", \
       "visibility": "hide"}, \
       {"slug": "gpt-test", \
+      "display_name": "GPT Test", \
       "visibility": "list"}]}
       """,
     ]

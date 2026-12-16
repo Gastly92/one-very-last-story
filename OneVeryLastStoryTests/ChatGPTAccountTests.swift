@@ -47,9 +47,12 @@ final class ChatGPTAccountTests: XCTestCase {
       nil, transport
     )
     let attempt = await account.attempt()
-    await transport.replies.add(
-      .tokens(nonce: attempt.nonce)
-    )
+    for reply in [
+      .tokens(nonce: attempt.nonce),
+      .discovery, .keys,
+    ] as [Reply] {
+      await transport.replies.add(reply)
+    }
     try await account.finish(
       answer(attempt), attempt
     )
@@ -72,12 +75,18 @@ final class ChatGPTAccountTests: XCTestCase {
     XCTAssertEqual(token, "access")
     let sent = await transport.replies
       .requests
-    XCTAssertEqual(sent.count, 1)
+    XCTAssertEqual(
+      sent.last?.url?.lastPathComponent,
+      "jwks.json"
+    )
   }
 
   /// Sign-ins that don't finish keep no
   /// tokens, but keep the issued ID.
   func testRefusedFinish() async {
+    let noKeys = Reply(
+      lines: [#"{"keys": []}"#]
+    )
     let cases: [(Reply, SignInError)] = [
       (
         .tokens(
@@ -99,9 +108,20 @@ final class ChatGPTAccountTests: XCTestCase {
         .expired
       ),
     ]
-    for (reply, expected) in cases {
+    // Signed with a key OpenAI doesn't
+    // list.
+    let unlisted: [Reply] = [
+      .tokens(nonce: "x"), .discovery,
+      noKeys,
+    ]
+    var all: [([Reply], SignInError)] =
+      cases.map {
+        ([$0.0, .discovery, .keys], $0.1)
+      }
+    all.append((unlisted, .badToken))
+    for (replies, expected) in all {
       let account = ChatGPTAccount.fake(
-        nil, FakeTransport([reply])
+        nil, FakeTransport(replies)
       )
       let attempt = Attempt(
         client: nil, host: "h", nonce: "x"
@@ -234,9 +254,46 @@ final class ChatGPTAccountTests: XCTestCase {
     let unconfirmed = ChatGPTAccount.fake(
       .signedIn(), FakeTransport([])
     )
-    let refused = await unconfirmed.signOut()
-    XCTAssertFalse(refused)
+    let failed = await unconfirmed.signOut()
+    XCTAssertFalse(failed)
     XCTAssertNil(unconfirmed.session)
+  }
+
+  /// A revoke that fails on the way (or at
+  /// ChatGPT's end) is tried again; one
+  /// ChatGPT turns down isn't.
+  func testRevokeRetry() async {
+    let busy = Reply(status: 503, lines: [])
+    let retried = FakeTransport(
+      [
+        .discovery, busy,
+        .discovery, Reply(lines: []),
+      ]
+    )
+    let later = await ChatGPTAccount.fake(
+      .signedIn(), retried
+    ).signOut()
+    XCTAssertTrue(later)
+    let turnedDown = FakeTransport(
+      [.discovery, .oauth(400, "invalid")]
+    )
+    let refused = await ChatGPTAccount.fake(
+      .signedIn(), turnedDown
+    ).signOut()
+    XCTAssertFalse(refused)
+    let sent = await turnedDown.replies
+      .requests
+    XCTAssertEqual(sent.count, 2)
+  }
+
+  /// The model's name is the first one the
+  /// account lists.
+  func testModel() async throws {
+    let account = ChatGPTAccount.fake(
+      .signedIn(), FakeTransport([.models])
+    )
+    let name = try await account.model()
+    XCTAssertEqual(name, "GPT Test")
   }
 
   /// Fails unless `work` throws `expected`.

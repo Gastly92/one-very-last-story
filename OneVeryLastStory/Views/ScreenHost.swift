@@ -84,7 +84,8 @@ struct ScreenHost: View {
           notifier: notifier,
           defaults: defaults,
           account: chatGPT,
-          problem: screen.signInProblem
+          problem: screen.signInProblem,
+          model: screen.model
         )
       }
     case .storeError:

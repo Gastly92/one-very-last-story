@@ -9,6 +9,9 @@ enum TurnProblem: Equatable {
   case disputed
   /// The live narrator needs a sign-in.
   case signedOut
+  /// ChatGPT turned this turn down for
+  /// the signed-in account.
+  case refused
   /// The ChatGPT plan's usage ran out.
   case usageLimit
   /// ChatGPT can't play turns right now.
@@ -22,6 +25,8 @@ enum TurnProblem: Equatable {
       self = .disputed
     case ChatGPTError.signedOut:
       self = .signedOut
+    case ChatGPTError.refused:
+      self = .refused
     case ChatGPTError.usageLimit:
       self = .usageLimit
     case ChatGPTError.unavailable:
@@ -55,6 +60,13 @@ enum TurnProblem: Equatable {
         in with ChatGPT again. Sign in \
         under Settings, then try the turn \
         again.
+        """)
+    case .refused:
+      String(localized: """
+        ChatGPT turned this turn down for \
+        your account. Try again, and if it \
+        keeps happening, sign out and sign \
+        in again under Settings.
         """)
     case .usageLimit:
       String(localized: """

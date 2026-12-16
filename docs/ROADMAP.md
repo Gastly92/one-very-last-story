@@ -35,9 +35,14 @@ As of 2026-12-15:
   with ChatGPT in Settings (the page opens
   in a browser sheet, and the app catches
   the redirect on 127.0.0.1:1455), the
-  Live narrator switch once signed in, and
-  each turn and sign-in error on screen.
-  Not yet tried on a device. Decision 2 is
+  Live narrator switch once signed in
+  (which asks before it turns on), the
+  model's name, a link to the plan's usage
+  in ChatGPT, and each turn and sign-in
+  error on screen. The ID token's
+  signature is checked against OpenAI's
+  published keys. Not yet tried on a
+  device. Decision 2 is
   still open, so turning the live turn on
   for testers waits on it.
 

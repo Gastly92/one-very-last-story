@@ -85,6 +85,11 @@ actor ChatGPTAccount: ChatGPTAccess {
     else {
       throw SignInError.badToken
     }
+    let found = try await discovery()
+    let keys: KeySet = try await json(
+      found.jwksUri
+    )
+    try SignIn.verify(id, keys: keys)
     let who = try SignIn.identity(
       id,
       client: grant.client,
@@ -134,8 +139,16 @@ actor ChatGPTAccount: ChatGPTAccess {
     }
     kept.session = nil
     save(kept)
-    let revoked = try? await revoke(ending)
-    return revoked == true
+    return await revoke(ending)
+  }
+
+  /// The display name of the model turns
+  /// use: the first the account lists.
+  func model() async throws -> String {
+    let access = try await token()
+    return try await ChatGPT.firstModel(
+      token: access, transport: transport
+    ).displayName
   }
 
   /// `old`, refreshed. Tokens that are gone
@@ -167,27 +180,63 @@ actor ChatGPTAccount: ChatGPTAccess {
     return fresh
   }
 
+  /// Revokes `ending`'s refresh token,
+  /// trying again after a network or
+  /// server failure: whether ChatGPT
+  /// confirmed it.
   private func revoke(
-    _ session: Session
-  ) async throws -> Bool {
-    let (_, listed) = try await fetch(
-      URLRequest(
-        url: ChatGPT.url(
-          SignIn.auth + SignIn.discovery
-        )
+    _ ending: Session
+  ) async -> Bool {
+    for pause in [0, 500, 1000] {
+      try? await Task.sleep(
+        for: .milliseconds(pause)
       )
-    )
-    let found = try SignIn.decoder.decode(
-      Discovery.self, from: Data(listed.utf8)
-    )
+      let status = (
+        try? await revokeOnce(ending)
+      ) ?? 500
+      guard status >= 500 else {
+        return status == 200
+      }
+    }
+    return false
+  }
+
+  /// One try at revoking `ending`: the
+  /// answer's status.
+  private func revokeOnce(
+    _ ending: Session
+  ) async throws -> Int {
+    let found = try await discovery()
     let (status, _) = try await fetch(
       SignIn.revoke(
-        session.refresh,
-        client: session.client,
+        ending.refresh,
+        client: ending.client,
         at: found.revocationEndpoint
       )
     )
-    return status == 200
+    return status
+  }
+
+  /// Where ChatGPT lists its endpoints.
+  private func discovery() async throws
+    -> Discovery {
+    try await json(
+      ChatGPT.url(
+        SignIn.auth + SignIn.discovery
+      )
+    )
+  }
+
+  /// The JSON document at `url`.
+  private func json<Document: Decodable>(
+    _ url: URL
+  ) async throws -> Document {
+    let (_, body) = try await fetch(
+      URLRequest(url: url)
+    )
+    return try SignIn.decoder.decode(
+      Document.self, from: Data(body.utf8)
+    )
   }
 
   private func expiry(

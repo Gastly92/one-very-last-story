@@ -9,6 +9,11 @@ import Foundation
 enum ChatGPT {
   /// The API's base address.
   static let api = "https://api.openai.com/v1/"
+  /// Where people see their plan's usage
+  /// (shared with their other ChatGPT
+  /// apps).
+  static let usage =
+    "https://chatgpt.com/settings/usage"
 
   /// The address in `text`.
   static func url(

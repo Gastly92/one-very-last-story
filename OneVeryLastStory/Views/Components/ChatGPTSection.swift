@@ -3,12 +3,14 @@ import SwiftUI
 
 /// Settings' narrator section: Sign in with
 /// ChatGPT, and once signed in, who's
-/// signed in, the live narrator's switch
-/// and Sign Out.
+/// signed in, the model, the live
+/// narrator's switch (which asks first),
+/// a link to the plan's usage and Sign Out.
 struct ChatGPTSection: View {
   @Environment(\.webAuthenticationSession)
   private var browser
   @AppStorage private var live: Bool
+  @State private var asking = false
 
   let link: ChatGPTLink
 
@@ -27,15 +29,7 @@ struct ChatGPTSection: View {
   var body: some View {
     Section {
       if let session = link.session {
-        LabeledContent(
-          "Signed in as", value: session.name
-        )
-        Toggle("Live narrator", isOn: $live)
-        Button(
-          "Sign Out", role: .destructive
-        ) {
-          signOut()
-        }
+        signedIn(as: session)
       } else {
         Button("Sign in with ChatGPT") {
           signIn()
@@ -47,6 +41,53 @@ struct ChatGPTSection: View {
       footer
     }
     .disabled(link.isBusy)
+    .task {
+      await link.loadModel()
+    }
+    .alert(
+      "Use your ChatGPT plan for turns?",
+      isPresented: $asking
+    ) {
+      Button("Turn On") {
+        live = true
+      }
+      Button("Cancel", role: .cancel) {
+        asking = false
+      }
+    } message: {
+      Text("""
+        Each turn sends the story so far \
+        and your character to OpenAI, and \
+        counts toward your ChatGPT plan’s \
+        usage limits.
+        """)
+    }
+  }
+
+  @ViewBuilder
+  private func signedIn(
+    as session: Session
+  ) -> some View {
+    LabeledContent(
+      "Signed in as", value: session.name
+    )
+    if let model = link.model {
+      LabeledContent("Model", value: model)
+    }
+    Toggle("Live narrator", isOn: liveSwitch)
+    if let usage = try? ChatGPT.url(
+      ChatGPT.usage
+    ) {
+      Link(
+        "Usage in ChatGPT",
+        destination: usage
+      )
+    }
+    Button(
+      "Sign Out", role: .destructive
+    ) {
+      signOut()
+    }
   }
 
   @ViewBuilder
@@ -57,11 +98,28 @@ struct ChatGPTSection: View {
     } else {
       Text("""
         The live narrator plays turns on \
-        your ChatGPT plan. Each turn sends \
-        the story so far and your character \
-        to OpenAI.
+        your ChatGPT plan. They count \
+        toward the same usage limits as \
+        your other ChatGPT apps, and each \
+        sends the story so far and your \
+        character to OpenAI.
         """)
     }
+  }
+
+  /// The live narrator's switch: turning
+  /// it on asks first.
+  private var liveSwitch: Binding<Bool> {
+    Binding {
+      live
+    } set: {
+      turn($0)
+    }
+  }
+
+  private func turn(_ isOn: Bool) {
+    asking = isOn
+    live = isOn && live
   }
 
   private func signIn() {

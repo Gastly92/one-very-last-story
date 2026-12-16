@@ -79,6 +79,14 @@ extension ScreenID {
       ? .failed : nil
   }
 
+  /// The model Settings names when signed
+  /// in.
+  var model: String? {
+    let sample = "Sample Model"
+    return self == .settingsSignedIn
+      ? sample : nil
+  }
+
   /// The screen's ChatGPT account, kept in
   /// memory and offline: signed in as a
   /// sample player for `settingsSignedIn`.

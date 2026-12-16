@@ -27,11 +27,12 @@ final class ChatGPTErrorTests: XCTestCase {
   /// The model list fails, or lists none.
   func testNoModel() async {
     await refuse(
-      [.failed(401)], as: .signedOut
+      [.failed(401)], as: .refused
     )
     let hidden = Reply(
       lines: [
         #"{"models": [{"slug": "x", "#
+          + #""display_name": "X", "#
           + #""visibility": "hide"}]}"#,
       ]
     )
@@ -130,7 +131,7 @@ final class ChatGPTErrorTests: XCTestCase {
         .unavailable,
       sharing + "user_not_eligible":
         .notAllowed,
-      sharing + "invalid_user": .signedOut,
+      sharing + "invalid_user": .refused,
       scope + "scope_not_authorized":
         .notAllowed,
       scope + "invalid_authorization_"
@@ -145,7 +146,7 @@ final class ChatGPTErrorTests: XCTestCase {
       )
     }
     let statuses: [Int: ChatGPTError] = [
-      401: .signedOut,
+      401: .refused,
       403: .notAllowed,
       429: .usageLimit,
       503: .unavailable,
