@@ -20,7 +20,8 @@ final class VaultTests: XCTestCase {
     let kept = added == errSecSuccess
       ? Data("two".utf8) : nil
     let answers = [
-      errSecSuccess, errSecMissingEntitlement,
+      errSecSuccess,
+      errSecMissingEntitlement,
     ]
     XCTAssertTrue(answers.contains(added))
     XCTAssertEqual(keychain.read(), kept)
