@@ -88,7 +88,6 @@ extension ScreenID {
       access: "access",
       refresh: "refresh",
       expiry: .distantFuture,
-      subject: "player",
       email: "player@example.com"
     )
     let kept = Credentials(

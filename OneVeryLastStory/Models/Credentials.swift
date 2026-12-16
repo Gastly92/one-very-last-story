@@ -23,7 +23,6 @@ struct Session: Codable, Equatable,
   var access: String
   var refresh: String
   var expiry: Date
-  var subject: String
   var email: String?
 
   /// Who's signed in, as Settings names

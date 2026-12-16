@@ -167,12 +167,11 @@ extension SignIn {
       audience.contains(client),
       expiry > now.timeIntervalSince1970,
       claims["nonce"] as? String == nonce,
-      let subject = claims["sub"] as? String
+      claims["sub"] is String
     else {
       throw SignInError.badToken
     }
     return Identity(
-      subject: subject,
       email: claims["email"] as? String
     )
   }
@@ -198,7 +197,6 @@ struct TokenReply: Decodable {
 
 /// Who signed in.
 struct Identity: Equatable, Sendable {
-  let subject: String
   let email: String?
 }
 

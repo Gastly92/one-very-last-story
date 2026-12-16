@@ -114,10 +114,7 @@ final class TokenTests: XCTestCase {
     )
     XCTAssertEqual(
       who,
-      Identity(
-        subject: "user-1",
-        email: "player@example.com"
-      )
+      Identity(email: "player@example.com")
     )
     var single = good
     single["aud"] = "oaiapp_1"

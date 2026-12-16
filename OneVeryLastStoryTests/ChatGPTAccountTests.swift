@@ -65,7 +65,6 @@ final class ChatGPTAccountTests: XCTestCase {
         refresh: "refresh",
         expiry: testNow
           .addingTimeInterval(3600),
-        subject: "user-1",
         email: "player@example.com"
       )
     )

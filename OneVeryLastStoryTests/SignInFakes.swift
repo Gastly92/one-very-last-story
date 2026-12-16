@@ -137,7 +137,6 @@ extension Session {
       access: "access",
       refresh: "refresh",
       expiry: expiry,
-      subject: "user-1",
       email: "player@example.com"
     )
   }

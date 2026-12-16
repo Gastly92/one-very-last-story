@@ -96,7 +96,6 @@ actor ChatGPTAccount: ChatGPTAccess {
       access: reply.accessToken,
       refresh: refresh,
       expiry: expiry(reply),
-      subject: who.subject,
       email: who.email
     )
     save(kept)
