@@ -54,6 +54,10 @@ actor ChatGPTAccount: ChatGPTAccess {
     stored().session
   }
 
+  nonisolated var isSignedIn: Bool {
+    session != nil
+  }
+
   /// A new try at signing in.
   func attempt() -> Attempt {
     let kept = stored()
@@ -107,9 +111,11 @@ actor ChatGPTAccount: ChatGPTAccess {
 
   /// An access token good for at least a
   /// minute more. A refresh that ends after
-  /// a sign-out or a new sign-in is dropped,
-  /// and the token comes from what's kept
-  /// by then.
+  /// a sign-out reads as signed out; one
+  /// that ends after a new sign-in ends the
+  /// caller's work (`Stale`), so a turn
+  /// started on one account never goes on
+  /// with another.
   func token() async throws -> String {
     guard let session else {
       throw ChatGPTError.signedOut
@@ -122,8 +128,9 @@ actor ChatGPTAccount: ChatGPTAccess {
     do {
       return try await refreshed(session)
         .access
-    } catch Stale.session {
-      return try await token()
+    } catch Stale.session
+      where self.session == nil {
+      throw ChatGPTError.signedOut
     }
   }
 

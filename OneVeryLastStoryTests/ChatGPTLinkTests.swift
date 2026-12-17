@@ -75,13 +75,64 @@ final class ChatGPTLinkTests: XCTestCase {
   }
 
   /// A model name that can't be looked up
-  /// keeps the last one.
+  /// keeps the last one, and the sign-in
+  /// and the live narrator stay on.
   func testLoadModel() async {
+    defaults.set(
+      true, forKey: Narrators.liveKey
+    )
     let settings = link(
-      .fake(), model: "Kept"
+      .fake(.signedIn()), model: "Kept"
     )
     await settings.loadModel()
     XCTAssertEqual(settings.model, "Kept")
+    XCTAssertNotNil(settings.session)
+    XCTAssertTrue(
+      defaults.bool(
+        forKey: Narrators.liveKey
+      )
+    )
+  }
+
+  /// A sign-in that ended (here a refresh
+  /// ChatGPT refused for good) shows as
+  /// signed out, with the live narrator
+  /// off; so does one gone before Settings
+  /// opens.
+  func testSignInEnded() async {
+    defaults.set(
+      true, forKey: Narrators.liveKey
+    )
+    let soon = Session.sample(
+      expiry: testNow.addingTimeInterval(30)
+    )
+    let settings = link(
+      .fake(
+        .signedIn(soon),
+        FakeTransport(
+          [.oauth(400, "invalid_grant")]
+        )
+      ),
+      model: "GPT Test"
+    )
+    XCTAssertNotNil(settings.session)
+    await settings.loadModel()
+    XCTAssertNil(settings.session)
+    XCTAssertNil(settings.model)
+    XCTAssertFalse(
+      defaults.bool(
+        forKey: Narrators.liveKey
+      )
+    )
+    defaults.set(
+      true, forKey: Narrators.liveKey
+    )
+    _ = link(.fake())
+    XCTAssertFalse(
+      defaults.bool(
+        forKey: Narrators.liveKey
+      )
+    )
   }
 
   /// Closing the page, or saying no, isn't

@@ -114,6 +114,10 @@ final class Loopback: Sendable {
     }.value
   }
 
+  /// The most of a request read before
+  /// answering it.
+  static let limit = 8192
+
   /// Answers one browser request: the
   /// callback page, or not found.
   private static func serve(
@@ -121,20 +125,58 @@ final class Loopback: Sendable {
     feed: AsyncStream<URL>.Continuation
   ) {
     connection.start(queue: .global())
+    read(connection, after: Data(), feed)
+  }
+
+  /// Reads on from `head` until the request
+  /// line is whole (it may come in pieces),
+  /// or the browser stops sending, or
+  /// `limit` is reached; then answers.
+  private static func read(
+    _ connection: NWConnection,
+    after head: Data,
+    _ feed: AsyncStream<URL>.Continuation
+  ) {
     connection.receive(
       minimumIncompleteLength: 1,
-      maximumLength: 65_536
-    ) { data, _, _, _ in
-      let url = data.flatMap(callback(in:))
-      connection.send(
-        content: reply(found: url != nil),
-        completion: .contentProcessed { _ in
-          connection.cancel()
-        }
-      )
-      if let url {
-        feed.yield(url)
+      maximumLength: limit
+    ) { data, _, isDone, error in
+      let sent = head + (data ?? Data())
+      let stopped = isDone || error != nil
+        || data?.isEmpty != false
+      guard stopped || isWhole(sent) else {
+        read(connection, after: sent, feed)
+        return
       }
+      answer(connection, sent, feed)
+    }
+  }
+
+  /// Whether `request` has its whole
+  /// request line, or is as long as it
+  /// may be.
+  static func isWhole(_ request: Data)
+    -> Bool {
+    request.contains(0x0A)
+      || request.count >= limit
+  }
+
+  /// Sends the page for `request`, then
+  /// hands on its callback, if it is one.
+  private static func answer(
+    _ connection: NWConnection,
+    _ request: Data,
+    _ feed: AsyncStream<URL>.Continuation
+  ) {
+    let url = callback(in: request)
+    connection.send(
+      content: reply(found: url != nil),
+      completion: .contentProcessed { _ in
+        connection.cancel()
+      }
+    )
+    if let url {
+      feed.yield(url)
     }
   }
 

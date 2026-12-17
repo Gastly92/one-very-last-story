@@ -33,6 +33,37 @@ final class LoopbackTests: XCTestCase {
     )
   }
 
+  /// An answer that comes in pieces is
+  /// read whole; a request that never ends
+  /// its first line is answered at the
+  /// limit.
+  func testAnswerInPieces() async throws {
+    let loopback = try Loopback()
+    try await loopback.start()
+    let answer = Task {
+      try await loopback.callback()
+    }
+    let page = await visit(
+      "/auth/callback?code=c&state=s",
+      cut: 18
+    )
+    XCTAssertTrue(
+      page.hasPrefix("HTTP/1.1 200 OK")
+    )
+    let url = try await answer.value
+    XCTAssertEqual(
+      url.absoluteString,
+      SignIn.redirect + "?code=c&state=s"
+    )
+    let long = Data(
+      repeating: 0x61, count: Loopback.limit
+    )
+    XCTAssertTrue(Loopback.isWhole(long))
+    XCTAssertFalse(
+      Loopback.isWhole(long.dropLast())
+    )
+  }
+
   /// Cancelling stops waiting, and frees
   /// the port for the next try.
   func testCancel() async throws {

@@ -3,12 +3,19 @@ import Foundation
 /// A signed-in ChatGPT account's access
 /// token, refreshed as needed.
 protocol ChatGPTAccess: Sendable {
+  /// Whether a sign-in is kept: `false`
+  /// once it's signed out or gone for good.
+  var isSignedIn: Bool { get }
   func token() async throws -> String
 }
 
 /// No account: what a screen has when none
 /// is passed in (`EnvironmentValues`).
 struct NoAccess: ChatGPTAccess {
+  var isSignedIn: Bool {
+    false
+  }
+
   func token() throws -> String {
     throw ChatGPTError.signedOut
   }

@@ -114,6 +114,10 @@ struct FakeTransport: Transport {
 
 /// A signed-in account.
 struct FakeAccess: ChatGPTAccess {
+  var isSignedIn: Bool {
+    true
+  }
+
   func token() -> String {
     "token"
   }

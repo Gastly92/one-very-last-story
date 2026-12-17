@@ -32,7 +32,7 @@ final class ChatGPTLink {
     self.defaults = defaults
     self.problem = problem
     self.model = model
-    session = account.session
+    reconcile()
   }
 
   /// Signs in: opens the page with
@@ -87,12 +87,31 @@ final class ChatGPTLink {
   }
 
   /// Looks up the model's name, keeping
-  /// the last one found if it can't.
+  /// the last one found if it can't (and
+  /// catching up if the sign-in ended).
   func loadModel() async {
     let found = try? await account.model()
+    reconcile()
     if let found {
       model = found
     }
+  }
+
+  /// Shows the sign-in as it's kept. Once
+  /// it's gone (signed out, or refused for
+  /// good on a refresh, even one a turn
+  /// started), the live narrator's switch
+  /// goes off too; a passing failure keeps
+  /// both.
+  private func reconcile() {
+    session = account.session
+    guard session == nil else {
+      return
+    }
+    model = nil
+    defaults.set(
+      false, forKey: Narrators.liveKey
+    )
   }
 }
 

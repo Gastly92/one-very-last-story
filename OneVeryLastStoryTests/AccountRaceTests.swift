@@ -43,7 +43,9 @@ final class AccountRaceTests: XCTestCase {
 
   /// A new sign-in during a refresh keeps
   /// the new session, whether the refresh
-  /// worked or found its token gone.
+  /// worked or found its token gone; the
+  /// old caller's work ends (a turn shows
+  /// "try again") without the new token.
   func testNewSignInDuringRefresh()
     async throws {
     for answer in [
@@ -63,9 +65,18 @@ final class AccountRaceTests: XCTestCase {
       newer.refresh = "newer refresh"
       account.save(.signedIn(newer))
       await held.hold.release()
-      let token = try await pending.value
-      XCTAssertEqual(token, "newer access")
+      do {
+        let token = try await pending.value
+        XCTFail("old caller got \(token)")
+      } catch {
+        XCTAssertNil(error as? ChatGPTError)
+        XCTAssertEqual(
+          TurnProblem(error), .failed
+        )
+      }
       XCTAssertEqual(account.session, newer)
+      let next = try await account.token()
+      XCTAssertEqual(next, "newer access")
     }
   }
 }

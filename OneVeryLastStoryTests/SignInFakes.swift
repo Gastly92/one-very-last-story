@@ -293,9 +293,14 @@ extension Credentials {
 }
 
 /// A browser's visit to the phone's own
-/// address: sends a GET for `path` and
-/// returns the answer's text.
-func visit(_ path: String) async -> String {
+/// address: sends a GET for `path` (cut
+/// into two sends at `cut`, a moment
+/// apart, if given) and returns the
+/// answer's text.
+func visit(
+  _ path: String,
+  cut: Int? = nil
+) async -> String {
   let connection = NWConnection(
     host: "127.0.0.1",
     port: NWEndpoint.Port(
@@ -306,10 +311,23 @@ func visit(_ path: String) async -> String {
   connection.start(queue: .global())
   let request = "GET \(path) HTTP/1.1\r\n"
     + "Host: 127.0.0.1\r\n\r\n"
-  connection.send(
-    content: Data(request.utf8),
-    completion: .idempotent
-  )
+  let pieces = cut.map {
+    [
+      String(request.prefix($0)),
+      String(request.dropFirst($0)),
+    ]
+  } ?? [request]
+  for piece in pieces {
+    if piece != pieces.first {
+      try? await Task.sleep(
+        for: .milliseconds(300)
+      )
+    }
+    connection.send(
+      content: Data(piece.utf8),
+      completion: .idempotent
+    )
+  }
   return await withCheckedContinuation {
     let done = $0
     connection.receive(

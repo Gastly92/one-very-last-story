@@ -11,13 +11,14 @@ enum Narrators {
   /// The switch's key.
   static let liveKey = "liveNarrator"
 
-  /// The narrator, live if `live`, on
-  /// `access`'s account.
+  /// The narrator: live if `live` and
+  /// `access` is still signed in (a sign-in
+  /// that ended goes back to the sample).
   static func make(
     live: Bool,
     access: any ChatGPTAccess
   ) -> any Narrator {
-    guard live else {
+    guard live, access.isSignedIn else {
       return ModelNarrator.sample()
     }
     return ModelNarrator(
