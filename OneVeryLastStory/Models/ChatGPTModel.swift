@@ -6,6 +6,7 @@ protocol ChatGPTAccess: Sendable {
   /// Whether a sign-in is kept: `false`
   /// once it's signed out or gone for good.
   var isSignedIn: Bool { get }
+
   func token() async throws -> String
 }
 

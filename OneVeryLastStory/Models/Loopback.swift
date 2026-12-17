@@ -142,9 +142,9 @@ final class Loopback: Sendable {
       maximumLength: limit
     ) { data, _, isDone, error in
       let sent = head + (data ?? Data())
-      let stopped = isDone || error != nil
+      let ended = isDone || error != nil
         || data?.isEmpty != false
-      guard stopped || isWhole(sent) else {
+      guard ended || isWhole(sent) else {
         read(connection, after: sent, feed)
         return
       }
