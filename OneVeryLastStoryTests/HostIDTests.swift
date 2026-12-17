@@ -36,7 +36,8 @@ final class HostIDTests: XCTestCase {
     XCTAssertEqual(
       account.stored().host, fixed
     )
-    let saved = account.vault.read().flatMap {
+    let data = account.vault.read()
+    let saved = data.flatMap {
       try? JSONDecoder().decode(
         Credentials.self, from: $0
       )
