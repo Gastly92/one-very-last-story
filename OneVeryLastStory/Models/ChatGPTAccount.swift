@@ -10,9 +10,8 @@ actor ChatGPTAccount: ChatGPTAccess {
   let transport: any Transport
   let now: @Sendable () -> Date
   /// The refresh under way, which other
-  /// callers wait for.
-  private var refreshing:
-    Task<Session, any Error>?
+  /// callers for the same session wait for.
+  private var refreshing: Refresh?
 
   init(
     vault: any Vault,
@@ -107,7 +106,10 @@ actor ChatGPTAccount: ChatGPTAccess {
   }
 
   /// An access token good for at least a
-  /// minute more.
+  /// minute more. A refresh that ends after
+  /// a sign-out or a new sign-in is dropped,
+  /// and the token comes from what's kept
+  /// by then.
   func token() async throws -> String {
     guard let session else {
       throw ChatGPTError.signedOut
@@ -117,16 +119,36 @@ actor ChatGPTAccount: ChatGPTAccess {
     guard left < 60 else {
       return session.access
     }
-    if let refreshing {
-      return try await refreshing.value
+    do {
+      return try await refreshed(session)
         .access
+    } catch Stale.session {
+      return try await token()
+    }
+  }
+
+  /// `session`, refreshed: joins the
+  /// refresh under way for it, or starts
+  /// one.
+  private func refreshed(
+    _ session: Session
+  ) async throws -> Session {
+    if let refreshing,
+      refreshing.from == session {
+      return try await refreshing.task.value
     }
     let task = Task {
       try await refresh(session)
     }
-    refreshing = task
-    defer { refreshing = nil }
-    return try await task.value.access
+    refreshing = Refresh(
+      from: session, task: task
+    )
+    defer {
+      if refreshing?.task == task {
+        refreshing = nil
+      }
+    }
+    return try await task.value
   }
 
   /// Signs out: forgets the tokens (keeping
@@ -164,11 +186,13 @@ actor ChatGPTAccount: ChatGPTAccess {
         )
       )
     } catch SignInError.expired {
+      try current(old)
       var kept = stored()
       kept.session = nil
       save(kept)
       throw ChatGPTError.signedOut
     }
+    try current(old)
     var fresh = old
     fresh.access = reply.accessToken
     fresh.refresh = reply.refreshToken
@@ -178,6 +202,18 @@ actor ChatGPTAccount: ChatGPTAccess {
     kept.session = fresh
     save(kept)
     return fresh
+  }
+
+  /// Throws unless `old` is still the
+  /// session kept: a sign-out or a new
+  /// sign-in while it was refreshing leaves
+  /// the refresh's answer unused.
+  private func current(
+    _ old: Session
+  ) throws {
+    guard session == old else {
+      throw Stale.session
+    }
   }
 
   /// Revokes `ending`'s refresh token,
@@ -217,8 +253,17 @@ actor ChatGPTAccount: ChatGPTAccess {
     return status
   }
 
+  private func expiry(
+    _ reply: TokenReply
+  ) -> Date {
+    now().addingTimeInterval(reply.expiresIn)
+  }
+}
+
+/// Talking to ChatGPT's sign-in server.
+private extension ChatGPTAccount {
   /// Where ChatGPT lists its endpoints.
-  private func discovery() async throws
+  func discovery() async throws
     -> Discovery {
     try await json(
       ChatGPT.url(
@@ -228,7 +273,7 @@ actor ChatGPTAccount: ChatGPTAccess {
   }
 
   /// The JSON document at `url`.
-  private func json<Document: Decodable>(
+  func json<Document: Decodable>(
     _ url: URL
   ) async throws -> Document {
     let (_, body) = try await fetch(
@@ -239,15 +284,9 @@ actor ChatGPTAccount: ChatGPTAccess {
     )
   }
 
-  private func expiry(
-    _ reply: TokenReply
-  ) -> Date {
-    now().addingTimeInterval(reply.expiresIn)
-  }
-
   /// The token endpoint's answer to
   /// `request`.
-  private func post(
+  func post(
     _ request: URLRequest
   ) async throws -> TokenReply {
     let (status, body) = try await fetch(
@@ -264,7 +303,7 @@ actor ChatGPTAccount: ChatGPTAccess {
   }
 
   /// The answer's status and body.
-  private func fetch(
+  func fetch(
     _ request: URLRequest
   ) async throws -> (Int, String) {
     var body = ""
@@ -275,4 +314,17 @@ actor ChatGPTAccount: ChatGPTAccess {
     }
     return (status, body)
   }
+}
+
+/// A refresh under way, and the session it
+/// started from.
+private struct Refresh {
+  let from: Session
+  let task: Task<Session, any Error>
+}
+
+/// A refresh whose session was signed out
+/// or replaced while it ran.
+private enum Stale: Error {
+  case session
 }

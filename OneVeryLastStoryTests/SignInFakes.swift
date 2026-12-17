@@ -250,7 +250,7 @@ extension ChatGPTAccount {
   /// answered by `transport`.
   static func fake(
     _ kept: Credentials? = nil,
-    _ transport: FakeTransport =
+    _ transport: any Transport =
       FakeTransport([])
   ) -> ChatGPTAccount {
     let vault = kept.map(MemoryVault.init)
