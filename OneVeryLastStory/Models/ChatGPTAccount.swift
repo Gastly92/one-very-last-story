@@ -32,10 +32,10 @@ actor ChatGPTAccount: ChatGPTAccess {
       )
     }
     if let kept {
-      return kept
+      return upgraded(kept)
     }
     let fresh = Credentials(
-      host: UUID().uuidString
+      host: HostID.make()
     )
     save(fresh)
     return fresh
@@ -264,6 +264,22 @@ actor ChatGPTAccount: ChatGPTAccess {
     _ reply: TokenReply
   ) -> Date {
     now().addingTimeInterval(reply.expiresIn)
+  }
+}
+
+private extension ChatGPTAccount {
+  /// `kept`, with an install ID kept in
+  /// 0.5.1's bare form put in the form
+  /// plan use takes, and saved.
+  nonisolated func upgraded(
+    _ kept: Credentials
+  ) -> Credentials {
+    var fixed = kept
+    fixed.host = HostID.fixed(kept.host)
+    if fixed != kept {
+      save(fixed)
+    }
+    return fixed
   }
 }
 
