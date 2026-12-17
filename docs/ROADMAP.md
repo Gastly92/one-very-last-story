@@ -15,7 +15,7 @@ visibility and distribution.
 
 ## Where things stand
 
-As of 2026-12-14:
+As of 2026-12-15:
 - PRs 0–1: done before the repo's rename
   (TestFlight `v0.0.1-build1`).
 - PR 2: #13, `v0.2.0-build2`.
@@ -27,13 +27,24 @@ As of 2026-12-14:
 - PR 5a: #17, `v0.5.0`. Streaming and
   the tool loop against the scripted
   sample.
-- PR 5b (in review): the ChatGPT adapter
+- PR 5b: #19. The ChatGPT adapter
   (decision 1: Sign in with ChatGPT), off
   behind its switch. No version bump:
-  nothing changes on the phone.
-- Next: PR 5c, sign-in on the iPhone and
-  its errors on screen. Decision 2 is
-  still open.
+  nothing changed on the phone.
+- PR 5c (in review), `v0.5.1`: Sign in
+  with ChatGPT in Settings (the page opens
+  in a browser sheet, and the app catches
+  the redirect on 127.0.0.1:1455), the
+  Live narrator switch once signed in
+  (which asks before it turns on), the
+  model's name, a link to the plan's usage
+  in ChatGPT, and each turn and sign-in
+  error on screen. The ID token's
+  signature is checked against OpenAI's
+  published keys. Not yet tried on a
+  device. Decision 2 is
+  still open, so turning the live turn on
+  for testers waits on it.
 
 ### Decide before PR 5
 
@@ -97,10 +108,12 @@ adapter, `ChatGPTModel`, conforms to
 Responses request per answer
 (`Models/ChatGPT.swift`), over a
 `Transport` that tests fake. It reads its
-token from `ChatGPTAccess`; until 5c,
-`NoAccess` refuses, so turning the
-`liveNarrator` switch on (`Narrators`)
-fails every turn as signed out.
+token from `ChatGPTAccess`. 5c's
+`ChatGPTAccount` is that access: it signs
+in (`SignIn`, `Loopback`), keeps the
+tokens in the Keychain (`Credentials`),
+refreshes them and signs out. Signed out,
+every live turn fails as signed out.
 
 ### Open notes
 

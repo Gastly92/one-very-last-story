@@ -7,13 +7,15 @@ struct Reply: Sendable {
   let lines: [String]
 
   /// The account's models: one hidden, then
-  /// `gpt-test`.
+  /// `gpt-test` ("GPT Test").
   static let models = Self(
     lines: [
       """
       {"models": [{"slug": "hidden", \
+      "display_name": "Hidden", \
       "visibility": "hide"}, \
       {"slug": "gpt-test", \
+      "display_name": "GPT Test", \
       "visibility": "list"}]}
       """,
     ]
@@ -51,6 +53,12 @@ actor Replies {
 
   init(_ replies: [Reply]) {
     queue = replies
+  }
+
+  /// Answers the next request not yet
+  /// answered with `reply`.
+  func add(_ reply: Reply) {
+    queue.append(reply)
   }
 
   func next(_ request: URLRequest) -> Reply {
@@ -106,6 +114,10 @@ struct FakeTransport: Transport {
 
 /// A signed-in account.
 struct FakeAccess: ChatGPTAccess {
+  var isSignedIn: Bool {
+    true
+  }
+
   func token() -> String {
     "token"
   }

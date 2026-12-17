@@ -18,6 +18,8 @@ import SwiftUI
 struct CampaignView: View {
   @Environment(\.modelContext)
   private var context
+  @Environment(\.chatGPT)
+  private var chatGPT
   @AppStorage private var count: Int
   @State private var draft = ""
   @State private var busy: Bool
@@ -308,7 +310,9 @@ private extension CampaignView {
   /// scripted sample.
   var runner: TurnRunner {
     TurnRunner(
-      narrator: Narrators.make(live: live),
+      narrator: Narrators.make(
+        live: live, access: chatGPT
+      ),
       reviewer: SampleReviewer(),
       store: context,
       telling: telling

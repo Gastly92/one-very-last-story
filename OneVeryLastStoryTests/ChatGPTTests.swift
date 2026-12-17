@@ -1,4 +1,5 @@
 @testable import OneVeryLastStory
+import SwiftUI
 import XCTest
 
 /// Turns the live narrator plays on the
@@ -179,14 +180,60 @@ final class ChatGPTTests: XCTestCase {
     )
   }
 
-  /// The live narrator plays only once
-  /// signed in, which comes later.
+  /// The live narrator plays only while
+  /// signed in; once the sign-in ends (here
+  /// ChatGPT refuses a refresh for good),
+  /// turns go back to the sample.
   func testLiveNeedsSignIn() async {
+    let soon = Session.sample(
+      expiry: testNow.addingTimeInterval(30)
+    )
+    let account = ChatGPTAccount.fake(
+      .signedIn(soon),
+      FakeTransport(
+        [.oauth(400, "invalid_grant")]
+      )
+    )
+    XCTAssertTrue(
+      isLive(true, account)
+    )
+    XCTAssertFalse(
+      isLive(false, FakeAccess())
+    )
     await kit.refuse(
       "Go",
       in: kit.campaign(),
-      with: Narrators.make(live: true),
+      with: Narrators.make(
+        live: true, access: account
+      ),
       as: ChatGPTError.signedOut
     )
+    XCTAssertFalse(
+      isLive(true, account)
+    )
+    XCTAssertFalse(
+      isLive(true, NoAccess())
+    )
+    XCTAssertThrowsError(
+      try NoAccess().token()
+    )
+    // Screens have no account unless one
+    // is passed in.
+    XCTAssertTrue(
+      EnvironmentValues().chatGPT
+        is NoAccess
+    )
+  }
+
+  /// Whether `Narrators.make` picks the
+  /// live narrator.
+  private func isLive(
+    _ live: Bool,
+    _ access: any ChatGPTAccess
+  ) -> Bool {
+    let narrator = Narrators.make(
+      live: live, access: access
+    ) as? ModelNarrator
+    return narrator?.model is ChatGPTModel
   }
 }

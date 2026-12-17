@@ -183,6 +183,26 @@ final class TurnRunnerTests: XCTestCase {
       throw TurnError.disputed
     }
     XCTAssertEqual(disputed, .disputed)
+    let errors: [ChatGPTError] = [
+      .signedOut, .refused, .usageLimit,
+      .unavailable, .notAllowed, .cutOff,
+    ]
+    let problems: [TurnProblem] = [
+      .signedOut, .refused, .usageLimit,
+      .unavailable, .notAllowed, .failed,
+    ]
+    for (error, problem) in zip(
+      errors, problems
+    ) {
+      let stopped = await TurnRunner.run {
+        throw error
+      }
+      XCTAssertEqual(stopped, problem)
+    }
+    // Each says something of its own.
+    let shown = problems + [.disputed]
+    let messages = Set(shown.map(\.message))
+    XCTAssertEqual(messages.count, 7)
     let done = await TurnRunner.run {
       // Nothing to do: it succeeds.
     }

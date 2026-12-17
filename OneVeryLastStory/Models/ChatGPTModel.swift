@@ -3,12 +3,20 @@ import Foundation
 /// A signed-in ChatGPT account's access
 /// token, refreshed as needed.
 protocol ChatGPTAccess: Sendable {
+  /// Whether a sign-in is kept: `false`
+  /// once it's signed out or gone for good.
+  var isSignedIn: Bool { get }
+
   func token() async throws -> String
 }
 
-/// No account yet: sign-in comes in a later
-/// PR (roadmap PR 5b).
+/// No account: what a screen has when none
+/// is passed in (`EnvironmentValues`).
 struct NoAccess: ChatGPTAccess {
+  var isSignedIn: Bool {
+    false
+  }
+
   func token() throws -> String {
     throw ChatGPTError.signedOut
   }
@@ -19,9 +27,17 @@ enum ChatGPTError: Error, Equatable {
   /// Sign in again: the token was refused
   /// or access was revoked.
   case signedOut
+  /// ChatGPT turned the token down for
+  /// this request (401), though the app
+  /// still holds one: try again, and sign
+  /// in again only if it keeps happening.
+  case refused
   /// The plan's usage (or the app's limit
   /// in ChatGPT's settings) ran out.
   case usageLimit
+  /// ChatGPT can't serve plan use for now:
+  /// try again later.
+  case unavailable
   /// The sign-in didn't grant plan use.
   case notAllowed
   /// The account offers no model.
@@ -52,8 +68,12 @@ enum ChatGPTError: Error, Equatable {
     sharing + "usage_limit_exceeded":
       .usageLimit,
     sharing + "usage_unavailable":
-      .usageLimit,
-    sharing + "invalid_user": .signedOut,
+      .unavailable,
+    sharing + "user_unavailable":
+      .unavailable,
+    sharing + "user_not_eligible":
+      .notAllowed,
+    sharing + "invalid_user": .refused,
     scope + "scope_not_authorized":
       .notAllowed,
     scope + "invalid_authorization_"
@@ -68,11 +88,13 @@ enum ChatGPTError: Error, Equatable {
   private init?(status: Int) {
     switch status {
     case 401:
-      self = .signedOut
+      self = .refused
     case 403:
       self = .notAllowed
     case 429:
       self = .usageLimit
+    case 503:
+      self = .unavailable
     default:
       return nil
     }
@@ -146,7 +168,9 @@ struct ChatGPTModel: NarratorModel {
   ) async throws {
     let token = try await access.token()
     let model = try await choice.slug {
-      try await pick(token)
+      try await ChatGPT.firstModel(
+        token: token, transport: transport
+      ).slug
     }
     var reader = EventReader()
     let status = try await transport.send(
@@ -178,36 +202,7 @@ struct ChatGPTModel: NarratorModel {
     }
   }
 
-  /// The first model the account lists.
-  private func pick(
-    _ token: String
-  ) async throws -> String {
-    var body = ""
-    let status = try await transport.send(
-      try ChatGPT.request(
-        "models", token: token
-      )
-    ) { _, line in
-      body += line + "\n"
-    }
-    guard Self.isOK(status) else {
-      throw ChatGPTError(
-        status: status, body: body
-      )
-    }
-    let list = try JSONDecoder().decode(
-      ModelList.self, from: Data(body.utf8)
-    )
-    let listed = list.models.first {
-      $0.visibility == "list"
-    }
-    guard let listed else {
-      throw ChatGPTError.noModel
-    }
-    return listed.slug
-  }
-
-  private static func isOK(
+  static func isOK(
     _ status: Int
   ) -> Bool {
     (200..<300).contains(status)
@@ -233,14 +228,54 @@ actor ModelChoice {
   }
 }
 
-/// The account's models.
-private struct ModelList: Decodable {
-  struct Model: Decodable {
-    let slug: String
-    let visibility: String
+extension ChatGPT {
+  /// The first model the account lists.
+  static func firstModel(
+    token: String,
+    transport: any Transport
+  ) async throws -> ListedModel {
+    var body = ""
+    let status = try await transport.send(
+      try request("models", token: token)
+    ) { _, line in
+      body += line + "\n"
+    }
+    guard ChatGPTModel.isOK(status) else {
+      throw ChatGPTError(
+        status: status, body: body
+      )
+    }
+    let list = try JSONDecoder().decode(
+      ModelList.self, from: Data(body.utf8)
+    )
+    let listed = list.models.first {
+      $0.visibility == "list"
+    }
+    guard let listed else {
+      throw ChatGPTError.noModel
+    }
+    return listed
   }
+}
 
-  let models: [Model]
+/// The account's models.
+struct ModelList: Decodable {
+  let models: [ListedModel]
+}
+
+/// A model: `slug` goes in requests,
+/// `displayName` is what people see.
+struct ListedModel: Decodable, Sendable {
+  let slug: String
+  let displayName: String
+  let visibility: String
+
+  private enum CodingKeys: String,
+    CodingKey {
+    case slug
+    case displayName = "display_name"
+    case visibility
+  }
 }
 
 /// Reads a streamed answer's events, one

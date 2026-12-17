@@ -55,12 +55,69 @@ extension ScreenID {
   }
 
   /// Sets `defaults` up for this screen: the
-  /// reminder on for `settingsOn`, off
-  /// otherwise.
+  /// reminder on for `settingsOn`, and the
+  /// live narrator for `settingsSignedIn`;
+  /// off otherwise.
   func prepare(_ defaults: UserDefaults) {
     let isOn = self == .settingsOn
     defaults.set(
       isOn, forKey: Reminder.onKey
     )
+    defaults.set(
+      isSignedIn, forKey: Narrators.liveKey
+    )
+  }
+
+  /// Whether ChatGPT is signed in.
+  var isSignedIn: Bool {
+    self == .settingsSignedIn
+  }
+
+  /// What the sign-in shows first.
+  var signInProblem: SignInProblem? {
+    self == .settingsSignInFailed
+      ? .failed : nil
+  }
+
+  /// The model Settings names when signed
+  /// in.
+  var model: String? {
+    let sample = "Sample Model"
+    return self == .settingsSignedIn
+      ? sample : nil
+  }
+
+  /// The screen's ChatGPT account, kept in
+  /// memory and offline: signed in as a
+  /// sample player for `settingsSignedIn`.
+  func account() -> ChatGPTAccount {
+    let session = Session(
+      client: "oaiapp_test",
+      access: "access",
+      refresh: "refresh",
+      expiry: .distantFuture,
+      email: "player@example.com"
+    )
+    let kept = Credentials(
+      host: "host",
+      client: session.client,
+      session: isSignedIn ? session : nil
+    )
+    return ChatGPTAccount(
+      vault: MemoryVault(kept),
+      transport: Offline(),
+      now: Date.init
+    )
+  }
+}
+
+/// No network, so UI and snapshot tests
+/// never reach ChatGPT.
+struct Offline: Transport {
+  func send(
+    _: URLRequest,
+    line _: (Int, String) throws -> Void
+  ) throws -> Int {
+    throw URLError(.notConnectedToInternet)
   }
 }

@@ -15,13 +15,16 @@ struct CampaignListView: View {
 
   let notifier: any Notifier
   let defaults: UserDefaults
+  let account: ChatGPTAccount
 
   init(
     notifier: any Notifier,
-    defaults: UserDefaults
+    defaults: UserDefaults,
+    account: ChatGPTAccount
   ) {
     self.notifier = notifier
     self.defaults = defaults
+    self.account = account
   }
 
   var body: some View {
@@ -74,7 +77,10 @@ struct CampaignListView: View {
       NavigationLink {
         SettingsView(
           notifier: notifier,
-          defaults: defaults
+          defaults: defaults,
+          account: account,
+          problem: nil,
+          model: nil
         )
       } label: {
         Label(
