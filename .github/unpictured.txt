@@ -78,11 +78,8 @@ ChatGPTSection.swift
   private func turn(_ isOn: Bool) {
   asking = isOn
   live = isOn && live
-  Button("Turn On") {
   live = true
-  Button("Cancel", role: .cancel) {
   asking = false
-  Text("""
 
 # UI tests open the store error through the
 # real failure (AppLaunch); snapshots use
