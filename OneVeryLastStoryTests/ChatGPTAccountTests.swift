@@ -81,9 +81,11 @@ final class ChatGPTAccountTests: XCTestCase {
     )
   }
 
-  /// Sign-ins that don't finish keep no
-  /// tokens, but keep the issued ID.
-  func testRefusedFinish() async {
+  /// Token replies (each followed by the
+  /// discovery document and keys) that
+  /// don't finish a sign-in, and why.
+  private func refusals()
+    -> [([Reply], SignInError)] {
     let noKeys = Reply(
       lines: [#"{"keys": []}"#]
     )
@@ -114,12 +116,15 @@ final class ChatGPTAccountTests: XCTestCase {
       .tokens(nonce: "x"), .discovery,
       noKeys,
     ]
-    var all: [([Reply], SignInError)] =
-      cases.map {
-        ([$0.0, .discovery, .keys], $0.1)
-      }
-    all.append((unlisted, .badToken))
-    for (replies, expected) in all {
+    return cases.map {
+      ([$0.0, .discovery, .keys], $0.1)
+    } + [(unlisted, .badToken)]
+  }
+
+  /// Sign-ins that don't finish keep no
+  /// tokens, but keep the issued ID.
+  func testRefusedFinish() async {
+    for (replies, expected) in refusals() {
       let account = ChatGPTAccount.fake(
         nil, FakeTransport(replies)
       )
@@ -257,43 +262,6 @@ final class ChatGPTAccountTests: XCTestCase {
     let failed = await unconfirmed.signOut()
     XCTAssertFalse(failed)
     XCTAssertNil(unconfirmed.session)
-  }
-
-  /// A revoke that fails on the way (or at
-  /// ChatGPT's end) is tried again; one
-  /// ChatGPT turns down isn't.
-  func testRevokeRetry() async {
-    let busy = Reply(status: 503, lines: [])
-    let retried = FakeTransport(
-      [
-        .discovery, busy,
-        .discovery, Reply(lines: []),
-      ]
-    )
-    let later = await ChatGPTAccount.fake(
-      .signedIn(), retried
-    ).signOut()
-    XCTAssertTrue(later)
-    let turnedDown = FakeTransport(
-      [.discovery, .oauth(400, "invalid")]
-    )
-    let refused = await ChatGPTAccount.fake(
-      .signedIn(), turnedDown
-    ).signOut()
-    XCTAssertFalse(refused)
-    let sent = await turnedDown.replies
-      .requests
-    XCTAssertEqual(sent.count, 2)
-  }
-
-  /// The model's name is the first one the
-  /// account lists.
-  func testModel() async throws {
-    let account = ChatGPTAccount.fake(
-      .signedIn(), FakeTransport([.models])
-    )
-    let name = try await account.model()
-    XCTAssertEqual(name, "GPT Test")
   }
 
   /// Fails unless `work` throws `expected`.

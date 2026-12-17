@@ -225,7 +225,7 @@ extension ChatGPT {
   static func firstModel(
     token: String,
     transport: any Transport
-  ) async throws -> ModelList.Model {
+  ) async throws -> ListedModel {
     var body = ""
     let status = try await transport.send(
       try request("models", token: token)
@@ -252,22 +252,22 @@ extension ChatGPT {
 
 /// The account's models.
 struct ModelList: Decodable {
-  /// A model: `slug` goes in requests,
-  /// `displayName` is what people see.
-  struct Model: Decodable, Sendable {
-    let slug: String
-    let displayName: String
-    let visibility: String
+  let models: [ListedModel]
+}
 
-    private enum CodingKeys: String,
-      CodingKey {
-      case slug
-      case displayName = "display_name"
-      case visibility
-    }
+/// A model: `slug` goes in requests,
+/// `displayName` is what people see.
+struct ListedModel: Decodable, Sendable {
+  let slug: String
+  let displayName: String
+  let visibility: String
+
+  private enum CodingKeys: String,
+    CodingKey {
+    case slug
+    case displayName = "display_name"
+    case visibility
   }
-
-  let models: [Model]
 }
 
 /// Reads a streamed answer's events, one

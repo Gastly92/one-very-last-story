@@ -48,43 +48,43 @@ extension SignIn {
 
 /// OpenAI's signing keys.
 struct KeySet: Decodable, Sendable {
-  let keys: [Key]
+  let keys: [JWK]
+}
 
-  /// One RSA public key, as a JWK.
-  struct Key: Decodable, Sendable {
-    let kid: String?
-    let modulus: String
-    let exponent: String
+/// One RSA public key, as a JWK.
+struct JWK: Decodable, Sendable {
+  let kid: String?
+  let modulus: String
+  let exponent: String
 
-    private enum CodingKeys: String,
-      CodingKey {
-      case kid
-      case modulus = "n"
-      case exponent = "e"
+  private enum CodingKeys: String,
+    CodingKey {
+    case kid
+    case modulus = "n"
+    case exponent = "e"
+  }
+
+  /// The key, for the Security framework.
+  func secKey() -> SecKey? {
+    let big = Data(base64URL: modulus)
+    let small = Data(base64URL: exponent)
+    guard let big, let small else {
+      return nil
     }
-
-    /// The key, for the Security framework.
-    func secKey() -> SecKey? {
-      let big = Data(base64URL: modulus)
-      let small = Data(base64URL: exponent)
-      guard let big, let small else {
-        return nil
-      }
-      let der = DER.sequence(
-        DER.integer(big) + DER.integer(small)
-      )
-      let about: [String: Any] = [
-        kSecAttrKeyType as String:
-          kSecAttrKeyTypeRSA,
-        kSecAttrKeyClass as String:
-          kSecAttrKeyClassPublic,
-      ]
-      return SecKeyCreateWithData(
-        der as CFData,
-        about as CFDictionary,
-        nil
-      )
-    }
+    let der = DER.sequence(
+      DER.integer(big) + DER.integer(small)
+    )
+    let about: [String: Any] = [
+      kSecAttrKeyType as String:
+        kSecAttrKeyTypeRSA,
+      kSecAttrKeyClass as String:
+        kSecAttrKeyClassPublic,
+    ]
+    return SecKeyCreateWithData(
+      der as CFData,
+      about as CFDictionary,
+      nil
+    )
   }
 }
 

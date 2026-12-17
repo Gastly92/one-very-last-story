@@ -129,11 +129,12 @@ enum IDToken {
 
 /// The key test ID tokens are signed with,
 /// made once a run.
-struct TestKey: @unchecked Sendable {
+struct TestKey: Sendable {
   static let kid = "test-key"
-  static let shared = TestKey()
+  static let shared = Self()
 
-  private let secret: SecKey?
+  /// The private key, as PKCS #1 bytes.
+  private let secret: Data
   /// The public half's JWK parts.
   let modulus: String
   let exponent: String
@@ -145,10 +146,15 @@ struct TestKey: @unchecked Sendable {
       kSecAttrKeySizeInBits as String:
         2048,
     ]
-    secret = SecKeyCreateRandomKey(
+    let made = SecKeyCreateRandomKey(
       about as CFDictionary, nil
     )
-    let half = secret.flatMap(
+    secret = made.flatMap {
+      SecKeyCopyExternalRepresentation(
+        $0, nil
+      ) as Data?
+    } ?? Data()
+    let half = made.flatMap(
       SecKeyCopyPublicKey
     )
     let der = half.flatMap {
@@ -186,11 +192,22 @@ struct TestKey: @unchecked Sendable {
 
   /// `text`'s RS256 signature.
   func sign(_ text: String) -> Data {
-    guard let secret else {
+    let about: [String: Any] = [
+      kSecAttrKeyType as String:
+        kSecAttrKeyTypeRSA,
+      kSecAttrKeyClass as String:
+        kSecAttrKeyClassPrivate,
+    ]
+    let key = SecKeyCreateWithData(
+      secret as CFData,
+      about as CFDictionary,
+      nil
+    )
+    guard let key else {
       return Data()
     }
     let signature = SecKeyCreateSignature(
-      secret,
+      key,
       .rsaSignatureMessagePKCS1v15SHA256,
       Data(text.utf8) as CFData,
       nil
