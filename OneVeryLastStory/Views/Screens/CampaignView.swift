@@ -6,6 +6,10 @@ import SwiftUI
 /// suggestions (as many as Settings asks
 /// for): a tap plays one, and touching and
 /// holding one offers to edit it first.
+/// Signed out of ChatGPT, it asks the
+/// player to sign in instead; signed in,
+/// it says once, before the first turn,
+/// that ChatGPT plays on their plan.
 /// The story is written out as it's told,
 /// and each roll shows once it's saved.
 /// Each step of a turn is saved as it
@@ -21,15 +25,18 @@ struct CampaignView: View {
   @Environment(\.chatGPT)
   private var chatGPT
   @AppStorage private var count: Int
+  /// Whether the plan notice was read (see
+  /// `Narrators.needsNotice`).
+  @AppStorage private var told: Bool
   @State private var draft = ""
   @State private var busy: Bool
   @State private var problem: TurnProblem?
   @State private var telling = Telling()
 
   let campaign: Campaign
-  /// Whether the live narrator's switch is
-  /// on (see `Narrators`).
-  private let live: Bool
+  /// Where the picked model is kept (see
+  /// `Narrators`).
+  private let defaults: UserDefaults
 
   /// `playing`: a turn is being played (for
   /// screenshots of one).
@@ -45,11 +52,14 @@ struct CampaignView: View {
       Suggestions.key,
       store: defaults
     )
+    _told = AppStorage(
+      wrappedValue: false,
+      Narrators.noticeKey,
+      store: defaults
+    )
     _problem = State(initialValue: problem)
     _busy = State(initialValue: playing)
-    live = defaults.bool(
-      forKey: Narrators.liveKey
-    )
+    self.defaults = defaults
   }
 
   var body: some View {
@@ -76,7 +86,8 @@ struct CampaignView: View {
       } footer: {
         Text(save.footer)
       }
-      if save.pending == nil, !save.isOver {
+      if save.pending == nil, !save.isOver,
+        canPlay, !needsNotice {
         ideas(save)
       }
     }
@@ -127,10 +138,9 @@ struct CampaignView: View {
   }
 
   /// Pinned under the story: a problem, if
-  /// the last try stopped, then the text
-  /// box, the reviewer's question, what to
-  /// do with an unfinished turn, or that
-  /// it's being played.
+  /// the last try stopped, then that a turn
+  /// is being played, or the player's next
+  /// step (`next`).
   private func bar(
     _ save: Save
   ) -> some View {
@@ -140,14 +150,9 @@ struct CampaignView: View {
       }
       if busy, save.pending != nil {
         writing
-      } else if let pending = save.pending {
-        if let question = pending.question {
-          asking(question, save)
-        } else {
-          unfinished(pending)
-        }
-      } else if !save.isOver {
-        input("Type your turn", save)
+      } else if save.pending != nil
+        || !save.isOver {
+        next(save)
       }
     }
   }
@@ -179,44 +184,6 @@ struct CampaignView: View {
         .background(.bar)
       input("Your answer", save)
     }
-  }
-
-  private func unfinished(
-    _ pending: Pending
-  ) -> some View {
-    VStack(spacing: 12) {
-      Text("""
-        Your last turn didn’t finish. \
-        Finish it to carry on.
-        """)
-        .wrapsText()
-      HStack {
-        Button("Finish turn", action: resume)
-          .buttonStyle(.borderedProminent)
-        if pending.rolls.isEmpty {
-          Button(
-            "Discard turn",
-            role: .destructive,
-            action: discard
-          )
-          .buttonStyle(.bordered)
-        }
-      }
-    }
-    .padding()
-    .fullWidth()
-    .background(.bar)
-    .disabled(busy)
-  }
-
-  /// While a turn plays, written out above.
-  private var writing: some View {
-    Text("The narrator is writing…")
-      .foregroundStyle(.secondary)
-      .wrapsText()
-      .padding()
-      .fullWidth()
-      .background(.bar)
   }
 
   /// A save this version can't read: kept
@@ -305,13 +272,96 @@ struct CampaignView: View {
 }
 
 private extension CampaignView {
-  /// Plays the campaign's turns: the live
-  /// narrator if its switch is on, else the
-  /// scripted sample.
+  /// While a turn plays, written out above.
+  var writing: some View {
+    Text("The narrator is writing…")
+      .foregroundStyle(.secondary)
+      .wrapsText()
+      .padding()
+      .fullWidth()
+      .background(.bar)
+  }
+
+  /// The player's next step: signing in,
+  /// reading the plan notice, finishing an
+  /// unfinished turn, answering the
+  /// reviewer's question, or a new turn.
+  @ViewBuilder
+  func next(_ save: Save) -> some View {
+    if !canPlay {
+      SignInNotice(
+        pending: save.pending,
+        discard: discard
+      )
+      .disabled(busy)
+    } else if needsNotice {
+      PlanNotice {
+        told = true
+      }
+    } else if let pending = save.pending,
+      pending.question == nil {
+      unfinished(pending)
+    } else if let question = save.pending?
+      .question {
+      asking(question, save)
+    } else {
+      input("Type your turn", save)
+    }
+  }
+
+  func unfinished(
+    _ pending: Pending
+  ) -> some View {
+    VStack(spacing: 12) {
+      Text("""
+        Your last turn didn’t finish. \
+        Finish it to carry on.
+        """)
+        .wrapsText()
+      HStack {
+        Button("Finish turn", action: resume)
+          .buttonStyle(.borderedProminent)
+        if pending.rolls.isEmpty {
+          Button(
+            "Discard turn",
+            role: .destructive,
+            action: discard
+          )
+          .buttonStyle(.bordered)
+        }
+      }
+    }
+    .padding()
+    .fullWidth()
+    .background(.bar)
+    .disabled(busy)
+  }
+
+  /// Whether to show the plan notice (see
+  /// `Narrators`); reads `told` so the
+  /// screen redraws once it's read.
+  var needsNotice: Bool {
+    !told && Narrators.needsNotice(
+      access: chatGPT,
+      defaults: defaults
+    )
+  }
+
+  /// Whether turns can be played (see
+  /// `Narrators`).
+  var canPlay: Bool {
+    Narrators.canPlay(
+      access: chatGPT,
+      defaults: defaults
+    )
+  }
+
+  /// Plays the campaign's turns, on ChatGPT
+  /// with the picked model.
   var runner: TurnRunner {
     TurnRunner(
       narrator: Narrators.make(
-        live: live, access: chatGPT
+        access: chatGPT, defaults: defaults
       ),
       reviewer: SampleReviewer(),
       store: context,

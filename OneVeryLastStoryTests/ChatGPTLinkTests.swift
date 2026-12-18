@@ -10,16 +10,32 @@ final class ChatGPTLinkTests: XCTestCase {
     suiteName: "ChatGPTLinkTests"
   ) ?? .standard
 
+  /// Two models to pick from.
+  private let listed = ["a", "b"].map {
+    ListedModel(
+      slug: $0,
+      displayName: $0.uppercased(),
+      visibility: "list"
+    )
+  }
+
   private func link(
     _ account: ChatGPTAccount,
     problem: SignInProblem? = nil,
-    model: String? = nil
+    models: [ListedModel] = []
   ) -> ChatGPTLink {
     ChatGPTLink(
       account: account,
       defaults: defaults,
       problem: problem,
-      model: model
+      models: models
+    )
+  }
+
+  /// The picked slug kept in settings.
+  private var kept: String? {
+    defaults.string(
+      forKey: Narrators.modelKey
     )
   }
 
@@ -70,38 +86,52 @@ final class ChatGPTLinkTests: XCTestCase {
       "player@example.com"
     )
     XCTAssertEqual(
-      settings.model, "GPT Test"
+      settings.model, "gpt-test"
     )
   }
 
-  /// A model name that can't be looked up
-  /// keeps the last one, and the sign-in
-  /// and the live narrator stay on.
-  func testLoadModel() async {
+  /// Models that can't be looked up keep
+  /// the last ones, and the sign-in and
+  /// the pick stay.
+  func testLoadModels() async {
     defaults.set(
-      true, forKey: Narrators.liveKey
+      "b", forKey: Narrators.modelKey
     )
     let settings = link(
-      .fake(.signedIn()), model: "Kept"
+      .fake(.signedIn()), models: listed
     )
-    await settings.loadModel()
-    XCTAssertEqual(settings.model, "Kept")
+    await settings.loadModels()
+    XCTAssertEqual(settings.models, listed)
+    XCTAssertEqual(settings.model, "b")
     XCTAssertNotNil(settings.session)
-    XCTAssertTrue(
-      defaults.bool(
-        forKey: Narrators.liveKey
-      )
+    XCTAssertEqual(kept, "b")
+  }
+
+  /// A pick is kept and used while it's
+  /// listed; else turns use the first.
+  func testChoose() {
+    defaults.removeObject(
+      forKey: Narrators.modelKey
     )
+    let settings = link(
+      .fake(.signedIn()), models: listed
+    )
+    XCTAssertEqual(settings.model, "a")
+    settings.choose("b")
+    XCTAssertEqual(settings.model, "b")
+    XCTAssertEqual(kept, "b")
+    settings.choose("gone")
+    XCTAssertEqual(settings.model, "a")
   }
 
   /// A sign-in that ended (here a refresh
   /// ChatGPT refused for good) shows as
-  /// signed out, with the live narrator
-  /// off; so does one gone before Settings
+  /// signed out, with no models or pick;
+  /// so does one gone before Settings
   /// opens.
   func testSignInEnded() async {
     defaults.set(
-      true, forKey: Narrators.liveKey
+      "b", forKey: Narrators.modelKey
     )
     let soon = Session.sample(
       expiry: testNow.addingTimeInterval(30)
@@ -113,26 +143,18 @@ final class ChatGPTLinkTests: XCTestCase {
           [.oauth(400, "invalid_grant")]
         )
       ),
-      model: "GPT Test"
+      models: listed
     )
     XCTAssertNotNil(settings.session)
-    await settings.loadModel()
+    await settings.loadModels()
     XCTAssertNil(settings.session)
-    XCTAssertNil(settings.model)
-    XCTAssertFalse(
-      defaults.bool(
-        forKey: Narrators.liveKey
-      )
-    )
+    XCTAssertTrue(settings.models.isEmpty)
+    XCTAssertNil(kept)
     defaults.set(
-      true, forKey: Narrators.liveKey
+      "b", forKey: Narrators.modelKey
     )
     _ = link(.fake())
-    XCTAssertFalse(
-      defaults.bool(
-        forKey: Narrators.liveKey
-      )
-    )
+    XCTAssertNil(kept)
   }
 
   /// Closing the page, or saying no, isn't
@@ -167,12 +189,12 @@ final class ChatGPTLinkTests: XCTestCase {
     XCTAssertEqual(settings.problem, .failed)
   }
 
-  /// Signing out turns the live narrator
-  /// off, and says if ChatGPT didn't
+  /// Signing out forgets the models and
+  /// the pick, and says if ChatGPT didn't
   /// confirm it.
   func testSignOut() async {
     defaults.set(
-      true, forKey: Narrators.liveKey
+      "b", forKey: Narrators.modelKey
     )
     let settings = link(
       .fake(
@@ -181,17 +203,14 @@ final class ChatGPTLinkTests: XCTestCase {
           [.discovery, Reply(lines: [])]
         )
       ),
-      model: "GPT Test"
+      models: listed
     )
     XCTAssertNotNil(settings.session)
     await settings.signOut()
     XCTAssertNil(settings.session)
-    XCTAssertNil(settings.model)
+    XCTAssertTrue(settings.models.isEmpty)
     XCTAssertNil(settings.problem)
-    let live = defaults.bool(
-      forKey: Narrators.liveKey
-    )
-    XCTAssertFalse(live)
+    XCTAssertNil(kept)
     let offline = link(.fake(.signedIn()))
     await offline.signOut()
     XCTAssertEqual(

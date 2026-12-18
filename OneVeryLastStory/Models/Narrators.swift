@@ -1,30 +1,79 @@
 import Foundation
 
-/// Which narrator plays: the scripted
-/// sample, or the live one on the user's
-/// ChatGPT plan, behind a switch in
-/// Settings that shows once signed in.
-/// Whether this app's builds may use plan
-/// usage is still the provider's to
-/// confirm (roadmap, decision 2).
+/// Who plays turns: ChatGPT on the user's
+/// plan, once they've signed in under
+/// Settings. Signed out, a campaign asks
+/// them to sign in instead. UI and
+/// snapshot tests play the scripted sample,
+/// so they never reach ChatGPT. Whether
+/// this app's builds may use plan usage is
+/// still the provider's to confirm
+/// (roadmap, decision 2).
 enum Narrators {
-  /// The switch's key.
+  /// The slug of the model picked in
+  /// Settings.
+  static let modelKey = "chatGPTModel"
+
+  /// Set only by UI and snapshot tests
+  /// (`ScreenID.prepare`): play the
+  /// scripted sample.
+  static let sampleKey = "sampleNarrator"
+
+  /// Set once an adventure has told the
+  /// player that ChatGPT plays turns on
+  /// their plan (`PlanNotice`).
+  static let noticeKey = "chatGPTNotice"
+
+  /// 0.5.2's Live narrator switch. On, the
+  /// player had already agreed to plan
+  /// use, so the notice isn't shown again.
   static let liveKey = "liveNarrator"
 
-  /// The narrator: live if `live` and
-  /// `access` is still signed in (a sign-in
-  /// that ended goes back to the sample).
+  /// Whether turns can be played: signed
+  /// in, or the sample in tests.
+  static func canPlay(
+    access: any ChatGPTAccess,
+    defaults: UserDefaults
+  ) -> Bool {
+    defaults.bool(forKey: sampleKey)
+      || access.isSignedIn
+  }
+
+  /// Whether an adventure tells the player,
+  /// before ChatGPT plays a turn, that it
+  /// plays on their plan: signed in, not
+  /// told yet, and never agreed through
+  /// 0.5.2's switch (an upgrade with it
+  /// off, or its question cancelled). The
+  /// sample in tests needs no notice.
+  static func needsNotice(
+    access: any ChatGPTAccess,
+    defaults: UserDefaults
+  ) -> Bool {
+    access.isSignedIn
+      && !defaults.bool(forKey: sampleKey)
+      && !defaults.bool(forKey: noticeKey)
+      && !defaults.bool(forKey: liveKey)
+  }
+
+  /// The narrator: ChatGPT with the picked
+  /// model, or the sample in tests. A turn
+  /// played signed out stops and asks to
+  /// sign in again.
   static func make(
-    live: Bool,
-    access: any ChatGPTAccess
+    access: any ChatGPTAccess,
+    defaults: UserDefaults
   ) -> any Narrator {
-    guard live, access.isSignedIn else {
+    if defaults.bool(forKey: sampleKey) {
       return ModelNarrator.sample()
     }
     return ModelNarrator(
       model: ChatGPTModel(
         access: access,
-        transport: URLSession.shared
+        transport: URLSession.shared,
+        preferred: defaults.string(
+          forKey: modelKey
+        )
       )
     )
   }

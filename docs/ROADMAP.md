@@ -44,7 +44,7 @@ As of 2026-12-15:
   published keys. Decision 2 is
   still open, so turning the live turn on
   for testers waits on it.
-- PR 5c fix (in review), `v0.5.2`: the
+- PR 5c fix: #24, `v0.5.2`: the
   first try on a phone (TestFlight build
   5) stopped at ChatGPT's page, which
   refused the install's ID
@@ -52,6 +52,33 @@ As of 2026-12-15:
   It's now a UUIDv4 in `urn:uuid:` form,
   as OpenAI's plan-use page asks, and an
   ID kept by 0.5.1 is put in that form.
+  Sign-in worked on TestFlight build 6.
+- PR 5d (in review), `v0.5.3`: after the
+  first real sign-in, the maintainer chose
+  ChatGPT as the only narrator. The Live
+  narrator switch and its question are
+  gone: signed in, ChatGPT plays every
+  turn; signed out, an adventure asks you
+  to sign in under Settings instead of
+  playing. The scripted sample plays only
+  in UI and snapshot tests. Settings
+  picks the model from the ones the plan
+  lists (the pick is kept, and the first
+  is used if it's no longer listed).
+  Reading the plan's remaining usage, and
+  opening the usage page in the ChatGPT
+  app, aren't documented by OpenAI, so
+  the usage link stays a web link.
+  Before the first turn, an adventure says
+  once that ChatGPT plays on your plan,
+  with Continue and a Manage usage link
+  (skipped if 0.5.2's switch was on).
+  Signed out, an unfinished turn offers
+  sign-in (and Discard if nothing was
+  rolled), not Finish. A model lookup that
+  comes back after switching accounts is
+  dropped. The story footer no longer
+  calls the adventure a scripted sample.
 
 ### Decide before PR 5
 

@@ -16,7 +16,7 @@ struct ScreenHost: View {
   let notifier: any Notifier
   let defaults: UserDefaults
   /// The ChatGPT sign-in, for Settings and
-  /// the live narrator.
+  /// the narrator.
   let chatGPT: ChatGPTAccount
 
   init(
@@ -49,7 +49,10 @@ struct ScreenHost: View {
     case .campaign, .campaignFailed,
       .campaignPending, .campaignTelling,
       .campaignQuestion, .campaignDisputed,
-      .campaignUnreadable:
+      .campaignUnreadable,
+      .campaignSignedOut,
+      .campaignSignedOutPending,
+      .campaignPlanNotice:
       NavigationStack {
         FirstCampaign {
           CampaignView(
@@ -85,7 +88,7 @@ struct ScreenHost: View {
           defaults: defaults,
           account: chatGPT,
           problem: screen.signInProblem,
-          model: screen.model
+          models: screen.models
         )
       }
     case .storeError:

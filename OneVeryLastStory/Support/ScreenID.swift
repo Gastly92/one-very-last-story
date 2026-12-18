@@ -18,6 +18,9 @@ enum ScreenID: String, CaseIterable {
   case campaignPending, campaignTelling
   case campaignQuestion
   case campaignDisputed, campaignUnreadable
+  case campaignSignedOut
+  case campaignSignedOutPending
+  case campaignPlanNotice
   case character, dice
   case settings, settingsOn
   case settingsSignedIn, settingsSignInFailed

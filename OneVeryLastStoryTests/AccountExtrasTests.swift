@@ -2,8 +2,8 @@
 import XCTest
 
 /// What a signed-in account does besides
-/// sign in: retrying a revoke, naming its
-/// model.
+/// sign in: retrying a revoke, listing its
+/// models.
 final class AccountExtrasTests: XCTestCase {
   /// A revoke that fails on the way (or at
   /// ChatGPT's end) is tried again; one
@@ -34,13 +34,14 @@ final class AccountExtrasTests: XCTestCase {
     XCTAssertEqual(sent.count, 2)
   }
 
-  /// The model's name is the first one the
-  /// account lists.
-  func testModel() async throws {
+  /// The models are the ones the account
+  /// lists (hidden ones left out).
+  func testModels() async throws {
     let account = ChatGPTAccount.fake(
       .signedIn(), FakeTransport([.models])
     )
-    let name = try await account.model()
-    XCTAssertEqual(name, "GPT Test")
+    let names = try await account.models()
+      .map(\.displayName)
+    XCTAssertEqual(names, ["GPT Test"])
   }
 }

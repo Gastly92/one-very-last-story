@@ -81,9 +81,6 @@ final class SettingsTests: XCTestCase {
     let app = App.start(
       screen: .settingsSignedIn
     )
-    XCTAssertTrue(
-      app.switches["Live narrator"].appears()
-    )
     app.button("Sign Out").tap()
     XCTAssertTrue(
       app.button("Sign in with ChatGPT")
@@ -101,58 +98,42 @@ final class SettingsTests: XCTestCase {
     )
   }
 
-  /// Turning the live narrator on asks
-  /// first; Cancel leaves it off.
+  /// The model picker offers the plan's
+  /// models and keeps the pick.
   @MainActor
-  func testLiveAsksFirst() {
+  func testPickModel() {
     continueAfterFailure = false
     let app = App.start(
       screen: .settingsSignedIn
     )
-    let live = app.switches["Live narrator"]
-      .switches.firstMatch
-    XCTAssertTrue(live.appears())
-    slide(live, from: 0.75, to: 0.25)
-    XCTAssertEqual(
-      live.value as? String, "0"
+    let model = app.buttons.matching(
+      NSPredicate(
+        format: "label BEGINSWITH %@",
+        "Model"
+      )
     )
-    let ask = app.alerts[
-      "Use your ChatGPT plan for turns?"
-    ]
-    slide(live, from: 0.25, to: 0.75)
-    XCTAssertTrue(ask.appears())
-    ask.buttons["Cancel"].tap()
-    XCTAssertTrue(ask.disappears())
-    XCTAssertEqual(
-      live.value as? String, "0"
+    .firstMatch
+    XCTAssertTrue(model.appears())
+    XCTAssertTrue(
+      shown(model).contains("Sample Model")
     )
-    slide(live, from: 0.25, to: 0.75)
-    XCTAssertTrue(ask.appears())
-    ask.buttons["Turn On"].tap()
-    XCTAssertTrue(ask.disappears())
-    XCTAssertEqual(
-      live.value as? String, "1"
+    model.tap()
+    let mini = app.buttons["Sample Mini"]
+    XCTAssertTrue(mini.appears())
+    mini.tap()
+    XCTAssertTrue(mini.disappears())
+    XCTAssertTrue(
+      shown(model).contains("Sample Mini")
     )
   }
 
-  /// Slides `toggle`'s thumb across its
-  /// track (taps proved unreliable).
+  /// What a control shows: its label and
+  /// value.
   @MainActor
-  private func slide(
-    _ toggle: XCUIElement,
-    from start: CGFloat,
-    to end: CGFloat
-  ) {
-    let first = toggle.coordinate(
-      withNormalizedOffset:
-        CGVector(dx: start, dy: 0.5)
-    )
-    let last = toggle.coordinate(
-      withNormalizedOffset:
-        CGVector(dx: end, dy: 0.5)
-    )
-    first.press(
-      forDuration: 0.1, thenDragTo: last
-    )
+  private func shown(
+    _ control: XCUIElement
+  ) -> String {
+    let value = control.value as? String
+    return control.label + (value ?? "")
   }
 }

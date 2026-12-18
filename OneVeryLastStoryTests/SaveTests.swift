@@ -19,8 +19,8 @@ final class SaveTests: XCTestCase {
     )
     XCTAssertEqual(
       save.footer,
-      "A scripted sample: it needs no AI "
-        + "and no internet."
+      "ChatGPT tells the story, and the "
+        + "app rolls the dice."
     )
     XCTAssertEqual(save.story.count, 1)
   }
@@ -128,8 +128,8 @@ final class SaveTests: XCTestCase {
     XCTAssertFalse(over.canSend("Go"))
     XCTAssertEqual(
       over.footer,
-      "The sample ends here. Tap + in the "
-        + "list to play it again."
+      "This adventure has ended. Tap + in "
+        + "the list to start a new one."
     )
   }
 

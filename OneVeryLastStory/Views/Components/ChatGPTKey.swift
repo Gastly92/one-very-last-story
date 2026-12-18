@@ -6,7 +6,7 @@ private struct ChatGPTKey: EnvironmentKey {
 }
 
 extension EnvironmentValues {
-  /// The ChatGPT account the live narrator
+  /// The ChatGPT account the narrator
   /// plays on (none unless set).
   var chatGPT: any ChatGPTAccess {
     get { self[ChatGPTKey.self] }

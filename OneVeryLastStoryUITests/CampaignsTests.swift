@@ -148,6 +148,43 @@ final class CampaignsTests: XCTestCase {
     XCTAssertTrue(played.appears())
   }
 
+  /// Signed out, an unfinished turn can't
+  /// be finished until the player signs in,
+  /// but one with no roll yet can still be
+  /// dropped.
+  @MainActor
+  func testSignedOutUnfinishedTurn() {
+    let app = App.start(
+      screen: .campaignSignedOutPending
+    )
+    let discard = app.button("Discard turn")
+    XCTAssertTrue(discard.appears())
+    XCTAssertFalse(
+      app.button("Finish turn").exists
+    )
+    discard.tap()
+    XCTAssertTrue(discard.disappears())
+  }
+
+  /// Signed in, an adventure says once that
+  /// ChatGPT plays turns on the player's
+  /// plan, with a link to its usage, before
+  /// the turn box shows.
+  @MainActor
+  func testPlanNotice() {
+    let app = App.start(
+      screen: .campaignPlanNotice
+    )
+    let carryOn = app.button("Continue")
+    XCTAssertTrue(carryOn.appears())
+    XCTAssertTrue(
+      app.links["Manage usage"].exists
+    )
+    XCTAssertFalse(field(app).exists)
+    carryOn.tap()
+    XCTAssertTrue(field(app).appears())
+  }
+
   /// An unfinished turn plays to its end.
   @MainActor
   func testFinishesUnfinishedTurn() {
