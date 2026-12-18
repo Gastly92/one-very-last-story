@@ -38,11 +38,14 @@ The plan for the app is in
   inventory ledger live on the phone
   (see
   [docs/INVENTORY.md](docs/INVENTORY.md)).
-  For now it plays a scripted sample
-  (`Models/Sample.swift`) in place of the
-  AI (roadmap PR 2), streamed a word at a
-  time through the model tools
-  (`Models/ModelNarrator.swift`).
+  ChatGPT plays each turn once the player
+  signs in with ChatGPT under Settings
+  (`Models/Narrators.swift`); signed out,
+  an adventure asks them to sign in. The
+  scripted sample (`Models/Sample.swift`)
+  plays only in UI and snapshot tests.
+  Where the work stands and what's next:
+  [docs/ROADMAP.md](docs/ROADMAP.md).
 - Bundle ID
   `com.gastly92.oneverylaststory`.
 
@@ -57,6 +60,17 @@ The plan for the app is in
   so fetch the branch head first. Do not
   overwrite another agent's work.
 - The maintainer does every merge.
+- After each push, check CI on the new
+  head directly: a green run sends no
+  notice. A failed run's log names the
+  failing step.
+- Check a PR's reviews directly too, and
+  list every inline comment of each
+  review: PR activity notices have missed
+  reviews before. Answer each finding in
+  its own thread, naming the fixing
+  commit; only the reviewer resolves it
+  (see REVIEWING.md).
 - This guide is shared. Change it here
   rather than duplicating it in
   `CLAUDE.md`.
@@ -431,6 +445,10 @@ live campaign state, or connector URLs.
   the `record-snapshots` label to the PR
   to record all of them again; a failed
   comparison uploads `snapshot-diffs`.
+  The bot takes the label off after one
+  recording: a later visual change in the
+  same PR needs it added again, or only
+  new screens get images.
   The label starts
   `record-snapshots.yml`, which runs
   `app-ci.yml` with `record` and `hold`
@@ -625,9 +643,17 @@ live campaign state, or connector URLs.
   phone, trigger it with
   `actions_run_trigger` (`run_workflow`,
   `workflow_id: testflight.yml`,
-  `ref: main`). Verify the log shows
-  "Upload succeeded". The build shows in
-  TestFlight about 5–15 min later.
+  `ref: main`), or a REST dispatch of
+  `testflight.yml` on `main` where that
+  tool is missing. Check first that no
+  TestFlight run is going. Verify the log
+  shows "Upload succeeded" and the new
+  `v<version>-build<N>` tag. Apple then
+  processes the build, which has taken
+  about two hours before it shows in
+  TestFlight (with Apple's email); the
+  workflow can't see that step, so don't
+  promise a time.
 - Version scheme (`MARKETING_VERSION` in
   `project.yml`; Apple allows only three
   numbers): a new app starts at 0.0.1.
