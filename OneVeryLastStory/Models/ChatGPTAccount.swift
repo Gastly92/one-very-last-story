@@ -171,13 +171,14 @@ actor ChatGPTAccount: ChatGPTAccess {
     return await revoke(ending)
   }
 
-  /// The display name of the model turns
-  /// use: the first the account lists.
-  func model() async throws -> String {
+  /// The models the account lists, to
+  /// pick from in Settings.
+  func models() async throws
+    -> [ListedModel] {
     let access = try await token()
-    return try await ChatGPT.firstModel(
+    return try await ChatGPT.models(
       token: access, transport: transport
-    ).displayName
+    )
   }
 
   /// `old`, refreshed. Tokens that are gone

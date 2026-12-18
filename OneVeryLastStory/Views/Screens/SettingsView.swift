@@ -13,27 +13,25 @@ struct SettingsView: View {
   @State private var link: ChatGPTLink
 
   let notifier: any Notifier
-  private let defaults: UserDefaults
 
   /// `problem`: what the sign-in shows
   /// first (for screenshots of one);
-  /// `model`: the model name it shows
-  /// before looking it up.
+  /// `models`: the models it shows before
+  /// looking them up.
   init(
     notifier: any Notifier,
     defaults: UserDefaults,
     account: ChatGPTAccount,
     problem: SignInProblem?,
-    model: String?
+    models: [ListedModel]
   ) {
     self.notifier = notifier
-    self.defaults = defaults
     _link = State(
       initialValue: ChatGPTLink(
         account: account,
         defaults: defaults,
         problem: problem,
-        model: model
+        models: models
       )
     )
     _isOn = AppStorage(
@@ -73,9 +71,7 @@ struct SettingsView: View {
           """)
       }
       ideas
-      ChatGPTSection(
-        link: link, defaults: defaults
-      )
+      ChatGPTSection(link: link)
     }
     .navigationTitle("Settings")
     .onChange(of: reminder) {

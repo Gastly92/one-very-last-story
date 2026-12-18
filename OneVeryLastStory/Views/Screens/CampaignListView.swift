@@ -80,7 +80,7 @@ struct CampaignListView: View {
           defaults: defaults,
           account: account,
           problem: nil,
-          model: nil
+          models: []
         )
       } label: {
         Label(

@@ -2,8 +2,8 @@ import Foundation
 import Observation
 
 /// Settings' ChatGPT sign-in: who's signed
-/// in, signing in through the browser, and
-/// signing out.
+/// in, the model turns use, signing in
+/// through the browser, and signing out.
 @MainActor
 @Observable
 final class ChatGPTLink {
@@ -16,9 +16,11 @@ final class ChatGPTLink {
   private(set) var session: Session?
   private(set) var isBusy = false
   private(set) var problem: SignInProblem?
-  /// The name of the model turns use, once
-  /// looked up.
-  private(set) var model: String?
+  /// The models to pick from, once looked
+  /// up.
+  private(set) var models: [ListedModel]
+  /// The picked model's slug, if any.
+  private var picked: String?
   private let account: ChatGPTAccount
   private let defaults: UserDefaults
 
@@ -26,13 +28,31 @@ final class ChatGPTLink {
     account: ChatGPTAccount,
     defaults: UserDefaults,
     problem: SignInProblem?,
-    model: String?
+    models: [ListedModel]
   ) {
     self.account = account
     self.defaults = defaults
     self.problem = problem
-    self.model = model
+    self.models = models
+    picked = defaults.string(
+      forKey: Narrators.modelKey
+    )
     reconcile()
+  }
+
+  /// The slug of the model turns use: the
+  /// picked one while it's listed, else
+  /// the first.
+  var model: String {
+    models.pick(picked)
+  }
+
+  /// Picks the model turns use.
+  func choose(_ slug: String) {
+    picked = slug
+    defaults.set(
+      slug, forKey: Narrators.modelKey
+    )
   }
 
   /// Signs in: opens the page with
@@ -66,51 +86,53 @@ final class ChatGPTLink {
       }
       try await account.finish(url, attempt)
       session = account.session
-      await loadModel()
+      await loadModels()
     } catch {
       problem = SignInProblem(error)
     }
   }
 
-  /// Signs out, and turns the live narrator
-  /// off.
+  /// Signs out, forgetting the models and
+  /// the pick (the next account may list
+  /// others).
   func signOut() async {
     isBusy = true
     defer { isBusy = false }
-    defaults.set(
-      false, forKey: Narrators.liveKey
-    )
+    forget()
     let confirmed = await account.signOut()
     session = nil
-    model = nil
     problem = confirmed ? nil : .unconfirmed
   }
 
-  /// Looks up the model's name, keeping
-  /// the last one found if it can't (and
-  /// catching up if the sign-in ended).
-  func loadModel() async {
-    let found = try? await account.model()
+  /// Looks up the models, keeping the last
+  /// ones found if it can't (and catching
+  /// up if the sign-in ended).
+  func loadModels() async {
+    let found = try? await account.models()
     reconcile()
     if let found {
-      model = found
+      models = found
     }
   }
 
   /// Shows the sign-in as it's kept. Once
   /// it's gone (signed out, or refused for
   /// good on a refresh, even one a turn
-  /// started), the live narrator's switch
-  /// goes off too; a passing failure keeps
-  /// both.
+  /// started), the models and the pick go
+  /// too; a passing failure keeps them.
   private func reconcile() {
     session = account.session
     guard session == nil else {
       return
     }
-    model = nil
-    defaults.set(
-      false, forKey: Narrators.liveKey
+    forget()
+  }
+
+  private func forget() {
+    models = []
+    picked = nil
+    defaults.removeObject(
+      forKey: Narrators.modelKey
     )
   }
 }

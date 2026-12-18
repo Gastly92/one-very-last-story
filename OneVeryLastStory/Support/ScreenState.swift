@@ -11,7 +11,8 @@ extension ScreenID {
       .campaignFailed, .campaignPending,
       .campaignTelling, .campaignQuestion,
       .campaignDisputed,
-      .campaignUnreadable, .character, .dice:
+      .campaignUnreadable,
+      .campaignSignedOut, .character, .dice:
       true
     default:
       false
@@ -55,16 +56,19 @@ extension ScreenID {
   }
 
   /// Sets `defaults` up for this screen: the
-  /// reminder on for `settingsOn`, and the
-  /// live narrator for `settingsSignedIn`;
-  /// off otherwise.
+  /// reminder on for `settingsOn`, off
+  /// otherwise; and turns played by the
+  /// scripted sample, except on
+  /// `campaignSignedOut`, which asks to
+  /// sign in.
   func prepare(_ defaults: UserDefaults) {
     let isOn = self == .settingsOn
     defaults.set(
       isOn, forKey: Reminder.onKey
     )
     defaults.set(
-      isSignedIn, forKey: Narrators.liveKey
+      self != .campaignSignedOut,
+      forKey: Narrators.sampleKey
     )
   }
 
@@ -79,12 +83,24 @@ extension ScreenID {
       ? .failed : nil
   }
 
-  /// The model Settings names when signed
-  /// in.
-  var model: String? {
-    let sample = "Sample Model"
-    return self == .settingsSignedIn
-      ? sample : nil
+  /// The models Settings offers when
+  /// signed in.
+  var models: [ListedModel] {
+    guard isSignedIn else {
+      return []
+    }
+    return [
+      ListedModel(
+        slug: "sample",
+        displayName: "Sample Model",
+        visibility: "list"
+      ),
+      ListedModel(
+        slug: "sample-mini",
+        displayName: "Sample Mini",
+        visibility: "list"
+      ),
+    ]
   }
 
   /// The screen's ChatGPT account, kept in

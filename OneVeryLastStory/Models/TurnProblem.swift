@@ -7,7 +7,7 @@ enum TurnProblem: Equatable {
   /// The narrator and the reviewer still
   /// disagree about what changed.
   case disputed
-  /// The live narrator needs a sign-in.
+  /// ChatGPT needs a sign-in.
   case signedOut
   /// ChatGPT turned this turn down for
   /// the signed-in account.
@@ -56,10 +56,9 @@ enum TurnProblem: Equatable {
         """)
     case .signedOut:
       String(localized: """
-        The live narrator needs you to sign \
-        in with ChatGPT again. Sign in \
-        under Settings, then try the turn \
-        again.
+        Your ChatGPT sign-in ended. Sign in \
+        again under Settings, then try the \
+        turn again.
         """)
     case .refused:
       String(localized: """

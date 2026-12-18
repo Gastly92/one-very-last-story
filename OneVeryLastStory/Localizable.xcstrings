@@ -45,13 +45,13 @@
     "Adventures": {},
     "At the top, a stranger sits by a candle. “Stay,” they say. “Let me tell you one very last story.”": {},
     "Can't open your data": {},
-    "Cancel": {
-      "comment": "Settings: keeps the live narrator off."
-    },
     "Can’t open this adventure": {},
     "Character": {},
     "ChatGPT can’t play this turn right now. It’s kept up to its last saved step, so try again in a little while.": {
       "comment": "A turn stopped because ChatGPT is unavailable for now."
+    },
+    "ChatGPT plays each turn on your plan. Turns count toward the same usage limits as your other ChatGPT apps, and each sends the story so far and your character to OpenAI.": {
+      "comment": "Settings: under the ChatGPT sign-in."
     },
     "ChatGPT turned this turn down for your account. Try again, and if it keeps happening, sign out and sign in again under Settings.": {
       "comment": "A turn stopped because ChatGPT refused the signed-in account’s token for it."
@@ -67,9 +67,6 @@
     "Dice": {},
     "Discard turn": {},
     "Draw your dagger": {},
-    "Each turn sends the story so far and your character to OpenAI, and counts toward your ChatGPT plan’s usage limits.": {
-      "comment": "Settings: explains what turning the live narrator on means."
-    },
     "Edit": {},
     "Finish turn": {},
     "Gold": {},
@@ -84,13 +81,10 @@
     "Lantern": {},
     "Leave the tower": {},
     "Listen to the story": {},
-    "Live narrator": {
-      "comment": "Settings: a switch that plays turns with ChatGPT instead of the scripted sample."
-    },
     "Lockpicks": {},
     "Lucky charm": {},
     "Model": {
-      "comment": "Settings: names the ChatGPT model the live narrator plays turns with."
+      "comment": "Settings: picks the ChatGPT model that plays turns."
     },
     "Narrator": {
       "comment": "Settings: the heading over the ChatGPT sign-in."
@@ -115,6 +109,9 @@
     "Sign in with ChatGPT": {
       "comment": "Settings: opens ChatGPT’s sign-in page."
     },
+    "Sign in with ChatGPT under Settings to play. ChatGPT plays each turn on your plan.": {
+      "comment": "An adventure, signed out of ChatGPT: shown in place of the text box."
+    },
     "Signed in as": {
       "comment": "Settings: names the ChatGPT account that’s signed in, e.g. an email address."
     },
@@ -125,12 +122,6 @@
     "Suggested actions": {},
     "Tap + to start the sample adventure.": {},
     "The Watchtower": {},
-    "The live narrator needs you to sign in with ChatGPT again. Sign in under Settings, then try the turn again.": {
-      "comment": "A turn stopped because the ChatGPT sign-in ended."
-    },
-    "The live narrator plays turns on your ChatGPT plan. They count toward the same usage limits as your other ChatGPT apps, and each sends the story so far and your character to OpenAI.": {
-      "comment": "Settings: under the ChatGPT sign-in."
-    },
     "The lock clicks open. Inside are five gold coins and a coil of rope. You take them and climb the stairs.": {},
     "The narrator is writing…": {},
     "The sample ends here. Tap + in the list to play it again.": {},
@@ -144,16 +135,10 @@
     "Turn %lld: %@": {
       "comment": "A roll's turn and what was tried."
     },
-    "Turn On": {
-      "comment": "Settings: confirms turning the live narrator on."
-    },
     "Type your turn": {},
     "Under the cold ashes you find two gold coins. Then you climb the stairs.": {},
     "Usage in ChatGPT": {
       "comment": "Settings: opens ChatGPT’s page showing how much of the plan’s usage is left."
-    },
-    "Use your ChatGPT plan for turns?": {
-      "comment": "Settings: asks before turning the live narrator on."
     },
     "Wait out the rain": {},
     "What do you do?": {},
@@ -170,6 +155,9 @@
     },
     "Your ChatGPT plan has no usage left for this app for now. Check Usage in ChatGPT’s settings, or try again later.": {
       "comment": "A turn stopped because the ChatGPT plan’s usage ran out."
+    },
+    "Your ChatGPT sign-in ended. Sign in again under Settings, then try the turn again.": {
+      "comment": "A turn stopped because the ChatGPT sign-in ended."
     },
     "Your answer": {},
     "Your data is safe. Close the app and open it again. If this keeps happening, free up some storage on your iPhone.": {},

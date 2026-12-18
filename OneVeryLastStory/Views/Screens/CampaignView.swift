@@ -6,6 +6,8 @@ import SwiftUI
 /// suggestions (as many as Settings asks
 /// for): a tap plays one, and touching and
 /// holding one offers to edit it first.
+/// Signed out of ChatGPT, it asks the
+/// player to sign in instead.
 /// The story is written out as it's told,
 /// and each roll shows once it's saved.
 /// Each step of a turn is saved as it
@@ -27,9 +29,9 @@ struct CampaignView: View {
   @State private var telling = Telling()
 
   let campaign: Campaign
-  /// Whether the live narrator's switch is
-  /// on (see `Narrators`).
-  private let live: Bool
+  /// Where the picked model is kept (see
+  /// `Narrators`).
+  private let defaults: UserDefaults
 
   /// `playing`: a turn is being played (for
   /// screenshots of one).
@@ -47,9 +49,7 @@ struct CampaignView: View {
     )
     _problem = State(initialValue: problem)
     _busy = State(initialValue: playing)
-    live = defaults.bool(
-      forKey: Narrators.liveKey
-    )
+    self.defaults = defaults
   }
 
   var body: some View {
@@ -76,7 +76,8 @@ struct CampaignView: View {
       } footer: {
         Text(save.footer)
       }
-      if save.pending == nil, !save.isOver {
+      if save.pending == nil, !save.isOver,
+        canPlay {
         ideas(save)
       }
     }
@@ -129,8 +130,9 @@ struct CampaignView: View {
   /// Pinned under the story: a problem, if
   /// the last try stopped, then the text
   /// box, the reviewer's question, what to
-  /// do with an unfinished turn, or that
-  /// it's being played.
+  /// do with an unfinished turn, that it's
+  /// being played, or (signed out) a
+  /// request to sign in.
   private func bar(
     _ save: Save
   ) -> some View {
@@ -140,14 +142,19 @@ struct CampaignView: View {
       }
       if busy, save.pending != nil {
         writing
-      } else if let pending = save.pending {
-        if let question = pending.question {
+      } else if let pending = save.pending,
+        pending.question == nil {
+        unfinished(pending)
+      } else if save.pending != nil
+        || !save.isOver {
+        if !canPlay {
+          signedOut
+        } else if let question = save
+          .pending?.question {
           asking(question, save)
         } else {
-          unfinished(pending)
+          input("Type your turn", save)
         }
-      } else if !save.isOver {
-        input("Type your turn", save)
       }
     }
   }
@@ -207,16 +214,6 @@ struct CampaignView: View {
     .fullWidth()
     .background(.bar)
     .disabled(busy)
-  }
-
-  /// While a turn plays, written out above.
-  private var writing: some View {
-    Text("The narrator is writing…")
-      .foregroundStyle(.secondary)
-      .wrapsText()
-      .padding()
-      .fullWidth()
-      .background(.bar)
   }
 
   /// A save this version can't read: kept
@@ -305,13 +302,45 @@ struct CampaignView: View {
 }
 
 private extension CampaignView {
-  /// Plays the campaign's turns: the live
-  /// narrator if its switch is on, else the
-  /// scripted sample.
+  /// While a turn plays, written out above.
+  var writing: some View {
+    Text("The narrator is writing…")
+      .foregroundStyle(.secondary)
+      .wrapsText()
+      .padding()
+      .fullWidth()
+      .background(.bar)
+  }
+
+  /// Signed out: ChatGPT plays every turn,
+  /// so the player signs in first.
+  var signedOut: some View {
+    Text("""
+      Sign in with ChatGPT under Settings \
+      to play. ChatGPT plays each turn on \
+      your plan.
+      """)
+      .wrapsText()
+      .padding()
+      .fullWidth()
+      .background(.bar)
+  }
+
+  /// Whether turns can be played (see
+  /// `Narrators`).
+  var canPlay: Bool {
+    Narrators.canPlay(
+      access: chatGPT,
+      defaults: defaults
+    )
+  }
+
+  /// Plays the campaign's turns, on ChatGPT
+  /// with the picked model.
   var runner: TurnRunner {
     TurnRunner(
       narrator: Narrators.make(
-        live: live, access: chatGPT
+        access: chatGPT, defaults: defaults
       ),
       reviewer: SampleReviewer(),
       store: context,

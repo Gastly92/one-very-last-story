@@ -123,18 +123,23 @@ private struct Failure: Decodable {
 
 /// The narrator on the user's ChatGPT plan:
 /// each answer is one streamed Responses
-/// request, with the first listed model.
+/// request, with the model picked in
+/// Settings (or the first listed one).
 struct ChatGPTModel: NarratorModel {
   let access: any ChatGPTAccess
   let transport: any Transport
+  /// The picked model's slug, if any.
+  let preferred: String?
   private let choice: ModelChoice
 
   init(
     access: any ChatGPTAccess,
-    transport: any Transport
+    transport: any Transport,
+    preferred: String? = nil
   ) {
     self.access = access
     self.transport = transport
+    self.preferred = preferred
     choice = ModelChoice()
   }
 
@@ -168,9 +173,10 @@ struct ChatGPTModel: NarratorModel {
   ) async throws {
     let token = try await access.token()
     let model = try await choice.slug {
-      try await ChatGPT.firstModel(
+      try await ChatGPT.models(
         token: token, transport: transport
-      ).slug
+      )
+      .pick(preferred)
     }
     var reader = EventReader()
     let status = try await transport.send(
@@ -229,11 +235,12 @@ actor ModelChoice {
 }
 
 extension ChatGPT {
-  /// The first model the account lists.
-  static func firstModel(
+  /// The models the account lists, in
+  /// ChatGPT's order (never none).
+  static func models(
     token: String,
     transport: any Transport
-  ) async throws -> ListedModel {
+  ) async throws -> [ListedModel] {
     var body = ""
     let status = try await transport.send(
       try request("models", token: token)
@@ -248,13 +255,23 @@ extension ChatGPT {
     let list = try JSONDecoder().decode(
       ModelList.self, from: Data(body.utf8)
     )
-    let listed = list.models.first {
+    let listed = list.models.filter {
       $0.visibility == "list"
     }
-    guard let listed else {
+    guard !listed.isEmpty else {
       throw ChatGPTError.noModel
     }
     return listed
+  }
+}
+
+extension [ListedModel] {
+  /// The slug of the model `slug` names if
+  /// it's listed, else of the first one
+  /// (empty if none is).
+  func pick(_ slug: String?) -> String {
+    let named = first { $0.slug == slug }
+    return (named ?? first)?.slug ?? ""
   }
 }
 
@@ -265,7 +282,8 @@ struct ModelList: Decodable {
 
 /// A model: `slug` goes in requests,
 /// `displayName` is what people see.
-struct ListedModel: Decodable, Sendable {
+struct ListedModel: Decodable, Equatable,
+  Sendable {
   let slug: String
   let displayName: String
   let visibility: String

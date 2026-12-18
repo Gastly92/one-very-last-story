@@ -1,30 +1,52 @@
 import Foundation
 
-/// Which narrator plays: the scripted
-/// sample, or the live one on the user's
-/// ChatGPT plan, behind a switch in
-/// Settings that shows once signed in.
-/// Whether this app's builds may use plan
-/// usage is still the provider's to
-/// confirm (roadmap, decision 2).
+/// Who plays turns: ChatGPT on the user's
+/// plan, once they've signed in under
+/// Settings. Signed out, a campaign asks
+/// them to sign in instead. UI and
+/// snapshot tests play the scripted sample,
+/// so they never reach ChatGPT. Whether
+/// this app's builds may use plan usage is
+/// still the provider's to confirm
+/// (roadmap, decision 2).
 enum Narrators {
-  /// The switch's key.
-  static let liveKey = "liveNarrator"
+  /// The slug of the model picked in
+  /// Settings.
+  static let modelKey = "chatGPTModel"
 
-  /// The narrator: live if `live` and
-  /// `access` is still signed in (a sign-in
-  /// that ended goes back to the sample).
+  /// Set only by UI and snapshot tests
+  /// (`ScreenID.prepare`): play the
+  /// scripted sample.
+  static let sampleKey = "sampleNarrator"
+
+  /// Whether turns can be played: signed
+  /// in, or the sample in tests.
+  static func canPlay(
+    access: any ChatGPTAccess,
+    defaults: UserDefaults
+  ) -> Bool {
+    defaults.bool(forKey: sampleKey)
+      || access.isSignedIn
+  }
+
+  /// The narrator: ChatGPT with the picked
+  /// model, or the sample in tests. A turn
+  /// played signed out stops and asks to
+  /// sign in again.
   static func make(
-    live: Bool,
-    access: any ChatGPTAccess
+    access: any ChatGPTAccess,
+    defaults: UserDefaults
   ) -> any Narrator {
-    guard live, access.isSignedIn else {
+    if defaults.bool(forKey: sampleKey) {
       return ModelNarrator.sample()
     }
     return ModelNarrator(
       model: ChatGPTModel(
         access: access,
-        transport: URLSession.shared
+        transport: URLSession.shared,
+        preferred: defaults.string(
+          forKey: modelKey
+        )
       )
     )
   }

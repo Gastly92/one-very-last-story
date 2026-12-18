@@ -26,7 +26,7 @@ CampaignView.swift
   var runner: TurnRunner {
   TurnRunner(
   narrator: Narrators.make(
-  live: live, access: chatGPT
+  access: chatGPT, defaults: defaults
   reviewer: SampleReviewer(),
   store: context,
   telling: telling
@@ -70,16 +70,9 @@ ChatGPTSection.swift
   private func signOut() {
   await link.signOut()
 
-# Taps: the live narrator's switch asks
-# before it turns on, and the question's
-# buttons answer it (UI test).
+# Taps: picking a model (UI test).
 ChatGPTSection.swift
-  turn($0)
-  private func turn(_ isOn: Bool) {
-  asking = isOn
-  live = isOn && live
-  live = true
-  asking = false
+  link.choose($0)
 
 # UI tests open the store error through the
 # real failure (AppLaunch); snapshots use
