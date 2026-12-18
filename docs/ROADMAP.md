@@ -15,7 +15,7 @@ visibility and distribution.
 
 ## Where things stand
 
-As of 2026-12-15:
+As of 2026-12-18:
 - PRs 0–1: done before the repo's rename
   (TestFlight `v0.0.1-build1`).
 - PR 2: #13, `v0.2.0-build2`.
@@ -53,8 +53,10 @@ As of 2026-12-15:
   as OpenAI's plan-use page asks, and an
   ID kept by 0.5.1 is put in that form.
   Sign-in worked on TestFlight build 6.
-- PR 5d (in review), `v0.5.3`: after the
-  first real sign-in, the maintainer chose
+- PR 5d: #25, `v0.5.3-build7`, merged
+  2026-12-18 after Dot's sign-off. After
+  the first real sign-in, the maintainer
+  chose
   ChatGPT as the only narrator. The Live
   narrator switch and its question are
   gone: signed in, ChatGPT plays every
@@ -79,6 +81,46 @@ As of 2026-12-15:
   comes back after switching accounts is
   dropped. The story footer no longer
   calls the adventure a scripted sample.
+
+### Next (proposed order)
+
+The order below is a proposal from what
+this roadmap already lists; the
+maintainer settles it.
+
+Decision 2 is still open, so nothing
+here plays a live turn on the plan
+until OpenAI answers.
+
+1. **Replay playtest turns:** part of
+   PR 5's "Done when": replay sanitized
+   turns with fixtures or scripted
+   models (no live plan use), and
+   measure misses, false alarms and
+   latency (see
+   [Inventory and turns](INVENTORY.md)).
+2. **PR 6, local data controls:** it
+   needs only PRs 2–3 and no narrator,
+   so it can start alongside 1.
+3. **Decision 2 (eligibility):** waits on
+   OpenAI's answer to the interest form
+   (sent 2026-12-17, no reply yet). What
+   unblocks it: OpenAI saying in writing
+   (a reply to the form or its support),
+   or its docs saying, that this app's
+   internal TestFlight build may use
+   ChatGPT plan usage. A working sign-in
+   or an uploaded build is not that
+   evidence. Record the answer under
+   Decision 2.
+4. **Live turn on the phone:** only once
+   3 allows it, the maintainer alone
+   plays a real multi-roll turn on the
+   iPhone, then closes and reopens it
+   (the rest of PR 5's "Done when").
+   Testers beyond the maintainer, and PR
+   7, need OpenAI's approval for that
+   wider distribution too.
 
 ### Decide before PR 5
 
@@ -105,8 +147,11 @@ own eligibility rules.
    of this private repo qualifies. Verify
    that against the provider's current docs
    (or its inquiry) before turning the
-   adapter on. Until then it stays off
-   behind its feature switch. Checked
+   adapter on. 0.5.3 removed the switch:
+   signed in, ChatGPT plays every turn,
+   so the live test waits on this answer
+   (see Next). The internal TestFlight
+   group has only the maintainer. Checked
    2026-12-14: the docs and terms name
    open-source projects, personal apps
    that run locally, and "selected private
@@ -150,6 +195,18 @@ refreshes them and signs out. Signed out,
 every live turn fails as signed out.
 
 ### Open notes
+
+- **Leftover sample wording:** the empty
+  campaign list still says "Tap + to
+  start the sample adventure."
+  (`Views/Screens/CampaignListView.swift`),
+  and the support page
+  (`site/index.html`) calls it a short
+  scripted story that needs no account or
+  internet. Since 0.5.3, ChatGPT plays
+  turns after you sign in; reword both
+  (the support page must stay true to the
+  app).
 
 - **Possible template fix (not filed):**
   on Gastly92/ios-template#48, the
