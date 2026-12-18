@@ -50,7 +50,9 @@ struct ScreenHost: View {
       .campaignPending, .campaignTelling,
       .campaignQuestion, .campaignDisputed,
       .campaignUnreadable,
-      .campaignSignedOut:
+      .campaignSignedOut,
+      .campaignSignedOutPending,
+      .campaignPlanNotice:
       NavigationStack {
         FirstCampaign {
           CampaignView(

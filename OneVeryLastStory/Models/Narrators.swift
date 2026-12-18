@@ -19,6 +19,16 @@ enum Narrators {
   /// scripted sample.
   static let sampleKey = "sampleNarrator"
 
+  /// Set once an adventure has told the
+  /// player that ChatGPT plays turns on
+  /// their plan (`PlanNotice`).
+  static let noticeKey = "chatGPTNotice"
+
+  /// 0.5.2's Live narrator switch. On, the
+  /// player had already agreed to plan
+  /// use, so the notice isn't shown again.
+  static let liveKey = "liveNarrator"
+
   /// Whether turns can be played: signed
   /// in, or the sample in tests.
   static func canPlay(
@@ -27,6 +37,23 @@ enum Narrators {
   ) -> Bool {
     defaults.bool(forKey: sampleKey)
       || access.isSignedIn
+  }
+
+  /// Whether an adventure tells the player,
+  /// before ChatGPT plays a turn, that it
+  /// plays on their plan: signed in, not
+  /// told yet, and never agreed through
+  /// 0.5.2's switch (an upgrade with it
+  /// off, or its question cancelled). The
+  /// sample in tests needs no notice.
+  static func needsNotice(
+    access: any ChatGPTAccess,
+    defaults: UserDefaults
+  ) -> Bool {
+    access.isSignedIn
+      && !defaults.bool(forKey: sampleKey)
+      && !defaults.bool(forKey: noticeKey)
+      && !defaults.bool(forKey: liveKey)
   }
 
   /// The narrator: ChatGPT with the picked

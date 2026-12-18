@@ -69,6 +69,16 @@ As of 2026-12-15:
   opening the usage page in the ChatGPT
   app, aren't documented by OpenAI, so
   the usage link stays a web link.
+  Before the first turn, an adventure says
+  once that ChatGPT plays on your plan,
+  with Continue and a Manage usage link
+  (skipped if 0.5.2's switch was on).
+  Signed out, an unfinished turn offers
+  sign-in (and Discard if nothing was
+  rolled), not Finish. A model lookup that
+  comes back after switching accounts is
+  dropped. The story footer no longer
+  calls the adventure a scripted sample.
 
 ### Decide before PR 5
 

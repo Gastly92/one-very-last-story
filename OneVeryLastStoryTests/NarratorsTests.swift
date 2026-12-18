@@ -110,6 +110,46 @@ final class NarratorsTests: XCTestCase {
     )
   }
 
+  /// The plan notice shows once for a
+  /// signed-in player, including one who
+  /// upgraded from 0.5.2 with a saved
+  /// sign-in and its switch off; not for
+  /// one who turned the switch on, or for
+  /// the sample.
+  func testNeedsNotice() {
+    clean()
+    XCTAssertFalse(needsNotice(NoAccess()))
+    defaults.set(
+      false, forKey: Narrators.liveKey
+    )
+    let upgraded = ChatGPTAccount.fake(
+      .signedIn()
+    )
+    XCTAssertTrue(needsNotice(upgraded))
+    defaults.set(
+      true, forKey: Narrators.noticeKey
+    )
+    XCTAssertFalse(needsNotice(upgraded))
+    clean()
+    defaults.set(
+      true, forKey: Narrators.liveKey
+    )
+    XCTAssertFalse(needsNotice(upgraded))
+    clean()
+    defaults.set(
+      true, forKey: Narrators.sampleKey
+    )
+    XCTAssertFalse(needsNotice(upgraded))
+  }
+
+  private func needsNotice(
+    _ access: any ChatGPTAccess
+  ) -> Bool {
+    Narrators.needsNotice(
+      access: access, defaults: defaults
+    )
+  }
+
   /// Turns use the picked model while it's
   /// listed, else the first.
   func testPickedModel() async throws {

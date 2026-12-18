@@ -3,8 +3,8 @@ import SwiftUI
 
 /// Settings' narrator section: Sign in with
 /// ChatGPT, and once signed in, who's
-/// signed in, the model turns use, a link
-/// to the plan's usage and Sign Out.
+/// signed in, the model turns use, Manage
+/// usage and Sign Out.
 struct ChatGPTSection: View {
   @Environment(\.webAuthenticationSession)
   private var browser
@@ -47,14 +47,7 @@ struct ChatGPTSection: View {
         }
       }
     }
-    if let usage = try? ChatGPT.url(
-      ChatGPT.usage
-    ) {
-      Link(
-        "Usage in ChatGPT",
-        destination: usage
-      )
-    }
+    UsageLink()
     Button(
       "Sign Out", role: .destructive
     ) {

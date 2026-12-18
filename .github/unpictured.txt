@@ -47,6 +47,11 @@ CampaignView.swift
   problem = await TurnRunner.run(work)
   busy = false
 
+# Taps: Continue on the plan notice (UI
+# test).
+CampaignView.swift
+  told = true
+
 # Changes: the switch and the time picker
 # schedule the reminder.
 SettingsView.swift

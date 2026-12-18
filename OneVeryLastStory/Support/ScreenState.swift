@@ -12,7 +12,10 @@ extension ScreenID {
       .campaignTelling, .campaignQuestion,
       .campaignDisputed,
       .campaignUnreadable,
-      .campaignSignedOut, .character, .dice:
+      .campaignSignedOut,
+      .campaignSignedOutPending,
+      .campaignPlanNotice, .character,
+      .dice:
       true
     default:
       false
@@ -22,7 +25,8 @@ extension ScreenID {
   /// How the seeded campaign is set up.
   var seed: SeedData.Kind {
     switch self {
-    case .campaignPending:
+    case .campaignPending,
+      .campaignSignedOutPending:
       .pending
     case .campaignTelling:
       .telling
@@ -58,23 +62,40 @@ extension ScreenID {
   /// Sets `defaults` up for this screen: the
   /// reminder on for `settingsOn`, off
   /// otherwise; and turns played by the
-  /// scripted sample, except on
-  /// `campaignSignedOut`, which asks to
-  /// sign in.
+  /// scripted sample, except on the screens
+  /// that show ChatGPT's own notices.
   func prepare(_ defaults: UserDefaults) {
     let isOn = self == .settingsOn
     defaults.set(
       isOn, forKey: Reminder.onKey
     )
     defaults.set(
-      self != .campaignSignedOut,
+      !showsChatGPT,
       forKey: Narrators.sampleKey
     )
   }
 
-  /// Whether ChatGPT is signed in.
+  /// Screens that ask to sign in, or show
+  /// the plan notice, instead of playing
+  /// the sample.
+  private var showsChatGPT: Bool {
+    switch self {
+    case .campaignSignedOut,
+      .campaignSignedOutPending,
+      .campaignPlanNotice:
+      true
+    default:
+      false
+    }
+  }
+
+  /// Whether ChatGPT is signed in: in
+  /// Settings, and for the plan notice (an
+  /// upgrade from 0.5.2 with its switch
+  /// off).
   var isSignedIn: Bool {
     self == .settingsSignedIn
+      || self == .campaignPlanNotice
   }
 
   /// What the sign-in shows first.
@@ -104,7 +125,8 @@ extension ScreenID {
 
   /// The screen's ChatGPT account, kept in
   /// memory and offline: signed in as a
-  /// sample player for `settingsSignedIn`.
+  /// sample player for `settingsSignedIn`
+  /// and `campaignPlanNotice`.
   func account() -> ChatGPTAccount {
     let session = Session(
       client: "oaiapp_test",

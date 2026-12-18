@@ -222,16 +222,16 @@ extension Save {
       : String(localized: "\(count) rolls")
   }
 
-  /// Under the turn.
+  /// Under the story.
   var footer: String {
     isOver
       ? String(localized: """
-        The sample ends here. Tap + in the \
-        list to play it again.
+        This adventure has ended. Tap + in \
+        the list to start a new one.
         """)
       : String(localized: """
-        A scripted sample: it needs no AI \
-        and no internet.
+        ChatGPT tells the story, and the \
+        app rolls the dice.
         """)
   }
 }

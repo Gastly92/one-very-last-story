@@ -41,7 +41,6 @@
     },
     "A lockpick snaps and the chest stays shut. You give up and climb the stairs.": {},
     "A notification each day at this time.": {},
-    "A scripted sample: it needs no AI and no internet.": {},
     "Adventures": {},
     "At the top, a stranger sits by a candle. “Stay,” they say. “Let me tell you one very last story.”": {},
     "Can't open your data": {},
@@ -51,12 +50,18 @@
       "comment": "A turn stopped because ChatGPT is unavailable for now."
     },
     "ChatGPT plays each turn on your plan. Turns count toward the same usage limits as your other ChatGPT apps, and each sends the story so far and your character to OpenAI.": {
-      "comment": "Settings: under the ChatGPT sign-in."
+      "comment": "Settings: under the ChatGPT sign-in; and an adventure’s plan notice, shown once before the first turn."
+    },
+    "ChatGPT tells the story, and the app rolls the dice.": {
+      "comment": "An adventure: under the story while it goes on."
     },
     "ChatGPT turned this turn down for your account. Try again, and if it keeps happening, sign out and sign in again under Settings.": {
       "comment": "A turn stopped because ChatGPT refused the signed-in account’s token for it."
     },
     "Climb the stairs": {},
+    "Continue": {
+      "comment": "An adventure’s plan notice: carries on to the first turn."
+    },
     "Couldn’t finish that turn. It’s kept up to its last saved step, so try again.": {},
     "Couldn’t sign in with ChatGPT. Try again.": {
       "comment": "Settings: signing in with ChatGPT failed."
@@ -83,6 +88,9 @@
     "Listen to the story": {},
     "Lockpicks": {},
     "Lucky charm": {},
+    "Manage usage": {
+      "comment": "Opens ChatGPT’s page showing how much of the plan’s usage is left (Settings, and an adventure’s plan notice)."
+    },
     "Model": {
       "comment": "Settings: picks the ChatGPT model that plays turns."
     },
@@ -124,12 +132,14 @@
     "The Watchtower": {},
     "The lock clicks open. Inside are five gold coins and a coil of rope. You take them and climb the stairs.": {},
     "The narrator is writing…": {},
-    "The sample ends here. Tap + in the list to play it again.": {},
     "The story and the inventory check don’t agree on what changed, so nothing was saved. Try again, or come back to it later.": {},
     "The stranger laughs, blows out the candle, and is gone.": {},
     "The tower is quiet. Only the rain is left.": {},
     "They bite the coin, smile, and press a lucky charm into your hand. Then they are gone.": {},
     "They tell of a lantern that never goes out. When you look up, they are gone, and three gold coins glint on their chair.": {},
+    "This adventure has ended. Tap + in the list to start a new one.": {
+      "comment": "An adventure: under the story once it has ended."
+    },
     "Time": {},
     "Time for one very last story.": {},
     "Turn %lld: %@": {
@@ -137,9 +147,6 @@
     },
     "Type your turn": {},
     "Under the cold ashes you find two gold coins. Then you climb the stairs.": {},
-    "Usage in ChatGPT": {
-      "comment": "Settings: opens ChatGPT’s page showing how much of the plan’s usage is left."
-    },
     "Wait out the rain": {},
     "What do you do?": {},
     "You don’t have what that takes.": {},
@@ -162,6 +169,9 @@
     "Your answer": {},
     "Your data is safe. Close the app and open it again. If this keeps happening, free up some storage on your iPhone.": {},
     "Your last turn didn’t finish. Finish it to carry on.": {},
+    "Your last turn didn’t finish. Sign in with ChatGPT under Settings to finish it.": {
+      "comment": "An adventure, signed out of ChatGPT, with an unfinished turn."
+    },
     "You’re signed in. Close this page to go back to One Very Last Story.": {
       "comment": "The web page the browser shows once ChatGPT’s sign-in is done."
     },

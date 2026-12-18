@@ -7,7 +7,9 @@ import SwiftUI
 /// for): a tap plays one, and touching and
 /// holding one offers to edit it first.
 /// Signed out of ChatGPT, it asks the
-/// player to sign in instead.
+/// player to sign in instead; signed in,
+/// it says once, before the first turn,
+/// that ChatGPT plays on their plan.
 /// The story is written out as it's told,
 /// and each roll shows once it's saved.
 /// Each step of a turn is saved as it
@@ -23,6 +25,9 @@ struct CampaignView: View {
   @Environment(\.chatGPT)
   private var chatGPT
   @AppStorage private var count: Int
+  /// Whether the plan notice was read (see
+  /// `Narrators.needsNotice`).
+  @AppStorage private var told: Bool
   @State private var draft = ""
   @State private var busy: Bool
   @State private var problem: TurnProblem?
@@ -45,6 +50,11 @@ struct CampaignView: View {
     _count = AppStorage(
       wrappedValue: Suggestions.standard,
       Suggestions.key,
+      store: defaults
+    )
+    _told = AppStorage(
+      wrappedValue: false,
+      Narrators.noticeKey,
       store: defaults
     )
     _problem = State(initialValue: problem)
@@ -77,7 +87,7 @@ struct CampaignView: View {
         Text(save.footer)
       }
       if save.pending == nil, !save.isOver,
-        canPlay {
+        canPlay, !needsNotice {
         ideas(save)
       }
     }
@@ -128,11 +138,9 @@ struct CampaignView: View {
   }
 
   /// Pinned under the story: a problem, if
-  /// the last try stopped, then the text
-  /// box, the reviewer's question, what to
-  /// do with an unfinished turn, that it's
-  /// being played, or (signed out) a
-  /// request to sign in.
+  /// the last try stopped, then that a turn
+  /// is being played, or the player's next
+  /// step (`next`).
   private func bar(
     _ save: Save
   ) -> some View {
@@ -142,19 +150,9 @@ struct CampaignView: View {
       }
       if busy, save.pending != nil {
         writing
-      } else if let pending = save.pending,
-        pending.question == nil {
-        unfinished(pending)
       } else if save.pending != nil
         || !save.isOver {
-        if !canPlay {
-          signedOut
-        } else if let question = save
-          .pending?.question {
-          asking(question, save)
-        } else {
-          input("Type your turn", save)
-        }
+        next(save)
       }
     }
   }
@@ -186,34 +184,6 @@ struct CampaignView: View {
         .background(.bar)
       input("Your answer", save)
     }
-  }
-
-  private func unfinished(
-    _ pending: Pending
-  ) -> some View {
-    VStack(spacing: 12) {
-      Text("""
-        Your last turn didn’t finish. \
-        Finish it to carry on.
-        """)
-        .wrapsText()
-      HStack {
-        Button("Finish turn", action: resume)
-          .buttonStyle(.borderedProminent)
-        if pending.rolls.isEmpty {
-          Button(
-            "Discard turn",
-            role: .destructive,
-            action: discard
-          )
-          .buttonStyle(.bordered)
-        }
-      }
-    }
-    .padding()
-    .fullWidth()
-    .background(.bar)
-    .disabled(busy)
   }
 
   /// A save this version can't read: kept
@@ -312,18 +282,69 @@ private extension CampaignView {
       .background(.bar)
   }
 
-  /// Signed out: ChatGPT plays every turn,
-  /// so the player signs in first.
-  var signedOut: some View {
-    Text("""
-      Sign in with ChatGPT under Settings \
-      to play. ChatGPT plays each turn on \
-      your plan.
-      """)
-      .wrapsText()
-      .padding()
-      .fullWidth()
-      .background(.bar)
+  /// The player's next step: signing in,
+  /// reading the plan notice, finishing an
+  /// unfinished turn, answering the
+  /// reviewer's question, or a new turn.
+  @ViewBuilder
+  func next(_ save: Save) -> some View {
+    if !canPlay {
+      SignInNotice(
+        pending: save.pending,
+        discard: discard
+      )
+      .disabled(busy)
+    } else if needsNotice {
+      PlanNotice {
+        told = true
+      }
+    } else if let pending = save.pending,
+      pending.question == nil {
+      unfinished(pending)
+    } else if let question = save.pending?
+      .question {
+      asking(question, save)
+    } else {
+      input("Type your turn", save)
+    }
+  }
+
+  func unfinished(
+    _ pending: Pending
+  ) -> some View {
+    VStack(spacing: 12) {
+      Text("""
+        Your last turn didn’t finish. \
+        Finish it to carry on.
+        """)
+        .wrapsText()
+      HStack {
+        Button("Finish turn", action: resume)
+          .buttonStyle(.borderedProminent)
+        if pending.rolls.isEmpty {
+          Button(
+            "Discard turn",
+            role: .destructive,
+            action: discard
+          )
+          .buttonStyle(.bordered)
+        }
+      }
+    }
+    .padding()
+    .fullWidth()
+    .background(.bar)
+    .disabled(busy)
+  }
+
+  /// Whether to show the plan notice (see
+  /// `Narrators`); reads `told` so the
+  /// screen redraws once it's read.
+  var needsNotice: Bool {
+    !told && Narrators.needsNotice(
+      access: chatGPT,
+      defaults: defaults
+    )
   }
 
   /// Whether turns can be played (see
