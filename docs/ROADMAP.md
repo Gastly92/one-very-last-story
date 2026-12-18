@@ -88,24 +88,39 @@ The order below is a proposal from what
 this roadmap already lists; the
 maintainer settles it.
 
-1. **Finish PR 5's checks on build 7:**
-   on the iPhone, play a real multi-roll
-   turn with ChatGPT, then close and
-   reopen it (the maintainer's step).
-   Record what goes wrong as fixes.
-2. **Replay playtest turns:** the rest of
+Decision 2 is still open, so nothing
+here plays a live turn on the plan
+until OpenAI answers.
+
+1. **Replay playtest turns:** part of
    PR 5's "Done when": replay sanitized
-   turns and measure misses, false alarms
-   and latency (see
+   turns with fixtures or scripted
+   models (no live plan use), and
+   measure misses, false alarms and
+   latency (see
    [Inventory and turns](INVENTORY.md)).
-3. **PR 6, local data controls:** it
-   needs only PRs 2–3, so it can start
-   alongside 1 and 2.
-4. **Decision 2 (eligibility):** waits on
+2. **PR 6, local data controls:** it
+   needs only PRs 2–3 and no narrator,
+   so it can start alongside 1.
+3. **Decision 2 (eligibility):** waits on
    OpenAI's answer to the interest form
-   (sent 2026-12-17, no reply yet). It
-   blocks PR 7, so testers stay limited
-   to the internal group until then.
+   (sent 2026-12-17, no reply yet). What
+   unblocks it: OpenAI saying in writing
+   (a reply to the form or its support),
+   or its docs saying, that this app's
+   internal TestFlight build may use
+   ChatGPT plan usage. A working sign-in
+   or an uploaded build is not that
+   evidence. Record the answer under
+   Decision 2.
+4. **Live turn on the phone:** only once
+   3 allows it, the maintainer alone
+   plays a real multi-roll turn on the
+   iPhone, then closes and reopens it
+   (the rest of PR 5's "Done when").
+   Testers beyond the maintainer, and PR
+   7, need OpenAI's approval for that
+   wider distribution too.
 
 ### Decide before PR 5
 
@@ -134,8 +149,9 @@ own eligibility rules.
    (or its inquiry) before turning the
    adapter on. 0.5.3 removed the switch:
    signed in, ChatGPT plays every turn,
-   and the internal TestFlight group has
-   only the maintainer. Checked
+   so the live test waits on this answer
+   (see Next). The internal TestFlight
+   group has only the maintainer. Checked
    2026-12-14: the docs and terms name
    open-source projects, personal apps
    that run locally, and "selected private
