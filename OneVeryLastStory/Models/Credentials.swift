@@ -16,6 +16,31 @@ struct Credentials: Codable, Equatable,
   var session: Session?
 }
 
+/// An install's ID, `ext_agent_host_id`,
+/// in a form plan use takes: a UUIDv4 as
+/// `urn:uuid:` and its lowercase hyphenated
+/// string. A bare UUID is refused.
+enum HostID {
+  static let prefix = "urn:uuid:"
+
+  /// A new install's ID.
+  static func make() -> String {
+    prefix + UUID().uuidString.lowercased()
+  }
+
+  /// `host` in that form if it is a bare
+  /// UUID, as 0.5.1 kept it; otherwise
+  /// `host` as it is.
+  static func fixed(_ host: String)
+    -> String {
+    guard UUID(uuidString: host) != nil
+    else {
+      return host
+    }
+    return prefix + host.lowercased()
+  }
+}
+
 /// A signed-in account's tokens.
 struct Session: Codable, Equatable,
   Sendable {

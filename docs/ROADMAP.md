@@ -31,7 +31,7 @@ As of 2026-12-15:
   (decision 1: Sign in with ChatGPT), off
   behind its switch. No version bump:
   nothing changed on the phone.
-- PR 5c (in review), `v0.5.1`: Sign in
+- PR 5c: #20, `v0.5.1`: Sign in
   with ChatGPT in Settings (the page opens
   in a browser sheet, and the app catches
   the redirect on 127.0.0.1:1455), the
@@ -41,10 +41,17 @@ As of 2026-12-15:
   in ChatGPT, and each turn and sign-in
   error on screen. The ID token's
   signature is checked against OpenAI's
-  published keys. Not yet tried on a
-  device. Decision 2 is
+  published keys. Decision 2 is
   still open, so turning the live turn on
   for testers waits on it.
+- PR 5c fix (in review), `v0.5.2`: the
+  first try on a phone (TestFlight build
+  5) stopped at ChatGPT's page, which
+  refused the install's ID
+  (`ext_agent_host_id`) as a bare UUID.
+  It's now a UUIDv4 in `urn:uuid:` form,
+  as OpenAI's plan-use page asks, and an
+  ID kept by 0.5.1 is put in that form.
 
 ### Decide before PR 5
 
