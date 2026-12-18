@@ -89,18 +89,17 @@ extension ScreenID {
     guard isSignedIn else {
       return []
     }
-    return [
-      ListedModel(
-        slug: "sample",
-        displayName: "Sample Model",
-        visibility: "list"
-      ),
-      ListedModel(
-        slug: "sample-mini",
-        displayName: "Sample Mini",
-        visibility: "list"
-      ),
+    let names = [
+      "Sample Model", "Sample Mini",
     ]
+    let slugs = ["sample", "sample-mini"]
+    return zip(slugs, names).map {
+      ListedModel(
+        slug: $0,
+        displayName: $1,
+        visibility: "list"
+      )
+    }
   }
 
   /// The screen's ChatGPT account, kept in

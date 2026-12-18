@@ -11,16 +11,13 @@ final class ChatGPTLinkTests: XCTestCase {
   ) ?? .standard
 
   /// Two models to pick from.
-  private let listed = [
+  private let listed = ["a", "b"].map {
     ListedModel(
-      slug: "a", displayName: "A",
+      slug: $0,
+      displayName: $0.uppercased(),
       visibility: "list"
-    ),
-    ListedModel(
-      slug: "b", displayName: "B",
-      visibility: "list"
-    ),
-  ]
+    )
+  }
 
   private func link(
     _ account: ChatGPTAccount,
