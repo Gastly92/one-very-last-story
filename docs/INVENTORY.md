@@ -20,6 +20,12 @@ left without reading the whole chat.
   nonpositive quantities, and unsupported
   changes. Remove empty stacks. Apply the
   approved batch atomically.
+- A new adventure's starting kit comes
+  from the player's idea: ChatGPT lists
+  everything the character carries,
+  with counts and places (`begin`), and
+  the app keeps it only if each item is
+  named once with at least one of it.
 - Where each item is comes from the
   story: in the pack by default, or held,
   worn, sheathed, balanced on a head.

@@ -148,7 +148,10 @@ As of 2026-12-19:
   only what the character has. Saves
   from 0.5.5 open with their gold as the
   gold item.
-- PR 5h: `v0.5.7`, in review. No turn
+- PR 5h: #31, `v0.5.7`, merged after
+  Dot's review (the check's moves
+  ignored, the restaged outcome
+  verified). No turn
   ends disputed any more: once the
   narrator's correction is spent (or
   refused), the reviewer's model judges
@@ -168,6 +171,23 @@ As of 2026-12-19:
   the spent correction, so trying again
   asks the judge again. The disputed
   message and its screen state are gone.
+- PR 5i: `v0.5.8`, in review. + opens a
+  new-adventure sheet: the player types
+  an idea and Begin has ChatGPT write
+  the opening (`Writer`,
+  `Models/ChatGPTWriter.swift`, its one
+  tool `begin`): a title, the first
+  paragraphs, full health, a thorough
+  kit with places, and the first
+  suggestions. An opening the game
+  can't start from (no title, health
+  outside 1 to 100, an item listed
+  twice, no suggestions) isn't taken,
+  and the sheet asks to try again. The
+  sample adventure stays a tap away.
+  Signed out, Begin waits for a sign-in;
+  signed in, the plan notice shows
+  first, as in an adventure.
 
 ### Next (proposed order)
 
@@ -208,8 +228,8 @@ maintainer settles it.
    dictated, and gold is an ordinary
    item; what a seller takes depends on
    the story.
-4. **Settle disputes quietly (next):**
-   PR 5h (`v0.5.7`), decided
+4. **Settle disputes quietly:**
+   PR 5h (`v0.5.7`, merged), decided
    2026-12-19: a disputed turn breaks
    immersion, so the player never has to
    act on one. After a failed correction,
@@ -218,7 +238,8 @@ maintainer settles it.
    picks one. If the ledger refuses the
    pick, the narrator's changes stand.
    Roll costs stay either way.
-5. **Adventures from a pitch:** decided
+5. **Adventures from a pitch (next):**
+   PR 5i (`v0.5.8`), decided
    2026-12-19: the player pitches an
    idea and ChatGPT writes the opening:
    character, scene and a thorough,
@@ -329,18 +350,6 @@ each finished turn over the same route
 scripted sample keeps the turn.
 
 ### Open notes
-
-- **Leftover sample wording:** the empty
-  campaign list still says "Tap + to
-  start the sample adventure."
-  (`Views/Screens/CampaignListView.swift`),
-  and the support page
-  (`site/index.html`) calls it a short
-  scripted story that needs no account or
-  internet. Since 0.5.3, ChatGPT plays
-  turns after you sign in; reword both
-  (the support page must stay true to the
-  app).
 
 - **Possible template fix (not filed):**
   on Gastly92/ios-template#48, the

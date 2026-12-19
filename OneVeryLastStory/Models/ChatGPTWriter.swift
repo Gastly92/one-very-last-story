@@ -1,0 +1,192 @@
+import Foundation
+
+/// The writer on the user's ChatGPT plan:
+/// one streamed Responses request turns the
+/// player's idea into a new adventure's
+/// opening, with the model picked in
+/// Settings (or the first listed one). Its
+/// one tool call, `begin`, gives the title,
+/// the story's first words, the
+/// character's health, what they carry and
+/// what the player might do first.
+struct ChatGPTWriter: Writer {
+  let access: any ChatGPTAccess
+  let transport: any Transport
+  /// The picked model's slug, if any.
+  let preferred: String?
+
+  func open(
+    _ pitch: String
+  ) async throws -> Opening {
+    let token = try await access.token()
+    let model = try await ChatGPT.models(
+      token: token, transport: transport
+    )
+    .pick(preferred)
+    let call = try await ChatGPT.send(
+      try ChatGPT.writing(
+        pitch, model: model, token: token
+      ),
+      over: transport
+    ) { _ in
+      // Only its call is the opening.
+    }
+    guard let call else {
+      throw ReviewError.noCall
+    }
+    return try Self.opening(call)
+  }
+
+  /// The opening `call` gives, or
+  /// `ToolError` if it isn't `begin` or
+  /// doesn't fit it.
+  static func opening(
+    _ call: ToolCall
+  ) throws -> Opening {
+    guard call.name == ChatGPT.begin else {
+      throw ToolError.unknown(call.name)
+    }
+    guard let opening = try? JSONDecoder()
+      .decode(
+        Opening.self, from: call.arguments
+      ),
+      opening.isPlayable
+    else {
+      throw ToolError.invalid(call.name)
+    }
+    return opening
+  }
+}
+
+extension Opening {
+  /// Whether an adventure can start this
+  /// way: a title, some story, health from
+  /// 1 to 100, each item named once with at
+  /// least one of it, and one to four
+  /// suggestions.
+  var isPlayable: Bool {
+    let names = items.map(\.item)
+    return !title.isBlank
+      && !intro.isEmpty
+      && !intro.contains(where: \.isBlank)
+      && (1...100).contains(health)
+      && items.allSatisfy {
+        $0.count >= 1 && !$0.item.isBlank
+      }
+      && Set(names).count == names.count
+      && (1...4).contains(suggestions.count)
+  }
+}
+
+private extension String {
+  var isBlank: Bool {
+    trimmingCharacters(
+      in: .whitespacesAndNewlines
+    ).isEmpty
+  }
+}
+
+extension ChatGPT {
+  /// The writer's tool's name.
+  static let begin = "begin"
+
+  /// The request for an adventure's
+  /// opening, written from `pitch`.
+  static func writing(
+    _ pitch: String,
+    model: String,
+    token: String
+  ) throws -> URLRequest {
+    let tools = try JSONSerialization
+      .jsonObject(
+        with: Data(writerTools.utf8)
+      )
+    let writer: [String: Any] = [
+      "type": "namespace",
+      "name": namespace,
+      "description": "the new adventure.",
+      "tools": tools,
+    ]
+    let message = [
+      "role": "user",
+      "content": """
+        The player's idea: \(pitch)
+        """,
+    ]
+    let body: [String: Any] = [
+      "model": model,
+      "instructions": opening,
+      "input": [message],
+      "tools": [writer],
+      "store": false,
+      "stream": true,
+    ]
+    return try request(
+      "responses",
+      token: token,
+      body: try JSONSerialization.data(
+        withJSONObject: body
+      )
+    )
+  }
+
+  /// What the writer is told, every
+  /// request.
+  static let opening = """
+    You open a new solo tabletop adventure \
+    from the player's idea, in the \
+    player's language. Give it a short \
+    title. Write the story's first one to \
+    three paragraphs, in the second \
+    person, ending where the player can \
+    act. Set the character's full health: \
+    10 for an ordinary person, more for a \
+    hardy one.
+
+    List everything the character carries, \
+    thoroughly, as a lived-in kit fitting \
+    the idea: clothes worth noting, tools, \
+    food, keepsakes. Name each item once, \
+    short and lowercase, with how many. \
+    Coins are items like any other: gold \
+    is `gold`, if the world uses it. \
+    Everything is in the pack unless you \
+    give its place (worn, sheathed at the \
+    hip, in hand).
+
+    Give two to four short things the \
+    player could do first. Call `begin` \
+    exactly once.
+    """
+
+  /// The writer's tool, as the Responses
+  /// API takes it.
+  static let writerTools = """
+    [{"type": "function", "name": "begin",
+    "description": "start the adventure.",
+    "parameters": {"type": "object",
+    "properties": {
+    "title": {"type": "string"},
+    "intro": {"type": "array",
+    "items": {"type": "string"},
+    "description": "paragraphs."},
+    "health": {"type": "integer",
+    "minimum": 1, "maximum": 100},
+    "items": {"type": "array",
+    "items": {"type": "object",
+    "properties": {
+    "item": {"type": "string"},
+    "count": {"type": "integer",
+    "minimum": 1},
+    "place": {"type": "string",
+    "description": "where it is, if \
+    not in the pack."}},
+    "required": ["item", "count"]}},
+    "suggestions": {"type": "array",
+    "items": {"type": "string"},
+    "minItems": 1, "maxItems": 4}},
+    "required": ["title", "intro",
+    "health", "items",
+    "suggestions"]}}]
+    """
+}

@@ -22,7 +22,8 @@ final class CampaignsTests: XCTestCase {
       .matching(has).firstMatch
   }
 
-  /// Starts the sample, plays a turn, then
+  /// Starts the sample from the
+  /// new-adventure sheet, plays a turn, then
   /// quits and reopens to the same story and
   /// character sheet. The store is kept on
   /// disk across the launches.
@@ -35,7 +36,8 @@ final class CampaignsTests: XCTestCase {
       arguments: keep + ["-resetData"]
     )
     app.button("New adventure").tap()
-    app.button(title).tap()
+    app.button("Play the sample adventure")
+      .tap()
     // A tap plays a suggestion.
     app.button("Climb the stairs").tap()
     let stranger = text(

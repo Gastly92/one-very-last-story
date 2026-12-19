@@ -77,6 +77,25 @@ enum Narrators {
     )
   }
 
+  /// The writer of new adventures: ChatGPT
+  /// with the picked model, or the
+  /// sample's in tests.
+  static func writer(
+    access: any ChatGPTAccess,
+    defaults: UserDefaults
+  ) -> any Writer {
+    if defaults.bool(forKey: sampleKey) {
+      return SampleWriter()
+    }
+    return ChatGPTWriter(
+      access: access,
+      transport: URLSession.shared,
+      preferred: defaults.string(
+        forKey: modelKey
+      )
+    )
+  }
+
   /// The narrator: ChatGPT with the picked
   /// model, or the sample in tests. A turn
   /// played signed out stops and asks to

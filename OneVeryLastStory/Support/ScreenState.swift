@@ -54,6 +54,24 @@ extension ScreenID {
     }
   }
 
+  /// The idea the new-adventure screen
+  /// shows typed.
+  var idea: String {
+    switch self {
+    case .pitchIdea, .pitchWriting,
+      .pitchFailed:
+      SeedData.idea
+    default:
+      ""
+    }
+  }
+
+  /// The problem the new-adventure screen
+  /// shows.
+  var pitchProblem: PitchProblem? {
+    self == .pitchFailed ? .failed : nil
+  }
+
   /// Sets `defaults` up for this screen: the
   /// reminder on for `settingsOn`, off
   /// otherwise; and turns played by the
@@ -77,7 +95,8 @@ extension ScreenID {
     switch self {
     case .campaignSignedOut,
       .campaignSignedOutPending,
-      .campaignPlanNotice:
+      .campaignPlanNotice, .pitchSignedOut,
+      .pitchPlanNotice:
       true
     default:
       false
@@ -85,12 +104,17 @@ extension ScreenID {
   }
 
   /// Whether ChatGPT is signed in: in
-  /// Settings, and for the plan notice (an
-  /// upgrade from 0.5.2 with its switch
-  /// off).
+  /// Settings, and for the plan notices
+  /// (an upgrade from 0.5.2 with its
+  /// switch off).
   var isSignedIn: Bool {
-    self == .settingsSignedIn
-      || self == .campaignPlanNotice
+    switch self {
+    case .settingsSignedIn,
+      .campaignPlanNotice, .pitchPlanNotice:
+      true
+    default:
+      false
+    }
   }
 
   /// What the sign-in shows first.
@@ -120,8 +144,7 @@ extension ScreenID {
 
   /// The screen's ChatGPT account, kept in
   /// memory and offline: signed in as a
-  /// sample player for `settingsSignedIn`
-  /// and `campaignPlanNotice`.
+  /// sample player when `isSignedIn`.
   func account() -> ChatGPTAccount {
     let session = Session(
       client: "oaiapp_test",
