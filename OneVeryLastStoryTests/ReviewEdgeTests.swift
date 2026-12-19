@@ -178,6 +178,18 @@ final class ReviewEdgeTests: XCTestCase {
     )
   }
 
+  func testRulingAfterDiscard()
+    async throws {
+    let gate = Gate()
+    let runner = kit.runner(
+      ScriptNarrator([.finish(kit.done)]),
+      reviewer: SlowJudge(gate: gate)
+    )
+    try await discardWhileHeld(
+      runner, gate: gate
+    )
+  }
+
   /// The sample's correction keeps the
   /// turn as written.
   func testKeepingCorrection() async throws {

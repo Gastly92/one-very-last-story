@@ -17,9 +17,6 @@ enum TurnError: Error, Equatable {
   case rolled
   /// The narrator took too many steps.
   case endless
-  /// The narrator and the reviewer still
-  /// disagree after one correction.
-  case disputed
   /// There's no question to answer.
   case noQuestion
   /// The reviewer asked again after the

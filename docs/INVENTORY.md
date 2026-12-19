@@ -35,6 +35,15 @@ left without reading the whole chat.
   model may catch different mistakes,
   but it isn't a launch dependency.
   The reviewer has no tools or write access.
+- If the narrator's one correction
+  doesn't settle a turn, a third call,
+  the judge, reads the turn and both
+  readings and keeps one, so the player
+  never has to act on a disagreement.
+  The review's reading is used only if
+  it keeps every roll's cost and the
+  ledger takes it; otherwise the
+  narrator's stands.
 
 Unit tests can prove that a bad action
 doesn't corrupt the ledger. They can't

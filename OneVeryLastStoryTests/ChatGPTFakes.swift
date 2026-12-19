@@ -42,6 +42,20 @@ struct Reply: Sendable {
     )
   }
 
+  /// The judge keeping `keep`'s changes
+  /// ("story" or "check").
+  static func rule(_ keep: String) -> Self {
+    answer(
+      [
+        SSE.function(
+          "rule",
+          #"{"keep": "\#(keep)", "#
+            + #""reason": "It misses."}"#
+        ),
+      ]
+    )
+  }
+
   /// A failed answer.
   static func failed(
     _ status: Int,

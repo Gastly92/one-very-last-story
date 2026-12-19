@@ -48,7 +48,9 @@ extension TurnRunner {
   /// the turn is settled (`true`). If it
   /// reads other changes, the narrator may
   /// correct the turn once (`false`: review
-  /// it again); after that it's disputed.
+  /// it again); after that, or if the
+  /// correction can't be used, the judge
+  /// settles it (`rule`).
   func settle(
     _ draft: Ending,
     of pending: Pending,
@@ -72,106 +74,147 @@ extension TurnRunner {
       try keep(next, in: campaign)
       return true
     case let .changes(effects, evidence):
-      let agreed = save.agrees(
-        effects, with: pending.effects
+      let dispute = Dispute(
+        turn: asked,
+        told: pending.effects,
+        read: effects,
+        evidence: evidence
       )
-      if agreed {
-        try commit(
-          draft,
-          of: pending,
-          save,
-          in: campaign
-        )
-        return true
-      }
-      guard !pending.corrected else {
-        throw TurnError.disputed
-      }
-      try await correct(
+      return try await resolve(
+        dispute,
         draft,
-        TurnContext(
-          save: save,
-          pending: pending,
-          staged: try save.applying(
-            pending.effects
-          ),
-          telling: telling
-        ),
-        reviewed: effects,
-        evidence: evidence,
+        of: pending,
+        save,
         in: campaign
       )
-      return false
     }
   }
 
-  /// Asks the narrator to correct the turn,
-  /// and saves its changes and text. The
-  /// rolls and their costs stay as saved
-  /// (the text may move where rolls show).
-  /// If its answer can't be used (a bad
-  /// tool call, changes the ledger or the
-  /// order of costs refuses), its one try
-  /// is spent: the turn stays as drafted,
-  /// and it's disputed. If no answer came
-  /// (offline, usage), nothing is saved,
-  /// so trying again asks again.
-  private func correct(
+  /// Commits the turn if the review reads
+  /// what it changed the same way, by the
+  /// ledger's rules (`true`); else has the
+  /// narrator correct it once (`false`:
+  /// review it again), and once that's
+  /// spent, the judge settles it (`true`).
+  private func resolve(
+    _ dispute: Dispute,
     _ draft: Ending,
-    _ context: TurnContext,
-    reviewed: [Effect],
-    evidence: String,
+    of pending: Pending,
+    _ save: Save,
     in campaign: Campaign
-  ) async throws {
+  ) async throws -> Bool {
+    if save.agrees(
+      dispute.read, with: pending.effects
+    ) {
+      try commit(
+        draft,
+        of: pending,
+        save,
+        in: campaign
+      )
+      return true
+    }
+    guard !pending.corrected else {
+      try await rule(
+        dispute,
+        draft,
+        of: pending,
+        save,
+        in: campaign
+      )
+      return true
+    }
+    return try await correct(
+      dispute,
+      draft,
+      of: pending,
+      save,
+      in: campaign
+    )
+  }
+
+  /// Asks the narrator to correct the turn,
+  /// and saves its changes and text
+  /// (`false`: review it again). The rolls
+  /// and their costs stay as saved (the
+  /// text may move where rolls show). If
+  /// its answer can't be used (a bad tool
+  /// call, changes the ledger or the order
+  /// of costs refuses), its one try is
+  /// spent, saved as drafted, and the judge
+  /// settles the turn (`true`). If no
+  /// answer came (offline, usage), nothing
+  /// is saved, so trying again asks again.
+  private func correct(
+    _ dispute: Dispute,
+    _ draft: Ending,
+    of pending: Pending,
+    _ save: Save,
+    in campaign: Campaign
+  ) async throws -> Bool {
+    let context = TurnContext(
+      save: save,
+      pending: pending,
+      staged: try save.applying(
+        pending.effects
+      ),
+      telling: telling
+    )
     let correction: Correction?
     do {
       correction = try await narrator
         .reconcile(
           context,
-          reviewed: reviewed,
-          evidence: evidence
+          reviewed: dispute.read,
+          evidence: dispute.evidence
         )
     } catch is ToolError, is ReviewError {
       correction = nil
     }
-    let save = context.save
-    let pending = context.pending
     guard campaign.save == save else {
       throw TurnError.stale
     }
-    var next = pending
-    next.corrected = true
-    var saved = save
-    do {
-      guard let correction else {
-        throw TurnError.disputed
-      }
-      try Self.apply(
+    var spent = pending
+    spent.corrected = true
+    var next = spent
+    var usable = false
+    if let correction {
+      usable = Self.apply(
         correction, to: &next, draft
-      )
-      _ = try save.applying(next.effects)
-    } catch {
-      var spent = pending
-      spent.corrected = true
-      saved.pending = spent
-      try keep(saved, in: campaign)
-      throw TurnError.disputed
+      ) && (try? save.applying(next.effects))
+        != nil
     }
-    saved.pending = next
+    var saved = save
+    saved.pending = usable ? next : spent
     try keep(saved, in: campaign)
+    guard !usable else {
+      return false
+    }
+    try await rule(
+      dispute,
+      draft,
+      of: spent,
+      saved,
+      in: campaign
+    )
+    return true
   }
 
   /// `turn` with `correction`'s changes,
-  /// text and roll places.
+  /// text and roll places, if the order of
+  /// costs allows its changes.
   private static func apply(
     _ correction: Correction,
     to turn: inout Pending,
     _ draft: Ending
-  ) throws {
-    turn.stages = try stages(
-      turn.stages,
-      fixed: correction.effects
-    )
+  ) -> Bool {
+    guard
+      let staged = stages(
+        turn.stages,
+        fixed: correction.effects
+      )
+    else { return false }
+    turn.stages = staged
     let places = correction.places ?? []
     for (slot, place) in zip(
       turn.rolls.indices, places
@@ -183,6 +226,7 @@ extension TurnRunner {
       suggestions: draft.suggestions,
       scene: draft.scene
     )
+    return true
   }
 
   /// The turn's stages with the narrator's
@@ -199,11 +243,11 @@ extension TurnRunner {
   /// moves left in the new changes' order.
   /// If what it changes sits on both sides
   /// of a cost, where new changes go is
-  /// unclear, so the correction is refused.
+  /// unclear: `nil`.
   static func stages(
     _ stages: [Stage],
     fixed effects: [Effect]
-  ) throws -> [Stage] {
+  ) -> [Stage]? {
     let own = stages.filter { !$0.isCost }
     if own.flatMap(\.effects) == effects {
       return stages
@@ -212,7 +256,7 @@ extension TurnRunner {
       Self.splits(stages, at: $0)
     }
     guard !split else {
-      throw TurnError.disputed
+      return nil
     }
     let first = stages.firstIndex(
       where: \.changes

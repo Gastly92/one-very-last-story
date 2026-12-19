@@ -4,9 +4,6 @@ import Foundation
 enum TurnProblem: Equatable {
   /// Something failed: try again.
   case failed
-  /// The narrator and the reviewer still
-  /// disagree about what changed.
-  case disputed
   /// ChatGPT needs a sign-in.
   case signedOut
   /// ChatGPT turned this turn down for
@@ -21,8 +18,6 @@ enum TurnProblem: Equatable {
 
   init(_ error: any Error) {
     switch error {
-    case TurnError.disputed:
-      self = .disputed
     case ChatGPTError.signedOut:
       self = .signedOut
     case ChatGPTError.refused:
@@ -46,13 +41,6 @@ enum TurnProblem: Equatable {
         Couldn’t finish that turn. It’s \
         kept up to its last saved step, so \
         try again.
-        """)
-    case .disputed:
-      String(localized: """
-        The story and the inventory check \
-        don’t agree on what changed, so \
-        nothing was saved. Try again, or \
-        come back to it later.
         """)
     case .signedOut:
       String(localized: """

@@ -164,9 +164,11 @@ final class CorrectionEdgeTests: XCTestCase {
 
   /// An answer with no correction spends
   /// the one try: the turn stays as drafted
-  /// and is disputed, and finishing it
-  /// later, after reopening, only reviews
-  /// it again.
+  /// and goes to the judge. With the judge
+  /// unreachable, finishing it later, after
+  /// reopening, reviews it again and asks
+  /// the judge, not the narrator; here it
+  /// keeps the review's gold.
   func testUnusableAnswer() async throws {
     let game = kit.campaign()
     let transport = replies(
@@ -177,10 +179,11 @@ final class CorrectionEdgeTests: XCTestCase {
       "Shoot",
       in: game,
       with: narrator,
-      as: TurnError.disputed,
+      as: ReviewDown(),
       die: FakeDie([3]),
       reviewer: ScriptReviewer(
-        [reading([.gainGold(2)])]
+        [reading([.gainGold(2)])],
+        rulings: [nil]
       )
     )
     let pending = try XCTUnwrap(
@@ -194,19 +197,15 @@ final class CorrectionEdgeTests: XCTestCase {
       pending.effects, [arrow]
     )
     let reviewer = ScriptReviewer(
-      [reading([.gainGold(2)])]
+      [reading([.gainGold(2)])],
+      rulings: [.review]
     )
-    do {
-      try await kit.runner(
-        narrator, reviewer: reviewer
-      )
-      .resume(game)
-      XCTFail("Finished")
-    } catch {
-      XCTAssertEqual(
-        error as? TurnError, .disputed
-      )
-    }
+    try await kit.runner(
+      narrator, reviewer: reviewer
+    )
+    .resume(game)
+    XCTAssertEqual(game.save?.gold, 7)
+    XCTAssertEqual(kit.arrows(game), 4)
     let reviews = await reviewer.requests
     XCTAssertEqual(reviews.count, 1)
     let sent = await transport.replies

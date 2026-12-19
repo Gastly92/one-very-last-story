@@ -46,6 +46,40 @@ protocol Reviewer: Sendable {
   func review(
     _ request: ReviewRequest
   ) async throws -> Review
+
+  /// Settles a turn the narrator's
+  /// correction didn't: a fresh reading
+  /// picks the narrator's changes or the
+  /// review's, so the player never has to.
+  func judge(
+    _ dispute: Dispute
+  ) async throws -> Ruling
+}
+
+extension Reviewer {
+  /// Keeps the narrator's changes: the
+  /// sample's, and any reviewer that
+  /// doesn't judge.
+  func judge(_: Dispute) -> Ruling {
+    .narrator
+  }
+}
+
+/// What the judge sees of a turn the
+/// narrator and the review still read
+/// differently: the turn as the reviewer
+/// saw it, both readings (each with the
+/// rolls' costs) and the review's evidence.
+struct Dispute: Equatable, Sendable {
+  let turn: ReviewRequest
+  let told: [Effect]
+  let read: [Effect]
+  let evidence: String
+}
+
+/// Whose changes the judge keeps.
+enum Ruling: Equatable, Sendable {
+  case narrator, review
 }
 
 /// The narrator's answer to a mismatch: the

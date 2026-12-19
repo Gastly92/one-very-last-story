@@ -206,8 +206,11 @@ final class LiveReviewTests: XCTestCase {
 
   /// A live turn on ChatGPT that spends an
   /// arrow is saved once ChatGPT's review
-  /// reads the same; one it reads as
-  /// changing nothing is disputed.
+  /// reads the same. One it reads as
+  /// changing nothing, even corrected, goes
+  /// to ChatGPT's judge: keeping the check's
+  /// reading would drop the arrow the shot
+  /// cost, so the story's stands.
   func testLiveTurns() async throws {
     let game = kit.campaign()
     try await kit.runner(
@@ -224,21 +227,20 @@ final class LiveReviewTests: XCTestCase {
     XCTAssertEqual(game.save?.log.count, 1)
     XCTAssertEqual(kit.arrows(game), 4)
     let other = kit.campaign()
-    await kit.refuse(
-      "Shoot",
-      in: other,
-      with: narrator(
-        fix: #"{"effects": []}"#
-      ),
-      as: TurnError.disputed,
-      die: FakeDie([3]),
-      reviewer: reviewer(
-        FakeTransport(
-          [.models, report(), report()]
-        )
-      )
+    let judged = FakeTransport(
+      [
+        .models, report(), report(),
+        .rule("check"),
+      ]
     )
-    XCTAssertEqual(other.save?.log.count, 0)
+    try await kit.runner(
+      narrator(fix: #"{"effects": []}"#),
+      FakeDie([3]),
+      reviewer: reviewer(judged)
+    )
+    .play("Shoot", in: other)
+    XCTAssertEqual(other.save?.log.count, 1)
+    XCTAssertEqual(kit.arrows(other), 4)
   }
 
   /// A ChatGPT narrator that shoots, then
