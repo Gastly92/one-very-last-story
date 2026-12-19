@@ -38,11 +38,14 @@ enum ToolError: Error, Equatable {
 ///   scene?}` (the scripted sample's scene;
 ///   others keep the current one).
 ///
-/// A change is `{kind, amount, item?}`:
-/// `gainGold`, `spendGold`, `hurt` or `heal`
-/// by `amount`, or `add` or `use` `amount`
-/// of `item`. Only the engine rolls and
-/// writes the save; the ledger checks every
+/// A change is `{kind, amount?, item?,
+/// place?}`: `hurt` or `heal` by `amount`,
+/// `add` or `use` `amount` of `item` (coins
+/// too: gold is the item `gold`), or
+/// `move` `item` to the `place` the story
+/// puts it (back in the pack with none).
+/// Only the engine rolls and writes the
+/// save; the ledger checks every
 /// change (see `Save.applying`).
 enum Tools {
   /// The tools' names.
@@ -155,17 +158,12 @@ enum Tools {
 /// (`ChatGPTReviewer`).
 struct ToolEffect: Codable {
   let kind: String
-  let amount: Int
+  var amount: Int?
   var item: String?
+  var place: String?
 
   init(_ effect: Effect) {
     switch effect {
-    case .gainGold(let amount):
-      kind = "gainGold"
-      self.amount = amount
-    case .spendGold(let amount):
-      kind = "spendGold"
-      self.amount = amount
     case let .add(item, count):
       kind = "add"
       amount = count
@@ -180,27 +178,29 @@ struct ToolEffect: Codable {
     case .heal(let amount):
       kind = "heal"
       self.amount = amount
+    case let .move(item, place):
+      kind = "move"
+      self.item = item
+      self.place = place
     }
   }
 
   /// The change, or `ToolError.invalid`
   /// naming its kind if there's no such
-  /// change (or `item` is missing or
-  /// extra).
+  /// change (or `item` or `amount` is
+  /// missing, or `item` extra).
   func effect() throws -> Effect {
-    switch (kind, item) {
-    case ("gainGold", nil):
-      .gainGold(amount)
-    case ("spendGold", nil):
-      .spendGold(amount)
-    case let ("add", item?):
-      .add(item: item, count: amount)
-    case let ("use", item?):
-      .use(item: item, count: amount)
-    case ("hurt", nil):
+    switch (kind, item, amount) {
+    case let ("add", item?, count?):
+      .add(item: item, count: count)
+    case let ("use", item?, count?):
+      .use(item: item, count: count)
+    case let ("hurt", nil, amount?):
       .hurt(amount)
-    case ("heal", nil):
+    case let ("heal", nil, amount?):
       .heal(amount)
+    case let ("move", item?, _):
+      .move(item: item, place: place)
     default:
       throw ToolError.invalid(kind)
     }

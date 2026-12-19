@@ -105,10 +105,28 @@ enum ChatGPT {
     telling the outcome of an action that \
     could fail, call `roll`. Call `change` \
     for anything the character gains, \
-    spends, uses, loses or suffers. Call \
-    `finish` once the turn is told, with up \
-    to four short things the player could \
-    do next (none if the story has ended). \
+    spends, uses, loses or suffers. Coins \
+    are items like any other: gold is \
+    `gold`, and what a seller takes is up \
+    to the story (most take gold; a witch \
+    may want rare mushrooms).
+
+    Everything the character has is in \
+    their pack unless the sheet says where \
+    it is. When the story moves something \
+    (drawn, sheathed, held, worn, balanced \
+    on their head, put away), `move` it \
+    there. Infer what the player means: if \
+    they use something the scene offers \
+    that they don't have yet, like a bell \
+    in an open chest, they take it first \
+    (`add` it, then `move` it, in one \
+    `change`).
+
+    Call `finish` once the turn is told, \
+    with up to four short things the \
+    player could do next (none if the \
+    story has ended). \
     Call one tool at a time: its result \
     comes back in the turn so far, with \
     the words you already wrote. Never \
@@ -135,9 +153,8 @@ enum ChatGPT {
 
       The character: health \
       \(sheet.health) of \
-      \(sheet.maxHealth), gold \
-      \(sheet.gold), items: \
-      \(items(sheet)).
+      \(sheet.maxHealth), items: \
+      \(items(sheet.items)).
 
       The player: \(context.message)
 
@@ -165,10 +182,18 @@ enum ChatGPT {
       .joined(separator: "\n\n")
   }
 
-  /// `save`'s items, with how many of each.
-  static func items(_ save: Save) -> String {
-    save.items.map {
-      "\($0.item) ×\($0.count)"
+  /// `stacks`, with how many of each and
+  /// where it is if it's out of the pack.
+  static func items(
+    _ stacks: [Stack]
+  ) -> String {
+    stacks.map { stack in
+      let count = stack.count
+      let held = "\(stack.item) ×\(count)"
+      guard let place = stack.place else {
+        return held
+      }
+      return held + " (\(place))"
     }
     .joined(separator: ", ")
   }
@@ -229,13 +254,21 @@ enum ChatGPT {
   static let change = """
     {"type": "object", "properties": {
     "kind": {"type": "string", "enum": [
-    "gainGold", "spendGold", "hurt",
-    "heal", "add", "use"]},
+    "add", "use", "hurt", "heal",
+    "move"]},
     "amount": {"type": "integer",
-    "minimum": 1},
+    "minimum": 1, "description": "for \
+    all but move."},
     "item": {"type": "string",
-    "description": "only for add and \
-    use."}},
-    "required": ["kind", "amount"]}
+    "description": "for add, use and \
+    move. Coins are items: gold is \
+    gold."},
+    "place": {"type": "string",
+    "description": "only for move: where \
+    the item is now, as the story says, \
+    like in your hand or balanced on your \
+    head. Leave out when it goes back in \
+    the pack."}},
+    "required": ["kind"]}
     """
 }

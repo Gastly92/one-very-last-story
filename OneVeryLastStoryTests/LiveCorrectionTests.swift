@@ -15,7 +15,8 @@ final class LiveCorrectionTests: XCTestCase {
 
   /// Two gold found.
   private let gold = #"[{"kind": "#
-    + #""gainGold", "amount": 2}]"#
+    + #""add", "item": "gold", "#
+    + #""amount": 2}]"#
 
   /// A ChatGPT narrator, on `transport`,
   /// that shoots, tells the miss and the
@@ -312,7 +313,7 @@ private func checkPrompt(
   let cost = #"[{"amount":1,"#
     + #""item":"arrow","kind":"use"}]"#
   let read = #"{"amount":2,"#
-    + #""kind":"gainGold"}]"#
+    + #""item":"gold","kind":"add"}]"#
   for part in [
     "The player: Shoot",
     "Shoot: rolled 3, needed 5",
@@ -324,7 +325,9 @@ private func checkPrompt(
     "The turn as you told it, in 2 parts",
     read,
     "In these words: You pocket 2 gold.",
-    "gold 5", "arrow ×5",
+    "gold ×5",
+    "dagger ×1 (sheathed at your hip)",
+    "arrow ×5",
   ] {
     XCTAssertTrue(
       prompt.contains(part), part

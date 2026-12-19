@@ -247,7 +247,6 @@ extension TurnRunner {
   ) -> ReviewRequest {
     ReviewRequest(
       message: pending.message,
-      gold: save.gold,
       health: save.health,
       items: save.items,
       rolls: pending.rolls,
