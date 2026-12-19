@@ -222,4 +222,24 @@ final class HeldItemsTests: XCTestCase {
         + "dagger ×1 (sheathed at your hip)"
     )
   }
+
+  /// Every kind of change saves and opens
+  /// again as itself.
+  func testEffectsRoundTrip() throws {
+    let all: [Effect] = [
+      .add(item: dagger, count: 2),
+      .use(item: dagger, count: 1),
+      .hurt(3),
+      .heal(2),
+      .move(item: dagger, place: hand),
+      .move(item: dagger, place: nil),
+    ]
+    let data = try JSONEncoder().encode(all)
+    XCTAssertEqual(
+      try JSONDecoder().decode(
+        [Effect].self, from: data
+      ),
+      all
+    )
+  }
 }
