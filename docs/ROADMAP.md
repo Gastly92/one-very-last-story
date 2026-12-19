@@ -81,7 +81,8 @@ As of 2026-12-19:
   comes back after switching accounts is
   dropped. The story footer no longer
   calls the adventure a scripted sample.
-- PR 5e (in review), `v0.5.4`: ChatGPT
+- PR 5e: #27, `v0.5.4-build8`, merged
+  2026-12-19 after Dot's sign-off. ChatGPT
   reviews live turns too. Until now the
   sample's scripted reviewer read every
   live turn as changing nothing, so a
@@ -93,7 +94,8 @@ As of 2026-12-19:
   changes or asks the player a question
   (two at most a turn; asked again, the
   turn stays unfinished, as saved, to
-  finish or discard). When the review
+  finish, or discard if nothing was
+  rolled). When the review
   disagrees, the narrator
   still keeps its text (no ChatGPT
   correction yet), so a second
@@ -117,12 +119,16 @@ still unconfirmed (decision 2). The
 order below is a proposal; the
 maintainer settles it.
 
-1. **Live turns on the phone:** with PR
-   5e, the maintainer plays real
-   multi-roll turns, then closes and
-   reopens one (PR 5's "Done when").
-   What goes wrong becomes fixes.
-2. **ChatGPT correction:** when the
+1. **Live turns on the phone:** on
+   2026-12-19 the maintainer played live
+   turns on build 8 and reported "Seems
+   to be working fine". Not confirmed
+   yet: closing and reopening a real
+   multi-roll turn partway (the rest of
+   PR 5's "Done when"), and how often a
+   review disagrees. What goes wrong
+   becomes fixes.
+2. **ChatGPT correction (next):** when the
    review disagrees, ask the narrator to
    correct the turn once
    (`Narrator.reconcile`, PR 4's "retry
@@ -214,6 +220,13 @@ in (`SignIn`, `Loopback`), keeps the
 tokens in the Keychain (`Credentials`),
 refreshes them and signs out. Signed out,
 every live turn fails as signed out.
+5e's `ChatGPTReviewer`
+(`Models/ChatGPTReviewer.swift`) reviews
+each finished turn over the same route
+(`ChatGPT.send`). `ModelNarrator` still
+uses `Narrator`'s default `reconcile`,
+which keeps the text; Next item 2
+replaces that.
 
 ### Open notes
 
