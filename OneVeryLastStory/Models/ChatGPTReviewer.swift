@@ -42,27 +42,15 @@ struct ChatGPTReviewer: Reviewer {
       )
       .pick(preferred)
     }
-    var reader = EventReader()
-    let status = try await transport.send(
+    let call = try await ChatGPT.send(
       try ChatGPT.review(
         request, model: model, token: token
-      )
-    ) { status, line in
-      guard ChatGPTModel.isOK(status) else {
-        reader.body += line
-        return
-      }
-      _ = try reader.read(line)
+      ),
+      over: transport
+    ) { _ in
+      // Its words aren't the review.
     }
-    guard ChatGPTModel.isOK(status) else {
-      throw ChatGPTError(
-        status: status, body: reader.body
-      )
-    }
-    guard reader.isDone else {
-      throw ChatGPTError.cutOff
-    }
-    guard let call = reader.call else {
+    guard let call else {
       throw ReviewError.noCall
     }
     return try Self.review(call)
