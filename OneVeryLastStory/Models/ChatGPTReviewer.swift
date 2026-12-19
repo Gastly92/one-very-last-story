@@ -95,8 +95,9 @@ struct ChatGPTReviewer: Reviewer {
 
 /// Why a review gave no answer.
 enum ReviewError: Error, Equatable {
-  /// The answer called none of the
-  /// reviewer's tools.
+  /// The answer called none of its tools
+  /// (the reviewer's, or the narrator's
+  /// `correct`).
   case noCall
 }
 

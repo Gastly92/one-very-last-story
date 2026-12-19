@@ -161,6 +161,22 @@ enum SSE {
     )
   }
 
+  /// A call to `name` with `arguments`
+  /// (JSON), from the app's namespace.
+  static func function(
+    _ name: String,
+    _ arguments: String
+  ) -> String {
+    item(
+      [
+        "type": "function_call",
+        "namespace": ChatGPT.namespace,
+        "name": name,
+        "arguments": arguments,
+      ]
+    )
+  }
+
   /// A finished output item.
   static func item(
     _ item: [String: String]

@@ -12,6 +12,26 @@ protocol NarratorModel: Sendable {
   ) -> AsyncThrowingStream<
     ModelEvent, any Error
   >
+
+  /// Corrects a finished turn the reviewer
+  /// read differently (see
+  /// `Narrator.reconcile`).
+  func correct(
+    _ context: TurnContext,
+    reviewed: [Effect],
+    evidence: String
+  ) async throws -> Correction
+}
+
+extension NarratorModel {
+  /// Keeps the turn as written.
+  func correct(
+    _ context: TurnContext,
+    reviewed _: [Effect],
+    evidence _: String
+  ) -> Correction {
+    .keeping(context)
+  }
 }
 
 /// The narrator a model makes. Each step is
@@ -45,6 +65,21 @@ struct ModelNarrator: Narrator {
         suggestions: save.suggestions,
         scene: save.scene
       )
+    )
+  }
+
+  /// The model's correction: ChatGPT's
+  /// asks it once; the sample keeps the
+  /// turn.
+  func reconcile(
+    _ context: TurnContext,
+    reviewed: [Effect],
+    evidence: String
+  ) async throws -> Correction {
+    try await model.correct(
+      context,
+      reviewed: reviewed,
+      evidence: evidence
     )
   }
 }

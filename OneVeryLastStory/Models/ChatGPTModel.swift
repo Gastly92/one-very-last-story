@@ -172,12 +172,7 @@ struct ChatGPTModel: NarratorModel {
     _ yield: (ModelEvent) -> Void
   ) async throws {
     let token = try await access.token()
-    let model = try await choice.slug {
-      try await ChatGPT.models(
-        token: token, transport: transport
-      )
-      .pick(preferred)
-    }
+    let model = try await slug(token)
     let call = try await ChatGPT.send(
       try ChatGPT.answer(
         context, model: model, token: token
@@ -191,6 +186,20 @@ struct ChatGPTModel: NarratorModel {
     // nothing.
     if let call {
       yield(.call(call))
+    }
+  }
+
+  /// The model to ask: the picked one, or
+  /// the first the plan lists, kept once
+  /// looked up.
+  func slug(
+    _ token: String
+  ) async throws -> String {
+    try await choice.slug {
+      try await ChatGPT.models(
+        token: token, transport: transport
+      )
+      .pick(preferred)
     }
   }
 

@@ -26,22 +26,6 @@ final class LiveReviewTests: XCTestCase {
     answers: ["The left pouch"]
   )
 
-  /// The reviewer's call to `name`, with
-  /// `arguments` as JSON.
-  private func call(
-    _ name: String,
-    _ arguments: String
-  ) -> String {
-    SSE.item(
-      [
-        "type": "function_call",
-        "namespace": ChatGPT.namespace,
-        "name": name,
-        "arguments": arguments,
-      ]
-    )
-  }
-
   /// A report of `effects` (JSON).
   private func report(
     _ effects: String = "[]"
@@ -49,7 +33,7 @@ final class LiveReviewTests: XCTestCase {
     .answer(
       [
         SSE.text("Checking."),
-        call(
+        SSE.function(
           "report",
           #"{"effects": \#(effects), "#
             + #""evidence": "It misses."}"#
@@ -101,7 +85,7 @@ final class LiveReviewTests: XCTestCase {
         report(),
         .answer(
           [
-            call(
+            SSE.function(
               "ask",
               #"{"question": "Which?"}"#
             ),
@@ -175,11 +159,13 @@ final class LiveReviewTests: XCTestCase {
       as: ChatGPTError.cutOff
     )
     await refuse(
-      .answer([call("roll", "{}")]),
+      .answer([SSE.function("roll", "{}")]),
       as: ToolError.unknown("roll")
     )
     await refuse(
-      .answer([call("report", "{}")]),
+      .answer(
+        [SSE.function("report", "{}")]
+      ),
       as: ToolError.invalid("report")
     )
     await refuse(
@@ -236,7 +222,9 @@ final class LiveReviewTests: XCTestCase {
     await kit.refuse(
       "Shoot",
       in: other,
-      with: narrator(),
+      with: narrator(
+        fix: #"{"effects": []}"#
+      ),
       as: TurnError.disputed,
       die: FakeDie([3]),
       reviewer: reviewer(
@@ -249,9 +237,17 @@ final class LiveReviewTests: XCTestCase {
   }
 
   /// A ChatGPT narrator that shoots, then
-  /// tells the miss.
-  private func narrator() -> ModelNarrator {
-    kit.chatGPT(
+  /// tells the miss, and corrects the turn
+  /// with `fix` (`correct`'s arguments).
+  private func narrator(
+    fix: String? = nil
+  ) -> ModelNarrator {
+    let correction = fix.map {
+      Reply.answer(
+        [SSE.function("correct", $0)]
+      )
+    }
+    return kit.chatGPT(
       FakeTransport(
         [
           .models,
@@ -262,7 +258,7 @@ final class LiveReviewTests: XCTestCase {
               SSE.call(.finish(kit.done)),
             ]
           ),
-        ]
+        ] + [correction].compactMap(\.self)
       )
     )
   }
