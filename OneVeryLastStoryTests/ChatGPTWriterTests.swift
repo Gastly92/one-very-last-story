@@ -27,6 +27,55 @@ final class ChatGPTWriterTests: XCTestCase {
     )
   }
 
+  /// Openings the game can't start from.
+  private var broken: [String] {
+    [
+      // Not an opening at all.
+      #"{"title": "Bees"}"#,
+      // No title.
+      begin.replacingOccurrences(
+        of: "The Tide Bargain", with: " "
+      ),
+      // No health.
+      begin.replacingOccurrences(
+        of: "\"health\": 12",
+        with: "\"health\": 0"
+      ),
+      // None of an item.
+      begin.replacingOccurrences(
+        of: "\"count\": 3",
+        with: "\"count\": 0"
+      ),
+      // An item listed twice.
+      begin.replacingOccurrences(
+        of: "\"lamp\"", with: "\"gold\""
+      ),
+      // Nothing to do first.
+      begin.replacingOccurrences(
+        of: "[\"Answer it\"]", with: "[]"
+      ),
+      // A blank suggestion.
+      begin.replacingOccurrences(
+        of: "[\"Answer it\"]",
+        with: "[\"   \"]"
+      ),
+      // The same suggestion twice, and
+      // again once trimmed.
+      begin.replacingOccurrences(
+        of: "\"Answer it\"]",
+        with: "\"Look\", \"Look\"]"
+      ),
+      begin.replacingOccurrences(
+        of: "\"Answer it\"]",
+        with: "\"Look\", \" Look\"]"
+      ),
+      // A blank paragraph.
+      begin.replacingOccurrences(
+        of: "The sea speaks.", with: ""
+      ),
+    ]
+  }
+
   /// The writer gets the idea, unstored,
   /// with only `begin`, on the picked
   /// model, and opens what it calls.
@@ -115,36 +164,6 @@ final class ChatGPTWriterTests: XCTestCase {
         .unknown("finish")
       )
     }
-    let broken = [
-      // Not an opening at all.
-      #"{"title": "Bees"}"#,
-      // No title.
-      begin.replacingOccurrences(
-        of: "The Tide Bargain", with: " "
-      ),
-      // No health.
-      begin.replacingOccurrences(
-        of: "\"health\": 12",
-        with: "\"health\": 0"
-      ),
-      // None of an item.
-      begin.replacingOccurrences(
-        of: "\"count\": 3",
-        with: "\"count\": 0"
-      ),
-      // An item listed twice.
-      begin.replacingOccurrences(
-        of: "\"lamp\"", with: "\"gold\""
-      ),
-      // Nothing to do first.
-      begin.replacingOccurrences(
-        of: "[\"Answer it\"]", with: "[]"
-      ),
-      // A blank paragraph.
-      begin.replacingOccurrences(
-        of: "The sea speaks.", with: ""
-      ),
-    ]
     for json in broken {
       XCTAssertThrowsError(
         try ChatGPTWriter.opening(

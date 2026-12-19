@@ -63,9 +63,16 @@ extension Opening {
   /// way: a title, some story, health from
   /// 1 to 100, each item named once with at
   /// least one of it, and one to four
-  /// suggestions.
+  /// different suggestions, none blank
+  /// (each is a button, known by its
+  /// words).
   var isPlayable: Bool {
     let names = items.map(\.item)
+    let ideas = suggestions.map {
+      $0.trimmingCharacters(
+        in: .whitespacesAndNewlines
+      )
+    }
     return !title.isBlank
       && !intro.isEmpty
       && !intro.contains(where: \.isBlank)
@@ -74,7 +81,9 @@ extension Opening {
         $0.count >= 1 && !$0.item.isBlank
       }
       && Set(names).count == names.count
-      && (1...4).contains(suggestions.count)
+      && (1...4).contains(ideas.count)
+      && !ideas.contains(where: \.isEmpty)
+      && Set(ideas).count == ideas.count
   }
 }
 

@@ -60,6 +60,12 @@ struct Opening: Decodable, Equatable,
     }
   }
 
+  /// Where the idea being typed is kept
+  /// until it begins, so it outlasts the
+  /// new-adventure sheet (say, a trip to
+  /// Settings to sign in).
+  static let draftKey = "pitchDraft"
+
   /// Whether `pitch` is an idea to write
   /// from.
   static func isIdea(

@@ -8,6 +8,8 @@ import SwiftUI
 /// player to sign in; signed in, it says
 /// once that ChatGPT plays on their plan.
 /// The sample adventure is a tap away.
+/// The idea is kept as it's typed (see
+/// `Opening.draftKey`), until it begins.
 struct PitchView: View {
   @Environment(\.modelContext)
   private var context
@@ -15,10 +17,13 @@ struct PitchView: View {
   private var now
   @Environment(\.chatGPT)
   private var chatGPT
+  @Environment(\.dismiss)
+  private var dismiss
   /// Whether the plan notice was read (see
   /// `Narrators.needsNotice`).
   @AppStorage private var told: Bool
-  @State private var idea: String
+  /// The idea, as typed so far.
+  @AppStorage private var idea: String
   @State private var problem: PitchProblem?
   @State private var writing: Bool
 
@@ -33,7 +38,6 @@ struct PitchView: View {
   /// written (for screenshots of one).
   init(
     defaults: UserDefaults,
-    idea: String = "",
     problem: PitchProblem? = nil,
     writing: Bool = false,
     begin: @escaping (Campaign) -> Void
@@ -43,7 +47,11 @@ struct PitchView: View {
       Narrators.noticeKey,
       store: defaults
     )
-    _idea = State(initialValue: idea)
+    _idea = AppStorage(
+      wrappedValue: "",
+      Opening.draftKey,
+      store: defaults
+    )
     _problem = State(initialValue: problem)
     _writing = State(initialValue: writing)
     self.defaults = defaults
@@ -94,6 +102,16 @@ struct PitchView: View {
       }
     }
     .interactiveDismissDisabled(writing)
+    .toolbar {
+      ToolbarItem(
+        placement: .cancellationAction
+      ) {
+        Button("Cancel") {
+          dismiss()
+        }
+        .disabled(writing)
+      }
+    }
   }
 
   /// Under Begin: what's happening, what

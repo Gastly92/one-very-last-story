@@ -62,11 +62,13 @@ struct ChatGPTSection: View {
         .foregroundStyle(.red)
     } else {
       Text("""
-        ChatGPT plays each turn on your \
-        plan. Turns count toward the same \
-        usage limits as your other ChatGPT \
-        apps, and each sends the story so \
-        far and your character to OpenAI.
+        ChatGPT writes each new adventure \
+        and plays each turn on your plan. \
+        Both count toward the same usage \
+        limits as your other ChatGPT apps. \
+        A new adventure sends your idea to \
+        OpenAI, and each turn sends the \
+        story so far and your character.
         """)
     }
   }

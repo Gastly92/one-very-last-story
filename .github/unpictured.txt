@@ -26,10 +26,11 @@ CampaignListView.swift
 
 # Taps: Begin writes and opens the new
 # adventure, the sample button opens the
-# sample, and Continue on the plan notice
-# (UI tests).
+# sample, Cancel closes the sheet, and
+# Continue on the plan notice (UI tests).
 PitchView.swift
   told = true
+  dismiss()
   open(Campaign.sample(at: now))
   private func write() {
   writing = true

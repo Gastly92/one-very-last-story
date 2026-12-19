@@ -54,12 +54,15 @@ extension ScreenID {
     }
   }
 
-  /// The idea the new-adventure screen
-  /// shows typed.
+  /// The idea kept as typed: shown by the
+  /// new-adventure screens that have one,
+  /// and waiting behind + in `campaigns`
+  /// (a UI test closes and reopens the
+  /// sheet with it).
   var idea: String {
     switch self {
     case .pitchIdea, .pitchWriting,
-      .pitchFailed:
+      .pitchFailed, .campaigns:
       SeedData.idea
     default:
       ""
@@ -74,10 +77,14 @@ extension ScreenID {
 
   /// Sets `defaults` up for this screen: the
   /// reminder on for `settingsOn`, off
-  /// otherwise; and turns played by the
-  /// scripted sample, except on the screens
-  /// that show ChatGPT's own notices.
+  /// otherwise; the idea kept as typed;
+  /// and turns played by the scripted
+  /// sample, except on the screens that
+  /// show ChatGPT's own notices.
   func prepare(_ defaults: UserDefaults) {
+    defaults.set(
+      idea, forKey: Opening.draftKey
+    )
     let isOn = self == .settingsOn
     defaults.set(
       isOn, forKey: Reminder.onKey

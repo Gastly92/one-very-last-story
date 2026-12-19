@@ -143,7 +143,6 @@ private struct PitchHost: View {
     NavigationStack(path: $opened) {
       PitchView(
         defaults: defaults,
-        idea: screen.idea,
         problem: screen.pitchProblem,
         writing: screen == .pitchWriting
       ) {

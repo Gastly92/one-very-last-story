@@ -185,9 +185,13 @@ As of 2026-12-19:
   twice, no suggestions) isn't taken,
   and the sheet asks to try again. The
   sample adventure stays a tap away.
-  Signed out, Begin waits for a sign-in;
-  signed in, the plan notice shows
-  first, as in an adventure.
+  Signed out, Begin waits for a sign-in,
+  and the idea is kept as typed, so it
+  outlasts the sheet. Signed in, the
+  plan notice shows first; it now
+  covers writing adventures as well as
+  playing turns, and one Continue
+  covers both.
 
 ### Next (proposed order)
 

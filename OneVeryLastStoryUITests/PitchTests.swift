@@ -15,9 +15,11 @@ final class PitchTests: XCTestCase {
     )
   }
 
-  /// Signed in, the screen says once that
-  /// ChatGPT plays on the player's plan
-  /// before Begin can write.
+  /// Signed in, before any turn, the
+  /// screen says once that writing an
+  /// adventure uses the player's plan and
+  /// sends their idea, before Begin can
+  /// write.
   @MainActor
   func testPlanNotice() {
     let app = App.start(
@@ -25,7 +27,42 @@ final class PitchTests: XCTestCase {
     )
     let carryOn = app.button("Continue")
     XCTAssertTrue(carryOn.appears())
+    let says = NSPredicate(
+      format: "label CONTAINS %@",
+      "sends your idea"
+    )
+    XCTAssertTrue(
+      app.staticTexts.matching(says)
+        .firstMatch.exists
+    )
     carryOn.tap()
     XCTAssertTrue(carryOn.disappears())
+  }
+
+  /// The idea typed so far outlasts the
+  /// sheet: closed (say, to sign in under
+  /// Settings) and opened again, it's
+  /// still there.
+  @MainActor
+  func testKeepsTheIdea() {
+    let app = App.start(screen: .campaigns)
+    let idea = "A stolen queen bee"
+    let field = app.descendants(
+      matching: .any
+    )
+    .matching(identifier: "pitch")
+    .firstMatch
+    app.button("New adventure").tap()
+    XCTAssertTrue(field.appears())
+    XCTAssertEqual(
+      field.value as? String, idea
+    )
+    app.button("Cancel").tap()
+    XCTAssertTrue(field.disappears())
+    app.button("New adventure").tap()
+    XCTAssertTrue(field.appears())
+    XCTAssertEqual(
+      field.value as? String, idea
+    )
   }
 }
