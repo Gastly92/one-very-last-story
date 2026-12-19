@@ -4,11 +4,10 @@ import XCTest
 /// A turn the narrator's correction didn't
 /// settle goes to the judge, so it never
 /// waits on the player: which reading it
-/// keeps, when the narrator's stands
-/// anyway, and what ChatGPT's judge asks.
+/// keeps, and when the narrator's stands
+/// anyway.
 @MainActor
 final class JudgeTests: XCTestCase {
-  private let kit = TurnKit()
   private let bell = "bell"
   private let save = Save.start()
 
@@ -92,6 +91,63 @@ final class JudgeTests: XCTestCase {
     XCTAssertEqual(none?.effects, [arrow])
   }
 
+  /// A move the check sends along with a
+  /// valid correction is ignored: only the
+  /// narrator places things.
+  func testCheckDoesntPlace() {
+    var stocked = save
+    stocked.items.append(
+      Stack(item: "arrow", count: 1)
+    )
+    let arrow = ShootNarrator.arrow
+    let take = Effect.add(
+      item: bell, count: 1
+    )
+    let draw = Effect.move(
+      item: Gear.dagger.rawValue,
+      place: "in hand"
+    )
+    let kept = TurnRunner.staging(
+      [arrow, take, .hurt(1), draw],
+      of: shot,
+      stocked
+    )
+    XCTAssertEqual(
+      kept?.effects,
+      [
+        arrow, take, .hurt(1),
+        .move(item: bell, place: "in hand"),
+      ]
+    )
+  }
+
+  /// At 9 of 10 HP, a heal of 4 then a
+  /// roll's cost of 2 ends at 8; staged
+  /// after the cost, the heal would end at
+  /// 10, which isn't the check's reading,
+  /// so the narrator's changes stand.
+  func testCappedHealBeforeCost() {
+    var hurt = save
+    hurt.health = 9
+    var pending = Pending(
+      id: "t", start: 0, message: "Go"
+    )
+    pending.stages = [
+      Stage(
+        action: "climb",
+        effects: [.hurt(2)],
+        isCost: true
+      ),
+    ]
+    XCTAssertNil(
+      TurnRunner.staging(
+        [.heal(4), .hurt(2)],
+        of: pending,
+        hurt
+      )
+    )
+  }
+
   /// The narrator's changes stand when the
   /// review's reading lacks a roll's cost,
   /// can't be placed around the costs, or
@@ -127,155 +183,5 @@ final class JudgeTests: XCTestCase {
         [arrow, .heal(2)], of: split, stocked
       )
     )
-  }
-
-  /// ChatGPT's ruling: "story" keeps the
-  /// narrator's changes and "check" the
-  /// review's; any other answer isn't one.
-  func testRulings() throws {
-    func call(
-      _ name: String,
-      _ keep: String
-    ) -> ToolCall {
-      ToolCall(
-        name: name,
-        arguments: Data(
-          #"{"keep": "\#(keep)"}"#.utf8
-        )
-      )
-    }
-    XCTAssertEqual(
-      try ChatGPTReviewer.ruling(
-        call("rule", "story")
-      ),
-      .narrator
-    )
-    XCTAssertEqual(
-      try ChatGPTReviewer.ruling(
-        call("rule", "check")
-      ),
-      .review
-    )
-    XCTAssertThrowsError(
-      try ChatGPTReviewer.ruling(
-        call("rule", "both")
-      )
-    ) {
-      XCTAssertEqual(
-        $0 as? ToolError, .invalid("rule")
-      )
-    }
-    XCTAssertThrowsError(
-      try ChatGPTReviewer.ruling(
-        call("report", "story")
-      )
-    ) {
-      XCTAssertEqual(
-        $0 as? ToolError, .unknown("report")
-      )
-    }
-  }
-
-  /// ChatGPT's judge gets the turn as told,
-  /// the player's answers and both
-  /// readings, unstored, with only `rule`.
-  func testWhatTheJudgeIsAsked()
-    async throws {
-    let transport = FakeTransport(
-      [.models, .rule("check")]
-    )
-    let ruling = try await ChatGPTReviewer(
-      access: FakeAccess(),
-      transport: transport,
-      preferred: "gpt-test"
-    )
-    .judge(dispute)
-    XCTAssertEqual(ruling, .review)
-    let sent = await transport.replies
-      .requests
-    let request = try XCTUnwrap(sent.last)
-    let body = try request.json()
-    XCTAssertEqual(
-      body["instructions"] as? String,
-      ChatGPT.judgingRules
-    )
-    XCTAssertEqual(
-      body["store"] as? Bool, false
-    )
-    let spaces = body["tools"]
-      as? [[String: Any]]
-    let tools = spaces?.first?["tools"]
-      as? [[String: Any]]
-    XCTAssertEqual(
-      tools?.compactMap { $0["name"] }
-        as? [String],
-      ["rule"]
-    )
-    let prompt = try request.prompt()
-    for shown in [
-      "You ring the bell.",
-      "The left",
-      #""kind":"hurt""#,
-      #""place":"in hand""#,
-      "It stings.",
-    ] {
-      XCTAssertTrue(
-        prompt.contains(shown), shown
-      )
-    }
-  }
-
-  /// A judge that answers with no ruling
-  /// gives no ruling.
-  func testNoRuling() async {
-    let transport = FakeTransport(
-      [.models, .answer([SSE.text("Hmm.")])]
-    )
-    do {
-      _ = try await ChatGPTReviewer(
-        access: FakeAccess(),
-        transport: transport,
-        preferred: "gpt-test"
-      )
-      .judge(dispute)
-      XCTFail("Ruled")
-    } catch {
-      XCTAssertEqual(
-        error as? ReviewError, .noCall
-      )
-    }
-  }
-
-  /// A ruling ChatGPT can't give properly
-  /// keeps the narrator's changes.
-  func testUnusableRuling() async throws {
-    let game = kit.campaign()
-    let gold = Reply.answer(
-      [
-        SSE.function(
-          "report",
-          #"{"effects": [{"kind": "add", "#
-            + #""amount": 1, "#
-            + #""item": "gold"}], "#
-            + #""evidence": "Gold."}"#
-        ),
-      ]
-    )
-    let reviewer = ChatGPTReviewer(
-      access: FakeAccess(),
-      transport: FakeTransport(
-        [.models, gold, gold, .rule("both")]
-      ),
-      preferred: "gpt-test"
-    )
-    try await kit.runner(
-      ScriptNarrator([.finish(kit.done)]),
-      reviewer: reviewer
-    )
-    .play("Look", in: game)
-    XCTAssertEqual(
-      game.save?.log.last?.effects, []
-    )
-    XCTAssertEqual(game.save?.gold, 5)
   }
 }

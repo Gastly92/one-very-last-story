@@ -46,15 +46,20 @@ extension TurnRunner {
   /// (`read`, rolls' costs included) staged
   /// in place of the narrator's, its costs
   /// kept, and the narrator's moves after
-  /// them if the ledger takes them; `nil` if
-  /// the reading lacks a cost, or the order
-  /// of costs or the ledger refuses it.
+  /// them if the ledger takes them. The
+  /// review's own moves are ignored, as in
+  /// agreement. `nil` if the reading lacks
+  /// a cost, the order of costs or the
+  /// ledger refuses it, or staged around
+  /// the costs it would leave the character
+  /// otherwise than the reading does (a
+  /// heal capped before a cost, say).
   static func staging(
     _ read: [Effect],
     of pending: Pending,
     _ save: Save
   ) -> Pending? {
-    var own = read
+    var own = read.filter(\.counts)
     let costs = pending.stages
       .filter(\.isCost)
       .flatMap(\.effects)
@@ -75,8 +80,12 @@ extension TurnRunner {
       else { return nil }
       var turn = pending
       turn.stages = staged
-      if (try? save.applying(turn.effects))
-        != nil {
+      let fits = (try? save.applying(
+        turn.effects
+      )) != nil
+      if fits, save.agrees(
+        read, with: turn.effects
+      ) {
         return turn
       }
     }
