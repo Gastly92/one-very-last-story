@@ -165,10 +165,10 @@ final class HeldItemsTests: XCTestCase {
     )
     let save = Save.start()
     let ghost = Effect.move(
-      item: "ghost", at: hand
+      item: "ghost", place: hand
     )
     let held = Effect.move(
-      item: "bell", at: hand
+      item: "bell", place: hand
     )
     XCTAssertTrue(
       save.agrees(
