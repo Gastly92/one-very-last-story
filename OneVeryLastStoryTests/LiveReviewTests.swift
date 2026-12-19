@@ -72,9 +72,7 @@ final class LiveReviewTests: XCTestCase {
     )
   }
 
-  /// A report of the arrow, and the
-  /// request: streamed, unstored, with the
-  /// reviewer's tools and the turn.
+  /// A report of the arrow.
   func testReports() async throws {
     let transport = FakeTransport(
       [.models, report(arrow)]
@@ -92,8 +90,16 @@ final class LiveReviewTests: XCTestCase {
     )
     let sent = await transport.replies
       .requests
-    let body = try XCTUnwrap(sent.last)
-      .json()
+    try check(XCTUnwrap(sent.last))
+  }
+
+  /// The review request: streamed,
+  /// unstored, with the reviewer's tools
+  /// and the turn.
+  private func check(
+    _ request: URLRequest
+  ) throws {
+    let body = try request.json()
     XCTAssertEqual(
       body["model"] as? String, "gpt-test"
     )
@@ -122,8 +128,7 @@ final class LiveReviewTests: XCTestCase {
       },
       ["report", "ask"]
     )
-    let prompt = try XCTUnwrap(sent.last)
-      .prompt()
+    let prompt = try request.prompt()
     for part in [
       "Shoot the guard", "arrow ×5",
       "It misses.", "The left pouch",
