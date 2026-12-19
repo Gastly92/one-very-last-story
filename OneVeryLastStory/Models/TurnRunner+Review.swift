@@ -188,16 +188,18 @@ extension TurnRunner {
   /// The turn's stages with the narrator's
   /// changes replaced by `effects`. The same
   /// changes keep their stages. Otherwise
-  /// stages that only place things stay
-  /// where they are (their moves aren't
-  /// staged again), and the rest are staged
-  /// where its first change was, roll costs
-  /// keeping their order around them (a cost
-  /// paid with something picked up earlier
-  /// still comes after it). If what it
-  /// changes sits on both sides of a cost,
-  /// where new changes go is unclear, so the
-  /// correction is refused.
+  /// the new ones are staged where its first
+  /// change to what the character has was,
+  /// roll costs keeping their order around
+  /// them (a cost paid with something
+  /// picked up earlier still comes after
+  /// it). Stages before that which only
+  /// place things stay (their moves aren't
+  /// staged again); later ones go, their
+  /// moves left in the new changes' order.
+  /// If what it changes sits on both sides
+  /// of a cost, where new changes go is
+  /// unclear, so the correction is refused.
   static func stages(
     _ stages: [Stage],
     fixed effects: [Effect]
@@ -212,20 +214,21 @@ extension TurnRunner {
     guard !split else {
       throw TurnError.disputed
     }
-    let kept = stages.filter(\.stays)
-    var fix = effects
-    for move in kept.flatMap(\.moves) {
-      if let hit = fix.firstIndex(of: move) {
-        fix.remove(at: hit)
-      }
-    }
     let first = stages.firstIndex(
       where: \.changes
     ) ?? stages.firstIndex {
       !$0.isCost
     } ?? stages.count
-    let slot = stages[..<first]
-      .filter(\.stays).count
+    let before = stages[..<first]
+    let kept = before.filter(\.stays)
+      + stages[first...].filter(\.isCost)
+    var fix = effects
+    for move in before.flatMap(\.moves) {
+      if let hit = fix.firstIndex(of: move) {
+        fix.remove(at: hit)
+      }
+    }
+    let slot = before.filter(\.stays).count
     var result = kept
     if !fix.isEmpty {
       result.insert(

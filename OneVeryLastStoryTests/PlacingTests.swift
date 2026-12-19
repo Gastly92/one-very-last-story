@@ -68,6 +68,61 @@ final class PlacingTests: XCTestCase {
     XCTAssertEqual(die.rolls, 1)
   }
 
+  /// A torch picked up, held, then burned
+  /// out, and a fall told as 3 HP that the
+  /// reviewer reads as 1: holding the torch
+  /// stays between picking it up and using
+  /// it, so the correction applies.
+  func testHoldingKeepsItsOrder()
+    async throws {
+    let game = kit.campaign()
+    let torch = "torch"
+    let take = Effect.add(
+      item: torch, count: 1
+    )
+    let hold = Effect.move(
+      item: torch, place: "in your hand"
+    )
+    let burn = Effect.use(
+      item: torch, count: 1
+    )
+    let told = [take, hold, burn, .hurt(3)]
+    let steps = told.enumerated().map {
+      Step.stage(
+        action: "step \($0.offset)",
+        effects: [$0.element]
+      )
+    }
+    let fixed = [take, hold, burn, .hurt(1)]
+    let narrator = ScriptNarrator(
+      steps + [.finish(kit.done)],
+      fixes: [
+        Correction(
+          effects: fixed,
+          text: ["Done."]
+        ),
+      ]
+    )
+    let read = [take, burn, .hurt(1)]
+    let reviewer = ScriptReviewer([
+      .changes(read, evidence: "1"),
+      .changes(read, evidence: "1"),
+    ])
+    let runner = kit.runner(
+      narrator, reviewer: reviewer
+    )
+    try await runner.play("Light", in: game)
+    XCTAssertEqual(
+      game.save?.log.last?.effects, fixed
+    )
+    XCTAssertEqual(game.save?.health, 9)
+    XCTAssertFalse(
+      game.save?.items.contains {
+        $0.item == torch
+      } ?? true
+    )
+  }
+
   /// With no change of the narrator's to
   /// replace, a correction goes where its
   /// first stage was (before a later cost),
