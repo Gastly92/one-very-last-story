@@ -4,8 +4,14 @@
     "%@ +%lld": {
       "comment": "An item gained, e.g. Rope +1."
     },
+    "%@ put away": {
+      "comment": "An item the story put back in the pack, e.g. Dagger put away."
+    },
     "%@ −%lld": {
       "comment": "An item used, e.g. Arrow −1."
+    },
+    "%@: %@": {
+      "comment": "An item the story moved, e.g. Dagger: in your hand."
     },
     "%@: rolled %lld, needed %lld: failure": {
       "comment": "A roll in the story: the action, the result and the target."
@@ -75,8 +81,6 @@
     "Edit": {},
     "Finish turn": {},
     "Gold": {},
-    "Gold +%lld": {},
-    "Gold −%lld": {},
     "Health": {},
     "Health +%lld": {},
     "Health −%lld": {},
@@ -103,6 +107,9 @@
     "Nothing comes of that. This scripted sample only follows its suggestions, so try one of those.": {},
     "Off": {},
     "Offer them a gold coin": {},
+    "On you": {
+      "comment": "Items the character has out of the pack: held, worn and so on."
+    },
     "Pick the chest’s lock": {},
     "Rain drums on the roof of an old watchtower. By the cold hearth sits an iron chest, and stairs climb into the dark.": {},
     "Rolled %lld, needed %lld: failure": {},
@@ -174,6 +181,9 @@
     },
     "You’re signed in. Close this page to go back to One Very Last Story.": {
       "comment": "The web page the browser shows once ChatGPT’s sign-in is done."
+    },
+    "sheathed at your hip": {
+      "comment": "Where the new character's dagger is."
     },
     "your ChatGPT account": {
       "comment": "Settings: who’s signed in when ChatGPT gives no email address, after “Signed in as”."

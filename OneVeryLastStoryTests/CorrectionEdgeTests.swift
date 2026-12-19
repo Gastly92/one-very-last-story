@@ -48,8 +48,9 @@ final class CorrectionEdgeTests: XCTestCase {
     let game = kit.campaign()
     let transport = replies(
       Reply.correct(
-        #"{"effects": [{"kind": "#
-          + #""gainGold", "amount": 2}]}"#
+        #"{"effects": [{"kind": "add", "#
+          + #""item": "gold", "#
+          + #""amount": 2}]}"#
       )
     )
     let runner = kit.runner(

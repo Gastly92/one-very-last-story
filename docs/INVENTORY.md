@@ -13,11 +13,22 @@ left without reading the whole chat.
   a save or supply a purported roll.
 - The local game engine owns rolls and the
   inventory ledger. Use explicit actions
-  such as spend gold, use an item or add
-  loot. Reject negative balances, missing
-  items, nonpositive quantities, and
-  unsupported changes. Remove empty stacks.
-  Apply the approved batch atomically.
+  such as use an item or add loot. Coins
+  are items like any other (`gold`, or
+  whatever a seller takes, from the
+  story). Reject missing items,
+  nonpositive quantities, and unsupported
+  changes. Remove empty stacks. Apply the
+  approved batch atomically.
+- Where each item is comes from the
+  story: in the pack by default, or held,
+  worn, sheathed, balanced on a head.
+  The narrator infers it and moves items
+  (`move`), and takes up what the player
+  uses from the scene. The review doesn't
+  compare places, only what the
+  character has, so a place never
+  disputes a turn.
 - A fresh model call reviews inventory
   effects. Start with a separate call to
   the same supported model. A different

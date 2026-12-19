@@ -153,8 +153,8 @@ final class SaveTests: XCTestCase {
     XCTAssertEqual(
       Gear.allCases.map(\.name),
       [
-        "Lantern", "Lockpicks", "Dagger",
-        "Rope", "Lucky charm",
+        "Gold", "Lantern", "Lockpicks",
+        "Dagger", "Rope", "Lucky charm",
       ]
     )
     XCTAssertEqual(

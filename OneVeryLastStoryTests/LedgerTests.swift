@@ -19,7 +19,8 @@ final class LedgerTests: XCTestCase {
       try start.applying([.spendGold(6)])
     ) {
       XCTAssertEqual(
-        $0 as? LedgerError, .notEnoughGold
+        $0 as? LedgerError,
+        .missing("gold")
       )
     }
   }
@@ -50,19 +51,20 @@ final class LedgerTests: XCTestCase {
     XCTAssertEqual(
       items(added),
       [
-        "lantern", "lockpicks",
+        "gold", "lantern", "lockpicks",
         "dagger", "rope",
       ]
     )
-    XCTAssertEqual(added.items[2].count, 3)
+    XCTAssertEqual(added.items[3].count, 3)
     let used = try start.applying([
       .use(item: "lockpicks", count: 1),
       .use(item: "lantern", count: 1),
     ])
     XCTAssertEqual(
-      items(used), ["lockpicks", "dagger"]
+      items(used),
+      ["gold", "lockpicks", "dagger"]
     )
-    XCTAssertEqual(used.items[0].count, 1)
+    XCTAssertEqual(used.items[1].count, 1)
   }
 
   func testMissingItems() {

@@ -220,7 +220,7 @@ final class TurnRunnerTests: XCTestCase {
       "Buy",
       in: kit.campaign(),
       with: script,
-      as: LedgerError.notEnoughGold
+      as: LedgerError.missing("gold")
     )
   }
 

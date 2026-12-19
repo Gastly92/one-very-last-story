@@ -69,7 +69,17 @@ final class SaveVersionTests: XCTestCase {
         effects: $0.effects
       )
     })
-    XCTAssertEqual(save.items, played.items)
+    // Its gold is an item now; its dagger
+    // has no place, as before.
+    XCTAssertEqual(
+      save.items.map(\.item),
+      played.items.map(\.item)
+    )
+    XCTAssertEqual(
+      save.items.map(\.count),
+      played.items.map(\.count)
+    )
+    XCTAssertEqual(save.placed, [])
     XCTAssertEqual(
       save.suggestions, Sample.labels(1)
     )

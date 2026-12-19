@@ -71,10 +71,6 @@ extension Effect {
   /// What the change did, e.g. "Rope +1".
   var receipt: String {
     switch self {
-    case .gainGold(let amount):
-      String(localized: "Gold +\(amount)")
-    case .spendGold(let amount):
-      String(localized: "Gold −\(amount)")
     case let .add(item, count):
       String(
         localized: """
@@ -91,11 +87,34 @@ extension Effect {
       String(localized: "Health −\(amount)")
     case .heal(let amount):
       String(localized: "Health +\(amount)")
+    case let .move(item, place?):
+      String(
+        localized: """
+          \(Stack.name(of: item)): \(place)
+          """
+      )
+    case .move(let item, nil):
+      String(
+        localized: """
+          \(Stack.name(of: item)) put away
+          """
+      )
     }
   }
 }
 
 extension Save {
+  /// What the character has out of the
+  /// pack (held, worn and so on), in order.
+  var placed: [Stack] {
+    items.filter { $0.place != nil }
+  }
+
+  /// What's in the pack, in order.
+  var packed: [Stack] {
+    items.filter { $0.place == nil }
+  }
+
   /// The recap: the opening, then each turn
   /// (what the player did, what happened
   /// with its rolls in the order they came,

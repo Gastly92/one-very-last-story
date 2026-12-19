@@ -222,8 +222,11 @@ final class ReviewTests: XCTestCase {
       ]
     )
     XCTAssertEqual(seen.text, ["Miss."])
-    XCTAssertEqual(seen.gold, 5)
     XCTAssertEqual(seen.health, 10)
+    XCTAssertEqual(
+      seen.items.first,
+      Stack(.gold, count: 5)
+    )
     XCTAssertEqual(
       seen.items.last,
       Stack(item: "arrow", count: 5)
