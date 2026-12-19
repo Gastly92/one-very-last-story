@@ -13,11 +13,11 @@ final class PlacingTests: XCTestCase {
 
   /// A dagger drawn, a climb costing 2 HP,
   /// then a fall told as 3 HP that the
-  /// reviewer reads as 1: drawing only
-  /// places the dagger, so the correction
-  /// isn't split by the climb's cost. The
-  /// draw stays first and the fix lands
-  /// where the fall was.
+  /// reviewer reads as 1 (with the climb's
+  /// 2): drawing only places the dagger, so
+  /// the correction isn't split by the
+  /// climb's cost. The draw stays first and
+  /// the fix lands where the fall was.
   func testPlacingDoesntSplitCorrection()
     async throws {
     let game = kit.campaign()
@@ -46,9 +46,10 @@ final class PlacingTests: XCTestCase {
         ),
       ]
     )
+    let read = [Effect.hurt(2), .hurt(1)]
     let reviewer = ScriptReviewer([
-      .changes([.hurt(1)], evidence: "1"),
-      .changes([.hurt(1)], evidence: "1"),
+      .changes(read, evidence: "1"),
+      .changes(read, evidence: "1"),
     ])
     let die = FakeDie([9])
     let runner = kit.runner(
