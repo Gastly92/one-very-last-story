@@ -16,6 +16,19 @@ struct ReviewRequest: Equatable, Sendable {
   let answers: [String]
 }
 
+extension ReviewRequest {
+  /// How many questions a reviewer may ask
+  /// the player in one turn. After that it
+  /// must report, so a turn never waits on
+  /// questions for good.
+  static let questions = 2
+
+  /// Whether the reviewer may still ask.
+  var canAsk: Bool {
+    answers.count < Self.questions
+  }
+}
+
 /// The reviewer's reading of a turn.
 enum Review: Equatable, Sendable {
   /// What was spent, used, gained or lost

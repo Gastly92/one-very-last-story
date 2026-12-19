@@ -15,7 +15,7 @@ visibility and distribution.
 
 ## Where things stand
 
-As of 2026-12-18:
+As of 2026-12-19:
 - PRs 0–1: done before the repo's rename
   (TestFlight `v0.0.1-build1`).
 - PR 2: #13, `v0.2.0-build2`.
@@ -81,46 +81,61 @@ As of 2026-12-18:
   comes back after switching accounts is
   dropped. The story footer no longer
   calls the adventure a scripted sample.
+- PR 5e (in review), `v0.5.4`: ChatGPT
+  reviews live turns too. Until now the
+  sample's scripted reviewer read every
+  live turn as changing nothing, so a
+  turn that spent or gained anything
+  ended disputed. `ChatGPTReviewer` sends
+  one streamed, unstored request per
+  review with the picked model, and its
+  one tool call reports the turn's
+  changes or asks the player a question
+  (two at most a turn; asked again, the
+  turn stays unfinished, as saved, to
+  finish or discard). When the review
+  disagrees, the narrator
+  still keeps its text (no ChatGPT
+  correction yet), so a second
+  disagreement is disputed.
 
 ### Next (proposed order)
 
-The order below is a proposal from what
-this roadmap already lists; the
+On 2026-12-19 the maintainer decided
+that live ChatGPT turns come first
+("without that the app is worthless"),
+and that they're the only tester,
+indefinitely. Outside testers and the
+App Store (PRs 7–8) are out of scope for
+now. A solo, private TestFlight build
+signed in with ChatGPT is the only way
+to test live turns end to end on an
+iPhone: fixtures check the turn logic in
+CI but can't replace it. Plan-use
+eligibility for that exact setup is
+still unconfirmed (decision 2). The
+order below is a proposal; the
 maintainer settles it.
 
-Decision 2 is still open, so nothing
-here plays a live turn on the plan
-until OpenAI answers.
-
-1. **Replay playtest turns:** part of
-   PR 5's "Done when": replay sanitized
-   turns with fixtures or scripted
-   models (no live plan use), and
-   measure misses, false alarms and
-   latency (see
+1. **Live turns on the phone:** with PR
+   5e, the maintainer plays real
+   multi-roll turns, then closes and
+   reopens one (PR 5's "Done when").
+   What goes wrong becomes fixes.
+2. **ChatGPT correction:** when the
+   review disagrees, ask the narrator to
+   correct the turn once
+   (`Narrator.reconcile`, PR 4's "retry
+   reconciliation once") instead of
+   keeping its text.
+3. **Replay playtest turns:** with a real
+   reviewer to measure, replay sanitized
+   turns and measure misses, false alarms
+   and latency (see
    [Inventory and turns](INVENTORY.md)).
-2. **PR 6, local data controls:** it
-   needs only PRs 2–3 and no narrator,
-   so it can start alongside 1.
-3. **Decision 2 (eligibility):** waits on
-   OpenAI's answer to the interest form
-   (sent 2026-12-17, no reply yet). What
-   unblocks it: OpenAI saying in writing
-   (a reply to the form or its support),
-   or its docs saying, that this app's
-   internal TestFlight build may use
-   ChatGPT plan usage. A working sign-in
-   or an uploaded build is not that
-   evidence. Record the answer under
-   Decision 2.
-4. **Live turn on the phone:** only once
-   3 allows it, the maintainer alone
-   plays a real multi-roll turn on the
-   iPhone, then closes and reopens it
-   (the rest of PR 5's "Done when").
-   Testers beyond the maintainer, and PR
-   7, need OpenAI's approval for that
-   wider distribution too.
+4. **PR 6, local data controls:** it
+   needs no narrator, so it can go
+   alongside the others.
 
 ### Decide before PR 5
 
@@ -148,10 +163,16 @@ own eligibility rules.
    that against the provider's current docs
    (or its inquiry) before turning the
    adapter on. 0.5.3 removed the switch:
-   signed in, ChatGPT plays every turn,
-   so the live test waits on this answer
-   (see Next). The internal TestFlight
-   group has only the maintainer. Checked
+   signed in, ChatGPT plays every turn.
+   Solo, private TestFlight with a real
+   ChatGPT sign-in is the intended way to
+   test live turns end to end (the
+   maintainer is the only tester,
+   decided 2026-12-19). Eligibility for
+   that exact use is not yet confirmed:
+   testing alone doesn't settle it, and
+   OpenAI's guidance doesn't address it.
+   Checked
    2026-12-14: the docs and terms name
    open-source projects, personal apps
    that run locally, and "selected private

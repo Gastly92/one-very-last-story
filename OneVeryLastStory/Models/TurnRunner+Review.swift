@@ -42,7 +42,9 @@ extension TurnRunner {
   /// Has the reviewer read `draft`. If it
   /// reads the same changes, commits the
   /// turn; if it asks something, saves the
-  /// question for the player. Either way
+  /// question for the player, unless it has
+  /// asked as many as it may: then the turn
+  /// stays unfinished, as saved. Either way
   /// the turn is settled (`true`). If it
   /// reads other changes, the narrator may
   /// correct the turn once (`false`: review
@@ -53,14 +55,18 @@ extension TurnRunner {
     _ save: Save,
     in campaign: Campaign
   ) async throws -> Bool {
+    let asked = request(draft, save, pending)
     let review = try await reviewer.review(
-      request(draft, save, pending)
+      asked
     )
     guard campaign.save == save else {
       throw TurnError.stale
     }
     switch review {
     case .unclear(let question):
+      guard asked.canAsk else {
+        throw TurnError.asked
+      }
       var next = save
       next.pending?.question = question
       try keep(next, in: campaign)

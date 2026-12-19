@@ -1,0 +1,254 @@
+import Foundation
+
+/// The reviewer on the user's ChatGPT plan:
+/// one streamed Responses request reads a
+/// finished turn's text for what it changed,
+/// with the model picked in Settings (or the
+/// first listed one). Like every reviewer,
+/// it never sees the narrator's proposed
+/// changes or roll costs. Its one tool call
+/// reports the changes (`report`) or asks
+/// the player a question (`ask`).
+struct ChatGPTReviewer: Reviewer {
+  /// The reviewer's tools' names.
+  enum Name: String {
+    case report, ask
+  }
+
+  let access: any ChatGPTAccess
+  let transport: any Transport
+  /// The picked model's slug, if any.
+  let preferred: String?
+  private let choice: ModelChoice
+
+  init(
+    access: any ChatGPTAccess,
+    transport: any Transport,
+    preferred: String? = nil
+  ) {
+    self.access = access
+    self.transport = transport
+    self.preferred = preferred
+    choice = ModelChoice()
+  }
+
+  func review(
+    _ request: ReviewRequest
+  ) async throws -> Review {
+    let token = try await access.token()
+    let model = try await choice.slug {
+      try await ChatGPT.models(
+        token: token, transport: transport
+      )
+      .pick(preferred)
+    }
+    let call = try await ChatGPT.send(
+      try ChatGPT.review(
+        request, model: model, token: token
+      ),
+      over: transport
+    ) { _ in
+      // Its words aren't the review.
+    }
+    guard let call else {
+      throw ReviewError.noCall
+    }
+    return try Self.review(call)
+  }
+
+  /// The review `call` gives, or
+  /// `ToolError` if it isn't one of the
+  /// reviewer's tools or doesn't fit it.
+  static func review(
+    _ call: ToolCall
+  ) throws -> Review {
+    guard let name = Name(
+      rawValue: call.name
+    ) else {
+      throw ToolError.unknown(call.name)
+    }
+    let json = call.arguments
+    let decoder = JSONDecoder()
+    do {
+      switch name {
+      case .report:
+        let report = try decoder.decode(
+          Report.self, from: json
+        )
+        return .changes(
+          try report.effects.map {
+            try $0.effect()
+          },
+          evidence: report.evidence
+        )
+      case .ask:
+        let ask = try decoder.decode(
+          Ask.self, from: json
+        )
+        return .unclear(ask.question)
+      }
+    } catch is DecodingError {
+      throw ToolError.invalid(call.name)
+    }
+  }
+}
+
+/// Why a review gave no answer.
+enum ReviewError: Error, Equatable {
+  /// The answer called none of the
+  /// reviewer's tools.
+  case noCall
+}
+
+/// `report`'s arguments.
+private struct Report: Decodable {
+  let effects: [ToolEffect]
+  let evidence: String
+}
+
+private extension [String: Any] {
+  /// Whether this tool is `report`.
+  var isReport: Bool {
+    self["name"] as? String
+      == ChatGPTReviewer.Name.report.rawValue
+  }
+}
+
+/// `ask`'s arguments.
+private struct Ask: Decodable {
+  let question: String
+}
+
+extension ChatGPT {
+  /// The request for the reviewer's
+  /// reading of `turn`.
+  static func review(
+    _ turn: ReviewRequest,
+    model: String,
+    token: String
+  ) throws -> URLRequest {
+    let all = try JSONSerialization
+      .jsonObject(
+        with: Data(reviewTools.utf8)
+      ) as? [[String: Any]] ?? []
+    // Out of questions: it can only report.
+    let functions = turn.canAsk ? all
+      : all.filter(\.isReport)
+    let review: [String: Any] = [
+      "type": "namespace",
+      "name": namespace,
+      "description": "the turn's review.",
+      "tools": functions,
+    ]
+    let message = [
+      "role": "user",
+      "content": reading(turn),
+    ]
+    let body: [String: Any] = [
+      "model": model,
+      "instructions": reviewing,
+      "input": [message],
+      "tools": [review],
+      "store": false,
+      "stream": true,
+    ]
+    return try request(
+      "responses",
+      token: token,
+      body: try JSONSerialization.data(
+        withJSONObject: body
+      )
+    )
+  }
+
+  /// What the reviewer is told, every
+  /// request.
+  static let reviewing = """
+    You check one turn of a solo tabletop \
+    adventure, after it's told and before \
+    it's saved. Read the turn as told and \
+    find every change it shows to the \
+    character: gold gained or spent, items \
+    gained, used or lost, health lost or \
+    healed. Include what an action took \
+    whatever its roll, like an arrow shot \
+    that missed. Name items as the \
+    character's items do; a new item gets \
+    a short name of its own. Don't judge \
+    the story or the rules, and don't count \
+    what the text only plans or imagines.
+
+    Call `report` with the changes (none \
+    if nothing changed) and the words that \
+    show them. Only if the text leaves \
+    unclear a fact no roll settled, such as \
+    which of two items was used, call `ask` \
+    instead, with one short question for \
+    the player in their language. Once the \
+    player's answers settle it, report. \
+    Call exactly one tool, once.
+    """
+
+  /// The turn as the reviewer sees it: the
+  /// character before it, what the player
+  /// did, the rolls, the text and the
+  /// player's answers.
+  static func reading(
+    _ turn: ReviewRequest
+  ) -> String {
+    let items = turn.items.map {
+      "\($0.item) ×\($0.count)"
+    }
+    let rolls = turn.rolls.map(\.summary)
+    return """
+      The character before the turn: \
+      health \(turn.health), gold \
+      \(turn.gold), items: \
+      \(items.joined(separator: ", ")).
+
+      The player: \(turn.message)
+
+      Rolls: \(rolls.joined(separator: "; "))
+
+      The turn as told:
+      \(turn.text.joined(separator: "\n\n"))
+
+      The player's answers to your \
+      questions: \
+      \(turn.answers.joined(separator: "; "))
+      \(turn.canAsk ? "" : outOfQuestions)
+      """
+  }
+
+  /// Told to the reviewer once it has
+  /// asked all it may.
+  static let outOfQuestions = """
+
+    You've asked all you may: report now.
+    """
+
+  /// The reviewer's tools, as the Responses
+  /// API takes them.
+  static let reviewTools = """
+    [{"type": "function", "name": "report",
+    "description": "report every change \
+    the turn's text shows to the \
+    character, none if nothing changed.",
+    "parameters": {"type": "object",
+    "properties": {
+    "effects": {"type": "array",
+    "items": \(change)},
+    "evidence": {"type": "string",
+    "description": "the words that show \
+    the changes."}},
+    "required": ["effects", "evidence"]}},
+    {"type": "function", "name": "ask",
+    "description": "ask the player one \
+    short question about a fact the text \
+    leaves unclear and no roll settled.",
+    "parameters": {"type": "object",
+    "properties": {
+    "question": {"type": "string"}},
+    "required": ["question"]}}]
+    """
+}

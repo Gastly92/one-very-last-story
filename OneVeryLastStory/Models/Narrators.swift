@@ -2,10 +2,12 @@ import Foundation
 
 /// Who plays turns: ChatGPT on the user's
 /// plan, once they've signed in under
-/// Settings. Signed out, a campaign asks
+/// Settings, both narrating and reviewing
+/// each turn. Signed out, a campaign asks
 /// them to sign in instead. UI and
-/// snapshot tests play the scripted sample,
-/// so they never reach ChatGPT. Whether
+/// snapshot tests play the scripted sample
+/// and its reviewer, so they never reach
+/// ChatGPT. Whether
 /// this app's builds may use plan usage is
 /// still the provider's to confirm
 /// (roadmap, decision 2).
@@ -54,6 +56,25 @@ enum Narrators {
       && !defaults.bool(forKey: sampleKey)
       && !defaults.bool(forKey: noticeKey)
       && !defaults.bool(forKey: liveKey)
+  }
+
+  /// The reviewer: ChatGPT with the picked
+  /// model, reading each turn for what it
+  /// changed, or the sample's in tests.
+  static func reviewer(
+    access: any ChatGPTAccess,
+    defaults: UserDefaults
+  ) -> any Reviewer {
+    if defaults.bool(forKey: sampleKey) {
+      return SampleReviewer()
+    }
+    return ChatGPTReviewer(
+      access: access,
+      transport: URLSession.shared,
+      preferred: defaults.string(
+        forKey: modelKey
+      )
+    )
   }
 
   /// The narrator: ChatGPT with the picked

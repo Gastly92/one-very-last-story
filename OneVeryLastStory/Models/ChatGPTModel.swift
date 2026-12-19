@@ -178,32 +178,18 @@ struct ChatGPTModel: NarratorModel {
       )
       .pick(preferred)
     }
-    var reader = EventReader()
-    let status = try await transport.send(
+    let call = try await ChatGPT.send(
       try ChatGPT.answer(
         context, model: model, token: token
-      )
-    ) { status, line in
-      guard Self.isOK(status) else {
-        reader.body += line
-        return
-      }
-      if let words = try reader.read(line) {
-        yield(.text(words))
-      }
-    }
-    guard Self.isOK(status) else {
-      throw ChatGPTError(
-        status: status, body: reader.body
-      )
-    }
-    guard reader.isDone else {
-      throw ChatGPTError.cutOff
+      ),
+      over: transport
+    ) {
+      yield(.text($0))
     }
     // The step only once the answer has
     // succeeded, so a failed one saves
     // nothing.
-    if let call = reader.call {
+    if let call {
       yield(.call(call))
     }
   }
@@ -212,6 +198,41 @@ struct ChatGPTModel: NarratorModel {
     _ status: Int
   ) -> Bool {
     (200..<300).contains(status)
+  }
+}
+
+extension ChatGPT {
+  /// Sends `request` over `transport` and
+  /// reads its streamed answer, passing its
+  /// words to `yield` as they come. Returns
+  /// its one tool call, if any, once the
+  /// answer has completed.
+  static func send(
+    _ request: URLRequest,
+    over transport: any Transport,
+    yield: (String) -> Void
+  ) async throws -> ToolCall? {
+    var reader = EventReader()
+    let status = try await transport.send(
+      request
+    ) { status, line in
+      guard ChatGPTModel.isOK(status) else {
+        reader.body += line
+        return
+      }
+      if let words = try reader.read(line) {
+        yield(words)
+      }
+    }
+    guard ChatGPTModel.isOK(status) else {
+      throw ChatGPTError(
+        status: status, body: reader.body
+      )
+    }
+    guard reader.isDone else {
+      throw ChatGPTError.cutOff
+    }
+    return reader.call
   }
 }
 

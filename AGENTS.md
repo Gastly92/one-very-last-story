@@ -38,8 +38,9 @@ The plan for the app is in
   inventory ledger live on the phone
   (see
   [docs/INVENTORY.md](docs/INVENTORY.md)).
-  ChatGPT plays each turn once the player
-  signs in with ChatGPT under Settings
+  ChatGPT plays and reviews each turn
+  once the player signs in with ChatGPT
+  under Settings
   (`Models/Narrators.swift`); signed out,
   an adventure asks them to sign in. The
   scripted sample (`Models/Sample.swift`)
