@@ -1,24 +1,26 @@
 import Foundation
 
 /// A campaign's state: the character, what
-/// they carry, the story so far and any turn
-/// still being played. Stored as JSON in
-/// `Campaign.data`.
+/// they carry (coins too: gold is an item
+/// like any other), the story so far and
+/// any turn still being played. Stored as
+/// JSON in `Campaign.data`.
 struct Save: Codable, Equatable, Sendable {
   enum CodingKeys: String, CodingKey {
-    case health, maxHealth, gold, items
+    case health, maxHealth, items
     case intro, log, scene, suggestions
     case revision, pending
   }
 
-  /// The one key only 0.2.0 saves have.
+  /// Keys only older saves have: 0.2.0's
+  /// turns, and gold kept apart from the
+  /// items before 0.5.6.
   private enum Legacy: String, CodingKey {
     case turns
   }
 
   var health: Int
   var maxHealth: Int
-  var gold: Int
   var items: [Stack]
   /// How the story opened.
   var intro: [String]
@@ -39,7 +41,6 @@ struct Save: Codable, Equatable, Sendable {
   init(
     health: Int,
     maxHealth: Int,
-    gold: Int,
     items: [Stack],
     intro: [String],
     log: [Entry],
@@ -50,7 +51,6 @@ struct Save: Codable, Equatable, Sendable {
   ) {
     self.health = health
     self.maxHealth = maxHealth
-    self.gold = gold
     self.items = items
     self.intro = intro
     self.log = log
@@ -60,7 +60,8 @@ struct Save: Codable, Equatable, Sendable {
     self.pending = pending
   }
 
-  /// Reads this version's saves, and 0.2.0's
+  /// Reads this version's saves, older
+  /// ones' gold as a gold item, and 0.2.0's
   /// (sample turns as scene and choice
   /// numbers), rebuilding their story from
   /// the sample.
@@ -68,25 +69,20 @@ struct Save: Codable, Equatable, Sendable {
     let keys = try decoder.container(
       keyedBy: CodingKeys.self
     )
+    let old = try decoder.container(
+      keyedBy: Legacy.self
+    )
     health = try keys.decode(
       Int.self, forKey: .health
     )
     maxHealth = try keys.decode(
       Int.self, forKey: .maxHealth
     )
-    gold = try keys.decode(
-      Int.self, forKey: .gold
-    )
-    items = try keys.decode(
-      [Stack].self, forKey: .items
-    )
+    items = try Self.items(from: decoder)
     scene = try keys.decode(
       Int.self, forKey: .scene
     )
     guard keys.contains(.log) else {
-      let old = try decoder.container(
-        keyedBy: Legacy.self
-      )
       let turns = try old.decode(
         [Turn].self, forKey: .turns
       )
@@ -122,11 +118,17 @@ struct Save: Codable, Equatable, Sendable {
     Self(
       health: 10,
       maxHealth: 10,
-      gold: 5,
       items: [
+        Stack(.gold, count: 5),
         Stack(.lantern, count: 1),
         Stack(.lockpicks, count: 2),
-        Stack(.dagger, count: 1),
+        Stack(
+          .dagger,
+          count: 1,
+          place: String(
+            localized: "sheathed at your hip"
+          )
+        ),
       ],
       intro: [Sample.beat(0).text],
       log: [],
@@ -137,12 +139,13 @@ struct Save: Codable, Equatable, Sendable {
   }
 }
 
-/// Some of one kind of item.
+/// Some of one kind of item, and where it
+/// is.
 struct Stack: Codable, Equatable,
   Identifiable, Sendable {
   private enum CodingKeys: String,
     CodingKey {
-    case item, count
+    case item, count, place
     /// 0.2.0's name for `item`.
     case gear
   }
@@ -151,20 +154,37 @@ struct Stack: Codable, Equatable,
   /// own name for the item.
   let item: String
   var count: Int
+  /// Where it is, as the story tells it,
+  /// if it's out of the pack: "in your
+  /// hand", "sheathed at your hip",
+  /// "balanced on your head". `nil`: in
+  /// the pack.
+  var place: String?
 
   var id: String { item }
 
   /// The item's name to show.
   var name: String { Self.name(of: item) }
 
-  init(item: String, count: Int) {
+  init(
+    item: String,
+    count: Int,
+    place: String? = nil
+  ) {
     self.item = item
     self.count = count
+    self.place = place
   }
 
-  init(_ gear: Gear, count: Int) {
+  init(
+    _ gear: Gear,
+    count: Int,
+    place: String? = nil
+  ) {
     self.init(
-      item: gear.rawValue, count: count
+      item: gear.rawValue,
+      count: count,
+      place: place
     )
   }
 
@@ -181,6 +201,9 @@ struct Stack: Codable, Equatable,
     count = try keys.decode(
       Int.self, forKey: .count
     )
+    place = try keys.decodeIfPresent(
+      String.self, forKey: .place
+    )
   }
 
   func encode(
@@ -191,6 +214,9 @@ struct Stack: Codable, Equatable,
     )
     try keys.encode(item, forKey: .item)
     try keys.encode(count, forKey: .count)
+    try keys.encodeIfPresent(
+      place, forKey: .place
+    )
   }
 
   /// `item`'s name: the gear's, translated,
@@ -204,11 +230,13 @@ struct Stack: Codable, Equatable,
 
 /// Things the sample's character can carry.
 enum Gear: String, Codable, CaseIterable {
-  case lantern, lockpicks, dagger, rope
-  case charm
+  case gold, lantern, lockpicks, dagger
+  case rope, charm
 
   var name: String {
     switch self {
+    case .gold:
+      String(localized: "Gold")
     case .lantern:
       String(localized: "Lantern")
     case .lockpicks:
@@ -221,17 +249,6 @@ enum Gear: String, Codable, CaseIterable {
       String(localized: "Lucky charm")
     }
   }
-}
-
-/// A change to the character, as the ledger
-/// applies it (see `Save.applying`).
-enum Effect: Codable, Equatable, Sendable {
-  case gainGold(Int)
-  case spendGold(Int)
-  case add(item: String, count: Int)
-  case use(item: String, count: Int)
-  case hurt(Int)
-  case heal(Int)
 }
 
 /// A d20 rolled for an action, saved before

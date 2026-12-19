@@ -100,7 +100,8 @@ As of 2026-12-19:
   still keeps its text (no ChatGPT
   correction yet), so a second
   disagreement is disputed.
-- PR 5f: `v0.5.5`, in review. ChatGPT
+- PR 5f: #29, `v0.5.5-build9`, merged
+  2026-12-19 after Dot's sign-off. ChatGPT
   corrects a turn its review disagrees
   with, once, through
   `Narrator.reconcile` (PR 4's "retry
@@ -129,6 +130,23 @@ As of 2026-12-19:
   (offline, usage) saves nothing, so
   trying again corrects again. Tested
   offline with fake ChatGPT answers.
+  The maintainer's first dispute on
+  build 9: a bell the story showed in a
+  chest but never had the character
+  take, rung the next turn.
+- PR 5g: `v0.5.6`, in review. Gold is an
+  item like any other (`gold`; what a
+  seller takes is up to the story), and
+  each item has a place the story sets
+  (held, worn, sheathed, balanced on a
+  head; the pack if none), shown under
+  "On you" on the Character screen. The
+  narrator infers places and takes up
+  what the player uses from the scene
+  (`move`, `add`); the review compares
+  only what the character has. Saves
+  from 0.5.5 open with their gold as the
+  gold item.
 
 ### Next (proposed order)
 
@@ -157,17 +175,47 @@ maintainer settles it.
    PR 5's "Done when"), and how often a
    review disagrees. What goes wrong
    becomes fixes.
-2. **ChatGPT correction:** in review as
-   PR 5f (`v0.5.5`). Once it's on
-   TestFlight, play turns where the
-   review disagrees and see whether the
-   correction settles them.
-3. **Replay playtest turns:** with a real
+2. **ChatGPT correction:** on
+   TestFlight as build 9. Play turns
+   where the review disagrees and see
+   whether the correction settles them.
+3. **Held items and coins (next):**
+   PR 5g (`v0.5.6`), decided 2026-12-19:
+   items get a place from the story
+   (held, equipped, sheathed, balanced
+   on a head), inferred rather than
+   dictated, and gold is an ordinary
+   item; what a seller takes depends on
+   the story.
+4. **Settle disputes quietly:** decided
+   2026-12-19: a disputed turn breaks
+   immersion, so the player never has to
+   act on one. After a failed correction,
+   a third ChatGPT call, the judge, sees
+   the story text and both readings and
+   picks one. If the ledger refuses the
+   pick, the narrator's changes stand.
+   Roll costs stay either way.
+5. **Adventures from a pitch:** decided
+   2026-12-19: the player pitches an
+   idea and ChatGPT writes the opening:
+   character, scene and a thorough,
+   lived-in kit with places, like the
+   MCP server's `campaign_create`.
+6. **Growth (documented only):** a
+   daily capacity that grows as the
+   character does, so they can do more
+   each day; not every character needs
+   it, and it may span stories. Distinct
+   from D&D's spell slots, name to be
+   decided. The maintainer comes back
+   to it later.
+7. **Replay playtest turns:** with a real
    reviewer to measure, replay sanitized
    turns and measure misses, false alarms
    and latency (see
    [Inventory and turns](INVENTORY.md)).
-4. **PR 6, local data controls:** it
+8. **PR 6, local data controls:** it
    needs no narrator, so it can go
    alongside the others.
 

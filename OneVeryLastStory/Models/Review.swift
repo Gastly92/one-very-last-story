@@ -8,7 +8,6 @@ import Foundation
 /// costs: it reads the story for itself.
 struct ReviewRequest: Equatable, Sendable {
   let message: String
-  let gold: Int
   let health: Int
   let items: [Stack]
   let rolls: [Roll]
@@ -80,19 +79,25 @@ extension Save {
   /// holding what `proposed` does, by the
   /// ledger's rules (a heal stops at full
   /// health; items match by exact name, in
-  /// any order). Changes the ledger refuses
-  /// never agree.
+  /// any order). Where things are doesn't
+  /// count: the story places them, and
+  /// either reading's `move` is left out.
+  /// Changes the ledger refuses never
+  /// agree.
   func agrees(
     _ reviewed: [Effect],
     with proposed: [Effect]
   ) -> Bool {
-    let ours = try? applying(proposed)
-    let theirs = try? applying(reviewed)
+    let ours = try? applying(
+      proposed.filter(\.counts)
+    )
+    let theirs = try? applying(
+      reviewed.filter(\.counts)
+    )
     guard let ours, let theirs else {
       return false
     }
-    return ours.gold == theirs.gold
-      && ours.health == theirs.health
+    return ours.health == theirs.health
       && ours.stock == theirs.stock
   }
 
@@ -113,5 +118,17 @@ struct SampleReviewer: Reviewer {
     _ request: ReviewRequest
   ) -> Review {
     Sample.review(request)
+  }
+}
+
+extension Effect {
+  /// Whether it changes what the character
+  /// has or their health (`move` only
+  /// moves things).
+  var counts: Bool {
+    if case .move = self {
+      return false
+    }
+    return true
   }
 }

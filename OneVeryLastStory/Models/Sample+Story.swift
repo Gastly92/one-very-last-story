@@ -52,7 +52,7 @@ extension Sample {
           stairs.
           """),
         effects: [
-          .gainGold(5),
+          .coins(5),
           .add(
             item: Gear.rope.rawValue,
             count: 1
@@ -112,7 +112,7 @@ extension Sample {
           gold coins. Then you climb the \
           stairs.
           """),
-        effects: [.gainGold(2)],
+        effects: [.coins(2)],
         next: 1
       )
     )
@@ -153,7 +153,7 @@ extension Sample {
           are gone, and three gold coins \
           glint on their chair.
           """),
-        effects: [.gainGold(3)],
+        effects: [.coins(3)],
         next: 2
       )
     )
@@ -206,7 +206,7 @@ extension Sample {
           hand. Then they are gone.
           """),
         effects: [
-          .spendGold(1),
+          .pay(1),
           .add(
             item: Gear.charm.rawValue,
             count: 1
@@ -232,6 +232,24 @@ extension Sample {
           """),
         next: 2
       )
+    )
+  }
+}
+
+private extension Effect {
+  /// `count` gold coins found.
+  static func coins(_ count: Int) -> Self {
+    .add(
+      item: Gear.gold.rawValue,
+      count: count
+    )
+  }
+
+  /// `count` gold coins paid.
+  static func pay(_ count: Int) -> Self {
+    .use(
+      item: Gear.gold.rawValue,
+      count: count
     )
   }
 }

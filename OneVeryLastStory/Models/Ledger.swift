@@ -2,7 +2,6 @@
 enum LedgerError: Error, Equatable {
   /// A quantity of zero or less.
   case notPositive
-  case notEnoughGold
   /// Not enough of this item (or none).
   case missing(String)
 }
@@ -26,14 +25,6 @@ extension Save {
     _ effect: Effect
   ) throws {
     switch effect {
-    case .gainGold(let amount):
-      gold += try Self.positive(amount)
-    case .spendGold(let amount):
-      guard try Self.positive(amount) <= gold
-      else {
-        throw LedgerError.notEnoughGold
-      }
-      gold -= amount
     case let .add(item, count):
       try add(item, Self.positive(count))
     case let .use(item, count):
@@ -44,7 +35,24 @@ extension Save {
     case .heal(let amount):
       let gain = try Self.positive(amount)
       health = min(health + gain, maxHealth)
+    case let .move(item, place):
+      try move(item, to: place)
     }
+  }
+
+  /// Moves `item` (all of it) to `place`,
+  /// or back in the pack.
+  private mutating func move(
+    _ item: String,
+    to place: String?
+  ) throws {
+    let slot = items.firstIndex {
+      $0.item == item
+    }
+    guard let slot else {
+      throw LedgerError.missing(item)
+    }
+    items[slot].place = place
   }
 
   private mutating func add(

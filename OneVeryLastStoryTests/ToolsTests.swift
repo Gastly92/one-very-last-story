@@ -82,16 +82,16 @@ final class ToolsTests: XCTestCase {
   /// A change with an item it doesn't
   /// take is refused.
   func testExtraItemRefused() {
-    let gold = call("change", """
+    let hurt = call("change", """
       {"action":"a","effects":[{"kind":\
-      "gainGold","amount":1,"item":"x"}]}
+      "hurt","amount":1,"item":"x"}]}
       """)
     XCTAssertThrowsError(
-      try Tools.step(for: gold, scene: 0)
+      try Tools.step(for: hurt, scene: 0)
     ) {
       XCTAssertEqual(
         $0 as? ToolError,
-        .invalid("gainGold")
+        .invalid("hurt")
       )
     }
   }

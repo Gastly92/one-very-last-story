@@ -222,9 +222,8 @@ extension ChatGPT {
 
       The character before the turn: \
       health \(save.health) of \
-      \(save.maxHealth), gold \
-      \(save.gold), items: \
-      \(items(save)).
+      \(save.maxHealth), items: \
+      \(items(save.items)).
 
       The player: \(pending.message)
       The player's answers to the \

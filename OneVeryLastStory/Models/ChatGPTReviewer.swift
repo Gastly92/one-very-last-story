@@ -169,14 +169,18 @@ extension ChatGPT {
     adventure, after it's told and before \
     it's saved. Read the turn as told and \
     find every change it shows to the \
-    character: gold gained or spent, items \
-    gained, used or lost, health lost or \
-    healed. Include what an action took \
+    character: items gained, used or lost \
+    (coins are items: gold is `gold`, \
+    whatever a seller took), health lost \
+    or healed. Include what an action took \
     whatever its roll, like an arrow shot \
-    that missed. Name items as the \
-    character's items do; a new item gets \
-    a short name of its own. Don't judge \
-    the story or the rules, and don't count \
+    that missed, and what the character \
+    takes up to use, like a bell from a \
+    chest. Name items as the character's \
+    items do; a new item gets a short name \
+    of its own. Don't report where things \
+    are (no `move`), don't judge the \
+    story or the rules, and don't count \
     what the text only plans or imagines.
 
     Call `report` with the changes (none \
@@ -197,15 +201,11 @@ extension ChatGPT {
   static func reading(
     _ turn: ReviewRequest
   ) -> String {
-    let items = turn.items.map {
-      "\($0.item) ×\($0.count)"
-    }
     let rolls = turn.rolls.map(\.summary)
     return """
       The character before the turn: \
-      health \(turn.health), gold \
-      \(turn.gold), items: \
-      \(items.joined(separator: ", ")).
+      health \(turn.health), items: \
+      \(items(turn.items)).
 
       The player: \(turn.message)
 

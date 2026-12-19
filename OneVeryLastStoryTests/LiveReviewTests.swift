@@ -11,9 +11,15 @@ final class LiveReviewTests: XCTestCase {
   /// A turn: an arrow shot that missed.
   private let turn = ReviewRequest(
     message: "Shoot the guard",
-    gold: 5,
     health: 10,
-    items: [Stack(item: "arrow", count: 5)],
+    items: [
+      Stack(.gold, count: 5),
+      Stack(
+        item: "arrow",
+        count: 5,
+        place: "in the quiver"
+      ),
+    ],
     rolls: [
       Roll(
         action: "shoot",
@@ -114,7 +120,6 @@ final class LiveReviewTests: XCTestCase {
     )
     let answered = ReviewRequest(
       message: turn.message,
-      gold: turn.gold,
       health: turn.health,
       items: turn.items,
       rolls: turn.rolls,
@@ -303,7 +308,8 @@ private func check(
   for part in [
     "Shoot the guard", "arrow ×5",
     "It misses.", "The left pouch",
-    "gold 5", "health 10",
+    "gold ×5, arrow ×5 (in the quiver)",
+    "health 10",
   ] {
     XCTAssertTrue(
       prompt.contains(part), part
