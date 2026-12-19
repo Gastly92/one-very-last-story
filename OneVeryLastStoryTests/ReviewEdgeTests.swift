@@ -40,6 +40,63 @@ final class ReviewEdgeTests: XCTestCase {
     )
   }
 
+  /// The reviewer asks at most
+  /// `ReviewRequest.questions` times a turn,
+  /// counted in the save. Asked again, even
+  /// by a new runner (as after reopening),
+  /// the turn stays unfinished as saved,
+  /// rolls and cost kept, and finishes once
+  /// a review reports.
+  func testQuestionLimit() async throws {
+    let game = kit.campaign()
+    let asking = ScriptReviewer(
+      Array(
+        repeating: .unclear("Which?"),
+        count: 3
+      )
+    )
+    try await kit.runner(
+      ShootNarrator(),
+      FakeDie([12, 3]),
+      reviewer: asking
+    )
+    .play("Shoot", in: game)
+    let die = FakeDie([])
+    try await kit.runner(
+      ShootNarrator(), die, reviewer: asking
+    )
+    .submit("Left", in: game)
+    do {
+      try await kit.runner(
+        ShootNarrator(),
+        die,
+        reviewer: asking
+      )
+      .submit("Right", in: game)
+      XCTFail("Asked a third time")
+    } catch {
+      XCTAssertEqual(
+        error as? TurnError, .asked
+      )
+    }
+    let held = try XCTUnwrap(
+      game.save?.pending
+    )
+    XCTAssertNil(held.question)
+    XCTAssertEqual(
+      held.answers, ["Left", "Right"]
+    )
+    XCTAssertEqual(held.rolls.count, 2)
+    XCTAssertEqual(kit.arrows(game), 5)
+    try await kit.runner(
+      ShootNarrator(), die
+    )
+    .resume(game)
+    XCTAssertNil(game.save?.pending)
+    XCTAssertEqual(kit.arrows(game), 4)
+    XCTAssertEqual(die.rolls, 0)
+  }
+
   func testAnswersNeedAQuestion() async {
     let game = kit.campaign()
     let runner = kit.runner(LoopNarrator())

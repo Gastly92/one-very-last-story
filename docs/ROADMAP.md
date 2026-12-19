@@ -90,8 +90,11 @@ As of 2026-12-19:
   one streamed, unstored request per
   review with the picked model, and its
   one tool call reports the turn's
-  changes or asks the player a question.
-  When the review disagrees, the narrator
+  changes or asks the player a question
+  (two at most a turn; asked again, the
+  turn stays unfinished, as saved, to
+  finish or discard). When the review
+  disagrees, the narrator
   still keeps its text (no ChatGPT
   correction yet), so a second
   disagreement is disputed.
@@ -104,9 +107,14 @@ that live ChatGPT turns come first
 and that they're the only tester,
 indefinitely. Outside testers and the
 App Store (PRs 7–8) are out of scope for
-now, so OpenAI's eligibility answer
-(decision 2) no longer holds this up.
-The order below is a proposal; the
+now. A solo, private TestFlight build
+signed in with ChatGPT is the only way
+to test live turns end to end on an
+iPhone: fixtures check the turn logic in
+CI but can't replace it. Plan-use
+eligibility for that exact setup is
+still unconfirmed (decision 2). The
+order below is a proposal; the
 maintainer settles it.
 
 1. **Live turns on the phone:** with PR
@@ -156,11 +164,15 @@ own eligibility rules.
    (or its inquiry) before turning the
    adapter on. 0.5.3 removed the switch:
    signed in, ChatGPT plays every turn.
-   On 2026-12-19 the maintainer decided
-   to play live turns as the only
-   tester, indefinitely, so this answer
-   now matters only for outside testers
-   or the App Store. Checked
+   Solo, private TestFlight with a real
+   ChatGPT sign-in is the intended way to
+   test live turns end to end (the
+   maintainer is the only tester,
+   decided 2026-12-19). Eligibility for
+   that exact use is not yet confirmed:
+   testing alone doesn't settle it, and
+   OpenAI's guidance doesn't address it.
+   Checked
    2026-12-14: the docs and terms name
    open-source projects, personal apps
    that run locally, and "selected private

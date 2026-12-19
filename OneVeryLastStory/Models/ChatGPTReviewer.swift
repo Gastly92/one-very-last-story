@@ -106,6 +106,14 @@ private struct Report: Decodable {
   let evidence: String
 }
 
+private extension [String: Any] {
+  /// Whether this tool is `report`.
+  var isReport: Bool {
+    self["name"] as? String
+      == ChatGPTReviewer.Name.report.rawValue
+  }
+}
+
 /// `ask`'s arguments.
 private struct Ask: Decodable {
   let question: String
@@ -119,10 +127,13 @@ extension ChatGPT {
     model: String,
     token: String
   ) throws -> URLRequest {
-    let functions = try JSONSerialization
+    let all = try JSONSerialization
       .jsonObject(
         with: Data(reviewTools.utf8)
-      )
+      ) as? [[String: Any]] ?? []
+    // Out of questions: it can only report.
+    let functions = turn.canAsk ? all
+      : all.filter(\.isReport)
     let review: [String: Any] = [
       "type": "namespace",
       "name": namespace,
@@ -205,8 +216,16 @@ extension ChatGPT {
       The player's answers to your \
       questions: \
       \(turn.answers.joined(separator: "; "))
+      \(turn.canAsk ? "" : outOfQuestions)
       """
   }
+
+  /// Told to the reviewer once it has
+  /// asked all it may.
+  static let outOfQuestions = """
+
+    You've asked all you may: report now.
+    """
 
   /// The reviewer's tools, as the Responses
   /// API takes them.

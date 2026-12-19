@@ -93,53 +93,6 @@ final class LiveReviewTests: XCTestCase {
     try check(XCTUnwrap(sent.last))
   }
 
-  /// The review request: streamed,
-  /// unstored, with the reviewer's tools
-  /// and the turn.
-  private func check(
-    _ request: URLRequest
-  ) throws {
-    let body = try request.json()
-    XCTAssertEqual(
-      body["model"] as? String, "gpt-test"
-    )
-    XCTAssertEqual(
-      body["store"] as? Bool, false
-    )
-    XCTAssertEqual(
-      body["stream"] as? Bool, true
-    )
-    XCTAssertEqual(
-      body["instructions"] as? String,
-      ChatGPT.reviewing
-    )
-    let tools = body["tools"]
-      as? [[String: Any]]
-    let story = try XCTUnwrap(tools?.first)
-    XCTAssertEqual(
-      story["name"] as? String,
-      ChatGPT.namespace
-    )
-    let functions = story["tools"]
-      as? [[String: Any]]
-    XCTAssertEqual(
-      functions?.compactMap {
-        $0["name"] as? String
-      },
-      ["report", "ask"]
-    )
-    let prompt = try request.prompt()
-    for part in [
-      "Shoot the guard", "arrow ×5",
-      "It misses.", "The left pouch",
-      "gold 5", "health 10",
-    ] {
-      XCTAssertTrue(
-        prompt.contains(part), part
-      )
-    }
-  }
-
   /// No change, and a question.
   func testNothingAndAsking() async throws {
     let transport = FakeTransport(
@@ -166,6 +119,45 @@ final class LiveReviewTests: XCTestCase {
       turn
     )
     XCTAssertEqual(asked, .unclear("Which?"))
+  }
+
+  /// Once it has asked all it may, the
+  /// reviewer is offered only `report`, and
+  /// told so.
+  func testOutOfQuestions() async throws {
+    let transport = FakeTransport(
+      [.models, report()]
+    )
+    let answered = ReviewRequest(
+      message: turn.message,
+      gold: turn.gold,
+      health: turn.health,
+      items: turn.items,
+      rolls: turn.rolls,
+      text: turn.text,
+      answers: ["Left", "Right"]
+    )
+    XCTAssertFalse(answered.canAsk)
+    _ = try await reviewer(transport)
+      .review(answered)
+    let sent = await transport.replies
+      .requests
+    let request = try XCTUnwrap(sent.last)
+    let tools = try request.json()["tools"]
+      as? [[String: Any]]
+    let functions = tools?.first?["tools"]
+      as? [[String: Any]]
+    XCTAssertEqual(
+      functions?.compactMap {
+        $0["name"] as? String
+      },
+      ["report"]
+    )
+    XCTAssertTrue(
+      try request.prompt().contains(
+        "You've asked all you may"
+      )
+    )
   }
 
   /// Answers that give no review.
@@ -272,6 +264,53 @@ final class LiveReviewTests: XCTestCase {
           ),
         ]
       )
+    )
+  }
+}
+
+/// The review request: streamed,
+/// unstored, with the reviewer's tools
+/// and the turn.
+private func check(
+  _ request: URLRequest
+) throws {
+  let body = try request.json()
+  XCTAssertEqual(
+    body["model"] as? String, "gpt-test"
+  )
+  XCTAssertEqual(
+    body["store"] as? Bool, false
+  )
+  XCTAssertEqual(
+    body["stream"] as? Bool, true
+  )
+  XCTAssertEqual(
+    body["instructions"] as? String,
+    ChatGPT.reviewing
+  )
+  let tools = body["tools"]
+    as? [[String: Any]]
+  let story = try XCTUnwrap(tools?.first)
+  XCTAssertEqual(
+    story["name"] as? String,
+    ChatGPT.namespace
+  )
+  let functions = story["tools"]
+    as? [[String: Any]]
+  XCTAssertEqual(
+    functions?.compactMap {
+      $0["name"] as? String
+    },
+    ["report", "ask"]
+  )
+  let prompt = try request.prompt()
+  for part in [
+    "Shoot the guard", "arrow ×5",
+    "It misses.", "The left pouch",
+    "gold 5", "health 10",
+  ] {
+    XCTAssertTrue(
+      prompt.contains(part), part
     )
   }
 }

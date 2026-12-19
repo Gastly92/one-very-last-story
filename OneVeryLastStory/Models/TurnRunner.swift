@@ -22,6 +22,12 @@ enum TurnError: Error, Equatable {
   case disputed
   /// There's no question to answer.
   case noQuestion
+  /// The reviewer asked again after the
+  /// last question it may ask
+  /// (`ReviewRequest.questions`). The turn
+  /// stays unfinished, as saved, to finish
+  /// or discard.
+  case asked
 }
 
 /// Plays turns: asks the narrator for each
