@@ -89,8 +89,8 @@ struct ShootNarrator: Narrator {
 }
 
 /// Steps given in advance, and corrections
-/// for a disputed turn (none: it keeps the
-/// turn as written).
+/// for a turn the review read differently
+/// (none: it keeps the turn as written).
 actor ScriptNarrator: Narrator {
   private var steps: [Step]
   private var fixes: [Correction]
@@ -201,18 +201,53 @@ struct GateReviewer: Reviewer {
   }
 }
 
+/// Reads gold the narrator never staged,
+/// and holds its ruling at the gate.
+struct SlowJudge: Reviewer {
+  let gate: Gate
+
+  func review(_: ReviewRequest) -> Review {
+    .changes([.gainGold(1)], evidence: "")
+  }
+
+  func judge(_: Dispute) async -> Ruling {
+    await gate.pass()
+    return .review
+  }
+}
+
 /// A reviewer that can't be reached.
 struct ReviewDown: Error, Equatable {}
 
-/// Reviews from a script, keeping what it
-/// was asked. `nil` fails (`ReviewDown`).
+/// Reviews and rulings from a script,
+/// keeping what it was asked. `nil` fails
+/// (`ReviewDown`); with no ruling left, it
+/// keeps the narrator's changes.
 actor ScriptReviewer: Reviewer {
   private var reviews: [Review?]
+  private var rulings: [Ruling?]
   private(set) var requests:
     [ReviewRequest] = []
+  private(set) var disputes: [Dispute] = []
 
-  init(_ reviews: [Review?]) {
+  init(
+    _ reviews: [Review?],
+    rulings: [Ruling?] = []
+  ) {
     self.reviews = reviews
+    self.rulings = rulings
+  }
+
+  func judge(
+    _ dispute: Dispute
+  ) throws -> Ruling {
+    disputes.append(dispute)
+    guard !rulings.isEmpty else {
+      return .narrator
+    }
+    guard let ruling = rulings.removeFirst()
+    else { throw ReviewDown() }
+    return ruling
   }
 
   func review(

@@ -5,7 +5,7 @@ import XCTest
 /// its review read differently, once, with
 /// fake answers: what it asks, what it
 /// reads back, and live turns it settles
-/// or leaves disputed.
+/// or leaves to the judge.
 @MainActor
 final class LiveCorrectionTests: XCTestCase {
   private let kit = TurnKit()
@@ -126,9 +126,10 @@ final class LiveCorrectionTests: XCTestCase {
   }
 
   /// A correction the review still reads
-  /// differently ends the turn disputed,
-  /// kept as corrected and not saved.
-  func testStillDisputed() async throws {
+  /// differently goes to the judge; while
+  /// it can't be reached, the turn is kept
+  /// as corrected and not saved.
+  func testStillDisagreeing() async throws {
     let game = kit.campaign()
     let (narrator, _) = shooter(
       Reply.correct(
@@ -140,13 +141,14 @@ final class LiveCorrectionTests: XCTestCase {
       "Shoot",
       in: game,
       with: narrator,
-      as: TurnError.disputed,
+      as: ReviewDown(),
       die: FakeDie([3]),
       reviewer: ScriptReviewer(
         [
           reading([.gainGold(2)]),
           reading([.gainGold(2)]),
-        ]
+        ],
+        rulings: [nil]
       )
     )
     let pending = try XCTUnwrap(

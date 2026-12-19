@@ -111,10 +111,12 @@ final class ReconcileTests: XCTestCase {
   /// rest: whether new changes go before or
   /// after the climb's cost is unclear, so
   /// the correction is refused. Its one try
-  /// is spent: the turn stays as drafted,
-  /// and finishing it after reopening only
-  /// reviews it again.
-  func testUnclearCorrectionIsRefused()
+  /// is spent and saved as drafted, and the
+  /// judge settles the turn; with the judge
+  /// unreachable, finishing it after
+  /// reopening reviews it again and keeps
+  /// the narrator's changes.
+  func testUnclearCorrectionGoesToJudge()
     async throws {
     let game = kit.campaign()
     let narrator = ScriptNarrator(
@@ -130,43 +132,40 @@ final class ReconcileTests: XCTestCase {
       "Climb",
       in: game,
       with: narrator,
-      as: TurnError.disputed,
+      as: ReviewDown(),
       die: FakeDie([9]),
-      reviewer: ScriptReviewer([
-        .changes([], evidence: ""),
-      ])
+      reviewer: ScriptReviewer(
+        [.changes([], evidence: "")],
+        rulings: [nil]
+      )
     )
     let pending = try XCTUnwrap(
       game.save?.pending
     )
     XCTAssertTrue(pending.corrected)
     XCTAssertEqual(pending.stages.count, 3)
-    XCTAssertEqual(
-      pending.draft?.text, ["Done."]
-    )
     let reviewer = ScriptReviewer([
       .changes([], evidence: ""),
     ])
-    do {
-      try await kit.runner(
-        narrator, reviewer: reviewer
-      )
-      .resume(game)
-      XCTFail("Finished")
-    } catch {
-      XCTAssertEqual(
-        error as? TurnError, .disputed
-      )
-    }
+    try await kit.runner(
+      narrator, reviewer: reviewer
+    )
+    .resume(game)
+    XCTAssertEqual(
+      game.save?.log.last?.effects,
+      [.gainGold(1), .hurt(2), .heal(2)]
+    )
+    XCTAssertNil(game.save?.pending)
     let reviewed = await narrator.reviewed
     XCTAssertEqual(reviewed.count, 1)
-    let reviews = await reviewer.requests
-    XCTAssertEqual(reviews.count, 1)
+    let disputes = await reviewer.disputes
+    XCTAssertEqual(disputes.count, 1)
   }
 
   /// After a correction, an answer to the
   /// reviewer's question doesn't buy the
-  /// narrator a second one.
+  /// narrator a second one: the judge
+  /// settles the turn.
   func testOneCorrectionPerTurn()
     async throws {
     let game = kit.campaign()
@@ -188,25 +187,28 @@ final class ReconcileTests: XCTestCase {
     XCTAssertEqual(
       game.save?.pending?.corrected, true
     )
-    do {
-      try await runner.submit(
-        "The left", in: game
-      )
-      XCTFail("Played")
-    } catch {
-      XCTAssertEqual(
-        error as? TurnError, .disputed
-      )
-    }
+    try await runner.submit(
+      "The left", in: game
+    )
     let reviewed = await narrator.reviewed
     XCTAssertEqual(reviewed.count, 1)
-    XCTAssertNotNil(game.save?.pending)
+    let disputes = await reviewer.disputes
+    XCTAssertEqual(
+      disputes.first?.turn.answers,
+      ["The left"]
+    )
+    XCTAssertNil(game.save?.pending)
+    XCTAssertEqual(
+      game.save?.log.last?.effects, []
+    )
   }
 
   /// At full health a heal and a hurt of
   /// two lose two: a reading of no change
-  /// doesn't agree, so nothing is saved.
-  func testCappedHealIsAChange() async {
+  /// doesn't agree, so the judge settles
+  /// it, here keeping the review's.
+  func testCappedHealIsAChange()
+    async throws {
     let game = kit.campaign()
     let narrator = ScriptNarrator([
       .stage(
@@ -215,18 +217,26 @@ final class ReconcileTests: XCTestCase {
       ),
       .finish(kit.done),
     ])
-    await kit.refuse(
-      "Rest",
-      in: game,
-      with: narrator,
-      as: TurnError.disputed,
-      reviewer: ScriptReviewer([
+    let reviewer = ScriptReviewer(
+      [
         .changes([], evidence: ""),
         .changes([], evidence: ""),
-      ])
+      ],
+      rulings: [.review]
     )
+    try await kit.runner(
+      narrator, reviewer: reviewer
+    )
+    .play("Rest", in: game)
     XCTAssertEqual(game.save?.health, 10)
-    XCTAssertEqual(game.save?.log, [])
+    XCTAssertEqual(
+      game.save?.log.last?.effects, []
+    )
+    let disputes = await reviewer.disputes
+    XCTAssertEqual(
+      disputes.first?.told,
+      [.heal(2), .hurt(2)]
+    )
   }
 
   func testAgreementFollowsTheLedger() {

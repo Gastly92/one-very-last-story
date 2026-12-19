@@ -288,7 +288,7 @@ extension ChatGPT {
   }
 
   /// `effects` as the tools write them.
-  private static func json(
+  static func json(
     _ effects: [Effect]
   ) throws -> String {
     let encoder = JSONEncoder()

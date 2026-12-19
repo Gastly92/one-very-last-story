@@ -10,7 +10,6 @@ extension ScreenID {
     case .campaigns, .campaign,
       .campaignFailed, .campaignPending,
       .campaignTelling, .campaignQuestion,
-      .campaignDisputed,
       .campaignUnreadable,
       .campaignSignedOut,
       .campaignSignedOutPending,
@@ -32,8 +31,6 @@ extension ScreenID {
       .telling
     case .campaignQuestion:
       .question
-    case .campaignDisputed:
-      .drafted
     case .campaignUnreadable:
       .damaged
     default:
@@ -52,8 +49,6 @@ extension ScreenID {
     switch self {
     case .campaignFailed:
       .failed
-    case .campaignDisputed:
-      .disputed
     default:
       nil
     }

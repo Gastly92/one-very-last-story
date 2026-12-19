@@ -83,10 +83,10 @@ final class ReviewTests: XCTestCase {
     )
   }
 
-  /// Still disagreeing after the correction:
-  /// only the turn, its rolls and its cost
-  /// are kept, and a retry rolls nothing
-  /// again.
+  /// Still disagreeing after the correction,
+  /// with the judge unreachable: only the
+  /// turn, its rolls and its cost are kept,
+  /// and a retry rolls nothing again.
   func testDisputeKeepsTheTurn()
     async throws {
     let game = kit.campaign()
@@ -94,15 +94,18 @@ final class ReviewTests: XCTestCase {
     let torch = Effect.add(
       item: "torch", count: 1
     )
-    let wrong = ScriptReviewer([
-      .changes([torch], evidence: "torch"),
-      .changes([torch], evidence: "torch"),
-    ])
+    let wrong = ScriptReviewer(
+      [
+        .changes([torch], evidence: "torch"),
+        .changes([torch], evidence: "torch"),
+      ],
+      rulings: [nil]
+    )
     await kit.refuse(
       "Sneak and shoot",
       in: game,
       with: ShootNarrator(),
-      as: TurnError.disputed,
+      as: ReviewDown(),
       die: FakeDie([15, 3]),
       reviewer: wrong
     )
@@ -162,10 +165,11 @@ final class ReviewTests: XCTestCase {
   }
 
   /// A correction the ledger refuses spends
-  /// the narrator's one try: the turn is
-  /// disputed, kept as drafted, and its
-  /// changes aren't saved.
-  func testRefusedCorrection() async {
+  /// the narrator's one try, and its
+  /// changes aren't saved: the judge
+  /// settles the turn at once, here keeping
+  /// the review's.
+  func testRefusedCorrection() async throws {
     let game = kit.campaign()
     let narrator = ScriptNarrator(
       [.finish(ending("Rich!"))],
@@ -176,20 +180,22 @@ final class ReviewTests: XCTestCase {
         ),
       ]
     )
-    let reviewer = ScriptReviewer([
-      .changes([.gainGold(1)], evidence: ""),
-    ])
-    await kit.refuse(
-      "Rich",
-      in: game,
-      with: narrator,
-      as: TurnError.disputed,
-      reviewer: reviewer
+    let reviewer = ScriptReviewer(
+      [
+        .changes(
+          [.gainGold(1)], evidence: ""
+        ),
+      ],
+      rulings: [.review]
     )
-    XCTAssertEqual(game.save?.gold, 5)
-    let pending = game.save?.pending
-    XCTAssertEqual(pending?.corrected, true)
-    XCTAssertEqual(pending?.effects, [])
+    try await kit.runner(
+      narrator, reviewer: reviewer
+    )
+    .play("Rich", in: game)
+    XCTAssertEqual(game.save?.gold, 6)
+    XCTAssertNil(game.save?.pending)
+    let reviews = await reviewer.requests
+    XCTAssertEqual(reviews.count, 1)
   }
 
   /// The reviewer gets the story, rolls and

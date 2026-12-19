@@ -119,14 +119,12 @@ As of 2026-12-19:
   shows where it did. The rolls and
   their costs stay. The corrected turn
   is reviewed again: if it agrees, it's
-  saved; if not, it's disputed, as
-  before. An answer the engine can't use
+  saved; if not, it was disputed until
+  PR 5h. An answer the engine can't use
   (no or a bad tool call, changes the
   ledger or the order of roll costs
-  refuses) spends the one try: the turn
-  stays as drafted, disputed, and
-  finishing it later only reviews it
-  again. A correction that never came
+  refuses) spends the one try. A
+  correction that never came
   (offline, usage) saves nothing, so
   trying again corrects again. Tested
   offline with fake ChatGPT answers.
@@ -134,7 +132,10 @@ As of 2026-12-19:
   build 9: a bell the story showed in a
   chest but never had the character
   take, rung the next turn.
-- PR 5g: `v0.5.6`, in review. Gold is an
+- PR 5g: #30, `v0.5.6`, merged after
+  Dot's review (placing steps in
+  corrections, old saves' gold). Not on
+  TestFlight yet. Gold is an
   item like any other (`gold`; what a
   seller takes is up to the story), and
   each item has a place the story sets
@@ -147,6 +148,26 @@ As of 2026-12-19:
   only what the character has. Saves
   from 0.5.5 open with their gold as the
   gold item.
+- PR 5h: `v0.5.7`, in review. No turn
+  ends disputed any more: once the
+  narrator's correction is spent (or
+  refused), the reviewer's model judges
+  the turn (`Reviewer.judge`, ChatGPT's
+  tool `rule`) from the text, the
+  player's answers and both readings,
+  and the turn is saved with the
+  narrator's text and rolls. The
+  review's changes replace the
+  narrator's only if they keep every
+  roll's cost and the ledger takes them
+  (the narrator's moves follow where
+  they fit); otherwise, or if the
+  ruling is unusable, the narrator's
+  stand. A ruling that never came
+  (offline, usage) saves nothing beyond
+  the spent correction, so trying again
+  asks the judge again. The disputed
+  message and its screen state are gone.
 
 ### Next (proposed order)
 
@@ -179,7 +200,7 @@ maintainer settles it.
    TestFlight as build 9. Play turns
    where the review disagrees and see
    whether the correction settles them.
-3. **Held items and coins (next):**
+3. **Held items and coins:** merged as
    PR 5g (`v0.5.6`), decided 2026-12-19:
    items get a place from the story
    (held, equipped, sheathed, balanced
@@ -187,7 +208,8 @@ maintainer settles it.
    dictated, and gold is an ordinary
    item; what a seller takes depends on
    the story.
-4. **Settle disputes quietly:** decided
+4. **Settle disputes quietly (next):**
+   PR 5h (`v0.5.7`), decided
    2026-12-19: a disputed turn breaks
    immersion, so the player never has to
    act on one. After a failed correction,

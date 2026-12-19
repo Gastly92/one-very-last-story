@@ -8,7 +8,9 @@ import Foundation
 /// it never sees the narrator's proposed
 /// changes or roll costs. Its one tool call
 /// reports the changes (`report`) or asks
-/// the player a question (`ask`).
+/// the player a question (`ask`). It also
+/// judges a turn the narrator's correction
+/// didn't settle (`judge`).
 struct ChatGPTReviewer: Reviewer {
   /// The reviewer's tools' names.
   enum Name: String {
@@ -36,15 +38,11 @@ struct ChatGPTReviewer: Reviewer {
     _ request: ReviewRequest
   ) async throws -> Review {
     let token = try await access.token()
-    let model = try await choice.slug {
-      try await ChatGPT.models(
-        token: token, transport: transport
-      )
-      .pick(preferred)
-    }
     let call = try await ChatGPT.send(
       try ChatGPT.review(
-        request, model: model, token: token
+        request,
+        model: try await model(token),
+        token: token
       ),
       over: transport
     ) { _ in
@@ -54,6 +52,39 @@ struct ChatGPTReviewer: Reviewer {
       throw ReviewError.noCall
     }
     return try Self.review(call)
+  }
+
+  func judge(
+    _ dispute: Dispute
+  ) async throws -> Ruling {
+    let token = try await access.token()
+    let call = try await ChatGPT.send(
+      try ChatGPT.judging(
+        dispute,
+        model: try await model(token),
+        token: token
+      ),
+      over: transport
+    ) { _ in
+      // Only its call is the ruling.
+    }
+    guard let call else {
+      throw ReviewError.noCall
+    }
+    return try Self.ruling(call)
+  }
+
+  /// The picked model's slug, or the first
+  /// listed one's.
+  private func model(
+    _ token: String
+  ) async throws -> String {
+    try await choice.slug {
+      try await ChatGPT.models(
+        token: token, transport: transport
+      )
+      .pick(preferred)
+    }
   }
 
   /// The review `call` gives, or

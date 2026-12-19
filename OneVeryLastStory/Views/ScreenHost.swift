@@ -48,7 +48,7 @@ struct ScreenHost: View {
       }
     case .campaign, .campaignFailed,
       .campaignPending, .campaignTelling,
-      .campaignQuestion, .campaignDisputed,
+      .campaignQuestion,
       .campaignUnreadable,
       .campaignSignedOut,
       .campaignSignedOutPending,

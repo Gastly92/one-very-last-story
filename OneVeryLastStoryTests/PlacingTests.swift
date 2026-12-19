@@ -127,7 +127,7 @@ final class PlacingTests: XCTestCase {
   /// replace, a correction goes where its
   /// first stage was (before a later cost),
   /// or after every cost if it had none.
-  func testFixWithoutChanges() throws {
+  func testFixWithoutChanges() {
     let torch = Effect.add(
       item: "torch", count: 1
     )
@@ -143,13 +143,13 @@ final class PlacingTests: XCTestCase {
       action: "wait", effects: []
     )
     XCTAssertEqual(
-      try TurnRunner.stages(
+      TurnRunner.stages(
         [wait, cost], fixed: [torch]
       ),
       [fix, cost]
     )
     XCTAssertEqual(
-      try TurnRunner.stages(
+      TurnRunner.stages(
         [cost], fixed: [torch]
       ),
       [cost, fix]
