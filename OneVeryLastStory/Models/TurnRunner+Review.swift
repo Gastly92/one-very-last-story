@@ -107,7 +107,15 @@ extension TurnRunner {
 
   /// Asks the narrator to correct the turn,
   /// and saves its changes and text. The
-  /// rolls and their costs stay as saved.
+  /// rolls and their costs stay as saved
+  /// (the text may move where rolls show).
+  /// If its answer can't be used (a bad
+  /// tool call, changes the ledger or the
+  /// order of costs refuses), its one try
+  /// is spent: the turn stays as drafted,
+  /// and it's disputed. If no answer came
+  /// (offline, usage), nothing is saved,
+  /// so trying again asks again.
   private func correct(
     _ draft: Ending,
     _ context: TurnContext,
@@ -115,32 +123,66 @@ extension TurnRunner {
     evidence: String,
     in campaign: Campaign
   ) async throws {
-    let correction = try await narrator
-      .reconcile(
-        context,
-        reviewed: reviewed,
-        evidence: evidence
-      )
+    let correction: Correction?
+    do {
+      correction = try await narrator
+        .reconcile(
+          context,
+          reviewed: reviewed,
+          evidence: evidence
+        )
+    } catch is ToolError, is ReviewError {
+      correction = nil
+    }
     let save = context.save
     let pending = context.pending
     guard campaign.save == save else {
       throw TurnError.stale
     }
     var next = pending
-    next.stages = try Self.stages(
-      pending.stages,
+    next.corrected = true
+    var saved = save
+    do {
+      guard let correction else {
+        throw TurnError.disputed
+      }
+      try Self.apply(
+        correction, to: &next, draft
+      )
+      _ = try save.applying(next.effects)
+    } catch {
+      var spent = pending
+      spent.corrected = true
+      saved.pending = spent
+      try keep(saved, in: campaign)
+      throw TurnError.disputed
+    }
+    saved.pending = next
+    try keep(saved, in: campaign)
+  }
+
+  /// `turn` with `correction`'s changes,
+  /// text and roll places.
+  private static func apply(
+    _ correction: Correction,
+    to turn: inout Pending,
+    _ draft: Ending
+  ) throws {
+    turn.stages = try stages(
+      turn.stages,
       fixed: correction.effects
     )
-    next.corrected = true
-    _ = try save.applying(next.effects)
-    next.draft = Ending(
+    let places = correction.places ?? []
+    for (slot, place) in zip(
+      turn.rolls.indices, places
+    ) {
+      turn.rolls[slot].after = place
+    }
+    turn.draft = Ending(
       text: correction.text,
       suggestions: draft.suggestions,
       scene: draft.scene
     )
-    var saved = save
-    saved.pending = next
-    try keep(saved, in: campaign)
   }
 
   /// The turn's stages with the narrator's

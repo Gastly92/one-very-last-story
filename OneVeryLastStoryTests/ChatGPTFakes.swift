@@ -29,6 +29,19 @@ struct Reply: Sendable {
     Self(lines: events + [SSE.completed])
   }
 
+  /// An answer calling the narrator's
+  /// `correct` with `arguments` (JSON).
+  static func correct(
+    _ arguments: String
+  ) -> Self {
+    answer(
+      [
+        SSE.text("Fixing."),
+        SSE.function("correct", arguments),
+      ]
+    )
+  }
+
   /// A failed answer.
   static func failed(
     _ status: Int,
@@ -157,6 +170,22 @@ enum SSE {
           bytes: call.arguments,
           encoding: .utf8
         ) ?? "",
+      ]
+    )
+  }
+
+  /// A call to `name` with `arguments`
+  /// (JSON), from the app's namespace.
+  static func function(
+    _ name: String,
+    _ arguments: String
+  ) -> String {
+    item(
+      [
+        "type": "function_call",
+        "namespace": ChatGPT.namespace,
+        "name": name,
+        "arguments": arguments,
       ]
     )
   }

@@ -56,6 +56,10 @@ protocol Reviewer: Sendable {
 struct Correction: Equatable, Sendable {
   let effects: [Effect]
   let text: [String]
+  /// Where each roll now goes in `text`
+  /// (`Roll.after`), in order, if the text
+  /// moved them; `nil` keeps them.
+  var places: [Int]?
 
   /// The turn as the narrator wrote it.
   static func keeping(

@@ -122,14 +122,7 @@ enum ChatGPT {
   static func prompt(
     _ context: TurnContext
   ) -> String {
-    var past = context.save
-    past.pending = nil
-    let story = past.story.suffix(recap)
-      .map(\.text)
     let sheet = context.staged
-    let items = sheet.items.map {
-      "\($0.item) ×\($0.count)"
-    }
     let pending = context.pending
     let rolls = pending.rolls.map(\.summary)
     let changes = pending.effects
@@ -138,13 +131,13 @@ enum ChatGPT {
       .joined(separator: "\n\n")
     return """
       The story so far:
-      \(story.joined(separator: "\n\n"))
+      \(story(context.save))
 
       The character: health \
       \(sheet.health) of \
       \(sheet.maxHealth), gold \
       \(sheet.gold), items: \
-      \(items.joined(separator: ", ")).
+      \(items(sheet)).
 
       The player: \(context.message)
 
@@ -160,6 +153,25 @@ enum ChatGPT {
   /// How many of the story's last lines
   /// each request carries.
   static let recap = 24
+
+  /// The end of `save`'s story before its
+  /// unfinished turn: its last `recap`
+  /// lines.
+  static func story(_ save: Save) -> String {
+    var past = save
+    past.pending = nil
+    return past.story.suffix(recap)
+      .map(\.text)
+      .joined(separator: "\n\n")
+  }
+
+  /// `save`'s items, with how many of each.
+  static func items(_ save: Save) -> String {
+    save.items.map {
+      "\($0.item) ×\($0.count)"
+    }
+    .joined(separator: ", ")
+  }
 
   /// The namespace the tools are in; the
   /// model's calls come back with it.

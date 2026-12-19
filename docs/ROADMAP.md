@@ -100,6 +100,35 @@ As of 2026-12-19:
   still keeps its text (no ChatGPT
   correction yet), so a second
   disagreement is disputed.
+- PR 5f: `v0.5.5`, in review. ChatGPT
+  corrects a turn its review disagrees
+  with, once, through
+  `Narrator.reconcile` (PR 4's "retry
+  reconciliation once"). One streamed,
+  unstored request
+  (`Models/ChatGPTCorrection.swift`)
+  shows the narrator the turn, the
+  player's answers to the review's
+  questions, its settled roll costs, its
+  own changes and the review's reading.
+  Its one tool call, `correct`, gives
+  all its changes and, if it rewrites
+  it, the turn's text in its parts
+  between rolls, so each roll still
+  shows where it did. The rolls and
+  their costs stay. The corrected turn
+  is reviewed again: if it agrees, it's
+  saved; if not, it's disputed, as
+  before. An answer the engine can't use
+  (no or a bad tool call, changes the
+  ledger or the order of roll costs
+  refuses) spends the one try: the turn
+  stays as drafted, disputed, and
+  finishing it later only reviews it
+  again. A correction that never came
+  (offline, usage) saves nothing, so
+  trying again corrects again. Tested
+  offline with fake ChatGPT answers.
 
 ### Next (proposed order)
 
@@ -128,12 +157,11 @@ maintainer settles it.
    PR 5's "Done when"), and how often a
    review disagrees. What goes wrong
    becomes fixes.
-2. **ChatGPT correction (next):** when the
-   review disagrees, ask the narrator to
-   correct the turn once
-   (`Narrator.reconcile`, PR 4's "retry
-   reconciliation once") instead of
-   keeping its text.
+2. **ChatGPT correction:** in review as
+   PR 5f (`v0.5.5`). Once it's on
+   TestFlight, play turns where the
+   review disagrees and see whether the
+   correction settles them.
 3. **Replay playtest turns:** with a real
    reviewer to measure, replay sanitized
    turns and measure misses, false alarms
@@ -223,10 +251,12 @@ every live turn fails as signed out.
 5e's `ChatGPTReviewer`
 (`Models/ChatGPTReviewer.swift`) reviews
 each finished turn over the same route
-(`ChatGPT.send`). `ModelNarrator` still
-uses `Narrator`'s default `reconcile`,
-which keeps the text; Next item 2
-replaces that.
+(`ChatGPT.send`). 5f's `ModelNarrator`
+`reconcile` asks its model to correct
+(`NarratorModel.correct`):
+`ChatGPTModel` asks ChatGPT once
+(`Models/ChatGPTCorrection.swift`); the
+scripted sample keeps the turn.
 
 ### Open notes
 

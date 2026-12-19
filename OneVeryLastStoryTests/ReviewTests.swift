@@ -161,8 +161,10 @@ final class ReviewTests: XCTestCase {
     XCTAssertEqual(game.save?.gold, 8)
   }
 
-  /// A correction the ledger refuses fails
-  /// the turn and saves nothing.
+  /// A correction the ledger refuses spends
+  /// the narrator's one try: the turn is
+  /// disputed, kept as drafted, and its
+  /// changes aren't saved.
   func testRefusedCorrection() async {
     let game = kit.campaign()
     let narrator = ScriptNarrator(
@@ -181,10 +183,13 @@ final class ReviewTests: XCTestCase {
       "Rich",
       in: game,
       with: narrator,
-      as: LedgerError.notEnoughGold,
+      as: TurnError.disputed,
       reviewer: reviewer
     )
     XCTAssertEqual(game.save?.gold, 5)
+    let pending = game.save?.pending
+    XCTAssertEqual(pending?.corrected, true)
+    XCTAssertEqual(pending?.effects, [])
   }
 
   /// The reviewer gets the story, rolls and

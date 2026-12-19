@@ -178,9 +178,9 @@ final class ReviewEdgeTests: XCTestCase {
     )
   }
 
-  /// The default correction keeps the turn
-  /// as written.
-  func testKeepingCorrection() {
+  /// The sample's correction keeps the
+  /// turn as written.
+  func testKeepingCorrection() async throws {
     var pending = Pending(
       id: "t", start: 0, message: "Go"
     )
@@ -197,7 +197,8 @@ final class ReviewEdgeTests: XCTestCase {
     ]
     pending.draft = kit.done
     let save = Save.start()
-    let fix = ModelNarrator.sample()
+    let fix = try await ModelNarrator
+      .sample()
       .reconcile(
         TurnContext(
           save: save,
