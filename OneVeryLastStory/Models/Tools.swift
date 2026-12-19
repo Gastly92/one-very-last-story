@@ -151,8 +151,9 @@ enum Tools {
 }
 
 /// A change as the tools write it (see
-/// `Tools`).
-private struct ToolEffect: Codable {
+/// `Tools`), and as the reviewer reports it
+/// (`ChatGPTReviewer`).
+struct ToolEffect: Codable {
   let kind: String
   let amount: Int
   var item: String?

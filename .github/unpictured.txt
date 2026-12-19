@@ -27,7 +27,7 @@ CampaignView.swift
   TurnRunner(
   narrator: Narrators.make(
   access: chatGPT, defaults: defaults
-  reviewer: SampleReviewer(),
+  reviewer: Narrators.reviewer(
   store: context,
   telling: telling
   private func send() {

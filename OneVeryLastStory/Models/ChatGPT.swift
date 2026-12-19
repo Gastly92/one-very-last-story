@@ -211,8 +211,10 @@ enum ChatGPT {
     static let type = "Content-Type"
   }
 
-  /// One change's schema (`ToolEffect`).
-  private static let change = """
+  /// One change's schema (`ToolEffect`),
+  /// for the narrator's and the reviewer's
+  /// tools.
+  static let change = """
     {"type": "object", "properties": {
     "kind": {"type": "string", "enum": [
     "gainGold", "spendGold", "hurt",

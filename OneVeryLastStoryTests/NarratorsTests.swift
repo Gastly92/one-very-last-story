@@ -62,6 +62,29 @@ final class NarratorsTests: XCTestCase {
     )
   }
 
+  /// ChatGPT reviews with the picked model,
+  /// unless tests asked for the sample.
+  func testReviewer() {
+    clean()
+    defaults.set(
+      "second", forKey: Narrators.modelKey
+    )
+    let live = Narrators.reviewer(
+      access: FakeAccess(),
+      defaults: defaults
+    ) as? ChatGPTReviewer
+    XCTAssertEqual(live?.preferred, "second")
+    defaults.set(
+      true, forKey: Narrators.sampleKey
+    )
+    XCTAssertTrue(
+      Narrators.reviewer(
+        access: FakeAccess(),
+        defaults: defaults
+      ) is SampleReviewer
+    )
+  }
+
   /// Turns need a sign-in, or the sample;
   /// one that ended (here ChatGPT refuses a
   /// refresh for good) stops the turn.

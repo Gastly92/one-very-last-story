@@ -357,13 +357,16 @@ private extension CampaignView {
   }
 
   /// Plays the campaign's turns, on ChatGPT
-  /// with the picked model.
+  /// with the picked model, which reviews
+  /// them too.
   var runner: TurnRunner {
     TurnRunner(
       narrator: Narrators.make(
         access: chatGPT, defaults: defaults
       ),
-      reviewer: SampleReviewer(),
+      reviewer: Narrators.reviewer(
+        access: chatGPT, defaults: defaults
+      ),
       store: context,
       telling: telling
     )
