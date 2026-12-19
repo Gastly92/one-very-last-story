@@ -110,8 +110,10 @@ final class ReconcileTests: XCTestCase {
   /// The same turn, corrected to drop the
   /// rest: whether new changes go before or
   /// after the climb's cost is unclear, so
-  /// the correction is refused and nothing
-  /// is saved.
+  /// the correction is refused. Its one try
+  /// is spent: the turn stays as drafted,
+  /// and finishing it after reopening only
+  /// reviews it again.
   func testUnclearCorrectionIsRefused()
     async throws {
     let game = kit.campaign()
@@ -137,8 +139,29 @@ final class ReconcileTests: XCTestCase {
     let pending = try XCTUnwrap(
       game.save?.pending
     )
-    XCTAssertFalse(pending.corrected)
+    XCTAssertTrue(pending.corrected)
     XCTAssertEqual(pending.stages.count, 3)
+    XCTAssertEqual(
+      pending.draft?.text, ["Done."]
+    )
+    let reviewer = ScriptReviewer([
+      .changes([], evidence: ""),
+    ])
+    do {
+      try await kit.runner(
+        narrator, reviewer: reviewer
+      )
+      .resume(game)
+      XCTFail("Finished")
+    } catch {
+      XCTAssertEqual(
+        error as? TurnError, .disputed
+      )
+    }
+    let reviewed = await narrator.reviewed
+    XCTAssertEqual(reviewed.count, 1)
+    let reviews = await reviewer.requests
+    XCTAssertEqual(reviews.count, 1)
   }
 
   /// After a correction, an answer to the

@@ -293,9 +293,10 @@ struct Pending: Codable, Equatable,
   var question: String?
   /// The player's answers so far.
   var answers: [String] = []
-  /// Whether the narrator already corrected
-  /// the draft: it gets one try, so another
-  /// disagreement is disputed.
+  /// Whether the narrator had its one try
+  /// at correcting the draft (used, or
+  /// refused), so another disagreement is
+  /// disputed.
   var corrected = false
 
   /// Every staged change, in order.

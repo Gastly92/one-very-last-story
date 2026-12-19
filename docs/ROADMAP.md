@@ -107,17 +107,27 @@ As of 2026-12-19:
   reconciliation once"). One streamed,
   unstored request
   (`Models/ChatGPTCorrection.swift`)
-  shows the narrator the turn, its
-  settled roll costs, its own changes
-  and the review's reading, and its one
-  tool call, `correct`, gives all its
-  changes and, if it rewrites it, the
-  turn's text. The rolls and their costs
-  stay. The corrected turn is reviewed
-  again: if it agrees, it's saved; if
-  not, it's disputed, as before. A
-  correction that fails saves nothing,
-  so trying again corrects again. Tested
+  shows the narrator the turn, the
+  player's answers to the review's
+  questions, its settled roll costs, its
+  own changes and the review's reading.
+  Its one tool call, `correct`, gives
+  all its changes and, if it rewrites
+  it, the turn's text in its parts
+  between rolls, so each roll still
+  shows where it did. The rolls and
+  their costs stay. The corrected turn
+  is reviewed again: if it agrees, it's
+  saved; if not, it's disputed, as
+  before. An answer the engine can't use
+  (no or a bad tool call, changes the
+  ledger or the order of roll costs
+  refuses) spends the one try: the turn
+  stays as drafted, disputed, and
+  finishing it later only reviews it
+  again. A correction that never came
+  (offline, usage) saves nothing, so
+  trying again corrects again. Tested
   offline with fake ChatGPT answers.
 
 ### Next (proposed order)

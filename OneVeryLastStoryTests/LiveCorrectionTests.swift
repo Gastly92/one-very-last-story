@@ -17,19 +17,6 @@ final class LiveCorrectionTests: XCTestCase {
   private let gold = #"[{"kind": "#
     + #""gainGold", "amount": 2}]"#
 
-  /// An answer calling `correct` with
-  /// `arguments`.
-  private func fix(
-    _ arguments: String
-  ) -> Reply {
-    .answer(
-      [
-        SSE.text("Fixing."),
-        SSE.function("correct", arguments),
-      ]
-    )
-  }
-
   /// A ChatGPT narrator, on `transport`,
   /// that shoots, tells the miss and the
   /// gold (without staging it), then
@@ -70,7 +57,9 @@ final class LiveCorrectionTests: XCTestCase {
   func testCorrectsChanges() async throws {
     let game = kit.campaign()
     let (narrator, transport) = shooter(
-      fix(#"{"effects": \#(gold)}"#)
+      Reply.correct(
+        #"{"effects": \#(gold)}"#
+      )
     )
     let die = FakeDie([3])
     let reviewer = ScriptReviewer(
@@ -108,9 +97,9 @@ final class LiveCorrectionTests: XCTestCase {
     let text = #"It misses.\n\n \n\n"#
       + #"The guard runs."#
     let (narrator, _) = shooter(
-      fix(
+      Reply.correct(
         #"{"effects": [], "#
-          + #""text": "\#(text)"}"#
+          + #""text": ["", "\#(text)"]}"#
       )
     )
     let reviewer = ScriptReviewer(
@@ -141,9 +130,9 @@ final class LiveCorrectionTests: XCTestCase {
   func testStillDisputed() async throws {
     let game = kit.campaign()
     let (narrator, _) = shooter(
-      fix(
+      Reply.correct(
         #"{"effects": [], "text": "#
-          + #""It misses."}"#
+          + #"["", "It misses."]}"#
       )
     )
     await kit.refuse(
@@ -214,11 +203,19 @@ final class LiveCorrectionTests: XCTestCase {
       as: ToolError.unknown("report")
     )
     await refuse(
-      fix(#"{"text": "Hi"}"#),
+      Reply.correct(#"{"text": ["Hi"]}"#),
+      as: ToolError.invalid("correct")
+    )
+    // One part (no rolls), not two.
+    await refuse(
+      Reply.correct(
+        #"{"effects": [], "#
+          + #""text": ["A", "B"]}"#
+      ),
       as: ToolError.invalid("correct")
     )
     await refuse(
-      fix(
+      Reply.correct(
         #"{"effects": [{"kind": "fly", "#
           + #""amount": 1}]}"#
       ),
@@ -302,7 +299,16 @@ private func check(
     },
     ["correct"]
   )
-  let prompt = try request.prompt()
+  try checkPrompt(request.prompt())
+}
+
+/// The correction prompt: the turn, its
+/// settled cost, its changes in parts
+/// split at the roll, and the review's
+/// reading.
+private func checkPrompt(
+  _ prompt: String
+) {
   let cost = #"[{"amount":1,"#
     + #""item":"arrow","kind":"use"}]"#
   let read = #"{"amount":2,"#
@@ -312,7 +318,10 @@ private func check(
     "Shoot: rolled 3, needed 5",
     "Roll costs (settled): " + cost,
     "Your changes: []",
-    "It misses. You pocket 2 gold.",
+    "Part 1:\n\n(Shoot: rolled 3, "
+      + "needed 5: failure)\n\nPart 2:"
+      + "\n\nIt misses. You pocket 2 gold.",
+    "The turn as you told it, in 2 parts",
     read,
     "In these words: You pocket 2 gold.",
     "gold 5", "arrow ×5",

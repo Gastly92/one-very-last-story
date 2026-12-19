@@ -37,8 +37,11 @@ extension ChatGPTModel {
 
   /// The correction `call` gives, or
   /// `ToolError` if it isn't `correct` or
-  /// doesn't fit it. With no text, the
-  /// draft's stays.
+  /// doesn't fit it. A rewrite gives the
+  /// text in its parts between rolls
+  /// (`ChatGPT.parts`), so each roll keeps
+  /// its place between them. With no text,
+  /// the draft's stays.
   static func correction(
     _ call: ToolCall,
     of context: TurnContext
@@ -55,34 +58,47 @@ extension ChatGPTModel {
     let effects = try fix.effects.map {
       try $0.effect()
     }
-    let text = paragraphs(fix.text)
-    let kept = Correction.keeping(context)
+    let kept = Correction(
+      effects: effects,
+      text: Correction.keeping(context).text
+    )
+    guard let rewrite = fix.text else {
+      return kept
+    }
+    let pending = context.pending
+    let cuts = ChatGPT.cuts(pending)
+    guard rewrite.count == cuts.count + 1
+    else {
+      throw ToolError.invalid(call.name)
+    }
+    let parts = rewrite.map(\.paragraphs)
+    let text = parts.flatMap(\.self)
+    guard !text.isEmpty else {
+      return kept
+    }
+    // Each cut now falls after the
+    // paragraphs of the parts before it.
+    var told = 0
+    var moved: [Int: Int] = [:]
+    for (cut, part) in zip(cuts, parts) {
+      told += part.count
+      moved[cut] = told
+    }
+    let count = kept.text.count
     return Correction(
       effects: effects,
-      text: text.isEmpty ? kept.text : text
-    )
-  }
-
-  /// `text`'s paragraphs: split at blank
-  /// lines, trimmed, empty ones dropped.
-  static func paragraphs(
-    _ text: String?
-  ) -> [String] {
-    (text ?? "")
-      .components(separatedBy: "\n\n")
-      .map {
-        $0.trimmingCharacters(
-          in: .whitespacesAndNewlines
-        )
+      text: text,
+      places: pending.rolls.map {
+        moved[min($0.place, count)] ?? 0
       }
-      .filter { !$0.isEmpty }
+    )
   }
 }
 
 /// `correct`'s arguments.
 private struct Fix: Decodable {
   let effects: [ToolEffect]
-  var text: String?
+  var text: [String]?
 }
 
 extension ChatGPT {
@@ -157,22 +173,28 @@ extension ChatGPT {
     events to justify a change. Name items \
     as the character's items do.
 
+    The turn's text comes in parts split \
+    at its rolls, and each roll shows \
+    between its parts, so tell nothing in \
+    a part that a later roll decides.
+
     Call `correct` once, with all your \
     changes for the turn (not the roll \
     costs), and the turn's whole text if \
-    you change it, in the player's \
-    language, with a blank line between \
-    paragraphs. Leave the text out to keep \
-    it as told.
+    you change it: one entry per part, in \
+    order, in the player's language, with \
+    a blank line between paragraphs. Leave \
+    the text out to keep it as told.
     """
 
   /// The turn as the narrator corrects it:
   /// the story so far, the character
-  /// before the turn, what the player did,
-  /// the rolls and their costs, its
-  /// changes and text, and the check's
-  /// reading. Changes are in the tools'
-  /// JSON, as `correct` takes them.
+  /// before the turn, what the player did
+  /// and answered the check, the rolls and
+  /// their costs, its changes, its text in
+  /// parts between the rolls, and the
+  /// check's reading. Changes are in the
+  /// tools' JSON, as `correct` takes them.
   static func mismatch(
     _ context: TurnContext,
     reviewed: [Effect],
@@ -191,7 +213,9 @@ extension ChatGPT {
     )
     let read = try json(reviewed)
     let rolls = pending.rolls.map(\.summary)
-    let text = pending.draft?.text ?? []
+    let answers = pending.answers
+      .joined(separator: "; ")
+    let split = parts(pending)
     return """
       The story so far:
       \(story(save))
@@ -203,19 +227,65 @@ extension ChatGPT {
       \(items(save)).
 
       The player: \(pending.message)
+      The player's answers to the \
+      check's questions: \(answers)
 
       Rolls: \(rolls.joined(separator: "; "))
       Roll costs (settled): \(costs)
 
       Your changes: \(own)
 
-      The turn as you told it:
-      \(text.joined(separator: "\n\n"))
+      The turn as you told it, in \
+      \(split.count) parts split at its \
+      rolls:
+      \(split.joined(separator: "\n\n"))
 
       The check read these changes: \
       \(read)
       In these words: \(evidence)
       """
+  }
+
+  /// Where the draft's text is cut for its
+  /// rolls: each roll's place (the end for
+  /// one after the text), once each, in
+  /// order.
+  static func cuts(
+    _ pending: Pending
+  ) -> [Int] {
+    let count = pending.draft?.text.count
+      ?? 0
+    let places = pending.rolls.map {
+      min($0.place, count)
+    }
+    return Set(places).sorted()
+  }
+
+  /// The draft's text in parts, one per
+  /// stretch between cuts, each headed by
+  /// its number and followed by the rolls
+  /// at its cut.
+  static func parts(
+    _ pending: Pending
+  ) -> [String] {
+    let text = pending.draft?.text ?? []
+    let marks = cuts(pending)
+    let bounds = zip(
+      [0] + marks, marks + [text.count]
+    )
+    let numbered = bounds.enumerated()
+    return numbered.map { slot, bound in
+      let (start, end) = bound
+      var lines = ["Part \(slot + 1):"]
+      lines += text[start..<end]
+      if slot < marks.count {
+        lines += pending.rolls.filter {
+          min($0.place, text.count) == end
+        }
+        .map { "(\($0.summary))" }
+      }
+      return lines.joined(separator: "\n\n")
+    }
   }
 
   /// `effects` as the tools write them.
@@ -245,9 +315,12 @@ extension ChatGPT {
     "description": "all your changes for \
     the turn, without the roll costs.",
     "items": \(change)},
-    "text": {"type": "string",
+    "text": {"type": "array",
+    "items": {"type": "string"},
     "description": "the turn's whole text, \
-    corrected. Leave out to keep it."}},
+    corrected: one entry per part, in \
+    order, as many as it has. Leave out \
+    to keep it."}},
     "required": ["effects"]}}]
     """
 }

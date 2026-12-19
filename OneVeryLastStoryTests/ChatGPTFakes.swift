@@ -29,6 +29,19 @@ struct Reply: Sendable {
     Self(lines: events + [SSE.completed])
   }
 
+  /// An answer calling the narrator's
+  /// `correct` with `arguments` (JSON).
+  static func correct(
+    _ arguments: String
+  ) -> Self {
+    answer(
+      [
+        SSE.text("Fixing."),
+        SSE.function("correct", arguments),
+      ]
+    )
+  }
+
   /// A failed answer.
   static func failed(
     _ status: Int,
