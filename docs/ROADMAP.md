@@ -187,12 +187,35 @@ maintainer settles it.
    dictated, and gold is an ordinary
    item; what a seller takes depends on
    the story.
-4. **Replay playtest turns:** with a real
+4. **Settle disputes quietly:** decided
+   2026-12-19: a disputed turn breaks
+   immersion, so the player never has to
+   act on one. After a failed correction,
+   a third ChatGPT call, the judge, sees
+   the story text and both readings and
+   picks one. If the ledger refuses the
+   pick, the narrator's changes stand.
+   Roll costs stay either way.
+5. **Adventures from a pitch:** decided
+   2026-12-19: the player pitches an
+   idea and ChatGPT writes the opening:
+   character, scene and a thorough,
+   lived-in kit with places, like the
+   MCP server's `campaign_create`.
+6. **Growth (documented only):** a
+   daily capacity that grows as the
+   character does, so they can do more
+   each day; not every character needs
+   it, and it may span stories. Distinct
+   from D&D's spell slots, name to be
+   decided. The maintainer comes back
+   to it later.
+7. **Replay playtest turns:** with a real
    reviewer to measure, replay sanitized
    turns and measure misses, false alarms
    and latency (see
    [Inventory and turns](INVENTORY.md)).
-5. **PR 6, local data controls:** it
+8. **PR 6, local data controls:** it
    needs no narrator, so it can go
    alongside the others.
 
