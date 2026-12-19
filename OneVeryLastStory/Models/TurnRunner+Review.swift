@@ -187,13 +187,16 @@ extension TurnRunner {
 
   /// The turn's stages with the narrator's
   /// changes replaced by `effects`. The same
-  /// changes keep their stages. Others are
-  /// staged where its first change was, roll
-  /// costs keeping their order around them
-  /// (a cost paid with something picked up
-  /// earlier still comes after it). If its
-  /// changes sit on both sides of a cost,
-  /// where new ones go is unclear, so the
+  /// changes keep their stages. Otherwise
+  /// stages that only place things stay
+  /// where they are (their moves aren't
+  /// staged again), and the rest are staged
+  /// where its first change was, roll costs
+  /// keeping their order around them (a cost
+  /// paid with something picked up earlier
+  /// still comes after it). If what it
+  /// changes sits on both sides of a cost,
+  /// where new changes go is unclear, so the
   /// correction is refused.
   static func stages(
     _ stages: [Stage],
@@ -209,33 +212,46 @@ extension TurnRunner {
     guard !split else {
       throw TurnError.disputed
     }
-    let costs = stages.filter(\.isCost)
-    let first = stages.firstIndex {
+    let kept = stages.filter(\.stays)
+    var fix = effects
+    for move in kept.flatMap(\.moves) {
+      if let hit = fix.firstIndex(of: move) {
+        fix.remove(at: hit)
+      }
+    }
+    let first = stages.firstIndex(
+      where: \.changes
+    ) ?? stages.firstIndex {
       !$0.isCost
     } ?? stages.count
-    let fix = effects.isEmpty ? [] : [
-      Stage(
-        action: "correction",
-        effects: effects
-      ),
-    ]
-    return Array(costs.prefix(first)) + fix
-      + costs.dropFirst(first)
+    let slot = stages[..<first]
+      .filter(\.stays).count
+    var result = kept
+    if !fix.isEmpty {
+      result.insert(
+        Stage(
+          action: "correction",
+          effects: fix
+        ),
+        at: slot
+      )
+    }
+    return result
   }
 
-  /// Whether `slot` is a roll cost with the
-  /// narrator's changes on both sides.
+  /// Whether `slot` is a roll cost with
+  /// changes by the narrator on both sides.
   private static func splits(
     _ stages: [Stage],
     at slot: Int
   ) -> Bool {
     stages[slot].isCost
-      && stages[..<slot].contains {
-        !$0.isCost
-      }
-      && stages[slot...].contains {
-        !$0.isCost
-      }
+      && stages[..<slot].contains(
+        where: \.changes
+      )
+      && stages[slot...].contains(
+        where: \.changes
+      )
   }
 
   /// What the reviewer gets: no proposals,
@@ -253,5 +269,25 @@ extension TurnRunner {
       text: draft.text,
       answers: pending.answers
     )
+  }
+}
+
+private extension Stage {
+  /// The narrator's, changing what the
+  /// character has or their health.
+  var changes: Bool {
+    !isCost
+      && effects.contains(where: \.counts)
+  }
+
+  /// A roll cost, or the narrator's placing
+  /// of things alone: kept in a correction.
+  var stays: Bool {
+    isCost || !(effects.isEmpty || changes)
+  }
+
+  /// What a placing stage moves.
+  var moves: [Effect] {
+    isCost ? [] : effects
   }
 }

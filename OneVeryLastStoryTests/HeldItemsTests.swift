@@ -99,6 +99,32 @@ final class HeldItemsTests: XCTestCase {
     XCTAssertEqual(none.items, [])
   }
 
+  /// Older gold that can't join the gold
+  /// item without overflowing leaves the
+  /// save unreadable (never written over),
+  /// rather than crashing; the largest
+  /// count that fits still opens.
+  func testTooMuchOldGold() throws {
+    let coin = #"[{"item":"gold","#
+      + #""count":1}]"#
+    XCTAssertThrowsError(
+      try JSONDecoder().decode(
+        Save.self,
+        from: old(gold: .max, items: coin)
+      )
+    )
+    let most = try JSONDecoder().decode(
+      Save.self,
+      from: old(
+        gold: .max - 1, items: coin
+      )
+    )
+    XCTAssertEqual(
+      most.items,
+      [Stack(.gold, count: .max)]
+    )
+  }
+
   /// The story moves what the character
   /// has; more of it stays where it is,
   /// and something they don't have can't

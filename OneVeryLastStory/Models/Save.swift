@@ -16,7 +16,7 @@ struct Save: Codable, Equatable, Sendable {
   /// turns, and gold kept apart from the
   /// items before 0.5.6.
   private enum Legacy: String, CodingKey {
-    case turns, gold
+    case turns
   }
 
   var health: Int
@@ -78,13 +78,7 @@ struct Save: Codable, Equatable, Sendable {
     maxHealth = try keys.decode(
       Int.self, forKey: .maxHealth
     )
-    let gold = try old.decodeIfPresent(
-      Int.self, forKey: .gold
-    ) ?? 0
-    items = try keys.decode(
-      [Stack].self, forKey: .items
-    )
-    Self.add(gold: gold, to: &items)
+    items = try Self.items(from: decoder)
     scene = try keys.decode(
       Int.self, forKey: .scene
     )
@@ -116,25 +110,6 @@ struct Save: Codable, Equatable, Sendable {
     pending = try keys.decodeIfPresent(
       Pending.self, forKey: .pending
     )
-  }
-
-  /// Puts older saves' `gold` with `items`:
-  /// on a gold item the narrator made, or
-  /// as one, first.
-  private static func add(
-    gold: Int,
-    to items: inout [Stack]
-  ) {
-    let coins = items.firstIndex {
-      $0.item == Gear.gold.rawValue
-    }
-    if let coins {
-      items[coins].count += gold
-    } else if gold > 0 {
-      items.insert(
-        Stack(.gold, count: gold), at: 0
-      )
-    }
   }
 
   /// A new character at the sample's first
