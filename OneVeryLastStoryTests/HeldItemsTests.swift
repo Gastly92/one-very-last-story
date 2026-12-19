@@ -27,7 +27,7 @@ final class HeldItemsTests: XCTestCase {
       "scene":0,"suggestions":[],
       "revision":1,"pending":{"id":"b",
       "start":1,"message":"Pay",
-      "stages":[{"action":"pay","effects":
+      "rolls":[],"stages":[{"action":"pay","effects":
       [{"spendGold":{"_0":3}}]}]}}
       """.utf8)
   }
