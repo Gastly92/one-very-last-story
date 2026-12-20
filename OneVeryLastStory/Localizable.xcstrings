@@ -16,6 +16,12 @@
     "%@ left": {
       "comment": "A companion parted from the character, e.g. Bram left."
     },
+    "%@ of %@": {
+      "comment": "What the character carries against what they can, e.g. 12 of 30."
+    },
+    "%@ of %@: encumbered": {
+      "comment": "The character carries more than they can, e.g. 34 of 30: encumbered."
+    },
     "%@ put away": {
       "comment": "An item the story put back in the pack, e.g. Dagger put away."
     },
@@ -24,6 +30,9 @@
     },
     "%@: %@": {
       "comment": "An item the story moved, e.g. Dagger: in your hand."
+    },
+    "%@: noted": {
+      "comment": "An item’s details were noted (shown to the narrator only), e.g. Rope: noted."
     },
     "%@: rolled %lld, needed %lld: failure": {
       "comment": "A roll in the story: the action, the result and the target."
@@ -69,9 +78,15 @@
     },
     "At the top, a stranger sits by a candle. “Stay,” they say. “Let me tell you one very last story.”": {},
     "Begin": {},
+    "Can carry %@": {
+      "comment": "The most the character can carry by themselves changed, e.g. Can carry 40."
+    },
     "Can't open your data": {},
     "Cancel": {},
     "Can’t open this adventure": {},
+    "Carries %@ more": {
+      "comment": "How much more the character can carry with an item, e.g. Carries 20 more."
+    },
     "Carries nothing.": {
       "comment": "Under a companion’s name when they carry no items."
     },
@@ -117,6 +132,9 @@
     },
     "Leave the tower": {},
     "Listen to the story": {},
+    "Load": {
+      "comment": "What the character carries against what they can (the Character screen)."
+    },
     "Lockpicks": {},
     "Lost: %@": {
       "comment": "A skill the character lost, e.g. Lost: Spark."
@@ -195,6 +213,9 @@
     "Type your turn": {},
     "Under the cold ashes you find two gold coins. Then you climb the stairs.": {},
     "Wait out the rain": {},
+    "Weighs %@": {
+      "comment": "What all of an item weighs, e.g. Weighs 4."
+    },
     "What do you do?": {},
     "What your character can do is noted here as the story goes. Some abilities draw on a pool, which refills with rest and grows as the story earns it.": {},
     "Writing your adventure…": {},

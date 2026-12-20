@@ -186,7 +186,20 @@ extension ChatGPT {
     is `gold`, if the world uses it. \
     Everything is in the pack unless you \
     give its place (worn, sheathed at the \
-    hip, in hand).
+    hip, in hand). Give each item the \
+    weight of one of it (0.01 for a \
+    coin, 1 for a dagger, 4 for a coil of \
+    rope, 20 for a suit of mail), a note \
+    if there's something to remember \
+    about it, and for a pack, a pouch or \
+    a bag of holding, how much more the \
+    character can carry with it \
+    (`holds`). Set `carry`, how much the \
+    character can carry by themselves: \
+    30 for an ordinary person, more for a \
+    strong one. Nobody can carry \
+    everything, so keep the kit within \
+    what they can carry.
 
     Give what the character can do, \
     fitting the idea, as skills: \
@@ -229,8 +242,22 @@ extension ChatGPT {
     "minimum": 1, "maximum": 999999},
     "place": {"type": "string",
     "description": "where it is, if \
-    not in the pack."}},
+    not in the pack."},
+    "weight": {"type": "number",
+    "minimum": 0, "description": "what \
+    one of it weighs."},
+    "note": {"type": "string",
+    "description": "what it is and can \
+    do, if worth remembering."},
+    "holds": {"type": "number",
+    "minimum": 0, "description": "how \
+    much more the character can carry \
+    with it."}},
     "required": ["item", "count"]}},
+    "carry": {"type": "number",
+    "minimum": 1, "description": "how \
+    much the character can carry by \
+    themselves."},
     "pools": {"type": "array",
     "maxItems": 6,
     "items": {"type": "object",

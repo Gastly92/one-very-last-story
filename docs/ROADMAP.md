@@ -283,7 +283,8 @@ As of 2026-12-19:
   only the character's own things, so
   a companion's are the narrator's
   word, checked by the ledger alone.
-- PR 5n: `v0.5.13`, in review. Skills,
+- PR 5n: #37, `v0.5.13`, merged after
+  Dot's review. Skills,
   pools and growth (feedback point 9
   and item 6 below; `Models/Sheet.swift`).
   The character has pools the story
@@ -306,8 +307,36 @@ As of 2026-12-19:
   and growth are the narrator's call,
   with no clock or experience points;
   nothing spans stories yet.
+- PR 5o: `v0.5.14`, in review. Item
+  details and load (feedback point 10;
+  `Models/Load.swift`). An item can
+  have a note, a weight and how much
+  more the character can carry with it
+  (`Detail`); the character has a
+  carrying limit (`Save.limit`). The
+  narrator's changes gain `describe`
+  and `limit`, and `begin` gives
+  weights, notes and `carry`. The
+  Character screen shows each item's
+  details and the load against what
+  the character can carry; over it
+  they're encumbered, which the
+  narrator is told to make matter.
+  Each request lists the load and the
+  newest items' details that fit 4,000
+  characters. Limits: the ledger counts
+  the load but doesn't refuse a
+  pick-up, since a refused change
+  fails the turn; details don't travel
+  with a thing handed over (the
+  narrator describes it again);
+  companions have no limit; saves from
+  before this build have no weights
+  and no limit until the narrator sets
+  them; the review doesn't read
+  details.
 - Nothing after build 10 has been
-  played on a phone yet: PRs 5j to 5n
+  played on a phone yet: PRs 5j to 5o
   are tested only in CI.
 
 ### Next (proposed order)

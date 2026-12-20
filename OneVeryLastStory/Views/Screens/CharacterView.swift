@@ -1,8 +1,10 @@
 import SwiftUI
 
-/// The character sheet: health, what they
-/// have on them (held, worn, balanced on
-/// their head: where the story put it),
+/// The character sheet: health, how much
+/// they carry against what they can, what
+/// they have on them (held, worn,
+/// balanced on their head: where the
+/// story put it),
 /// what's in their pack, coins too, and
 /// what each companion carries.
 struct CharacterView: View {
@@ -18,6 +20,9 @@ struct CharacterView: View {
         LabeledContent(
           "Health", value: save.healthLabel
         )
+        if let load = save.loadLabel {
+          LabeledContent("Load", value: load)
+        }
       }
       if !save.placed.isEmpty {
         Section("On you") {
@@ -50,7 +55,9 @@ struct CharacterView: View {
   }
 
   /// An item: its name, where it is if
-  /// it's out of the pack, and how many.
+  /// it's out of the pack, what's known
+  /// about it (its note, what it weighs
+  /// and lets them carry), and how many.
   private func row(
     _ stack: Stack
   ) -> some View {
@@ -60,6 +67,15 @@ struct CharacterView: View {
       Text(stack.name)
       if let place = stack.place {
         Text(place)
+      }
+      if let note = stack.note {
+        Text(note)
+      }
+      if let heft = stack.heft {
+        Text(heft)
+      }
+      if let bonus = stack.bonus {
+        Text(bonus)
       }
     }
   }

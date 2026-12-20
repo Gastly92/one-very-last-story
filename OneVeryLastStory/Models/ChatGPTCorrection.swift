@@ -239,6 +239,7 @@ extension ChatGPT {
       \(items(save.items)).
       Companions: \(party(save.party))
       \(powers(save))
+      \(load(save))
 
       The player: \(pending.message)
       The player's answers to the \

@@ -89,7 +89,9 @@ extension ChatGPT {
     (changes with `who`, `join`, `leave`) \
     or pools and skills (`spend`, \
     `restore`, `grow`, `learn`, \
-    `forget`). \
+    `forget`), items' details or the \
+    carrying limit (`describe`, \
+    `limit`). \
     Keep "story" for the narrator's \
     changes, or "check" for the check's. \
     If both fit, keep "story". Call `rule` \

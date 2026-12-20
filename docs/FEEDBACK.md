@@ -137,11 +137,25 @@ first, then item details), pictures
     a thing, you can't just carry
     everything. Until you get a bag of
     holding or something like that".
-    So items get a weight, the
-    character a limit on what they
-    carry, and something like a bag of
-    holding raises it. Status: next,
-    PR 5o.
+    Built so: each item can have a
+    note (what it is, what it can do),
+    a weight, and how much more you can
+    carry with it (a pack, a bag of
+    holding). The Character screen
+    shows them, and your load against
+    what you can carry. Over that, you
+    are encumbered: the narrator is
+    told to make it matter (slow,
+    clumsy, harder rolls) and to have
+    you drop, stow or hand something
+    over before taking more. The app
+    counts and shows the load but
+    doesn't block a pick-up itself: a
+    refused change fails the whole
+    turn, which would be worse than a
+    narrator's slip. Item abilities go
+    in the note for now. Status: PR 5o
+    (`v0.5.14`); images with pictures.
 11. **Long stories.** "Does the whole
     story get sent to the model? What
     happens as a story hits over 20000

@@ -219,7 +219,9 @@ extension ChatGPT {
     `leave`). Pools and skills aren't \
     yours to report either (no `spend`, \
     `restore`, `grow`, `learn` or \
-    `forget`). Don't judge the \
+    `forget`), nor are items' details or \
+    the carrying limit (no `describe` or \
+    `limit`). Don't judge the \
     story or the rules, and don't count \
     what the text only plans or imagines.
 

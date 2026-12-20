@@ -53,7 +53,12 @@ enum ToolError: Error, Equatable {
 /// into the party or out of it. `spend`,
 /// `restore` and `grow` take a `pool` and
 /// an `amount`; `learn` and `forget` take
-/// a `skill` (see `Power`).
+/// a `skill` (see `Power`). `describe`
+/// sets an `item`'s `note`, `weight` (of
+/// one) and `holds` (how much more the
+/// character can carry with it), and
+/// `limit` sets what they can carry by
+/// themselves, as `weight`.
 /// Only the engine rolls and writes the
 /// save; the ledger checks every
 /// change (see `Save.applying`).
@@ -180,6 +185,9 @@ struct ToolEffect: Codable {
   var who: String?
   var pool: String?
   var skill: ToolTrait?
+  var note: String?
+  var weight: Double?
+  var holds: Double?
 
   /// The companion named, trimmed and cut
   /// to `Companion.nameLength`; `nil` if
@@ -226,12 +234,24 @@ struct ToolEffect: Codable {
       amount = own.amount
       item = own.item
       place = own.place
+      note = own.note
+      weight = own.weight
+      holds = own.holds
       self.who = who
     case .power(let power):
       kind = power.kind
       amount = power.draw?.amount
       pool = power.draw?.pool
       skill = power.trait
+    case let .detail(item, detail):
+      kind = "describe"
+      self.item = item
+      note = detail.note
+      weight = detail.weight
+      holds = detail.holds
+    case .limit(let most):
+      kind = "limit"
+      weight = most
     }
   }
 
@@ -285,6 +305,10 @@ struct ToolEffect: Codable {
       .heal(amount)
     case let ("move", item?, _):
       .move(item: item, place: place)
+    case let ("describe", item?, nil):
+      try described(item)
+    case ("limit", nil, nil):
+      try capped()
     default:
       throw ToolError.invalid(kind)
     }

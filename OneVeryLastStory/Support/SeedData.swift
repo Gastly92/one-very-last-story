@@ -81,6 +81,35 @@ enum SeedData {
     ),
   ]
 
+  /// What's known of the seeded
+  /// character's things, and how much
+  /// they can carry. The satchel's name
+  /// and the note stand for what an AI
+  /// wrote.
+  static let kit: [Effect] = [
+    .limit(30),
+    .add(item: "satchel", count: 1),
+    .detail(
+      item: "satchel",
+      Detail(weight: 1, holds: 10)
+    ),
+    .detail(
+      item: Gear.lantern.rawValue,
+      noted("Burns for six hours.", 2)
+    ),
+    .detail(
+      item: Gear.gold.rawValue,
+      Detail(weight: 0.01)
+    ),
+  ]
+
+  private static func noted(
+    _ note: String,
+    _ weight: Double
+  ) -> Detail {
+    Detail(note: note, weight: weight)
+  }
+
   private static func trait(
     _ name: String,
     _ kind: Trait.Kind,
@@ -163,6 +192,7 @@ enum SeedData {
     save.party = party
     save.pools = pools
     save.traits = traits
+    save = (try? save.applying(kit)) ?? save
     campaign.keep(save)
     if kind == .damaged {
       campaign.data = unreadable

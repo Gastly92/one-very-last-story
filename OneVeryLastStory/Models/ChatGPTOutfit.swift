@@ -182,7 +182,9 @@ extension ChatGPT {
     once, short and lowercase, in the \
     kit's language, with how many and its \
     place if it isn't in the pack (worn, \
-    in a pocket, in hand). Don't repeat \
+    in a pocket, in hand), and the weight \
+    of one of it (0.01 for a coin, 1 for \
+    a dagger). Don't repeat \
     or rename what the kit already has. \
     If nothing is missing, list nothing. \
     Call `complete` exactly once.
@@ -220,7 +222,10 @@ extension ChatGPT {
     "minimum": 1, "maximum": 999999},
     "place": {"type": "string",
     "description": "where it is, if \
-    not in the pack."}},
+    not in the pack."},
+    "weight": {"type": "number",
+    "minimum": 0, "description": "what \
+    one of it weighs."}},
     "required": ["item", "count"]}}},
     "required": ["missing"]}}]
     """

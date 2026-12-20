@@ -68,9 +68,10 @@ extension ChatGPT {
     with rest. When the character uses \
     one, `spend` its cost from its `pool` \
     (as the `cost` of its `roll`, if it's \
-    rolled). The app refuses what the \
-    pool can't pay: tell that they're too \
-    spent for it. `restore` pools as the \
+    rolled). Never spend more than the \
+    pool has: tell that they're too \
+    spent for it instead. `restore` \
+    pools as the \
     story's rest deserves: all of it for \
     a night's sleep, some for a breather. \
     Growth is yours to award, rarely and \
@@ -164,15 +165,28 @@ extension ChatGPT {
     "add", "use", "hurt", "heal",
     "move", "join", "leave", "spend",
     "restore", "grow", "learn",
-    "forget"]},
+    "forget", "describe", "limit"]},
     "amount": {"type": "integer",
     "minimum": 1, "description": "for \
-    all but move, join, leave, learn and \
-    forget."},
+    add, use, hurt, heal, spend, restore \
+    and grow."},
     "item": {"type": "string",
-    "description": "for add, use and \
-    move. Coins are items: gold is \
-    gold."},
+    "description": "for add, use, move \
+    and describe. Coins are items: gold \
+    is gold."},
+    "note": {"type": "string",
+    "description": "for describe: what \
+    the item is and can do, in a \
+    sentence."},
+    "weight": {"type": "number",
+    "minimum": 0, "description": "for \
+    describe: what one of the item \
+    weighs. For limit: how much the \
+    character can carry by themselves."},
+    "holds": {"type": "number",
+    "minimum": 0, "description": "for \
+    describe: how much more the \
+    character can carry with the item."},
     "place": {"type": "string",
     "description": "only for move: where \
     the item is now, as the story says, \
@@ -181,8 +195,9 @@ extension ChatGPT {
     the pack."},
     "who": {"type": "string",
     "description": "a companion's name: \
-    for join and leave, and on add, use \
-    or move when the thing is theirs. \
+    for join and leave, and on add, use, \
+    move or describe when the thing is \
+    theirs. \
     Leave out for the character's own \
     things, and on spend, restore, grow, \
     learn and forget."},
