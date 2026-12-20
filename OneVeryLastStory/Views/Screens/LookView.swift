@@ -38,11 +38,6 @@ struct LookView: View {
           """)
           .foregroundStyle(.secondary)
       }
-      if let picture = look.picture {
-        Section {
-          scene(picture)
-        }
-      }
       Section {
         Button(look.action, action: paint)
           .disabled(look.isPainting)
@@ -57,6 +52,11 @@ struct LookView: View {
           }
         }
         .foregroundStyle(.secondary)
+      }
+      if let picture = look.picture {
+        Section {
+          scene(picture)
+        }
       }
     }
     .navigationTitle("Look around")
