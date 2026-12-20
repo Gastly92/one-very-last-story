@@ -3,10 +3,12 @@ enum LedgerError: Error, Equatable {
   /// A quantity of zero or less.
   case notPositive
   /// Not enough of this item (or none), or
-  /// no companion of this name.
+  /// no companion, pool or skill of this
+  /// name (or too little in the pool).
   case missing(String)
   /// More of this item than can be
-  /// counted, or one companion too many.
+  /// counted, or one companion, pool or
+  /// skill too many.
   case tooMany(String)
 }
 
@@ -42,6 +44,8 @@ extension Save {
       party.remove(at: try seat(who))
     case let .ally(who, trade):
       try change(who, trade)
+    case .power(let power):
+      try apply(power)
     case let .add(item, count):
       try items.apply(
         .add(item: item, count: count)

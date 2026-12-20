@@ -7,8 +7,9 @@ import Foundation
 /// Settings (or the first listed one). Its
 /// one tool call, `begin`, gives the title,
 /// the story's first words, the
-/// character's health, what they carry and
-/// what the player might do first. A
+/// character's health, what they carry,
+/// their skills and pools, and what the
+/// player might do first. A
 /// second request then checks the kit is
 /// complete (`ChatGPTOutfit.swift`).
 struct ChatGPTWriter: Writer {
@@ -187,6 +188,21 @@ extension ChatGPT {
     give its place (worn, sheathed at the \
     hip, in hand).
 
+    Give what the character can do, \
+    fitting the idea, as skills: \
+    abilities they use, skills they've \
+    trained and passives that always \
+    hold, each with a short note. Where \
+    abilities should run out and come \
+    back with rest, name the pools they \
+    draw on (mana for spells, stamina for \
+    feats, whatever fits the world) with \
+    how much each holds, and give each \
+    such ability its pool and cost. Not \
+    every character needs pools: an \
+    ordinary person may have only a few \
+    skills.
+
     Give two to four short things the \
     player could do first. Call `begin` \
     exactly once.
@@ -215,6 +231,18 @@ extension ChatGPT {
     "description": "where it is, if \
     not in the pack."}},
     "required": ["item", "count"]}},
+    "pools": {"type": "array",
+    "maxItems": 6,
+    "items": {"type": "object",
+    "properties": {
+    "name": {"type": "string"},
+    "size": {"type": "integer",
+    "minimum": 1, "maximum": 999,
+    "description": "how much it holds; \
+    it starts full."}},
+    "required": ["name", "size"]}},
+    "skills": {"type": "array",
+    "maxItems": 30, "items": \(skill)},
     "suggestions": {"type": "array",
     "items": {"type": "string"},
     "minItems": 1, "maxItems": 4}},

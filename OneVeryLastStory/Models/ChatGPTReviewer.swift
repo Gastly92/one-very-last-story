@@ -216,7 +216,10 @@ extension ChatGPT {
     or gets from them as the character's \
     own loss or gain, and nothing else \
     about theirs (no `who`, `join` or \
-    `leave`). Don't judge the \
+    `leave`). Pools and skills aren't \
+    yours to report either (no `spend`, \
+    `restore`, `grow`, `learn` or \
+    `forget`). Don't judge the \
     story or the rules, and don't count \
     what the text only plans or imagines.
 

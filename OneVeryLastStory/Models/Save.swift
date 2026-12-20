@@ -10,7 +10,7 @@ struct Save: Codable, Equatable, Sendable {
     case health, maxHealth, items
     case intro, log, scene, suggestions
     case revision, pending, journal
-    case party
+    case party, pools, traits
   }
 
   /// Keys only older saves have: 0.2.0's
@@ -44,6 +44,12 @@ struct Save: Codable, Equatable, Sendable {
   /// Who travels with the character, and
   /// what they carry (since 0.5.12).
   var party: [Companion]
+  /// What the character's abilities draw
+  /// on (mana, stamina: the story's own),
+  /// and their skills, abilities and
+  /// passives (since 0.5.13).
+  var pools: [Pool]
+  var traits: [Trait]
 
   init(
     health: Int,
@@ -56,7 +62,9 @@ struct Save: Codable, Equatable, Sendable {
     revision: Int,
     pending: Pending? = nil,
     journal: [Figure] = [],
-    party: [Companion] = []
+    party: [Companion] = [],
+    pools: [Pool] = [],
+    traits: [Trait] = []
   ) {
     self.health = health
     self.maxHealth = maxHealth
@@ -69,6 +77,8 @@ struct Save: Codable, Equatable, Sendable {
     self.pending = pending
     self.journal = journal
     self.party = party
+    self.pools = pools
+    self.traits = traits
   }
 
   /// Reads this version's saves, older
@@ -93,12 +103,10 @@ struct Save: Codable, Equatable, Sendable {
     scene = try keys.decode(
       Int.self, forKey: .scene
     )
-    journal = try keys.decodeIfPresent(
-      [Figure].self, forKey: .journal
-    ) ?? []
-    party = try keys.decodeIfPresent(
-      [Companion].self, forKey: .party
-    ) ?? []
+    journal = try Self.list(keys, .journal)
+    party = try Self.list(keys, .party)
+    pools = try Self.list(keys, .pools)
+    traits = try Self.list(keys, .traits)
     guard keys.contains(.log) else {
       let turns = try old.decode(
         [Turn].self, forKey: .turns
@@ -127,6 +135,19 @@ struct Save: Codable, Equatable, Sendable {
     pending = try keys.decodeIfPresent(
       Pending.self, forKey: .pending
     )
+  }
+
+  /// The list saved under `key`, empty
+  /// in a save from before it had one.
+  private static func list<Kept: Decodable>(
+    _ keys: KeyedDecodingContainer<
+      CodingKeys
+    >,
+    _ key: CodingKeys
+  ) throws -> [Kept] {
+    try keys.decodeIfPresent(
+      [Kept].self, forKey: key
+    ) ?? []
   }
 
   /// A new character at the sample's first
@@ -256,29 +277,6 @@ struct Stack: Codable, Equatable,
   }
 }
 
-/// Things the sample's character can carry.
-enum Gear: String, Codable, CaseIterable {
-  case gold, lantern, lockpicks, dagger
-  case rope, charm
-
-  var name: String {
-    switch self {
-    case .gold:
-      String(localized: "Gold")
-    case .lantern:
-      String(localized: "Lantern")
-    case .lockpicks:
-      String(localized: "Lockpicks")
-    case .dagger:
-      String(localized: "Dagger")
-    case .rope:
-      String(localized: "Rope")
-    case .charm:
-      String(localized: "Lucky charm")
-    }
-  }
-}
-
 /// A d20 rolled for an action, saved before
 /// anyone sees it.
 struct Roll: Codable, Equatable, Sendable {
@@ -379,20 +377,4 @@ struct Stage: Codable, Equatable, Sendable {
   let action: String
   let effects: [Effect]
   var isCost = false
-}
-
-/// A turn as 0.2.0 saved it: a sample
-/// choice and its roll.
-struct Turn: Codable, Equatable, Sendable {
-  let scene: Int
-  let choice: Int
-  let roll: Int?
-}
-
-/// The dice.
-enum Dice {
-  /// A twenty-sided die.
-  static func d20() -> Int {
-    Int.random(in: 1...20)
-  }
 }

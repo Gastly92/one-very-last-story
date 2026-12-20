@@ -238,6 +238,7 @@ extension ChatGPT {
       \(save.maxHealth), items: \
       \(items(save.items)).
       Companions: \(party(save.party))
+      \(powers(save))
 
       The player: \(pending.message)
       The player's answers to the \

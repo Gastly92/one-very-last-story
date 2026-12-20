@@ -105,6 +105,8 @@ extension Effect {
       String(localized: "\(who) left")
     case let .ally(who, trade):
       Self.receipt(trade.own.receipt, who)
+    case .power(let power):
+      power.receipt
     }
   }
 

@@ -6,13 +6,56 @@ import Foundation
 /// full health, what they carry (each item
 /// with a place, if it isn't in the pack)
 /// and what the player might do first.
+/// Also what the character can do, if the
+/// writer gave any: pools, each starting
+/// full, and skills.
 struct Opening: Decodable, Equatable,
   Sendable {
+  /// A pool as `begin` writes it: its
+  /// name and how much it holds.
+  struct Reserve: Decodable, Equatable,
+    Sendable {
+    let name: String
+    let size: Int
+  }
+
   let title: String
   let intro: [String]
   let health: Int
-  let items: [Stack]
+  var items: [Stack]
   let suggestions: [String]
+  var pools: [Reserve]?
+  var skills: [ToolTrait]?
+
+  /// The opening's save. Pools and skills
+  /// go through the ledger one by one, so
+  /// one it refuses (a blank name, one too
+  /// many) is left out and the rest stay.
+  var save: Save {
+    var begun = Save(
+      health: health,
+      maxHealth: health,
+      items: items,
+      intro: intro,
+      log: [],
+      scene: 0,
+      suggestions: suggestions,
+      revision: 0
+    )
+    let powers = (pools ?? []).map {
+      Power.grow(
+        pool: $0.name, amount: $0.size
+      )
+    } + (skills ?? []).map {
+      Power.learn($0.trait)
+    }
+    for power in powers {
+      begun = (try? begun.applying(
+        [.power(power)]
+      )) ?? begun
+    }
+    return begun
+  }
 
   /// A new adventure that opens this way,
   /// started at `date`.
@@ -21,18 +64,7 @@ struct Opening: Decodable, Equatable,
     let campaign = Campaign(
       title: title, created: date
     )
-    campaign.keep(
-      Save(
-        health: health,
-        maxHealth: health,
-        items: items,
-        intro: intro,
-        log: [],
-        scene: 0,
-        suggestions: suggestions,
-        revision: 0
-      )
-    )
+    campaign.keep(save)
     return campaign
   }
 

@@ -69,15 +69,13 @@ extension Save {
 }
 
 extension Effect {
-  /// Whether it's about a companion:
-  /// joining, leaving, or their things.
-  var isAllied: Bool {
-    switch self {
-    case .join, .leave, .ally:
-      true
-    default:
-      false
+  /// Whether it only puts one of the
+  /// character's things somewhere.
+  var isPlacing: Bool {
+    if case .move = self {
+      return true
     }
+    return false
   }
 
   /// The item a companion gains or uses
