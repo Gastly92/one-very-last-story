@@ -8,12 +8,18 @@ import Foundation
 /// one tool call, `begin`, gives the title,
 /// the story's first words, the
 /// character's health, what they carry and
-/// what the player might do first.
+/// what the player might do first. A
+/// second request then checks the kit is
+/// complete (`ChatGPTOutfit.swift`).
 struct ChatGPTWriter: Writer {
   let access: any ChatGPTAccess
   let transport: any Transport
   /// The picked model's slug, if any.
   let preferred: String?
+  /// How long the kit check may take
+  /// before the adventure opens without
+  /// it.
+  var patience = Duration.seconds(20)
 
   func open(
     _ pitch: String
@@ -34,7 +40,11 @@ struct ChatGPTWriter: Writer {
     guard let call else {
       throw ReviewError.noCall
     }
-    return try Self.opening(call)
+    return await outfitted(
+      try Self.opening(call),
+      model: model,
+      token: token
+    )
   }
 
   /// The opening `call` gives, or
@@ -61,8 +71,9 @@ struct ChatGPTWriter: Writer {
 extension Opening {
   /// Whether an adventure can start this
   /// way: a title, some story, health from
-  /// 1 to 100, each item named once with at
-  /// least one of it, and one to four
+  /// 1 to 100, each item named once with a
+  /// count from 1 to `Stack.most`, and one
+  /// to four
   /// different suggestions, none blank
   /// (each is a button, known by its
   /// words).
@@ -78,7 +89,7 @@ extension Opening {
       && !intro.contains(where: \.isBlank)
       && (1...100).contains(health)
       && items.allSatisfy {
-        $0.count >= 1 && !$0.item.isBlank
+        $0.isCounted && !$0.item.isBlank
       }
       && Set(names).count == names.count
       && (1...4).contains(ideas.count)
@@ -165,9 +176,11 @@ extension ChatGPT {
 
     List everything the character carries, \
     thoroughly, as a lived-in kit fitting \
-    the idea: clothes worth noting, tools, \
-    food, keepsakes. Name each item once, \
-    short and lowercase, with how many. \
+    the idea, from the skin out: \
+    underwear and every garment, \
+    footwear, tools, food, keepsakes. \
+    Name each item once, short and \
+    lowercase, with how many. \
     Coins are items like any other: gold \
     is `gold`, if the world uses it. \
     Everything is in the pack unless you \
@@ -197,7 +210,7 @@ extension ChatGPT {
     "properties": {
     "item": {"type": "string"},
     "count": {"type": "integer",
-    "minimum": 1},
+    "minimum": 1, "maximum": 999999},
     "place": {"type": "string",
     "description": "where it is, if \
     not in the pack."}},

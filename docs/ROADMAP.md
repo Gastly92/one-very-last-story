@@ -201,7 +201,10 @@ As of 2026-12-19:
   through 0.5.2's switch, see it again
   before their first Begin
   (`Narrators.needsPitchNotice`).
-- PR 5j: `v0.5.9`, in review. Cleanup
+- PR 5j: #33, `v0.5.9`, merged after
+  Dot's review (a surprise keeps the
+  typed idea). Not on TestFlight yet.
+  Cleanup
   from the maintainer's feedback on
   build 10 ([Feedback](FEEDBACK.md),
   points 1, 2 and 8): Surprise me on the
@@ -210,6 +213,25 @@ As of 2026-12-19:
   telling the story and the app rolling
   dice are gone; and the daily reminder
   is removed with its notification code.
+- PR 5k: `v0.5.10`, in review. A second
+  call checks a new adventure's starting
+  kit (feedback point 4;
+  `Models/ChatGPTOutfit.swift`, tool
+  `complete`): it sees the opening and
+  the kit, and lists what the character
+  would have that's missing, from the
+  skin out. The app adds only new,
+  named items with a count; it never
+  removes or renames. A check that
+  fails, or takes over 20 seconds,
+  leaves the kit as written, so it
+  can't stop or hold up an adventure.
+  Counts in a kit run from 1 to 999,999
+  (`Stack.most`), and the ledger now
+  refuses a sum too big to count
+  instead of crashing.
+  The writer is also told to list
+  underwear and every garment.
 
 ### Next (proposed order)
 

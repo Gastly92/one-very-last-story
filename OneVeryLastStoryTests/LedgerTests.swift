@@ -25,6 +25,33 @@ final class LedgerTests: XCTestCase {
     }
   }
 
+  /// More of an item than can be counted
+  /// is refused, not a crash; health never
+  /// overflows either.
+  func testHugeAmounts() throws {
+    XCTAssertThrowsError(
+      try start.applying([
+        .add(item: "rope", count: 1),
+        .add(item: "rope", count: .max),
+      ])
+    ) {
+      XCTAssertEqual(
+        $0 as? LedgerError,
+        .tooMany("rope")
+      )
+    }
+    let hurt = try start.applying([
+      .hurt(.max),
+    ])
+    XCTAssertEqual(hurt.health, 0)
+    let healed = try hurt.applying([
+      .heal(.max),
+    ])
+    XCTAssertEqual(
+      healed.health, start.maxHealth
+    )
+  }
+
   func testQuantitiesMustBePositive() {
     let bad: [Effect] = [
       .gainGold(0), .spendGold(-1),
