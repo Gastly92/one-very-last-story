@@ -101,7 +101,9 @@ final class ChatGPTWriterTests: XCTestCase {
     )
     let sent = await transport.replies
       .requests
-    let request = try XCTUnwrap(sent.last)
+    // Models, the opening, the kit check.
+    XCTAssertEqual(sent.count, 3)
+    let request = sent[1]
     let body = try request.json()
     XCTAssertEqual(
       body["model"] as? String, "gpt-test"
