@@ -41,6 +41,11 @@ final class ChatGPTWriterTests: XCTestCase {
         of: "\"health\": 12",
         with: "\"health\": 0"
       ),
+      // More of an item than is kept.
+      begin.replacingOccurrences(
+        of: "\"count\": 3",
+        with: "\"count\": 1000000"
+      ),
       // None of an item.
       begin.replacingOccurrences(
         of: "\"count\": 3",

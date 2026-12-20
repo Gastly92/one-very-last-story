@@ -163,6 +163,17 @@ struct Stack: Codable, Equatable,
 
   var id: String { item }
 
+  /// The most of one item a model's list
+  /// (a starting kit) may hold: counts
+  /// from 1 to this are kept.
+  static let most = 999_999
+
+  /// Whether a model's list may hold this
+  /// many: at least one, at most `most`.
+  var isCounted: Bool {
+    (1...Self.most).contains(count)
+  }
+
   /// The item's name to show.
   var name: String { Self.name(of: item) }
 

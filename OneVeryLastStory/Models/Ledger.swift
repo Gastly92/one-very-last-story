@@ -4,6 +4,9 @@ enum LedgerError: Error, Equatable {
   case notPositive
   /// Not enough of this item (or none).
   case missing(String)
+  /// More of this item than can be
+  /// counted.
+  case tooMany(String)
 }
 
 extension Save {
@@ -31,10 +34,11 @@ extension Save {
       try use(item, Self.positive(count))
     case .hurt(let amount):
       let loss = try Self.positive(amount)
-      health = max(health - loss, 0)
+      health -= min(loss, max(health, 0))
     case .heal(let amount):
       let gain = try Self.positive(amount)
-      health = min(health + gain, maxHealth)
+      let room = max(maxHealth - health, 0)
+      health += min(gain, room)
     case let .move(item, place):
       try move(item, to: place)
     }
@@ -58,11 +62,16 @@ extension Save {
   private mutating func add(
     _ item: String,
     _ count: Int
-  ) {
+  ) throws {
     if let slot = items.firstIndex(where: {
       $0.item == item
     }) {
-      items[slot].count += count
+      let sum = items[slot].count
+        .addingReportingOverflow(count)
+      guard !sum.overflow else {
+        throw LedgerError.tooMany(item)
+      }
+      items[slot].count = sum.partialValue
     } else {
       items.append(
         Stack(item: item, count: count)

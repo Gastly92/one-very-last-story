@@ -8,16 +8,50 @@ import Foundation
 /// kit lacks, down to underwear. Its one
 /// tool, `complete`, gives only what's
 /// missing; the app adds it. A check that
-/// fails leaves the kit as written.
+/// fails, or takes longer than the
+/// writer's `patience`, leaves the kit as
+/// written, so it never holds up an
+/// adventure that's ready to open.
 extension ChatGPTWriter {
   /// `opening`, with what the check found
   /// missing from its kit added; as it is
-  /// if the check couldn't answer.
+  /// if the check couldn't answer, or not
+  /// within `patience`.
   func outfitted(
     _ opening: Opening,
     model: String,
     token: String
   ) async -> Opening {
+    let found = await withTaskGroup(
+      of: [Stack].self
+    ) { group in
+      group.addTask {
+        await lacking(
+          in: opening,
+          model: model,
+          token: token
+        )
+      }
+      group.addTask {
+        try? await Task.sleep(for: patience)
+        return []
+      }
+      // Whichever ends first; the other
+      // is cancelled.
+      let first = await group.next()
+      group.cancelAll()
+      return first ?? []
+    }
+    return opening.adding(found)
+  }
+
+  /// What the check says `opening`'s kit
+  /// lacks; none if it couldn't answer.
+  private func lacking(
+    in opening: Opening,
+    model: String,
+    token: String
+  ) async -> [Stack] {
     let call = try? await ChatGPT.send(
       try ChatGPT.outfitting(
         opening, model: model, token: token
@@ -26,9 +60,7 @@ extension ChatGPTWriter {
     ) { _ in
       // Only its call is the check.
     }
-    return opening.adding(
-      call.map(Self.missing) ?? []
-    )
+    return call.map(Self.missing) ?? []
   }
 
   /// What `call` says the kit lacks; none
@@ -57,13 +89,14 @@ extension Opening {
   /// This opening with `extra` added to
   /// its kit: only items it doesn't list
   /// yet (whatever their case), with a
-  /// name and at least one of them.
+  /// name and a count from 1 to
+  /// `Stack.most`.
   func adding(_ extra: [Stack]) -> Opening {
     var kit = items
     var names = Set(kit.map(\.item.folded))
     for stack in extra {
       let name = stack.item.folded
-      if stack.count >= 1, !name.isEmpty,
+      if stack.isCounted, !name.isEmpty,
         names.insert(name).inserted {
         kit.append(stack)
       }
@@ -188,7 +221,7 @@ extension ChatGPT {
     "properties": {
     "item": {"type": "string"},
     "count": {"type": "integer",
-    "minimum": 1},
+    "minimum": 1, "maximum": 999999},
     "place": {"type": "string",
     "description": "where it is, if \
     not in the pack."}},

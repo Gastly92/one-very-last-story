@@ -29,8 +29,11 @@ left without reading the whole chat.
   A second call then checks the kit is
   comprehensive, down to underwear, and
   lists what's missing (`complete`);
-  the app only adds, and a failed check
-  leaves the kit as written.
+  the app only adds, and a failed or
+  slow check leaves the kit as written.
+  Counts in a kit run from 1 to 999,999,
+  and the ledger refuses a sum too big
+  to count.
 - Where each item is comes from the
   story: in the pack by default, or held,
   worn, sheathed, balanced on a head.

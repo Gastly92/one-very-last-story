@@ -223,8 +223,13 @@ As of 2026-12-19:
   skin out. The app adds only new,
   named items with a count; it never
   removes or renames. A check that
-  fails leaves the kit as written, so
-  it can't stop an adventure opening.
+  fails, or takes over 20 seconds,
+  leaves the kit as written, so it
+  can't stop or hold up an adventure.
+  Counts in a kit run from 1 to 999,999
+  (`Stack.most`), and the ledger now
+  refuses a sum too big to count
+  instead of crashing.
   The writer is also told to list
   underwear and every garment.
 
