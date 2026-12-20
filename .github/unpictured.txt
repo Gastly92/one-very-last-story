@@ -30,6 +30,7 @@ CampaignListView.swift
 # Continue on the plan notice (UI tests).
 PitchView.swift
   told = true
+  Narrators.agree(defaults)
   dismiss()
   open(Campaign.sample(at: now))
   private func write() {
@@ -90,6 +91,7 @@ CampaignView.swift
 # test).
 CampaignView.swift
   told = true
+  Narrators.agree(defaults)
 
 # Changes: the switch and the time picker
 # schedule the reminder.

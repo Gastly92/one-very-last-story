@@ -296,6 +296,7 @@ private extension CampaignView {
       .disabled(busy)
     } else if needsNotice {
       PlanNotice {
+        Narrators.agree(defaults)
         told = true
       }
     } else if let pending = save.pending,

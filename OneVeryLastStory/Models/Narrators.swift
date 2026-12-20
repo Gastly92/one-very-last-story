@@ -26,6 +26,15 @@ enum Narrators {
   /// their plan (`PlanNotice`).
   static let noticeKey = "chatGPTNotice"
 
+  /// Set once the player has read the plan
+  /// notice that covers new adventures
+  /// (0.5.8): writing one sends their
+  /// idea, which the turn-only notice
+  /// before it, and 0.5.2's switch, never
+  /// mentioned.
+  static let pitchNoticeKey =
+    "chatGPTPitchNotice"
+
   /// 0.5.2's Live narrator switch. On, the
   /// player had already agreed to plan
   /// use, so the notice isn't shown again.
@@ -56,6 +65,36 @@ enum Narrators {
       && !defaults.bool(forKey: sampleKey)
       && !defaults.bool(forKey: noticeKey)
       && !defaults.bool(forKey: liveKey)
+  }
+
+  /// Whether the new-adventure screen tells
+  /// the player, before ChatGPT writes an
+  /// adventure, that it does so on their
+  /// plan and sends their idea: signed in
+  /// and not told since 0.5.8. Unlike
+  /// `needsNotice`, the turn-only notice
+  /// and 0.5.2's switch don't count.
+  static func needsPitchNotice(
+    access: any ChatGPTAccess,
+    defaults: UserDefaults
+  ) -> Bool {
+    access.isSignedIn
+      && !defaults.bool(forKey: sampleKey)
+      && !defaults.bool(
+        forKey: pitchNoticeKey
+      )
+  }
+
+  /// Notes that the player read the plan
+  /// notice, which covers both turns and
+  /// new adventures.
+  static func agree(
+    _ defaults: UserDefaults
+  ) {
+    defaults.set(true, forKey: noticeKey)
+    defaults.set(
+      true, forKey: pitchNoticeKey
+    )
   }
 
   /// The reviewer: ChatGPT with the picked

@@ -19,8 +19,9 @@ struct PitchView: View {
   private var chatGPT
   @Environment(\.dismiss)
   private var dismiss
-  /// Whether the plan notice was read (see
-  /// `Narrators.needsNotice`).
+  /// Whether the plan notice was read since
+  /// it covered new adventures (see
+  /// `Narrators.needsPitchNotice`).
   @AppStorage private var told: Bool
   /// The idea, as typed so far.
   @AppStorage private var idea: String
@@ -44,7 +45,7 @@ struct PitchView: View {
   ) {
     _told = AppStorage(
       wrappedValue: false,
-      Narrators.noticeKey,
+      Narrators.pitchNoticeKey,
       store: defaults
     )
     _idea = AppStorage(
@@ -97,6 +98,7 @@ struct PitchView: View {
     .safeAreaInset(edge: .bottom) {
       if needsNotice {
         PlanNotice {
+          Narrators.agree(defaults)
           told = true
         }
       }
@@ -149,7 +151,7 @@ struct PitchView: View {
   }
 
   private var needsNotice: Bool {
-    !told && Narrators.needsNotice(
+    !told && Narrators.needsPitchNotice(
       access: chatGPT,
       defaults: defaults
     )

@@ -121,6 +121,57 @@ final class OpeningTests: XCTestCase {
     XCTAssertEqual(Set(messages).count, 3)
   }
 
+  /// The new-adventure screen tells a
+  /// signed-in player before it sends their
+  /// idea, even after an upgrade where
+  /// they'd read the turn-only notice or
+  /// agreed through 0.5.2's switch;
+  /// Continue on either notice covers both
+  /// screens from 0.5.8 on.
+  func testPitchNotice() throws {
+    let name = "OpeningNotice"
+    let defaults = try XCTUnwrap(
+      UserDefaults(suiteName: name)
+    )
+    defaults.removePersistentDomain(
+      forName: name
+    )
+    let player = ChatGPTAccount.fake(
+      .signedIn()
+    )
+    func needs() -> Bool {
+      Narrators.needsPitchNotice(
+        access: player, defaults: defaults
+      )
+    }
+    XCTAssertFalse(
+      Narrators.needsPitchNotice(
+        access: NoAccess(),
+        defaults: defaults
+      )
+    )
+    for legacy in [
+      Narrators.noticeKey, Narrators.liveKey,
+    ] {
+      defaults.set(true, forKey: legacy)
+      XCTAssertTrue(needs(), legacy)
+    }
+    Narrators.agree(defaults)
+    XCTAssertFalse(needs())
+    XCTAssertTrue(
+      defaults.bool(
+        forKey: Narrators.noticeKey
+      )
+    )
+    defaults.removePersistentDomain(
+      forName: name
+    )
+    defaults.set(
+      true, forKey: Narrators.sampleKey
+    )
+    XCTAssertFalse(needs())
+  }
+
   /// ChatGPT writes once signed in, with
   /// the picked model; the sample in tests.
   func testWriter() {

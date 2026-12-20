@@ -191,7 +191,11 @@ As of 2026-12-19:
   plan notice shows first; it now
   covers writing adventures as well as
   playing turns, and one Continue
-  covers both.
+  covers both. Players who read only
+  the turn-only notice, or agreed
+  through 0.5.2's switch, see it again
+  before their first Begin
+  (`Narrators.needsPitchNotice`).
 
 ### Next (proposed order)
 
