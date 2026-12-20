@@ -14,16 +14,13 @@ struct CampaignListView: View {
   @State private var path: [Campaign] = []
   @State private var pitching = false
 
-  let notifier: any Notifier
   let defaults: UserDefaults
   let account: ChatGPTAccount
 
   init(
-    notifier: any Notifier,
     defaults: UserDefaults,
     account: ChatGPTAccount
   ) {
-    self.notifier = notifier
     self.defaults = defaults
     self.account = account
   }
@@ -93,7 +90,6 @@ struct CampaignListView: View {
     ToolbarItem(placement: .topBarLeading) {
       NavigationLink {
         SettingsView(
-          notifier: notifier,
           defaults: defaults,
           account: account,
           problem: nil,

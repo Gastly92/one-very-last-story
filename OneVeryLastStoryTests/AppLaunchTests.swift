@@ -20,9 +20,6 @@ final class AppLaunchTests: XCTestCase {
     let normal = launch([])
     XCTAssertFalse(normal.isUITesting)
     XCTAssertEqual(normal.screen, .campaigns)
-    XCTAssertTrue(
-      normal.notifier is PhoneNotifier
-    )
     XCTAssertEqual(
       normal.defaults, .standard
     )
@@ -32,17 +29,16 @@ final class AppLaunchTests: XCTestCase {
     let shown = launch([
       "-uiTesting",
       "-showScreen",
-      "settingsOn",
+      "pitchIdea",
     ])
     XCTAssertTrue(shown.isUITesting)
-    XCTAssertEqual(shown.screen, .settingsOn)
-    XCTAssertTrue(
-      shown.notifier is SilentNotifier
+    XCTAssertEqual(shown.screen, .pitchIdea)
+    XCTAssertEqual(
+      shown.defaults.string(
+        forKey: Opening.draftKey
+      ),
+      SeedData.idea
     )
-    let isOn = shown.defaults.bool(
-      forKey: Reminder.onKey
-    )
-    XCTAssertTrue(isOn)
     let unknown = launch([
       "-uiTesting", "-showScreen", "nope",
     ])

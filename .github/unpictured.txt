@@ -24,8 +24,9 @@ CampaignListView.swift
   .modelContext(context)
   .environment(\.chatGPT, account)
 
-# Taps: Begin writes and opens the new
-# adventure, the sample button opens the
+# Taps: Begin and Surprise me write and
+# open the new adventure, the sample
+# button opens the
 # sample, Cancel closes the sheet, and
 # Continue on the plan notice (UI tests).
 PitchView.swift
@@ -33,21 +34,24 @@ PitchView.swift
   Narrators.agree(defaults)
   dismiss()
   open(Campaign.sample(at: now))
-  private func write() {
+  write(idea)
+  write("")
+  private func write(_ pitch: String) {
   writing = true
   problem = nil
   let writer = Narrators.writer(
   access: chatGPT, defaults: defaults
   Task {
   problem = await Opening.write(
-  idea,
+  pitch,
   with: writer,
-  at: now,
-  begin: open
+  at: now
+  idea = Opening.kept(
+  idea, writing: pitch
+  open($0)
   writing = false
   private func open(_ campaign: Campaign) {
   context.insert(campaign)
-  idea = ""
   begin(campaign)
 
 # Taps: a new-adventure screen opens what
@@ -92,15 +96,6 @@ CampaignView.swift
 CampaignView.swift
   told = true
   Narrators.agree(defaults)
-
-# Changes: the switch and the time picker
-# schedule the reminder.
-SettingsView.swift
-  schedule()
-  minutes = Reminder.minutes(of: $0)
-  private func schedule() {
-  Task {
-  await reminder.apply(to: notifier)
 
 # Taps: Sign in opens ChatGPT's page (a UI
 # test closes it), Sign Out signs out (UI

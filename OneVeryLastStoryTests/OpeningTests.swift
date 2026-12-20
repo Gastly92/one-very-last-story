@@ -74,6 +74,19 @@ final class OpeningTests: XCTestCase {
     XCTAssertEqual(begun.count, 1)
   }
 
+  /// Beginning from the typed idea uses it
+  /// up; a surprise leaves it for later.
+  func testKept() {
+    XCTAssertEqual(
+      Opening.kept("Bees", writing: "Bees"),
+      ""
+    )
+    XCTAssertEqual(
+      Opening.kept("Bees", writing: ""),
+      "Bees"
+    )
+  }
+
   /// Only an idea with words in it can be
   /// written.
   func testIsIdea() {
@@ -88,6 +101,10 @@ final class OpeningTests: XCTestCase {
     let start = Save.start()
     let sample = SampleWriter().open("Bees")
     XCTAssertEqual(sample.title, "Bees")
+    XCTAssertEqual(
+      SampleWriter().open("").title,
+      Sample.title
+    )
     XCTAssertEqual(sample.intro, start.intro)
     XCTAssertEqual(
       sample.health, start.health

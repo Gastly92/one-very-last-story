@@ -37,8 +37,9 @@ struct Opening: Decodable, Equatable,
   }
 
   /// Has `writer` open an adventure from
-  /// `pitch`, and gives it to `begin`,
-  /// started at `date`; what to show if it
+  /// `pitch` (its own idea, if blank), and
+  /// gives it to `begin`, started at
+  /// `date`; what to show if it
   /// couldn't (`nil`: it began).
   @MainActor
   static func write(
@@ -66,6 +67,18 @@ struct Opening: Decodable, Equatable,
   /// Settings to sign in).
   static let draftKey = "pitchDraft"
 
+  /// The typed `draft` once `pitch` has
+  /// begun an adventure: used up if it was
+  /// the pitch, kept if the writer was
+  /// asked for a surprise (an empty
+  /// pitch).
+  static func kept(
+    _ draft: String,
+    writing pitch: String
+  ) -> String {
+    pitch.isEmpty ? draft : ""
+  }
+
   /// Whether `pitch` is an idea to write
   /// from.
   static func isIdea(
@@ -78,7 +91,8 @@ struct Opening: Decodable, Equatable,
 }
 
 /// Writes a new adventure's opening from
-/// the player's idea.
+/// the player's idea, or from its own if
+/// `pitch` is empty.
 protocol Writer: Sendable {
   func open(
     _ pitch: String
@@ -87,12 +101,14 @@ protocol Writer: Sendable {
 
 /// The writer in UI and snapshot tests:
 /// the sample's opening, titled with the
-/// player's idea.
+/// player's idea, or as the sample if
+/// there's none.
 struct SampleWriter: Writer {
   func open(_ pitch: String) -> Opening {
     let start = Save.start()
     return Opening(
-      title: pitch,
+      title: pitch.isEmpty
+        ? Sample.title : pitch,
       intro: start.intro,
       health: start.health,
       items: start.items,

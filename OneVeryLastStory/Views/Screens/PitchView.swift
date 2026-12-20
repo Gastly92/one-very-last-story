@@ -4,12 +4,15 @@ import SwiftUI
 /// A new adventure from the player's idea:
 /// ChatGPT writes its opening, the
 /// character and what they carry, and
-/// Begin opens it. Signed out, it asks the
-/// player to sign in; signed in, it says
-/// once that ChatGPT plays on their plan.
+/// Begin opens it. Surprise me has ChatGPT
+/// come up with the idea too. Signed out,
+/// it asks the player to sign in; signed
+/// in, it says once that ChatGPT plays on
+/// their plan.
 /// The sample adventure is a tap away.
 /// The idea is kept as it's typed (see
-/// `Opening.draftKey`), until it begins.
+/// `Opening.draftKey`), until it begins;
+/// a surprise or the sample leaves it.
 struct PitchView: View {
   @Environment(\.modelContext)
   private var context
@@ -61,28 +64,18 @@ struct PitchView: View {
 
   var body: some View {
     Form {
-      Section {
-        TextField(
-          """
-          A lighthouse keeper who hears \
-          the sea talk
-          """,
-          text: $idea,
-          axis: .vertical
-        )
-        .lineLimit(3...6)
-        .testID("pitch")
-      } header: {
-        Text("Your idea")
-      } footer: {
-        Text("""
-          ChatGPT writes the opening, the \
-          character and what they carry.
-          """)
+      Section("Your idea") {
+        field
       }
       Section {
-        Button("Begin", action: write)
-          .disabled(!canBegin)
+        Button("Begin") {
+          write(idea)
+        }
+        .disabled(!canBegin)
+        Button("Surprise me") {
+          write("")
+        }
+        .disabled(!canSurprise)
       } footer: {
         status
       }
@@ -116,6 +109,20 @@ struct PitchView: View {
     }
   }
 
+  /// Where the idea is typed.
+  private var field: some View {
+    TextField(
+      """
+      A lighthouse keeper who hears \
+      the sea talk
+      """,
+      text: $idea,
+      axis: .vertical
+    )
+    .lineLimit(3...6)
+    .testID("pitch")
+  }
+
   /// Under Begin: what's happening, what
   /// went wrong, or why it can't begin.
   @ViewBuilder
@@ -137,8 +144,13 @@ struct PitchView: View {
 
   /// Whether Begin can write the idea.
   private var canBegin: Bool {
-    Opening.isIdea(idea) && canWrite
-      && !needsNotice
+    Opening.isIdea(idea) && canSurprise
+  }
+
+  /// Whether ChatGPT can write now, with
+  /// or without an idea.
+  private var canSurprise: Bool {
+    canWrite && !needsNotice
   }
 
   /// Whether ChatGPT can write (see
@@ -157,9 +169,10 @@ struct PitchView: View {
     )
   }
 
-  /// Has ChatGPT write the idea's opening,
-  /// then opens it.
-  private func write() {
+  /// Has ChatGPT write `pitch`'s opening
+  /// (its own idea, if there's none), then
+  /// opens it.
+  private func write(_ pitch: String) {
     writing = true
     problem = nil
     let writer = Narrators.writer(
@@ -167,11 +180,15 @@ struct PitchView: View {
     )
     Task {
       problem = await Opening.write(
-        idea,
+        pitch,
         with: writer,
-        at: now,
-        begin: open
-      )
+        at: now
+      ) {
+        idea = Opening.kept(
+          idea, writing: pitch
+        )
+        open($0)
+      }
       writing = false
     }
   }
@@ -179,7 +196,6 @@ struct PitchView: View {
   /// Keeps `campaign` and opens it.
   private func open(_ campaign: Campaign) {
     context.insert(campaign)
-    idea = ""
     begin(campaign)
   }
 }

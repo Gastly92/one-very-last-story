@@ -1,0 +1,109 @@
+# Maintainer feedback
+
+What the maintainer asked for after
+playing, kept here so none of it gets
+lost. Each point keeps their words, then
+what was decided and where it stands.
+The order of work is in
+[the roadmap](ROADMAP.md).
+
+## Build 10 (2026-12-20)
+
+Agreed order, one PR each: cleanup (1, 2,
+8), kit check (4), story memory (6, 11),
+companions (7), character tab and item
+details (9, 10, with growth), pictures
+(3, 5, 10).
+
+1. **Surprise me.** "A 'surprise me'
+   button when creating a new adventure
+   would be fun." ChatGPT invents the
+   idea itself. Status: PR 5j.
+2. **Extra wording.** "Places that talk
+   about chat writing the story and the
+   app rolling the dice are extraneous,
+   not necessary." Three places: under
+   every story, under the idea box, and
+   the support page. The plan notice
+   stays: it's the disclosure the app
+   has to show. Status: PR 5j.
+3. **Look around.** "Asking for a view
+   of what's going on would be great.
+   Even better would be a 3d view, like
+   a Google street view, but I'm not
+   sure it can generate that." A picture
+   of the scene, if the ChatGPT plan
+   lets this app generate images (not
+   checked yet). A walkable 3D view
+   can't be generated; the closest is a
+   360° panorama image. Status: after a
+   test of image generation.
+4. **Check the starting kit.** "Is there
+   also a second model call that
+   verifies the starting inventory? One
+   thing that the MCP does nice is
+   provide a comprehensive starting
+   inventory, down to the underwear. A
+   judge could check that it's
+   comprehensive or if anything is
+   missing." Today there's none: the app
+   only refuses broken kits. A second
+   call reviews the kit and adds what's
+   missing. Status: next after PR 5j.
+5. **Character viewer.** "You could save
+   a version that you like or ask to
+   generate a new one." A portrait to
+   keep or redraw. Status: with
+   pictures (3).
+6. **A log of who and what you met.**
+   "In addition to inventory, a log of
+   people, animals, and important things
+   you encountered would be nice to
+   have." The app keeps it and sends a
+   short version with every turn, which
+   also gives the story a memory (11).
+   Status: story memory PR.
+7. **Companions' inventory.** "Managing
+   inventory for followers and allies
+   would be nice too." Allies carry
+   their own items under the same
+   ledger rules. Status: after story
+   memory.
+8. **No daily reminder.** "The daily
+   reminder is not needed." Removed with
+   its notification code and its
+   Settings row. Status: PR 5j.
+9. **Skills tab.** "Another tab for your
+   character's skills, remaining uses
+   for the day, abilities, passives,
+   etc." This is growth (roadmap) taking
+   shape: designed together. Status:
+   with item details (10).
+10. **Item details.** "Equipment could
+    have info, relevant notes,
+    abilities, weight, maybe even
+    generated images." Notes, abilities
+    and weight first; images with
+    pictures (3). Status: with the
+    skills tab (9).
+11. **Long stories.** "Does the whole
+    story get sent to the model? What
+    happens as a story hits over 20000
+    words?" No: each turn sends the
+    story's last 24 lines
+    (`ChatGPT.recap`) and the character,
+    so cost stays flat but the narrator
+    forgets what's older. Fix: a running
+    summary plus the log (6), sent with
+    every turn. Status: story memory PR.
+
+## Earlier
+
+- Build 9 (2026-12-19): held and
+  equipped items, gold as an ordinary
+  item (PR 5g); disputes settled without
+  the player (PR 5h); new adventures
+  from an idea (PR 5i); growth through a
+  daily capacity, "more dynamic and
+  distinct from DnD", documented only
+  (roadmap, Growth).

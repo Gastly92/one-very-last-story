@@ -1,5 +1,6 @@
 import Foundation
 import SwiftData
+import UserNotifications
 
 /// What the app does at launch: read the
 /// launch arguments, open the data store,
@@ -26,9 +27,6 @@ struct AppLaunch {
   /// stopped it from opening.
   let store:
     Result<ModelContainer, any Error>
-  /// Where reminders go. UI tests get none
-  /// (no permission prompt).
-  let notifier: any Notifier
   /// Where settings are kept.
   let defaults: UserDefaults
   /// The ChatGPT sign-in: in the Keychain,
@@ -45,10 +43,8 @@ struct AppLaunch {
   ) {
     let testing = args.contains("-uiTesting")
     isUITesting = testing
-    if testing {
-      notifier = SilentNotifier()
-    } else {
-      notifier = PhoneNotifier()
+    if !testing {
+      Self.dropReminder()
     }
     let id = args
       .drop { $0 != "-showScreen" }
@@ -110,6 +106,15 @@ struct AppLaunch {
       AppStore.remove(testStore)
     }
     return ModelConfiguration(url: testStore)
+  }
+
+  /// Builds up to 0.5.8 could schedule a
+  /// daily reminder. It's gone (0.5.9), so
+  /// one still scheduled is dropped; this
+  /// asks for no permission.
+  private static func dropReminder() {
+    UNUserNotificationCenter.current()
+      .removeAllPendingNotificationRequests()
   }
 
   /// The ChatGPT sign-in in the Keychain.

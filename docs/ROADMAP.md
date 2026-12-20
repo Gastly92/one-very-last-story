@@ -134,8 +134,8 @@ As of 2026-12-19:
   take, rung the next turn.
 - PR 5g: #30, `v0.5.6`, merged after
   Dot's review (placing steps in
-  corrections, old saves' gold). Not on
-  TestFlight yet. Gold is an
+  corrections, old saves' gold). On
+  TestFlight in build 10. Gold is an
   item like any other (`gold`; what a
   seller takes is up to the story), and
   each item has a place the story sets
@@ -148,7 +148,8 @@ As of 2026-12-19:
   only what the character has. Saves
   from 0.5.5 open with their gold as the
   gold item.
-- PR 5h: #31, `v0.5.7`, merged after
+- PR 5h: #31, `v0.5.7`, on TestFlight
+  in build 10, merged after
   Dot's review (the check's moves
   ignored, the restaged outcome
   verified). No turn
@@ -171,7 +172,11 @@ As of 2026-12-19:
   the spent correction, so trying again
   asks the judge again. The disputed
   message and its screen state are gone.
-- PR 5i: `v0.5.8`, in review. + opens a
+- PR 5i: #32, `v0.5.8-build10`, merged
+  after Dot's review (the notice covers
+  pitches, blank or repeated
+  suggestions, the idea kept, upgraded
+  players told). + opens a
   new-adventure sheet: the player types
   an idea and Begin has ChatGPT write
   the opening (`Writer`,
@@ -196,8 +201,28 @@ As of 2026-12-19:
   through 0.5.2's switch, see it again
   before their first Begin
   (`Narrators.needsPitchNotice`).
+- PR 5j: `v0.5.9`, in review. Cleanup
+  from the maintainer's feedback on
+  build 10 ([Feedback](FEEDBACK.md),
+  points 1, 2 and 8): Surprise me on the
+  new-adventure sheet has ChatGPT invent
+  the idea; the lines about ChatGPT
+  telling the story and the app rolling
+  dice are gone; and the daily reminder
+  is removed with its notification code.
 
 ### Next (proposed order)
+
+The maintainer's feedback on build 10
+(2026-12-20) is kept point by point in
+[Feedback](FEEDBACK.md), with the order
+agreed for it: cleanup (PR 5j), a check
+on the starting kit, story memory (a log
+of who and what you met, and a running
+summary), companions' inventory, a
+character tab with item details (with
+growth), then pictures. Items 6 to 8
+below wait behind it.
 
 On 2026-12-19 the maintainer decided
 that live ChatGPT turns come first
@@ -246,8 +271,8 @@ maintainer settles it.
    picks one. If the ledger refuses the
    pick, the narrator's changes stand.
    Roll costs stay either way.
-5. **Adventures from a pitch (next):**
-   PR 5i (`v0.5.8`), decided
+5. **Adventures from a pitch:**
+   PR 5i (`v0.5.8`, build 10), decided
    2026-12-19: the player pitches an
    idea and ChatGPT writes the opening:
    character, scene and a thorough,

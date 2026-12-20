@@ -17,11 +17,7 @@ final class SaveTests: XCTestCase {
     XCTAssertEqual(
       save.rollSummary, "No rolls yet."
     )
-    XCTAssertEqual(
-      save.footer,
-      "ChatGPT tells the story, and the "
-        + "app rolls the dice."
-    )
+    XCTAssertNil(save.footer)
     XCTAssertEqual(save.story.count, 1)
   }
 

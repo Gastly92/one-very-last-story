@@ -118,7 +118,9 @@ extension ChatGPT {
     ]
     let message = [
       "role": "user",
-      "content": """
+      "content": pitch.isEmpty
+        ? surprise
+        : """
         The player's idea: \(pitch)
         """,
     ]
@@ -138,6 +140,15 @@ extension ChatGPT {
       )
     )
   }
+
+  /// What the writer is asked when the
+  /// player wants a surprise.
+  static let surprise = """
+    The player gave no idea: surprise \
+    them. Invent one yourself, of any \
+    genre, setting and kind of character, \
+    and not the first that comes to mind.
+    """
 
   /// What the writer is told, every
   /// request.

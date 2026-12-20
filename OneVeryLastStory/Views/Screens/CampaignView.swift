@@ -84,7 +84,9 @@ struct CampaignView: View {
       } header: {
         Text("Story")
       } footer: {
-        Text(save.footer)
+        if let footer = save.footer {
+          Text(footer)
+        }
       }
       if save.pending == nil, !save.isOver,
         canPlay, !needsNotice {
