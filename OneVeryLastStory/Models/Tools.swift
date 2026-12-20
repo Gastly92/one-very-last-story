@@ -178,7 +178,7 @@ struct ToolEffect: Codable {
 
   /// The companion named, trimmed and cut
   /// to `Companion.nameLength`; `nil` if
-  /// none is.
+  /// none is, or the name is blank.
   private var companion: String? {
     let name = (who ?? "")
       .trimmingCharacters(
@@ -228,11 +228,16 @@ struct ToolEffect: Codable {
   /// The change, or `ToolError.invalid`
   /// naming its kind if there's no such
   /// change (or `item`, `amount` or `who`
-  /// is missing, or `item` extra, or `who`
-  /// is on a change to health).
+  /// is missing or blank, or `item` extra,
+  /// or `who` is on a change to health).
+  /// Only a change with no `who` at all is
+  /// the character's own.
   func effect() throws -> Effect {
-    guard let name = companion else {
+    guard who != nil else {
       return try own()
+    }
+    guard let name = companion else {
+      throw ToolError.invalid(kind)
     }
     switch kind {
     case "join":

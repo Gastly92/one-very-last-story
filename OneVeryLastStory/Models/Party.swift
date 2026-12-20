@@ -67,3 +67,27 @@ extension Save {
     }
   }
 }
+
+extension Effect {
+  /// The item a companion gains or uses
+  /// by this change, if it's one: half of
+  /// a hand-over, perhaps.
+  var traded: String? {
+    switch self {
+    case .ally(_, .add(let item, _)),
+      .ally(_, .use(let item, _)):
+      item
+    default:
+      nil
+    }
+  }
+}
+
+extension Save {
+  /// How many of `item` the character
+  /// has.
+  func count(of item: String) -> Int {
+    items.first { $0.item == item }?
+      .count ?? 0
+  }
+}
