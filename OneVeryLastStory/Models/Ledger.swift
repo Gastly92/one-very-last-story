@@ -46,6 +46,12 @@ extension Save {
       try change(who, trade)
     case .power(let power):
       try apply(power)
+    case .limit(let most):
+      cap(most)
+    case let .detail(item, detail):
+      try items.apply(
+        .detail(item: item, detail)
+      )
     case let .add(item, count):
       try items.apply(
         .add(item: item, count: count)
@@ -130,7 +136,29 @@ extension [Stack] {
       try use(item, Save.positive(count))
     case let .move(item, place):
       try move(item, to: place)
+    case let .detail(item, detail):
+      // Details of something that isn't
+      // here are dropped, not refused: a
+      // note is never worth a failed
+      // turn.
+      if let slot = try? slot(of: item) {
+        self[slot] = self[slot]
+          .noting(detail.kept)
+      }
     }
+  }
+
+  /// Where `item` is.
+  private func slot(
+    of item: String
+  ) throws -> Int {
+    let slot = firstIndex {
+      $0.item == item
+    }
+    guard let slot else {
+      throw LedgerError.missing(item)
+    }
+    return slot
   }
 
   /// Moves `item` (all of it) to `place`,
@@ -139,13 +167,7 @@ extension [Stack] {
     _ item: String,
     to place: String?
   ) throws {
-    let slot = firstIndex {
-      $0.item == item
-    }
-    guard let slot else {
-      throw LedgerError.missing(item)
-    }
-    self[slot].place = place
+    self[try slot(of: item)].place = place
   }
 
   private mutating func add(

@@ -107,6 +107,18 @@ extension Effect {
       Self.receipt(trade.own.receipt, who)
     case .power(let power):
       power.receipt
+    case .detail(let item, _):
+      String(
+        localized: """
+          \(Stack.name(of: item)): noted
+          """
+      )
+    case .limit(let most):
+      String(
+        localized: """
+          Can carry \(most.shown)
+          """
+      )
     }
   }
 
@@ -177,7 +189,8 @@ extension Save {
     for entry in log {
       add(entry.message, .player)
       tell(entry.rolls, entry.text)
-      for effect in entry.effects {
+      for effect in entry.effects
+      where !effect.isNote {
         add(effect.receipt, .detail)
       }
     }

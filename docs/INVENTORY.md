@@ -37,6 +37,16 @@ left without reading the whole chat.
   doesn't read them, and when the judge
   keeps the review's reading they stay
   as the narrator staged them.
+- Items' details (`describe`: a note, a
+  weight, what a container holds) and
+  the carrying limit (`limit`) are the
+  narrator's too. The load is counted,
+  shown and sent with each request,
+  but going over the limit isn't
+  refused: the character is encumbered
+  and the narrator plays it. A
+  `describe` of something the
+  character doesn't have is dropped.
 - A new adventure's starting kit comes
   from the player's idea: ChatGPT lists
   everything the character carries,

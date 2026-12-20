@@ -26,6 +26,9 @@ struct Opening: Decodable, Equatable,
   let suggestions: [String]
   var pools: [Reserve]?
   var skills: [ToolTrait]?
+  /// How much the character can carry by
+  /// themselves, if the writer said.
+  var carry: Double?
 
   /// The opening's save. Pools and skills
   /// go through the ledger one by one, so
@@ -38,13 +41,16 @@ struct Opening: Decodable, Equatable,
     var begun = Save(
       health: health,
       maxHealth: health,
-      items: items,
+      items: items.map(\.tidy),
       intro: intro,
       log: [],
       scene: 0,
       suggestions: suggestions,
       revision: 0
     )
+    if let carry {
+      begun.cap(carry)
+    }
     for pool in pools ?? []
     where !begun.hasPool(pool.name) {
       begun.award(

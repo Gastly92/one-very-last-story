@@ -21,12 +21,14 @@ struct Companion: Codable, Equatable,
 }
 
 /// A change to what a companion carries:
-/// the character's `add`, `use` and `move`,
-/// for someone else's things.
+/// the character's `add`, `use`, `move`
+/// and `detail`, for someone else's
+/// things.
 enum Trade: Codable, Equatable, Sendable {
   case add(item: String, count: Int)
   case use(item: String, count: Int)
   case move(item: String, place: String?)
+  case detail(item: String, Detail)
 
   /// The same change to the character's
   /// own things.
@@ -38,6 +40,8 @@ enum Trade: Codable, Equatable, Sendable {
       .use(item: item, count: count)
     case let .move(item, place):
       .move(item: item, place: place)
+    case let .detail(item, detail):
+      .detail(item: item, detail)
     }
   }
 
@@ -51,6 +55,8 @@ enum Trade: Codable, Equatable, Sendable {
       self = .use(item: item, count: count)
     case let .move(item, place):
       self = .move(item: item, place: place)
+    case let .detail(item, detail):
+      self = .detail(item: item, detail)
     default:
       return nil
     }

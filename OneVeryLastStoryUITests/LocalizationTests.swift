@@ -16,8 +16,9 @@ final class LocalizationTests: XCTestCase {
       // The reviewer's question stands for
       // what an AI wrote (`SeedData`), as
       // do the journal's entries, the
-      // companions' names and the pools
-      // and skills,
+      // companions' names, the pools and
+      // skills, and an item's name and
+      // note,
       // the signed-in account's email
       // address, and its models' names.
       userText: [
@@ -37,6 +38,8 @@ final class LocalizationTests: XCTestCase {
         "Steady hands with a pick.",
         "Night eyes",
         "You see well in the dark.",
+        "satchel",
+        "Burns for six hours.",
         "player@example.com",
         "Sample Model",
         "Sample Mini",

@@ -9,7 +9,10 @@
 /// party (taking their things), and
 /// `ally` changes what one carries.
 /// `power` changes the character's pools
-/// and skills (`Power`).
+/// and skills (`Power`). `detail` notes
+/// what's known about an item they have
+/// (`Detail`), and `limit` sets how much
+/// they can carry.
 enum Effect: Codable, Equatable, Sendable {
   case add(item: String, count: Int)
   case use(item: String, count: Int)
@@ -20,6 +23,8 @@ enum Effect: Codable, Equatable, Sendable {
   case leave(String)
   case ally(String, Trade)
   case power(Power)
+  case detail(item: String, Detail)
+  case limit(Double)
 
   init(from decoder: any Decoder) throws {
     self = try Stored(from: decoder).effect
@@ -47,6 +52,8 @@ private enum Stored: Codable {
   case leave(String)
   case ally(who: String, trade: Trade)
   case power(Power)
+  case detail(item: String, detail: Detail)
+  case limit(Double)
 
   init(_ effect: Effect) {
     switch effect {
@@ -68,6 +75,12 @@ private enum Stored: Codable {
       self = .ally(who: who, trade: trade)
     case .power(let power):
       self = .power(power)
+    case let .detail(item, detail):
+      self = .detail(
+        item: item, detail: detail
+      )
+    case .limit(let most):
+      self = .limit(most)
     }
   }
 
@@ -96,6 +109,10 @@ private enum Stored: Codable {
       .ally(who, trade)
     case .power(let power):
       .power(power)
+    case let .detail(item, detail):
+      .detail(item: item, detail)
+    case .limit(let most):
+      .limit(most)
     }
   }
 }
