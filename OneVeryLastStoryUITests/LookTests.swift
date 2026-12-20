@@ -28,6 +28,10 @@ final class LookTests: XCTestCase {
     )
     let open = app.button("Look around")
     let paint = app.button("Paint the scene")
+    // Look around is the story's last
+    // row, under the suggestions: a
+    // list builds it once scrolled to.
+    app.swipeUp()
     open.tap()
     paint.tap()
     XCTAssertFalse(paint.isEnabled)
