@@ -11,7 +11,8 @@ final class LookTests: XCTestCase {
       app.images["scene"].appears()
     )
     XCTAssertTrue(
-      app.button("Paint it again").exists
+      app.button("Paint it again")
+        .appears()
     )
   }
 }
