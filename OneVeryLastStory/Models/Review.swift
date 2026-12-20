@@ -93,6 +93,13 @@ struct Correction: Equatable, Sendable {
   /// (`Roll.after`), in order, if the text
   /// moved them; `nil` keeps them.
   var places: [Int]?
+  /// The turn's summary, if the correction
+  /// changes it; `nil` keeps the draft's.
+  var gist: String?
+  /// The turn's journal entries, if the
+  /// correction changes them (none drops
+  /// them); `nil` keeps the draft's.
+  var met: [Figure]?
 
   /// The turn as the narrator wrote it.
   static func keeping(

@@ -35,6 +35,12 @@ struct Ending: Codable, Equatable,
   let text: [String]
   let suggestions: [String]
   let scene: Int
+  /// The turn in a sentence or two, for
+  /// the story's memory (`Entry.gist`).
+  var gist: String?
+  /// Who and what the turn introduced or
+  /// changed, for the journal.
+  var met: [Figure]?
 }
 
 /// One step of a turn. The engine takes each

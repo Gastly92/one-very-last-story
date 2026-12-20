@@ -35,8 +35,11 @@ enum ToolError: Error, Equatable {
 /// - `change`: an action's changes to the
 ///   character, `{action, effects}`.
 /// - `finish`: ends the turn, `{suggestions,
-///   scene?}` (the scripted sample's scene;
-///   others keep the current one).
+///   scene?, summary?, met?}` (the scripted
+///   sample's scene; others keep the
+///   current one). The summary and who the
+///   turn met are the story's memory
+///   (`Entry.gist`, `Save.journal`).
 ///
 /// A change is `{kind, amount?, item?,
 /// place?}`: `hurt` or `heal` by `amount`,
@@ -103,7 +106,9 @@ enum Tools {
         Ending(
           text: [],
           suggestions: finish.suggestions,
-          scene: finish.scene ?? scene
+          scene: finish.scene ?? scene,
+          gist: finish.summary,
+          met: finish.met?.map(\.figure)
         )
       )
     }
@@ -134,7 +139,11 @@ enum Tools {
         .finish,
         FinishCall(
           suggestions: ending.suggestions,
-          scene: ending.scene
+          scene: ending.scene,
+          summary: ending.gist,
+          met: ending.met?.map(
+            ToolFigure.init
+          )
         )
       )
     }
@@ -245,4 +254,31 @@ private struct ChangeCall: Codable {
 private struct FinishCall: Codable {
   let suggestions: [String]
   var scene: Int?
+  var summary: String?
+  var met: [ToolFigure]?
+}
+
+/// A journal entry as `finish` and the
+/// narrator's `correct` write it. A kind
+/// the app doesn't know is a thing.
+struct ToolFigure: Codable {
+  let name: String
+  var kind: String?
+  var note: String?
+
+  var figure: Figure {
+    Figure(
+      name: name,
+      kind: Figure.Kind(
+        rawValue: kind ?? ""
+      ) ?? .thing,
+      note: note ?? ""
+    )
+  }
+
+  init(_ figure: Figure) {
+    name = figure.name
+    kind = figure.kind.rawValue
+    note = figure.note
+  }
 }

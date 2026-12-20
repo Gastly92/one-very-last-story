@@ -14,12 +14,18 @@ final class LocalizationTests: XCTestCase {
       // description.
       systemIDs: ["errorDetails"],
       // The reviewer's question stands for
-      // what an AI wrote (`SeedData`),
+      // what an AI wrote (`SeedData`), as
+      // do the journal's entries,
       // the signed-in account's email
       // address, and its models' names.
       userText: [
         "Which pouch holds the coins?",
         "A stolen queen bee",
+        "Iron chest",
+        "Soot",
+        "A crow that follows you.",
+        "The stranger",
+        "Came in from the rain.",
         "player@example.com",
         "Sample Model",
         "Sample Mini",

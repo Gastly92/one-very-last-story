@@ -60,7 +60,9 @@ extension ChatGPTModel {
     }
     let kept = Correction(
       effects: effects,
-      text: Correction.keeping(context).text
+      text: Correction.keeping(context).text,
+      gist: fix.summary,
+      met: fix.met?.map(\.figure)
     )
     guard let rewrite = fix.text else {
       return kept
@@ -90,7 +92,9 @@ extension ChatGPTModel {
       text: text,
       places: pending.rolls.map {
         moved[min($0.place, count)] ?? 0
-      }
+      },
+      gist: fix.summary,
+      met: fix.met?.map(\.figure)
     )
   }
 }
@@ -99,6 +103,8 @@ extension ChatGPTModel {
 private struct Fix: Decodable {
   let effects: [ToolEffect]
   var text: [String]?
+  var summary: String?
+  var met: [ToolFigure]?
 }
 
 extension ChatGPT {
@@ -184,7 +190,14 @@ extension ChatGPT {
     you change it: one entry per part, in \
     order, in the player's language, with \
     a blank line between paragraphs. Leave \
-    the text out to keep it as told.
+    the text out to keep it as told. If \
+    your correction changes what the \
+    turn's summary should say, give the \
+    new `summary` too. If it changes who \
+    or what the turn met, or how things \
+    stand with them, give `met` again: \
+    it replaces all of the turn's journal \
+    entries, and an empty list drops them.
     """
 
   /// The turn as the narrator corrects it:
@@ -233,6 +246,10 @@ extension ChatGPT {
       Roll costs (settled): \(costs)
 
       Your changes: \(own)
+      Your summary of the turn: \
+      \(pending.draft?.gist ?? "")
+      Your journal entries for the turn: \
+      \(journal(pending.draft?.met ?? []))
 
       The turn as you told it, in \
       \(split.count) parts split at its \
@@ -319,7 +336,15 @@ extension ChatGPT {
     "description": "the turn's whole text, \
     corrected: one entry per part, in \
     order, as many as it has. Leave out \
-    to keep it."}},
+    to keep it."},
+    "summary": {"type": "string",
+    "description": "the turn's summary, \
+    only if the correction changes it."},
+    "met": {"type": "array",
+    "description": "the turn's journal \
+    entries, all of them, only if the \
+    correction changes them.",
+    "items": \(figure)}},
     "required": ["effects"]}}]
     """
 }

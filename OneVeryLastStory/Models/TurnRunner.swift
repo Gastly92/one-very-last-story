@@ -180,7 +180,9 @@ struct TurnRunner {
       drafted.draft = Ending(
         text: turn.told + ending.text,
         suggestions: ending.suggestions,
-        scene: ending.scene
+        scene: ending.scene,
+        gist: ending.gist,
+        met: ending.met
       )
       return drafted
     }
@@ -275,8 +277,12 @@ struct TurnRunner {
         message: pending.message,
         rolls: pending.rolls,
         text: ending.text,
-        effects: pending.effects
+        effects: pending.effects,
+        gist: ending.gist?.brief
       )
+    )
+    next.journal = next.journal.noting(
+      ending.met ?? []
     )
     next.suggestions = ending.suggestions
     next.scene = ending.scene
