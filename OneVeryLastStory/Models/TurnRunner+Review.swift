@@ -224,7 +224,9 @@ extension TurnRunner {
     turn.draft = Ending(
       text: correction.text,
       suggestions: draft.suggestions,
-      scene: draft.scene
+      scene: draft.scene,
+      gist: correction.gist ?? draft.gist,
+      met: draft.met
     )
     return true
   }

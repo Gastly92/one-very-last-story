@@ -26,6 +26,34 @@ enum SeedData {
   /// through).
   static let idea = "A stolen queen bee"
 
+  /// Who and what the seeded character
+  /// met. It stands for what an AI wrote
+  /// (`LocalizationTests` lets it
+  /// through).
+  static let journal = [
+    figure("Iron chest", .thing, ""),
+    figure(
+      "Soot",
+      .animal,
+      "A crow that follows you."
+    ),
+    figure(
+      "The stranger",
+      .person,
+      "Came in from the rain."
+    ),
+  ]
+
+  private static func figure(
+    _ name: String,
+    _ kind: Figure.Kind,
+    _ note: String
+  ) -> Figure {
+    Figure(
+      name: name, kind: kind, note: note
+    )
+  }
+
   /// The d20 the first turn rolled.
   static let roll = 14
 
@@ -79,6 +107,7 @@ enum SeedData {
     case .played, .damaged:
       break
     }
+    save.journal = journal
     campaign.keep(save)
     if kind == .damaged {
       campaign.data = unreadable

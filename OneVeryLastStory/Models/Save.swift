@@ -9,7 +9,7 @@ struct Save: Codable, Equatable, Sendable {
   enum CodingKeys: String, CodingKey {
     case health, maxHealth, items
     case intro, log, scene, suggestions
-    case revision, pending
+    case revision, pending, journal
   }
 
   /// Keys only older saves have: 0.2.0's
@@ -37,6 +37,9 @@ struct Save: Codable, Equatable, Sendable {
   var revision: Int
   /// The turn being played, if any.
   var pending: Pending?
+  /// Who and what the character met
+  /// (since 0.5.11), oldest noted first.
+  var journal: [Figure]
 
   init(
     health: Int,
@@ -47,7 +50,8 @@ struct Save: Codable, Equatable, Sendable {
     scene: Int,
     suggestions: [String],
     revision: Int,
-    pending: Pending? = nil
+    pending: Pending? = nil,
+    journal: [Figure] = []
   ) {
     self.health = health
     self.maxHealth = maxHealth
@@ -58,6 +62,7 @@ struct Save: Codable, Equatable, Sendable {
     self.suggestions = suggestions
     self.revision = revision
     self.pending = pending
+    self.journal = journal
   }
 
   /// Reads this version's saves, older
@@ -82,6 +87,9 @@ struct Save: Codable, Equatable, Sendable {
     scene = try keys.decode(
       Int.self, forKey: .scene
     )
+    journal = try keys.decodeIfPresent(
+      [Figure].self, forKey: .journal
+    ) ?? []
     guard keys.contains(.log) else {
       let turns = try old.decode(
         [Turn].self, forKey: .turns
@@ -290,6 +298,15 @@ struct Entry: Codable, Equatable, Sendable {
   let text: [String]
   /// What changed, as committed.
   let effects: [Effect]
+  /// The narrator's short summary of the
+  /// turn (since 0.5.11): what the story
+  /// must remember of it once the turn is
+  /// too old to send in full.
+  var gist: String?
+
+  /// The longest summary kept, in
+  /// characters.
+  static let gistLength = 400
 }
 
 /// A turn being played: its rolls, the

@@ -223,6 +223,13 @@ struct CampaignView: View {
         )
       }
       NavigationLink {
+        JournalView(save: save)
+      } label: {
+        Label(
+          "Journal", systemImage: "book"
+        )
+      }
+      NavigationLink {
         DiceView(save: save)
       } label: {
         Label("Dice", systemImage: "dice")

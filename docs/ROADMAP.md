@@ -213,7 +213,8 @@ As of 2026-12-19:
   telling the story and the app rolling
   dice are gone; and the daily reminder
   is removed with its notification code.
-- PR 5k: `v0.5.10`, in review. A second
+- PR 5k: #34, `v0.5.10`, merged after
+  Dot's review. A second
   call checks a new adventure's starting
   kit (feedback point 4;
   `Models/ChatGPTOutfit.swift`, tool
@@ -232,6 +233,30 @@ As of 2026-12-19:
   instead of crashing.
   The writer is also told to list
   underwear and every garment.
+- PR 5l: `v0.5.11`, in review. Story
+  memory (feedback points 6 and 11;
+  `Models/Journal.swift`,
+  `Models/ChatGPTMemory.swift`). The
+  narrator ends each turn (`finish`)
+  with a short `summary` and, in `met`,
+  the people, animals and important
+  things the turn introduced or changed.
+  The app keeps the summary with the
+  turn and the rest in the journal
+  (`Save.journal`: an entry per name,
+  updated in place, at most 200), shown
+  on the new Journal screen. Each
+  request now carries the opening, up
+  to 150 summaries of older turns, the
+  last 6 turns in full and the last 60
+  journal entries, in place of the
+  story's last 24 lines. A correction
+  may replace the turn's summary. No
+  extra model call. Limits: turns from
+  before this build have no summary, so
+  they drop out once they're old; the
+  review doesn't check summaries or
+  journal notes.
 
 ### Next (proposed order)
 

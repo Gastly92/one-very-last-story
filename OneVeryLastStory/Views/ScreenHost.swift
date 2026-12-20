@@ -71,6 +71,14 @@ struct ScreenHost: View {
           }
         }
       }
+    case .journal:
+      NavigationStack {
+        FirstCampaign {
+          if let save = $0.save {
+            JournalView(save: save)
+          }
+        }
+      }
     case .dice:
       NavigationStack {
         FirstCampaign {

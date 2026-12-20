@@ -60,7 +60,8 @@ extension ChatGPTModel {
     }
     let kept = Correction(
       effects: effects,
-      text: Correction.keeping(context).text
+      text: Correction.keeping(context).text,
+      gist: fix.summary
     )
     guard let rewrite = fix.text else {
       return kept
@@ -90,7 +91,8 @@ extension ChatGPTModel {
       text: text,
       places: pending.rolls.map {
         moved[min($0.place, count)] ?? 0
-      }
+      },
+      gist: fix.summary
     )
   }
 }
@@ -99,6 +101,7 @@ extension ChatGPTModel {
 private struct Fix: Decodable {
   let effects: [ToolEffect]
   var text: [String]?
+  var summary: String?
 }
 
 extension ChatGPT {
@@ -184,7 +187,10 @@ extension ChatGPT {
     you change it: one entry per part, in \
     order, in the player's language, with \
     a blank line between paragraphs. Leave \
-    the text out to keep it as told.
+    the text out to keep it as told. If \
+    your correction changes what the \
+    turn's summary should say, give the \
+    new `summary` too.
     """
 
   /// The turn as the narrator corrects it:
@@ -233,6 +239,8 @@ extension ChatGPT {
       Roll costs (settled): \(costs)
 
       Your changes: \(own)
+      Your summary of the turn: \
+      \(pending.draft?.gist ?? "")
 
       The turn as you told it, in \
       \(split.count) parts split at its \
@@ -319,7 +327,10 @@ extension ChatGPT {
     "description": "the turn's whole text, \
     corrected: one entry per part, in \
     order, as many as it has. Leave out \
-    to keep it."}},
+    to keep it."},
+    "summary": {"type": "string",
+    "description": "the turn's summary, \
+    only if the correction changes it."}},
     "required": ["effects"]}}]
     """
 }

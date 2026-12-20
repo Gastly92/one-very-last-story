@@ -127,6 +127,20 @@ enum ChatGPT {
     with up to four short things the \
     player could do next (none if the \
     story has ended). \
+    The app keeps the story's memory from \
+    what you give `finish`: older turns \
+    come back to you only as their \
+    `summary`, and the people, animals and \
+    important things the character has \
+    met only as the journal. So give a \
+    `summary` of the turn in a sentence or \
+    two (names, places, promises, what \
+    changed), and in `met` everyone and \
+    everything worth remembering that the \
+    turn introduced or changed, each with \
+    a short note on who or what it is and \
+    how things stand now. Use the \
+    journal's name to update an entry. \
     Call one tool at a time: its result \
     comes back in the turn so far, with \
     the words you already wrote. Never \
@@ -156,6 +170,9 @@ enum ChatGPT {
       \(sheet.maxHealth), items: \
       \(items(sheet.items)).
 
+      The journal: \
+      \(journal(context.save.journal))
+
       The player: \(context.message)
 
       The turn so far:
@@ -165,21 +182,6 @@ enum ChatGPT {
       You wrote: \
       \(told)
       """
-  }
-
-  /// How many of the story's last lines
-  /// each request carries.
-  static let recap = 24
-
-  /// The end of `save`'s story before its
-  /// unfinished turn: its last `recap`
-  /// lines.
-  static func story(_ save: Save) -> String {
-    var past = save
-    past.pending = nil
-    return past.story.suffix(recap)
-      .map(\.text)
-      .joined(separator: "\n\n")
   }
 
   /// `stacks`, with how many of each and
@@ -238,8 +240,28 @@ enum ChatGPT {
     "properties": {
     "suggestions": {"type": "array",
     "maxItems": 4,
-    "items": {"type": "string"}}},
-    "required": ["suggestions"]}}]
+    "items": {"type": "string"}},
+    "summary": {"type": "string",
+    "description": "the turn in a \
+    sentence or two, for the story's \
+    memory."},
+    "met": {"type": "array",
+    "description": "people, animals and \
+    important things this turn introduced \
+    or changed, for the journal.",
+    "items": {"type": "object",
+    "properties": {
+    "name": {"type": "string"},
+    "kind": {"type": "string", "enum": [
+    "person", "animal", "thing"]},
+    "note": {"type": "string",
+    "description": "who or what it is \
+    and how things stand now, in a \
+    sentence."}},
+    "required": ["name", "kind",
+    "note"]}}},
+    "required": ["suggestions",
+    "summary"]}}]
     """
 
   /// Header names.

@@ -50,7 +50,8 @@ details (9, 10, with growth), pictures
    missing." Today there's none: the app
    only refuses broken kits. A second
    call reviews the kit and adds what's
-   missing. Status: PR 5k (`v0.5.10`).
+   missing. Status: done in PR 5k
+   (`v0.5.10`).
 5. **Character viewer.** "You could save
    a version that you like or ask to
    generate a new one." A portrait to
@@ -63,7 +64,11 @@ details (9, 10, with growth), pictures
    have." The app keeps it and sends a
    short version with every turn, which
    also gives the story a memory (11).
-   Status: story memory PR.
+   The Journal (the book button in an
+   adventure) lists them by kind, each
+   with the narrator's note, updated as
+   the story goes. Status: PR 5l
+   (`v0.5.11`).
 7. **Companions' inventory.** "Managing
    inventory for followers and allies
    would be nice too." Allies carry
@@ -96,7 +101,17 @@ details (9, 10, with growth), pictures
     so cost stays flat but the narrator
     forgets what's older. Fix: a running
     summary plus the log (6), sent with
-    every turn. Status: story memory PR.
+    every turn. Each turn now ends with
+    the narrator's one-or-two-sentence
+    summary of it. A request carries the
+    opening, the summaries of older
+    turns (up to 150), the last 6 turns
+    in full and the journal (60
+    entries), so a 20,000-word story
+    costs about the same per turn as a
+    short one. Turns played before this
+    build have no summary. Status: PR 5l
+    (`v0.5.11`).
 
 ## Earlier
 
