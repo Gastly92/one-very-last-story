@@ -46,8 +46,17 @@ struct LookView: View {
       Section {
         Button(look.action, action: paint)
           .disabled(look.isPainting)
-      } footer: {
-        status
+      }
+      if let text = look.status {
+        Section {
+          Text(text)
+          if let detail = look.detail {
+            Text(detail)
+              .font(.footnote)
+              .testID("errorDetails")
+          }
+        }
+        .foregroundStyle(.secondary)
       }
     }
     .navigationTitle("Look around")
@@ -66,20 +75,6 @@ struct LookView: View {
     .accessibilityLabel("The scene")
     .listRowInsets(EdgeInsets())
     .testID("scene")
-  }
-
-  /// Under the button: what's happening or
-  /// what went wrong, and the error
-  /// itself.
-  @ViewBuilder
-  private var status: some View {
-    if let text = look.status {
-      Text(text)
-    }
-    if let detail = look.detail {
-      Text(detail)
-        .testID("errorDetails")
-    }
   }
 
   /// Has ChatGPT paint the scene.
