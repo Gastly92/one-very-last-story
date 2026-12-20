@@ -99,7 +99,22 @@ extension Effect {
           \(Stack.name(of: item)) put away
           """
       )
+    case .join(let who):
+      String(localized: "\(who) joined you")
+    case .leave(let who):
+      String(localized: "\(who) left")
+    case let .ally(who, trade):
+      Self.receipt(trade.own.receipt, who)
     }
+  }
+
+  /// A companion's change, e.g. "Rope +1
+  /// (Bram)".
+  private static func receipt(
+    _ change: String,
+    _ who: String
+  ) -> String {
+    String(localized: "\(change) (\(who))")
   }
 }
 

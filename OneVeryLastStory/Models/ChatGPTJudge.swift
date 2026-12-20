@@ -84,7 +84,9 @@ extension ChatGPT {
     changes it shows better: items gained, \
     used or lost (coins are items), health \
     lost or healed, including what a roll \
-    cost. Where things are doesn't matter. \
+    cost. Where things are doesn't \
+    matter, nor do companions' own things \
+    (changes with `who`, `join`, `leave`). \
     Keep "story" for the narrator's \
     changes, or "check" for the check's. \
     If both fit, keep "story". Call `rule` \

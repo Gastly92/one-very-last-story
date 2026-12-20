@@ -3,7 +3,8 @@ import SwiftUI
 /// The character sheet: health, what they
 /// have on them (held, worn, balanced on
 /// their head: where the story put it),
-/// and what's in their pack, coins too.
+/// what's in their pack, coins too, and
+/// what each companion carries.
 struct CharacterView: View {
   let save: Save
 
@@ -26,8 +27,26 @@ struct CharacterView: View {
       Section("Inventory") {
         ForEach(save.packed, content: row)
       }
+      ForEach(save.party) { companion in
+        Section(companion.name) {
+          carried(companion.items)
+        }
+      }
     }
     .navigationTitle("Character")
+  }
+
+  /// What a companion carries.
+  @ViewBuilder
+  private func carried(
+    _ items: [Stack]
+  ) -> some View {
+    if items.isEmpty {
+      Text("Carries nothing.")
+        .foregroundStyle(.secondary)
+    } else {
+      ForEach(items, content: row)
+    }
   }
 
   /// An item: its name, where it is if

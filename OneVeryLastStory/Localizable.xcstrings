@@ -1,8 +1,17 @@
 {
   "sourceLanguage": "en",
   "strings": {
+    "%@ (%@)": {
+      "comment": "A change to what a companion carries, then their name, e.g. Rope +1 (Bram)."
+    },
     "%@ +%lld": {
       "comment": "An item gained, e.g. Rope +1."
+    },
+    "%@ joined you": {
+      "comment": "A companion started travelling with the character, e.g. Bram joined you."
+    },
+    "%@ left": {
+      "comment": "A companion parted from the character, e.g. Bram left."
     },
     "%@ put away": {
       "comment": "An item the story put back in the pack, e.g. Dagger put away."
@@ -56,6 +65,9 @@
     "Can't open your data": {},
     "Cancel": {},
     "Can’t open this adventure": {},
+    "Carries nothing.": {
+      "comment": "Under a companion’s name when they carry no items."
+    },
     "Character": {},
     "ChatGPT can’t play this turn right now. It’s kept up to its last saved step, so try again in a little while.": {
       "comment": "A turn stopped because ChatGPT is unavailable for now."

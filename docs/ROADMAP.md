@@ -233,7 +233,8 @@ As of 2026-12-19:
   instead of crashing.
   The writer is also told to list
   underwear and every garment.
-- PR 5l: `v0.5.11`, in review. Story
+- PR 5l: #35, `v0.5.11`, merged after
+  Dot's review. Story
   memory (feedback points 6 and 11;
   `Models/Journal.swift`,
   `Models/ChatGPTMemory.swift`). The
@@ -262,6 +263,25 @@ As of 2026-12-19:
   summaries drop out; the review
   doesn't check summaries or journal
   notes.
+- PR 5m: `v0.5.12`, in review.
+  Companions' inventory (feedback point
+  7; `Models/Party.swift`). Followers
+  and allies carry their own things
+  (`Save.party`, at most 12). The
+  narrator's changes gain `join`,
+  `leave` and a `who` on `add`, `use`
+  and `move`; the ledger checks a
+  companion's things as it does the
+  character's, and someone given a
+  thing joins the party. The Character
+  screen lists each companion. Limits:
+  companions have no health; a new
+  adventure's opening can't start with
+  companions yet (the narrator adds
+  them in play); and the review checks
+  only the character's own things, so
+  a companion's are the narrator's
+  word, checked by the ledger alone.
 
 ### Next (proposed order)
 

@@ -316,7 +316,8 @@ extension TurnRunner {
       items: save.items,
       rolls: pending.rolls,
       text: draft.text,
-      answers: pending.answers
+      answers: pending.answers,
+      party: save.party
     )
   }
 }

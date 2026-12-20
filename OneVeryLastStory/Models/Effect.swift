@@ -4,13 +4,19 @@
 /// `gold`. `move` puts an item the
 /// character has where the story says
 /// (`place`; back in the pack if `nil`);
-/// it changes nothing they own.
+/// it changes nothing they own. A
+/// companion `join`s or `leave`s the
+/// party (taking their things), and
+/// `ally` changes what one carries.
 enum Effect: Codable, Equatable, Sendable {
   case add(item: String, count: Int)
   case use(item: String, count: Int)
   case hurt(Int)
   case heal(Int)
   case move(item: String, place: String?)
+  case join(String)
+  case leave(String)
+  case ally(String, Trade)
 
   init(from decoder: any Decoder) throws {
     self = try Stored(from: decoder).effect
@@ -34,6 +40,9 @@ private enum Stored: Codable {
   case hurt(Int)
   case heal(Int)
   case move(item: String, place: String?)
+  case join(String)
+  case leave(String)
+  case ally(who: String, trade: Trade)
 
   init(_ effect: Effect) {
     switch effect {
@@ -47,6 +56,12 @@ private enum Stored: Codable {
       self = .heal(amount)
     case let .move(item, place):
       self = .move(item: item, place: place)
+    case .join(let who):
+      self = .join(who)
+    case .leave(let who):
+      self = .leave(who)
+    case let .ally(who, trade):
+      self = .ally(who: who, trade: trade)
     }
   }
 
@@ -67,6 +82,12 @@ private enum Stored: Codable {
       .heal(amount)
     case let .move(item, place):
       .move(item: item, place: place)
+    case .join(let who):
+      .join(who)
+    case .leave(let who):
+      .leave(who)
+    case let .ally(who, trade):
+      .ally(who, trade)
     }
   }
 }

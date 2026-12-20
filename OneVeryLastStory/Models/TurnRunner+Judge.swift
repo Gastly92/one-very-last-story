@@ -46,10 +46,15 @@ extension TurnRunner {
   /// (`read`, rolls' costs included) staged
   /// in place of the narrator's, its costs
   /// kept, and the narrator's moves after
-  /// them if the ledger takes them. The
+  /// them if the ledger takes them, its
+  /// companions' changes always. The
   /// review's own moves are ignored, as in
-  /// agreement. `nil` if the reading lacks
-  /// a cost, the order of costs or the
+  /// agreement. A companion's cost stays
+  /// paid as staged: the review doesn't
+  /// read companions' things. `nil` if the
+  /// reading would split a hand-over
+  /// (`halves`), lacks a
+  /// cost, the order of costs or the
   /// ledger refuses it, or staged around
   /// the costs it would leave the character
   /// otherwise than the reading does (a
@@ -63,16 +68,30 @@ extension TurnRunner {
     let costs = pending.stages
       .filter(\.isCost)
       .flatMap(\.effects)
-    for cost in costs {
+    guard !halves(read, pending, save) else {
+      return nil
+    }
+    for cost in costs where cost.counts {
       guard let hit = own.firstIndex(
         of: cost
       ) else { return nil }
       own.remove(at: hit)
     }
-    let moves = pending.effects.filter {
-      !$0.counts
-    }
-    for fixed in [own + moves, own] {
+    // What only places things or is a
+    // companion's, apart from costs (they
+    // stay staged as they are).
+    let moves = pending.stages
+      .filter { !$0.isCost }
+      .flatMap(\.effects)
+      .filter { !$0.counts }
+    // Placing may be dropped if the
+    // ledger refuses it (no bell to hold);
+    // a companion's changes never are, so
+    // a hand-over keeps both sides.
+    let allied = moves.filter(\.isAllied)
+    for fixed in [
+      own + moves, own + allied,
+    ] {
       guard
         let staged = stages(
           pending.stages, fixed: fixed
@@ -90,5 +109,35 @@ extension TurnRunner {
       }
     }
     return nil
+  }
+
+  /// Whether `read` would leave the
+  /// character with a different count of
+  /// something a companion gains or uses
+  /// in this turn than the narrator's
+  /// changes do. The two sides of a
+  /// hand-over are staged together, and
+  /// the review reads only the
+  /// character's: taking its count for
+  /// one side would keep the narrator's
+  /// for the other, and make or lose
+  /// items between them.
+  static func halves(
+    _ read: [Effect],
+    _ pending: Pending,
+    _ save: Save
+  ) -> Bool {
+    let shared = pending.effects
+      .compactMap(\.traded)
+    let told = try? save.applying(
+      pending.effects.filter(\.counts)
+    )
+    let seen = try? save.applying(
+      read.filter(\.counts)
+    )
+    return shared.contains {
+      told?.count(of: $0)
+        != seen?.count(of: $0)
+    }
   }
 }
