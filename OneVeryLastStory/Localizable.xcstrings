@@ -5,7 +5,10 @@
       "comment": "A change to what a companion carries, then their name, e.g. Rope +1 (Bram)."
     },
     "%@ +%lld": {
-      "comment": "An item gained, e.g. Rope +1."
+      "comment": "An item gained or a pool restored, e.g. Rope +1."
+    },
+    "%@ grows by %lld": {
+      "comment": "A pool that now holds more, e.g. Mana grows by 2."
     },
     "%@ joined you": {
       "comment": "A companion started travelling with the character, e.g. Bram joined you."
@@ -17,7 +20,7 @@
       "comment": "An item the story put back in the pack, e.g. Dagger put away."
     },
     "%@ −%lld": {
-      "comment": "An item used, e.g. Arrow −1."
+      "comment": "An item used or a pool spent, e.g. Arrow −1."
     },
     "%@: %@": {
       "comment": "An item the story moved, e.g. Dagger: in your hand."
@@ -28,8 +31,11 @@
     "%@: rolled %lld, needed %lld: success": {
       "comment": "A roll in the story: the action, the result and the target."
     },
+    "%lld %@": {
+      "comment": "What one use of an ability takes: how much, of which pool, e.g. 2 Mana."
+    },
     "%lld of %lld": {
-      "comment": "Health, e.g. 8 of 10."
+      "comment": "Health, or what’s left in a pool, e.g. 8 of 10."
     },
     "%lld rolls": {
       "comment": "How many dice were rolled.",
@@ -56,6 +62,7 @@
     },
     "A lighthouse keeper who hears the sea talk": {},
     "A lockpick snaps and the chest stays shut. You give up and climb the stairs.": {},
+    "Abilities": {},
     "Adventures": {},
     "Animals": {
       "comment": "The journal’s heading for animals the character met."
@@ -105,9 +112,15 @@
       "comment": "The screen listing who and what the character met."
     },
     "Lantern": {},
+    "Learned: %@": {
+      "comment": "A skill the character gained or changed, e.g. Learned: Spark."
+    },
     "Leave the tower": {},
     "Listen to the story": {},
     "Lockpicks": {},
+    "Lost: %@": {
+      "comment": "A skill the character lost, e.g. Lost: Spark."
+    },
     "Lucky charm": {},
     "Manage usage": {
       "comment": "Opens ChatGPT’s page showing how much of the plan’s usage is left (Settings, and an adventure’s plan notice)."
@@ -127,11 +140,13 @@
     "On you": {
       "comment": "Items the character has out of the pack: held, worn and so on."
     },
+    "Passives": {},
     "People": {
       "comment": "The journal’s heading for people the character met."
     },
     "Pick the chest’s lock": {},
     "Play the sample adventure": {},
+    "Pools": {},
     "Rain drums on the roof of an old watchtower. By the cold hearth sits an iron chest, and stairs climb into the dark.": {},
     "Rolled %lld, needed %lld: failure": {},
     "Rolled %lld, needed %lld: success": {},
@@ -155,6 +170,7 @@
     "Signed out on this iPhone, but ChatGPT didn’t confirm it. You can also disconnect the app in ChatGPT’s settings.": {
       "comment": "Settings: signed out, but ChatGPT didn’t confirm it revoked the app’s access."
     },
+    "Skills": {},
     "Story": {},
     "Suggested actions": {},
     "Surprise me": {},
@@ -180,6 +196,7 @@
     "Under the cold ashes you find two gold coins. Then you climb the stairs.": {},
     "Wait out the rain": {},
     "What do you do?": {},
+    "What your character can do is noted here as the story goes. Some abilities draw on a pool, which refills with rest and grows as the story earns it.": {},
     "Writing your adventure…": {},
     "You don’t have what that takes.": {},
     "You doze by the hearth until the rain eases, then climb the stairs.": {},

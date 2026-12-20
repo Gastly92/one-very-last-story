@@ -174,7 +174,8 @@ extension Effect {
     switch self {
     case .add, .use, .hurt, .heal:
       true
-    case .move, .join, .leave, .ally:
+    case .move, .join, .leave, .ally,
+      .power:
       false
     }
   }

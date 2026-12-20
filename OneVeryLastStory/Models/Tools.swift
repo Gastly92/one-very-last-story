@@ -50,7 +50,10 @@ enum ToolError: Error, Equatable {
 /// pack with none). With `who`, an `add`,
 /// `use` or `move` is of that companion's
 /// things; `join` and `leave` bring `who`
-/// into the party or out of it.
+/// into the party or out of it. `spend`,
+/// `restore` and `grow` take a `pool` and
+/// an `amount`; `learn` and `forget` take
+/// a `skill` (see `Power`).
 /// Only the engine rolls and writes the
 /// save; the ledger checks every
 /// change (see `Save.applying`).
@@ -175,6 +178,8 @@ struct ToolEffect: Codable {
   var item: String?
   var place: String?
   var who: String?
+  var pool: String?
+  var skill: ToolTrait?
 
   /// The companion named, trimmed and cut
   /// to `Companion.nameLength`; `nil` if
@@ -222,6 +227,11 @@ struct ToolEffect: Codable {
       item = own.item
       place = own.place
       self.who = who
+    case .power(let power):
+      kind = power.kind
+      amount = power.draw?.amount
+      pool = power.draw?.pool
+      skill = power.trait
     }
   }
 
@@ -229,10 +239,19 @@ struct ToolEffect: Codable {
   /// naming its kind if there's no such
   /// change (or `item`, `amount` or `who`
   /// is missing or blank, or `item` extra,
-  /// or `who` is on a change to health).
+  /// or `who` is on a change to health,
+  /// a pool or a skill).
   /// Only a change with no `who` at all is
   /// the character's own.
   func effect() throws -> Effect {
+    if let power = try power() {
+      // Pools and skills are only the
+      // character's: none for `who`.
+      guard who == nil else {
+        throw ToolError.invalid(kind)
+      }
+      return .power(power)
+    }
     guard who != nil else {
       return try own()
     }

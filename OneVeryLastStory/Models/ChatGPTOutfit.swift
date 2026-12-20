@@ -101,13 +101,9 @@ extension Opening {
         kit.append(stack)
       }
     }
-    return Opening(
-      title: title,
-      intro: intro,
-      health: health,
-      items: kit,
-      suggestions: suggestions
-    )
+    var opening = self
+    opening.items = kit
+    return opening
   }
 }
 

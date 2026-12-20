@@ -263,7 +263,8 @@ As of 2026-12-19:
   summaries drop out; the review
   doesn't check summaries or journal
   notes.
-- PR 5m: `v0.5.12`, in review.
+- PR 5m: #36, `v0.5.12`, merged after
+  Dot's review.
   Companions' inventory (feedback point
   7; `Models/Party.swift`). Followers
   and allies carry their own things
@@ -282,6 +283,32 @@ As of 2026-12-19:
   only the character's own things, so
   a companion's are the narrator's
   word, checked by the ledger alone.
+- PR 5n: `v0.5.13`, in review. Skills,
+  pools and growth (feedback point 9
+  and item 6 below; `Models/Sheet.swift`).
+  The character has pools the story
+  names (`Save.pools`, at most 6, such
+  as mana or stamina) and abilities,
+  skills and passives (`Save.traits`,
+  at most 30), shown on the new Skills
+  screen. The narrator's changes gain
+  `spend`, `restore` and `grow` for a
+  pool, and `learn` and `forget` for a
+  skill; the ledger refuses a spend the
+  pool can't pay. The writer of a new
+  adventure gives the skills and pools
+  that fit the idea. Each request lists
+  the pools and the newest skills that
+  fit 4,000 characters. Limits: the
+  review doesn't read pools or skills,
+  so they are the narrator's word,
+  checked by the ledger alone; rest
+  and growth are the narrator's call,
+  with no clock or experience points;
+  nothing spans stories yet.
+- Nothing after build 10 has been
+  played on a phone yet: PRs 5j to 5n
+  are tested only in CI.
 
 ### Next (proposed order)
 
@@ -350,14 +377,17 @@ maintainer settles it.
    character, scene and a thorough,
    lived-in kit with places, like the
    MCP server's `campaign_create`.
-6. **Growth (documented only):** a
-   daily capacity that grows as the
-   character does, so they can do more
-   each day; not every character needs
-   it, and it may span stories. Distinct
-   from D&D's spell slots, name to be
-   decided. The maintainer comes back
-   to it later.
+6. **Growth:** PR 5n (`v0.5.13`),
+   decided 2026-12-20. A capacity that
+   grows as the character does, so they
+   can do more each day; not every
+   character needs it. Built as pools
+   the story names (mana, stamina),
+   which abilities draw on, rest
+   restores and the narrator makes
+   larger when the story earns it.
+   Still open: growth that spans
+   stories.
 7. **Replay playtest turns:** with a real
    reviewer to measure, replay sanitized
    turns and measure misses, false alarms

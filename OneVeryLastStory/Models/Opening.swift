@@ -6,13 +6,58 @@ import Foundation
 /// full health, what they carry (each item
 /// with a place, if it isn't in the pack)
 /// and what the player might do first.
+/// Also what the character can do, if the
+/// writer gave any: pools, each starting
+/// full, and skills.
 struct Opening: Decodable, Equatable,
   Sendable {
+  /// A pool as `begin` writes it: its
+  /// name and how much it holds.
+  struct Reserve: Decodable, Equatable,
+    Sendable {
+    let name: String
+    let size: Int
+  }
+
   let title: String
   let intro: [String]
   let health: Int
-  let items: [Stack]
+  var items: [Stack]
   let suggestions: [String]
+  var pools: [Reserve]?
+  var skills: [ToolTrait]?
+
+  /// The opening's save. Pools and skills
+  /// go through the ledger one by one, so
+  /// one it refuses (a blank name, one too
+  /// many, a skill drawing on a pool
+  /// that isn't there) is left out and
+  /// the rest stay. A pool named twice
+  /// is the first.
+  var save: Save {
+    var begun = Save(
+      health: health,
+      maxHealth: health,
+      items: items,
+      intro: intro,
+      log: [],
+      scene: 0,
+      suggestions: suggestions,
+      revision: 0
+    )
+    for pool in pools ?? []
+    where !begun.hasPool(pool.name) {
+      begun.award(
+        .grow(
+          pool: pool.name, amount: pool.size
+        )
+      )
+    }
+    for skill in skills ?? [] {
+      begun.award(.learn(skill.trait))
+    }
+    return begun
+  }
 
   /// A new adventure that opens this way,
   /// started at `date`.
@@ -21,18 +66,7 @@ struct Opening: Decodable, Equatable,
     let campaign = Campaign(
       title: title, created: date
     )
-    campaign.keep(
-      Save(
-        health: health,
-        maxHealth: health,
-        items: items,
-        intro: intro,
-        log: [],
-        scene: 0,
-        suggestions: suggestions,
-        revision: 0
-      )
-    )
+    campaign.keep(save)
     return campaign
   }
 
@@ -87,6 +121,16 @@ struct Opening: Decodable, Equatable,
     !pitch.trimmingCharacters(
       in: .whitespacesAndNewlines
     ).isEmpty
+  }
+}
+
+private extension Save {
+  /// Applies `power` if the ledger takes
+  /// it.
+  mutating func award(_ power: Power) {
+    self = (try? applying(
+      [.power(power)]
+    )) ?? self
   }
 }
 

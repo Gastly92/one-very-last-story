@@ -8,6 +8,8 @@
 /// companion `join`s or `leave`s the
 /// party (taking their things), and
 /// `ally` changes what one carries.
+/// `power` changes the character's pools
+/// and skills (`Power`).
 enum Effect: Codable, Equatable, Sendable {
   case add(item: String, count: Int)
   case use(item: String, count: Int)
@@ -17,6 +19,7 @@ enum Effect: Codable, Equatable, Sendable {
   case join(String)
   case leave(String)
   case ally(String, Trade)
+  case power(Power)
 
   init(from decoder: any Decoder) throws {
     self = try Stored(from: decoder).effect
@@ -43,6 +46,7 @@ private enum Stored: Codable {
   case join(String)
   case leave(String)
   case ally(who: String, trade: Trade)
+  case power(Power)
 
   init(_ effect: Effect) {
     switch effect {
@@ -62,6 +66,8 @@ private enum Stored: Codable {
       self = .leave(who)
     case let .ally(who, trade):
       self = .ally(who: who, trade: trade)
+    case .power(let power):
+      self = .power(power)
     }
   }
 
@@ -88,6 +94,8 @@ private enum Stored: Codable {
       .leave(who)
     case let .ally(who, trade):
       .ally(who, trade)
+    case .power(let power):
+      .power(power)
     }
   }
 }

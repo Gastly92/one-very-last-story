@@ -86,7 +86,10 @@ extension ChatGPT {
     lost or healed, including what a roll \
     cost. Where things are doesn't \
     matter, nor do companions' own things \
-    (changes with `who`, `join`, `leave`). \
+    (changes with `who`, `join`, `leave`) \
+    or pools and skills (`spend`, \
+    `restore`, `grow`, `learn`, \
+    `forget`). \
     Keep "story" for the narrator's \
     changes, or "check" for the check's. \
     If both fit, keep "story". Call `rule` \

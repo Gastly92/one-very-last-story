@@ -1,6 +1,7 @@
 /// The narrator's tools and a change's
 /// schema, as the Responses API takes
-/// them, and the party as prompts list it.
+/// them, and the party, pools and skills
+/// as prompts list them.
 extension ChatGPT {
   /// `companions` and what each carries.
   static func party(
@@ -11,6 +12,98 @@ extension ChatGPT {
     }
     return lines.joined(separator: "; ")
   }
+
+  /// The most characters of skills sent
+  /// with a request (about a thousand
+  /// tokens): the newest that fit.
+  static let skillShare = 4000
+
+  /// The character's pools and skills, as
+  /// two lines of a sheet.
+  static func powers(
+    _ save: Save
+  ) -> String {
+    let pools = save.pools.map {
+      "\($0.name) \($0.now)/\($0.full)"
+    }
+    let traits = fitting(
+      save.traits.map(listed),
+      in: skillShare
+    )
+    return """
+      Pools: \(pools.joined(separator: ", "))
+      Skills: \
+      \(traits.joined(separator: "; "))
+      """
+  }
+
+  /// One skill as the sheet lists it:
+  /// its name, its kind and what a use
+  /// takes, then its note.
+  private static func listed(
+    _ trait: Trait
+  ) -> String {
+    var facts = [trait.kind.rawValue]
+    if let pool = trait.pool,
+      let cost = trait.cost {
+      facts.append("\(cost) \(pool)")
+    }
+    let head = facts.joined(separator: ", ")
+    return """
+      \(trait.name) (\(head)): \(trait.note)
+      """
+  }
+
+  /// What the narrator is told about
+  /// skills, pools and growth, within
+  /// `instructions`.
+  static let growth = """
+    What the character can do is on the \
+    sheet as skills: abilities they use, \
+    skills they've trained and passives \
+    that always hold. Some draw on a \
+    pool, a reserve the story names (mana \
+    for spells, stamina for feats) that \
+    holds only so much and comes back \
+    with rest. When the character uses \
+    one, `spend` its cost from its `pool` \
+    (as the `cost` of its `roll`, if it's \
+    rolled). The app refuses what the \
+    pool can't pay: tell that they're too \
+    spent for it. `restore` pools as the \
+    story's rest deserves: all of it for \
+    a night's sleep, some for a breather. \
+    Growth is yours to award, rarely and \
+    only when the story earns it: `grow` \
+    a pool to raise what it holds (a new \
+    name starts a new pool, full), \
+    `learn` a new skill, or a changed one \
+    under its name, and `forget` one \
+    that's lost. Not every character \
+    needs pools.
+    """
+
+  /// One skill's schema (`ToolTrait`), for
+  /// `learn`, `forget` and `begin`.
+  static let skill = """
+    {"type": "object", "properties": {
+    "name": {"type": "string"},
+    "kind": {"type": "string", "enum": [
+    "ability", "skill", "passive"],
+    "description": "an ability is used, \
+    a skill is trained, a passive always \
+    holds."},
+    "note": {"type": "string",
+    "description": "what it does, in a \
+    sentence."},
+    "pool": {"type": "string",
+    "description": "the pool a use draws \
+    on, if any."},
+    "cost": {"type": "integer",
+    "minimum": 1, "description": "how \
+    much of the pool one use takes."}},
+    "required": ["name"]}
+    """
 
   /// The tools (`Tools`) as the Responses
   /// API takes them.
@@ -69,10 +162,13 @@ extension ChatGPT {
     {"type": "object", "properties": {
     "kind": {"type": "string", "enum": [
     "add", "use", "hurt", "heal",
-    "move", "join", "leave"]},
+    "move", "join", "leave", "spend",
+    "restore", "grow", "learn",
+    "forget"]},
     "amount": {"type": "integer",
     "minimum": 1, "description": "for \
-    all but move."},
+    all but move, join, leave, learn and \
+    forget."},
     "item": {"type": "string",
     "description": "for add, use and \
     move. Coins are items: gold is \
@@ -88,7 +184,12 @@ extension ChatGPT {
     for join and leave, and on add, use \
     or move when the thing is theirs. \
     Leave out for the character's own \
-    things."}},
+    things, and on spend, restore, grow, \
+    learn and forget."},
+    "pool": {"type": "string",
+    "description": "for spend, restore \
+    and grow: the pool's name."},
+    "skill": \(skill)},
     "required": ["kind"]}
     """
 }

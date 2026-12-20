@@ -136,6 +136,8 @@ enum ChatGPT {
     from one and `add` it to the other in \
     one `change`.
 
+    \(growth)
+
     Call `finish` once the turn is told, \
     with up to four short things the \
     player could do next (none if the \
@@ -183,6 +185,7 @@ enum ChatGPT {
       \(sheet.maxHealth), items: \
       \(items(sheet.items)).
       Companions: \(party(sheet.party))
+      \(powers(sheet))
 
       The journal: \
       \(journal(context.save.journal))

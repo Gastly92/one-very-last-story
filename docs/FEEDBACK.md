@@ -12,7 +12,8 @@ The order of work is in
 Agreed order, one PR each: cleanup (1, 2,
 8), kit check (4), story memory (6, 11),
 companions (7), character tab and item
-details (9, 10, with growth), pictures
+details (9, 10, with growth: skills
+first, then item details), pictures
 (3, 5, 10).
 
 1. **Surprise me.** "A 'surprise me'
@@ -92,15 +93,55 @@ details (9, 10, with growth), pictures
    character's skills, remaining uses
    for the day, abilities, passives,
    etc." This is growth (roadmap) taking
-   shape: designed together. Status:
-   with item details (10).
+   shape. The maintainer's answers on
+   2026-12-20:
+   - Where skills come from:
+     "Story-driven". ChatGPT writes them
+     from the idea at the start, then
+     adds or changes them as the story
+     earns it.
+   - Uses per day: "I think multiple
+     shared pools. Magic spells may pull
+     from a mana pool. Athletic feats
+     can pull from stamina. That sort of
+     thing".
+   - Growth: "Narrator awards it". When
+     the story earns it, ChatGPT raises
+     a capacity or grants an ability;
+     the app records and shows it.
+
+   Built so: a Skills screen (the
+   sparkles button) lists the
+   character's pools with what's left
+   of each, then abilities, skills and
+   passives, each with a note and what
+   a use takes. The story names the
+   pools (up to 6). An ability's use is
+   spent from its pool, and the app
+   refuses one the pool can't pay;
+   rest restores pools; growth makes a
+   pool larger or adds, changes or
+   removes a skill (up to 30). A new
+   adventure starts with the skills and
+   pools that fit the idea, and not
+   every character has pools.
+   Status: PR 5n (`v0.5.13`).
 10. **Item details.** "Equipment could
     have info, relevant notes,
     abilities, weight, maybe even
     generated images." Notes, abilities
     and weight first; images with
-    pictures (3). Status: with the
-    skills tab (9).
+    pictures (3). On weight, the
+    maintainer's answer on 2026-12-20:
+    "I think being encumbered should be
+    a thing, you can't just carry
+    everything. Until you get a bag of
+    holding or something like that".
+    So items get a weight, the
+    character a limit on what they
+    carry, and something like a bag of
+    holding raises it. Status: next,
+    PR 5o.
 11. **Long stories.** "Does the whole
     story get sent to the model? What
     happens as a story hits over 20000

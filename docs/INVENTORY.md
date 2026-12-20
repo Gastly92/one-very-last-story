@@ -28,6 +28,15 @@ left without reading the whole chat.
   adds it to the other in one batch.
   The review reads only the character's
   own changes.
+- Pools and skills go through the same
+  ledger (`Save.pools`, `Save.traits`):
+  a `spend` the pool can't pay is
+  refused, a `restore` stops at full,
+  and `grow`, `learn` and `forget` are
+  the narrator's awards. The review
+  doesn't read them, and when the judge
+  keeps the review's reading they stay
+  as the narrator staged them.
 - A new adventure's starting kit comes
   from the player's idea: ChatGPT lists
   everything the character carries,

@@ -55,6 +55,47 @@ enum SeedData {
     Companion(name: "Soot", items: []),
   ]
 
+  /// The seeded character's pools and
+  /// what they can do. Their names and
+  /// notes stand for what an AI wrote.
+  static let pools = [
+    Pool(name: "Mana", now: 4, full: 6),
+    Pool(name: "Stamina", now: 5, full: 5),
+  ]
+  static let traits = [
+    trait(
+      "Spark",
+      .ability,
+      "Lights a small flame.",
+      2
+    ),
+    trait(
+      "Lockpicking",
+      .skill,
+      "Steady hands with a pick."
+    ),
+    trait(
+      "Night eyes",
+      .passive,
+      "You see well in the dark."
+    ),
+  ]
+
+  private static func trait(
+    _ name: String,
+    _ kind: Trait.Kind,
+    _ note: String,
+    _ mana: Int? = nil
+  ) -> Trait {
+    Trait(
+      name: name,
+      kind: kind,
+      note: note,
+      pool: mana.map { _ in "Mana" },
+      cost: mana
+    )
+  }
+
   private static func figure(
     _ name: String,
     _ kind: Figure.Kind,
@@ -120,6 +161,8 @@ enum SeedData {
     }
     save.journal = journal
     save.party = party
+    save.pools = pools
+    save.traits = traits
     campaign.keep(save)
     if kind == .damaged {
       campaign.data = unreadable
