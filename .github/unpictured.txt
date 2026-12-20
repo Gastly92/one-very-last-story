@@ -8,14 +8,54 @@
 # only brackets or quotes are skipped.
 
 # Taps: open a campaign (pictured as its
-# own screen), start one, and Delete in the
-# long-press menu.
+# own screen), + and the new-adventure
+# sheet's contents (pictured as their own
+# screens), opening what it begins, and
+# Delete in the long-press menu.
 CampaignListView.swift
   CampaignView(
   campaign: $0, defaults: defaults
   context.delete(campaign)
-  context.insert(
-  Campaign.sample(at: now)
+  pitching = true
+  NavigationStack {
+  PitchView(defaults: defaults) {
+  pitching = false
+  path = [$0]
+  .modelContext(context)
+  .environment(\.chatGPT, account)
+
+# Taps: Begin writes and opens the new
+# adventure, the sample button opens the
+# sample, Cancel closes the sheet, and
+# Continue on the plan notice (UI tests).
+PitchView.swift
+  told = true
+  Narrators.agree(defaults)
+  dismiss()
+  open(Campaign.sample(at: now))
+  private func write() {
+  writing = true
+  problem = nil
+  let writer = Narrators.writer(
+  access: chatGPT, defaults: defaults
+  Task {
+  problem = await Opening.write(
+  idea,
+  with: writer,
+  at: now,
+  begin: open
+  writing = false
+  private func open(_ campaign: Campaign) {
+  context.insert(campaign)
+  idea = ""
+  begin(campaign)
+
+# Taps: a new-adventure screen opens what
+# it begins (UI test).
+ScreenHost.swift
+  opened = [$0]
+  CampaignView(
+  campaign: $0, defaults: defaults
 
 # Taps: sending, picking, finishing or
 # dropping a turn plays it, and Edit in a
@@ -51,6 +91,7 @@ CampaignView.swift
 # test).
 CampaignView.swift
   told = true
+  Narrators.agree(defaults)
 
 # Changes: the switch and the time picker
 # schedule the reminder.

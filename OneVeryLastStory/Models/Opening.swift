@@ -1,0 +1,148 @@
+import Foundation
+
+/// How a new adventure opens, written from
+/// the player's idea: its title, the
+/// story's first words, the character's
+/// full health, what they carry (each item
+/// with a place, if it isn't in the pack)
+/// and what the player might do first.
+struct Opening: Decodable, Equatable,
+  Sendable {
+  let title: String
+  let intro: [String]
+  let health: Int
+  let items: [Stack]
+  let suggestions: [String]
+
+  /// A new adventure that opens this way,
+  /// started at `date`.
+  @MainActor
+  func campaign(at date: Date) -> Campaign {
+    let campaign = Campaign(
+      title: title, created: date
+    )
+    campaign.keep(
+      Save(
+        health: health,
+        maxHealth: health,
+        items: items,
+        intro: intro,
+        log: [],
+        scene: 0,
+        suggestions: suggestions,
+        revision: 0
+      )
+    )
+    return campaign
+  }
+
+  /// Has `writer` open an adventure from
+  /// `pitch`, and gives it to `begin`,
+  /// started at `date`; what to show if it
+  /// couldn't (`nil`: it began).
+  @MainActor
+  static func write(
+    _ pitch: String,
+    with writer: any Writer,
+    at date: Date,
+    begin: (Campaign) -> Void
+  ) async -> PitchProblem? {
+    do {
+      let opening = try await writer.open(
+        pitch.trimmingCharacters(
+          in: .whitespacesAndNewlines
+        )
+      )
+      begin(opening.campaign(at: date))
+      return nil
+    } catch {
+      return PitchProblem(error)
+    }
+  }
+
+  /// Where the idea being typed is kept
+  /// until it begins, so it outlasts the
+  /// new-adventure sheet (say, a trip to
+  /// Settings to sign in).
+  static let draftKey = "pitchDraft"
+
+  /// Whether `pitch` is an idea to write
+  /// from.
+  static func isIdea(
+    _ pitch: String
+  ) -> Bool {
+    !pitch.trimmingCharacters(
+      in: .whitespacesAndNewlines
+    ).isEmpty
+  }
+}
+
+/// Writes a new adventure's opening from
+/// the player's idea.
+protocol Writer: Sendable {
+  func open(
+    _ pitch: String
+  ) async throws -> Opening
+}
+
+/// The writer in UI and snapshot tests:
+/// the sample's opening, titled with the
+/// player's idea.
+struct SampleWriter: Writer {
+  func open(_ pitch: String) -> Opening {
+    let start = Save.start()
+    return Opening(
+      title: pitch,
+      intro: start.intro,
+      health: start.health,
+      items: start.items,
+      suggestions: start.suggestions
+    )
+  }
+}
+
+/// What the new-adventure screen says when
+/// an opening couldn't be written.
+enum PitchProblem: Equatable {
+  /// Something failed: try again.
+  case failed
+  /// ChatGPT needs a sign-in.
+  case signedOut
+  /// The ChatGPT plan's usage ran out.
+  case usageLimit
+
+  init(_ error: any Error) {
+    switch error {
+    case ChatGPTError.signedOut:
+      self = .signedOut
+    case ChatGPTError.usageLimit:
+      self = .usageLimit
+    default:
+      self = .failed
+    }
+  }
+
+  /// What the screen shows.
+  var message: String {
+    switch self {
+    case .failed:
+      String(localized: """
+        ChatGPT couldn’t write that \
+        adventure. Try again.
+        """)
+    case .signedOut:
+      String(localized: """
+        Your ChatGPT sign-in ended. Sign in \
+        again under Settings, then try \
+        again.
+        """)
+    case .usageLimit:
+      String(localized: """
+        Your ChatGPT plan has no usage left \
+        for this app for now. Check Usage \
+        in ChatGPT’s settings, or try \
+        again later.
+        """)
+    }
+  }
+}

@@ -19,6 +19,7 @@ final class LocalizationTests: XCTestCase {
       // address, and its models' names.
       userText: [
         "Which pouch holds the coins?",
+        "A stolen queen bee",
         "player@example.com",
         "Sample Model",
         "Sample Mini",

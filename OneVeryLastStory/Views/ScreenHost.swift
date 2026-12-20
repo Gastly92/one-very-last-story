@@ -39,13 +39,17 @@ struct ScreenHost: View {
   private var page: some View {
     switch screen {
     case .campaigns, .campaignsEmpty:
-      NavigationStack {
-        CampaignListView(
-          notifier: notifier,
-          defaults: defaults,
-          account: chatGPT
-        )
-      }
+      CampaignListView(
+        notifier: notifier,
+        defaults: defaults,
+        account: chatGPT
+      )
+    case .pitch, .pitchIdea, .pitchWriting,
+      .pitchFailed, .pitchSignedOut,
+      .pitchPlanNotice:
+      PitchHost(
+        screen: screen, defaults: defaults
+      )
     case .campaign, .campaignFailed,
       .campaignPending, .campaignTelling,
       .campaignQuestion,
@@ -115,6 +119,42 @@ private struct FirstCampaign<Page: View>:
   var body: some View {
     ForEach(campaigns.prefix(1)) {
       page($0)
+    }
+  }
+}
+
+/// A new-adventure screen, opening what it
+/// begins.
+private struct PitchHost: View {
+  @State private var opened: [Campaign] = []
+
+  let screen: ScreenID
+  let defaults: UserDefaults
+
+  init(
+    screen: ScreenID,
+    defaults: UserDefaults
+  ) {
+    self.screen = screen
+    self.defaults = defaults
+  }
+
+  var body: some View {
+    NavigationStack(path: $opened) {
+      PitchView(
+        defaults: defaults,
+        problem: screen.pitchProblem,
+        writing: screen == .pitchWriting
+      ) {
+        opened = [$0]
+      }
+      .navigationDestination(
+        for: Campaign.self
+      ) {
+        CampaignView(
+          campaign: $0, defaults: defaults
+        )
+      }
     }
   }
 }

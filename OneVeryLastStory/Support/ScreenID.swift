@@ -14,6 +14,9 @@
 /// shown there.
 enum ScreenID: String, CaseIterable {
   case campaigns, campaignsEmpty
+  case pitch, pitchIdea, pitchWriting
+  case pitchFailed, pitchSignedOut
+  case pitchPlanNotice
   case campaign, campaignFailed
   case campaignPending, campaignTelling
   case campaignQuestion

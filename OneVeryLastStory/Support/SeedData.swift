@@ -20,6 +20,12 @@ enum SeedData {
   static let question =
     "Which pouch holds the coins?"
 
+  /// The idea typed on the new-adventure
+  /// screen. It stands for what the player
+  /// typed (`LocalizationTests` lets it
+  /// through).
+  static let idea = "A stolen queen bee"
+
   /// The d20 the first turn rolled.
   static let roll = 14
 

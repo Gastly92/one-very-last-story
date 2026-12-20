@@ -1,17 +1,18 @@
 import SwiftData
 import SwiftUI
 
-/// The adventures, oldest first: + starts
-/// the sample, a tap opens one, and a
-/// long-press offers Delete. The gear opens
-/// Settings.
+/// The adventures, oldest first: + writes
+/// a new one from the player's idea (or
+/// starts the sample) and opens it, a tap
+/// opens one, and a long-press offers
+/// Delete. The gear opens Settings.
 struct CampaignListView: View {
   @Environment(\.modelContext)
   private var context
-  @Environment(\.now)
-  private var now
   @Query(sort: \Campaign.created)
   private var campaigns: [Campaign]
+  @State private var path: [Campaign] = []
+  @State private var pitching = false
 
   let notifier: any Notifier
   let defaults: UserDefaults
@@ -28,6 +29,22 @@ struct CampaignListView: View {
   }
 
   var body: some View {
+    NavigationStack(path: $path) {
+      list
+    }
+    .sheet(isPresented: $pitching) {
+      NavigationStack {
+        PitchView(defaults: defaults) {
+          pitching = false
+          path = [$0]
+        }
+      }
+      .modelContext(context)
+      .environment(\.chatGPT, account)
+    }
+  }
+
+  private var list: some View {
     List(campaigns) { campaign in
       row(campaign)
     }
@@ -37,8 +54,8 @@ struct CampaignListView: View {
           "No adventures yet",
           systemImage: "book.closed",
           description: Text("""
-            Tap + to start the sample \
-            adventure.
+            Tap + to write one from your \
+            idea, or to play the sample.
             """)
         )
       }
@@ -94,9 +111,7 @@ struct CampaignListView: View {
         "New adventure",
         systemImage: "plus"
       ) {
-        context.insert(
-          Campaign.sample(at: now)
-        )
+        pitching = true
       }
     }
   }
