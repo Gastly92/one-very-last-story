@@ -8,7 +8,9 @@ import Foundation
 /// one tool call, `begin`, gives the title,
 /// the story's first words, the
 /// character's health, what they carry and
-/// what the player might do first.
+/// what the player might do first. A
+/// second request then checks the kit is
+/// complete (`ChatGPTOutfit.swift`).
 struct ChatGPTWriter: Writer {
   let access: any ChatGPTAccess
   let transport: any Transport
@@ -34,7 +36,11 @@ struct ChatGPTWriter: Writer {
     guard let call else {
       throw ReviewError.noCall
     }
-    return try Self.opening(call)
+    return await outfitted(
+      try Self.opening(call),
+      model: model,
+      token: token
+    )
   }
 
   /// The opening `call` gives, or
@@ -165,9 +171,11 @@ extension ChatGPT {
 
     List everything the character carries, \
     thoroughly, as a lived-in kit fitting \
-    the idea: clothes worth noting, tools, \
-    food, keepsakes. Name each item once, \
-    short and lowercase, with how many. \
+    the idea, from the skin out: \
+    underwear and every garment, \
+    footwear, tools, food, keepsakes. \
+    Name each item once, short and \
+    lowercase, with how many. \
     Coins are items like any other: gold \
     is `gold`, if the world uses it. \
     Everything is in the pack unless you \

@@ -26,6 +26,11 @@ left without reading the whole chat.
   with counts and places (`begin`), and
   the app keeps it only if each item is
   named once with at least one of it.
+  A second call then checks the kit is
+  comprehensive, down to underwear, and
+  lists what's missing (`complete`);
+  the app only adds, and a failed check
+  leaves the kit as written.
 - Where each item is comes from the
   story: in the pack by default, or held,
   worn, sheathed, balanced on a head.

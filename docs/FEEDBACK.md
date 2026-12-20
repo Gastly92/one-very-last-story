@@ -18,7 +18,8 @@ details (9, 10, with growth), pictures
 1. **Surprise me.** "A 'surprise me'
    button when creating a new adventure
    would be fun." ChatGPT invents the
-   idea itself. Status: PR 5j.
+   idea itself. Status: done in PR 5j
+   (`v0.5.9`).
 2. **Extra wording.** "Places that talk
    about chat writing the story and the
    app rolling the dice are extraneous,
@@ -26,7 +27,7 @@ details (9, 10, with growth), pictures
    every story, under the idea box, and
    the support page. The plan notice
    stays: it's the disclosure the app
-   has to show. Status: PR 5j.
+   has to show. Status: done in PR 5j.
 3. **Look around.** "Asking for a view
    of what's going on would be great.
    Even better would be a 3d view, like
@@ -49,7 +50,7 @@ details (9, 10, with growth), pictures
    missing." Today there's none: the app
    only refuses broken kits. A second
    call reviews the kit and adds what's
-   missing. Status: next after PR 5j.
+   missing. Status: PR 5k (`v0.5.10`).
 5. **Character viewer.** "You could save
    a version that you like or ask to
    generate a new one." A portrait to
@@ -72,7 +73,7 @@ details (9, 10, with growth), pictures
 8. **No daily reminder.** "The daily
    reminder is not needed." Removed with
    its notification code and its
-   Settings row. Status: PR 5j.
+   Settings row. Status: done in PR 5j.
 9. **Skills tab.** "Another tab for your
    character's skills, remaining uses
    for the day, abilities, passives,
