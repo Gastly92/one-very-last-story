@@ -20,6 +20,14 @@ left without reading the whole chat.
   nonpositive quantities, and unsupported
   changes. Remove empty stacks. Apply the
   approved batch atomically.
+- Followers and allies carry their own
+  things (`Save.party`), under the same
+  ledger rules: the narrator names whose
+  item a change is (`who`), and handing
+  something over uses it from one and
+  adds it to the other in one batch.
+  The review reads only the character's
+  own changes.
 - A new adventure's starting kit comes
   from the player's idea: ChatGPT lists
   everything the character carries,

@@ -2,10 +2,11 @@
 enum LedgerError: Error, Equatable {
   /// A quantity of zero or less.
   case notPositive
-  /// Not enough of this item (or none).
+  /// Not enough of this item (or none), or
+  /// no companion of this name.
   case missing(String)
   /// More of this item than can be
-  /// counted.
+  /// counted, or one companion too many.
   case tooMany(String)
 }
 
@@ -28,10 +29,6 @@ extension Save {
     _ effect: Effect
   ) throws {
     switch effect {
-    case let .add(item, count):
-      try add(item, Self.positive(count))
-    case let .use(item, count):
-      try use(item, Self.positive(count))
     case .hurt(let amount):
       let loss = try Self.positive(amount)
       health -= min(loss, max(health, 0))
@@ -39,6 +36,94 @@ extension Save {
       let gain = try Self.positive(amount)
       let room = max(maxHealth - health, 0)
       health += min(gain, room)
+    case .join(let who):
+      _ = try joining(who)
+    case .leave(let who):
+      party.remove(at: try seat(who))
+    case let .ally(who, trade):
+      try change(who, trade)
+    case let .add(item, count):
+      try items.apply(
+        .add(item: item, count: count)
+      )
+    case let .use(item, count):
+      try items.apply(
+        .use(item: item, count: count)
+      )
+    case let .move(item, place):
+      try items.apply(
+        .move(item: item, place: place)
+      )
+    }
+  }
+
+  /// Changes what `who` carries. Someone
+  /// given a thing joins the party if they
+  /// weren't in it; to use or move one,
+  /// they must be.
+  private mutating func change(
+    _ who: String,
+    _ trade: Trade
+  ) throws {
+    var slot = member(who)
+    if case .add = trade {
+      slot = try joining(who)
+    }
+    guard let slot else {
+      throw LedgerError.missing(who)
+    }
+    try party[slot].items.apply(trade)
+  }
+
+  /// Where `who` is in the party, joining
+  /// it if they weren't in it and there's
+  /// room.
+  private mutating func joining(
+    _ who: String
+  ) throws -> Int {
+    if let slot = member(who) {
+      return slot
+    }
+    guard party.count < Companion.most else {
+      throw LedgerError.tooMany(who)
+    }
+    party.append(
+      Companion(name: who, items: [])
+    )
+    return party.count - 1
+  }
+
+  /// Where `who` is in the party.
+  private func seat(
+    _ who: String
+  ) throws -> Int {
+    guard let slot = member(who) else {
+      throw LedgerError.missing(who)
+    }
+    return slot
+  }
+
+  static func positive(
+    _ amount: Int
+  ) throws -> Int {
+    guard amount > 0 else {
+      throw LedgerError.notPositive
+    }
+    return amount
+  }
+}
+
+extension [Stack] {
+  /// Applies `trade` to these items: the
+  /// character's, or a companion's.
+  mutating func apply(
+    _ trade: Trade
+  ) throws {
+    switch trade {
+    case let .add(item, count):
+      try add(item, Save.positive(count))
+    case let .use(item, count):
+      try use(item, Save.positive(count))
     case let .move(item, place):
       try move(item, to: place)
     }
@@ -50,32 +135,30 @@ extension Save {
     _ item: String,
     to place: String?
   ) throws {
-    let slot = items.firstIndex {
+    let slot = firstIndex {
       $0.item == item
     }
     guard let slot else {
       throw LedgerError.missing(item)
     }
-    items[slot].place = place
+    self[slot].place = place
   }
 
   private mutating func add(
     _ item: String,
     _ count: Int
   ) throws {
-    if let slot = items.firstIndex(where: {
+    if let slot = firstIndex(where: {
       $0.item == item
     }) {
-      let sum = items[slot].count
+      let sum = self[slot].count
         .addingReportingOverflow(count)
       guard !sum.overflow else {
         throw LedgerError.tooMany(item)
       }
-      items[slot].count = sum.partialValue
+      self[slot].count = sum.partialValue
     } else {
-      items.append(
-        Stack(item: item, count: count)
-      )
+      append(Stack(item: item, count: count))
     }
   }
 
@@ -83,24 +166,15 @@ extension Save {
     _ item: String,
     _ count: Int
   ) throws {
-    let slot = items.firstIndex {
+    let slot = firstIndex {
       $0.item == item
     }
     guard let slot,
-      items[slot].count >= count
+      self[slot].count >= count
     else {
       throw LedgerError.missing(item)
     }
-    items[slot].count -= count
-    items.removeAll { $0.count < 1 }
-  }
-
-  private static func positive(
-    _ amount: Int
-  ) throws -> Int {
-    guard amount > 0 else {
-      throw LedgerError.notPositive
-    }
-    return amount
+    self[slot].count -= count
+    removeAll { $0.count < 1 }
   }
 }

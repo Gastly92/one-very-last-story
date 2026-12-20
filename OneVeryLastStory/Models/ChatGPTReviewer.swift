@@ -210,7 +210,13 @@ extension ChatGPT {
     chest. Name items as the character's \
     items do; a new item gets a short name \
     of its own. Don't report where things \
-    are (no `move`), don't judge the \
+    are (no `move`). Companions carry \
+    their own things, listed apart: \
+    report what the character hands them \
+    or gets from them as the character's \
+    own loss or gain, and nothing else \
+    about theirs (no `who`, `join` or \
+    `leave`). Don't judge the \
     story or the rules, and don't count \
     what the text only plans or imagines.
 
@@ -237,6 +243,8 @@ extension ChatGPT {
       The character before the turn: \
       health \(turn.health), items: \
       \(items(turn.items)).
+      Companions' own things: \
+      \(party(turn.party))
 
       The player: \(turn.message)
 

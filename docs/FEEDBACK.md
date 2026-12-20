@@ -67,14 +67,23 @@ details (9, 10, with growth), pictures
    The Journal (the book button in an
    adventure) lists them by kind, each
    with the narrator's note, updated as
-   the story goes. Status: PR 5l
+   the story goes. Status: done in PR 5l
    (`v0.5.11`).
 7. **Companions' inventory.** "Managing
    inventory for followers and allies
    would be nice too." Allies carry
    their own items under the same
-   ledger rules. Status: after story
-   memory.
+   ledger rules. The narrator brings
+   someone into the party or out of it,
+   and adds, uses and moves their
+   things by name; handing something
+   over takes it from one and gives it
+   to the other in one change. The
+   Character screen lists each
+   companion and what they carry. You
+   manage it by playing ("give Bram the
+   rope"), as with your own things.
+   Status: PR 5m (`v0.5.12`).
 8. **No daily reminder.** "The daily
    reminder is not needed." Removed with
    its notification code and its
@@ -116,7 +125,7 @@ details (9, 10, with growth), pictures
     played before this build have no
     summary: they're sent in full while
     they fit the 24 lines sent before.
-    Status: PR 5l (`v0.5.11`).
+    Status: done in PR 5l (`v0.5.11`).
 
 ## Earlier
 

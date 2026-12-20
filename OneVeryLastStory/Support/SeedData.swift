@@ -44,6 +44,17 @@ enum SeedData {
     ),
   ]
 
+  /// Who travels with the seeded
+  /// character. Their names stand for what
+  /// an AI wrote.
+  static let party = [
+    Companion(
+      name: "Bram",
+      items: [Stack(.charm, count: 1)]
+    ),
+    Companion(name: "Soot", items: []),
+  ]
+
   private static func figure(
     _ name: String,
     _ kind: Figure.Kind,
@@ -108,6 +119,7 @@ enum SeedData {
       break
     }
     save.journal = journal
+    save.party = party
     campaign.keep(save)
     if kind == .damaged {
       campaign.data = unreadable

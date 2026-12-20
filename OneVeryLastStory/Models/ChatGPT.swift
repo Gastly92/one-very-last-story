@@ -123,6 +123,19 @@ enum ChatGPT {
     (`add` it, then `move` it, in one \
     `change`).
 
+    Followers and allies who travel with \
+    the character carry their own things, \
+    listed under companions. `join` \
+    someone when they start travelling \
+    with the character, and `leave` when \
+    they part (their things go with \
+    them). For a companion's things, give \
+    `who` on `add`, `use` and `move`; \
+    leave `who` out for the character's \
+    own. To hand something over, `use` it \
+    from one and `add` it to the other in \
+    one `change`.
+
     Call `finish` once the turn is told, \
     with up to four short things the \
     player could do next (none if the \
@@ -169,6 +182,7 @@ enum ChatGPT {
       \(sheet.health) of \
       \(sheet.maxHealth), items: \
       \(items(sheet.items)).
+      Companions: \(party(sheet.party))
 
       The journal: \
       \(journal(context.save.journal))
@@ -204,83 +218,9 @@ enum ChatGPT {
   /// model's calls come back with it.
   static let namespace = "story"
 
-  /// The tools (`Tools`) as the Responses
-  /// API takes them.
-  static let tools = """
-    [{"type": "function", "name": "roll",
-    "description": "roll a d20 for an \
-    action that could fail. Cost is what \
-    the action takes whatever the roll.",
-    "parameters": {"type": "object",
-    "properties": {
-    "action": {"type": "string",
-    "description": "a short id, unique \
-    this turn."},
-    "label": {"type": "string",
-    "description": "what's attempted, in \
-    the player's language."},
-    "target": {"type": "integer",
-    "minimum": 2, "maximum": 20},
-    "cost": {"type": "array",
-    "items": \(change)}},
-    "required": ["action", "label",
-    "target"]}},
-    {"type": "function", "name": "change",
-    "description": "change the character \
-    for an action.",
-    "parameters": {"type": "object",
-    "properties": {
-    "action": {"type": "string"},
-    "effects": {"type": "array",
-    "items": \(change)}},
-    "required": ["action", "effects"]}},
-    {"type": "function", "name": "finish",
-    "description": "end the turn.",
-    "parameters": {"type": "object",
-    "properties": {
-    "suggestions": {"type": "array",
-    "maxItems": 4,
-    "items": {"type": "string"}},
-    "summary": {"type": "string",
-    "description": "the turn in a \
-    sentence or two, for the story's \
-    memory."},
-    "met": {"type": "array",
-    "description": "people, animals and \
-    important things this turn introduced \
-    or changed, for the journal.",
-    "items": \(figure)}},
-    "required": ["suggestions",
-    "summary"]}}]
-    """
-
   /// Header names.
   private enum Header {
     static let auth = "Authorization"
     static let type = "Content-Type"
   }
-
-  /// One change's schema (`ToolEffect`),
-  /// for the narrator's and the reviewer's
-  /// tools.
-  static let change = """
-    {"type": "object", "properties": {
-    "kind": {"type": "string", "enum": [
-    "add", "use", "hurt", "heal",
-    "move"]},
-    "amount": {"type": "integer",
-    "minimum": 1, "description": "for \
-    all but move."},
-    "item": {"type": "string",
-    "description": "for add, use and \
-    move. Coins are items: gold is \
-    gold."},
-    "place": {"type": "string",
-    "description": "only for move: where \
-    the item is now, as the story says, \
-    like in your hand or balanced on your \
-    head. Leave out when it goes back in \
-    the pack."}},
-    "required": ["kind"]}
-    """
 }

@@ -10,6 +10,7 @@ struct Save: Codable, Equatable, Sendable {
     case health, maxHealth, items
     case intro, log, scene, suggestions
     case revision, pending, journal
+    case party
   }
 
   /// Keys only older saves have: 0.2.0's
@@ -40,6 +41,9 @@ struct Save: Codable, Equatable, Sendable {
   /// Who and what the character met
   /// (since 0.5.11), oldest noted first.
   var journal: [Figure]
+  /// Who travels with the character, and
+  /// what they carry (since 0.5.12).
+  var party: [Companion]
 
   init(
     health: Int,
@@ -51,7 +55,8 @@ struct Save: Codable, Equatable, Sendable {
     suggestions: [String],
     revision: Int,
     pending: Pending? = nil,
-    journal: [Figure] = []
+    journal: [Figure] = [],
+    party: [Companion] = []
   ) {
     self.health = health
     self.maxHealth = maxHealth
@@ -63,6 +68,7 @@ struct Save: Codable, Equatable, Sendable {
     self.revision = revision
     self.pending = pending
     self.journal = journal
+    self.party = party
   }
 
   /// Reads this version's saves, older
@@ -89,6 +95,9 @@ struct Save: Codable, Equatable, Sendable {
     )
     journal = try keys.decodeIfPresent(
       [Figure].self, forKey: .journal
+    ) ?? []
+    party = try keys.decodeIfPresent(
+      [Companion].self, forKey: .party
     ) ?? []
     guard keys.contains(.log) else {
       let turns = try old.decode(

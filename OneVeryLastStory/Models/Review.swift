@@ -13,6 +13,9 @@ struct ReviewRequest: Equatable, Sendable {
   let rolls: [Roll]
   let text: [String]
   let answers: [String]
+  /// The character's companions and what
+  /// they carry, before the turn.
+  var party: [Companion] = []
 }
 
 extension ReviewRequest {
@@ -165,11 +168,14 @@ struct SampleReviewer: Reviewer {
 extension Effect {
   /// Whether it changes what the character
   /// has or their health (`move` only
-  /// moves things).
+  /// moves things, and companions' things
+  /// are their own).
   var counts: Bool {
-    if case .move = self {
-      return false
+    switch self {
+    case .add, .use, .hurt, .heal:
+      true
+    case .move, .join, .leave, .ally:
+      false
     }
-    return true
   }
 }

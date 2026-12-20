@@ -42,11 +42,15 @@ enum ToolError: Error, Equatable {
 ///   (`Entry.gist`, `Save.journal`).
 ///
 /// A change is `{kind, amount?, item?,
-/// place?}`: `hurt` or `heal` by `amount`,
-/// `add` or `use` `amount` of `item` (coins
-/// too: gold is the item `gold`), or
-/// `move` `item` to the `place` the story
-/// puts it (back in the pack with none).
+/// place?, who?}`: `hurt` or `heal` by
+/// `amount`, `add` or `use` `amount` of
+/// `item` (coins too: gold is the item
+/// `gold`), or `move` `item` to the
+/// `place` the story puts it (back in the
+/// pack with none). With `who`, an `add`,
+/// `use` or `move` is of that companion's
+/// things; `join` and `leave` bring `who`
+/// into the party or out of it.
 /// Only the engine rolls and writes the
 /// save; the ledger checks every
 /// change (see `Save.applying`).
@@ -170,6 +174,20 @@ struct ToolEffect: Codable {
   var amount: Int?
   var item: String?
   var place: String?
+  var who: String?
+
+  /// The companion named, trimmed and cut
+  /// to `Companion.nameLength`; `nil` if
+  /// none is.
+  private var companion: String? {
+    let name = (who ?? "")
+      .trimmingCharacters(
+        in: .whitespacesAndNewlines
+      )
+      .prefix(Companion.nameLength)
+    return name.isEmpty
+      ? nil : String(name)
+  }
 
   init(_ effect: Effect) {
     switch effect {
@@ -191,14 +209,47 @@ struct ToolEffect: Codable {
       kind = "move"
       self.item = item
       self.place = place
+    case .join(let who):
+      kind = "join"
+      self.who = who
+    case .leave(let who):
+      kind = "leave"
+      self.who = who
+    case let .ally(who, trade):
+      let own = Self(trade.own)
+      kind = own.kind
+      amount = own.amount
+      item = own.item
+      place = own.place
+      self.who = who
     }
   }
 
   /// The change, or `ToolError.invalid`
   /// naming its kind if there's no such
-  /// change (or `item` or `amount` is
-  /// missing, or `item` extra).
+  /// change (or `item`, `amount` or `who`
+  /// is missing, or `item` extra, or `who`
+  /// is on a change to health).
   func effect() throws -> Effect {
+    guard let name = companion else {
+      return try own()
+    }
+    switch kind {
+    case "join":
+      return .join(name)
+    case "leave":
+      return .leave(name)
+    default:
+      guard let trade = Trade(try own())
+      else {
+        throw ToolError.invalid(kind)
+      }
+      return .ally(name, trade)
+    }
+  }
+
+  /// The change to the character.
+  private func own() throws -> Effect {
     switch (kind, item, amount) {
     case let ("add", item?, count?):
       .add(item: item, count: count)
