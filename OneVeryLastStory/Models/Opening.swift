@@ -48,8 +48,9 @@ struct Opening: Decodable, Equatable,
       suggestions: suggestions,
       revision: 0
     )
-    begun.limit = carry
-      .flatMap(Detail.sized)
+    if let carry {
+      begun.cap(carry)
+    }
     for pool in pools ?? []
     where !begun.hasPool(pool.name) {
       begun.award(

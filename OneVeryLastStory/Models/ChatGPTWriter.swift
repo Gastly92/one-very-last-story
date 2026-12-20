@@ -255,7 +255,7 @@ extension ChatGPT {
     with it."}},
     "required": ["item", "count"]}},
     "carry": {"type": "number",
-    "minimum": 1, "description": "how \
+    "minimum": 0, "description": "how \
     much the character can carry by \
     themselves."},
     "pools": {"type": "array",

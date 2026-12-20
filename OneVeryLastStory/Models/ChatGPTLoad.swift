@@ -100,7 +100,8 @@ extension ChatGPT {
     until the load is back under it. \
     Set `limit` only when the character \
     themselves changes (stronger, \
-    injured); a better pack is an item \
+    injured; 0 if they can carry \
+    nothing); a better pack is an item \
     that `holds` more.
     """
 }

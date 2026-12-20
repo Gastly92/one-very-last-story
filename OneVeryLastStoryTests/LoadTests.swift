@@ -104,21 +104,23 @@ final class LoadTests: XCTestCase {
     XCTAssertFalse(Save.start().isEncumbered)
   }
 
-  /// A limit must be more than nothing
-  /// and no more than `Detail.most`; a
+  /// A limit runs from nothing to
+  /// `Detail.most`, whatever is asked; a
   /// companion's things take details too.
   func testLimits() throws {
-    for bad in [0, -3, Detail.most * 2] {
-      XCTAssertThrowsError(
-        try Save.start().applying(
-          [.limit(bad)]
-        )
-      ) {
-        XCTAssertEqual(
-          $0 as? LedgerError, .notPositive
-        )
-      }
+    let asked = [0, -3, Detail.most * 2, 2.5]
+    let kept = [0, 0, Detail.most, 2.5]
+    for (limit, most) in zip(asked, kept) {
+      let set = try Save.start().applying(
+        [.limit(limit)]
+      )
+      XCTAssertEqual(set.limit, most)
     }
+    XCTAssertEqual(
+      try Save.start()
+        .applying([.limit(0)]).loadLabel,
+      "0 of 0"
+    )
     let given = try Save.start().applying(
       [
         .ally(
@@ -166,6 +168,42 @@ final class LoadTests: XCTestCase {
     XCTAssertThrowsError(try tool.effect())
     XCTAssertFalse(effects[0].counts)
     XCTAssertFalse(effects[1].counts)
+  }
+
+  /// Weights count in hundredths: 0.1
+  /// and 0.2 are exactly 0.3, which a
+  /// limit of 0.3 carries; a hundredth
+  /// more is too much.
+  func testExact() throws {
+    var held = Save.start()
+    held.items = [
+      Stack(item: "a", count: 1)
+        .noting(Detail(weight: 0.1)),
+      Stack(item: "b", count: 1)
+        .noting(Detail(weight: 0.2)),
+    ]
+    held.limit = 0.3
+    XCTAssertEqual(held.load, 0.3)
+    XCTAssertFalse(held.isEncumbered)
+    XCTAssertEqual(
+      held.loadLabel, "0.3 of 0.3"
+    )
+    held = try held.applying(
+      [
+        .add(item: "c", count: 1),
+        .detail(
+          item: "c", Detail(weight: 0.014)
+        ),
+      ]
+    )
+    XCTAssertEqual(
+      held.items[2].weight, 0.01
+    )
+    XCTAssertTrue(held.isEncumbered)
+    XCTAssertEqual(
+      held.loadLabel,
+      "0.31 of 0.3: encumbered"
+    )
   }
 
   /// Receipts say what changed; the story

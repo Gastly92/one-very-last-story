@@ -28,8 +28,8 @@ struct Detail: Codable, Equatable,
 
   /// The details as kept: the note
   /// trimmed and cut, numbers from zero to
-  /// `most`. What's blank or out of range
-  /// is left out.
+  /// `most`, in hundredths. What's blank
+  /// or out of range is left out.
   var kept: Self {
     let text = note?.cut(to: Self.noteLength)
     return Self(
@@ -40,16 +40,25 @@ struct Detail: Codable, Equatable,
     )
   }
 
-  /// `value` if it's from zero to `most`.
+  /// `value`, to the hundredth, if it's
+  /// from zero to `most`.
   static func sized(
     _ value: Double
   ) -> Double? {
     (0...most).contains(value)
-      ? value : nil
+      ? value.hundredths / 100 : nil
   }
 }
 
 extension Double {
+  /// How many hundredths it is, rounded:
+  /// weights are added, compared, shown
+  /// and sent as whole hundredths, so
+  /// 0.1 and 0.2 make exactly 0.3.
+  var hundredths: Double {
+    (self * 100).rounded()
+  }
+
   /// The number for a prompt: plain
   /// digits, two decimals at most.
   var plain: String {
@@ -63,12 +72,12 @@ extension Double {
     )
   }
 
-  /// The number to show: one decimal at
-  /// most.
+  /// The number to show: two decimals at
+  /// most, as prompts have it.
   var shown: String {
     formatted(
       .number
-        .precision(.fractionLength(0...1))
+        .precision(.fractionLength(0...2))
     )
   }
 }
@@ -83,16 +92,24 @@ extension Stack {
     )
   }
 
-  /// What all of it weighs.
-  var load: Double {
-    (weight ?? 0) * Double(count)
+  /// What all of it weighs, in
+  /// hundredths.
+  var heaviness: Double {
+    (weight ?? 0).hundredths * Double(count)
   }
 
   /// How much more the character can
-  /// carry with all of it.
-  var room: Double {
-    (holds ?? 0) * Double(count)
+  /// carry with all of it, in hundredths.
+  var capacity: Double {
+    (holds ?? 0).hundredths * Double(count)
   }
+
+  /// What all of it weighs.
+  var load: Double { heaviness / 100 }
+
+  /// How much more the character can
+  /// carry with all of it.
+  var room: Double { capacity / 100 }
 
   /// E.g. "Weighs 4", if its weight is
   /// known.
@@ -145,7 +162,7 @@ extension Save {
   /// What everything the character has
   /// weighs. Companions carry their own.
   var load: Double {
-    items.map(\.load).reduce(0, +)
+    items.map(\.heaviness).reduce(0, +) / 100
   }
 
   /// How much the character can carry:
@@ -154,7 +171,9 @@ extension Save {
   /// from before 0.5.14).
   var room: Double? {
     limit.map {
-      $0 + items.map(\.room).reduce(0, +)
+      let held = items.map(\.capacity)
+        .reduce($0.hundredths, +)
+      return held / 100
     }
   }
 
@@ -185,16 +204,14 @@ extension Save {
   }
 
   /// Sets the most the character can
-  /// carry by themselves.
-  mutating func cap(
-    _ value: Double
-  ) throws {
-    guard value > 0,
-      let kept = Detail.sized(value)
-    else {
-      throw LedgerError.notPositive
-    }
-    limit = kept
+  /// carry by themselves: from nothing
+  /// (too hurt to carry) to `Detail.most`,
+  /// whatever was asked.
+  mutating func cap(_ value: Double) {
+    let bounded = min(
+      max(value, 0), Detail.most
+    )
+    limit = Detail.sized(bounded)
   }
 }
 

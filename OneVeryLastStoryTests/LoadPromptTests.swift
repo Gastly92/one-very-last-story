@@ -35,7 +35,7 @@ final class LoadPromptTests: XCTestCase {
     XCTAssertNil(begun.items[1].weight)
     var heavy = opening
     heavy.carry = -5
-    XCTAssertNil(heavy.save.limit)
+    XCTAssertEqual(heavy.save.limit, 0)
   }
 
   /// The prompts list the load against

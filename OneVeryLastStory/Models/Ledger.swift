@@ -1,7 +1,6 @@
 /// Why the ledger refused a change.
 enum LedgerError: Error, Equatable {
-  /// A quantity of zero or less (or a
-  /// carrying limit out of range).
+  /// A quantity of zero or less.
   case notPositive
   /// Not enough of this item (or none), or
   /// no companion, pool or skill of this
@@ -48,7 +47,7 @@ extension Save {
     case .power(let power):
       try apply(power)
     case .limit(let most):
-      try cap(most)
+      cap(most)
     case let .detail(item, detail):
       try items.apply(
         .detail(item: item, detail)
