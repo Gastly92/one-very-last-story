@@ -67,6 +67,18 @@ struct Opening: Decodable, Equatable,
   /// Settings to sign in).
   static let draftKey = "pitchDraft"
 
+  /// The typed `draft` once `pitch` has
+  /// begun an adventure: used up if it was
+  /// the pitch, kept if the writer was
+  /// asked for a surprise (an empty
+  /// pitch).
+  static func kept(
+    _ draft: String,
+    writing pitch: String
+  ) -> String {
+    pitch.isEmpty ? draft : ""
+  }
+
   /// Whether `pitch` is an idea to write
   /// from.
   static func isIdea(

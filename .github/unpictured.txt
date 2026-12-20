@@ -45,12 +45,13 @@ PitchView.swift
   problem = await Opening.write(
   pitch,
   with: writer,
-  at: now,
-  begin: open
+  at: now
+  idea = Opening.kept(
+  idea, writing: pitch
+  open($0)
   writing = false
   private func open(_ campaign: Campaign) {
   context.insert(campaign)
-  idea = ""
   begin(campaign)
 
 # Taps: a new-adventure screen opens what

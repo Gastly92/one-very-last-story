@@ -66,17 +66,26 @@ final class PitchTests: XCTestCase {
     )
   }
 
-  /// Surprise me needs no idea: the writer
+  /// Surprise me uses no idea: the writer
   /// comes up with one (the sample writer
-  /// opens the sample) and it opens.
+  /// opens the sample) and it opens. An
+  /// idea already typed stays for later.
   @MainActor
   func testSurprise() {
-    let app = App.start(screen: .pitch)
-    XCTAssertFalse(
-      app.button("Begin").isEnabled
-    )
+    let app = App.start(screen: .pitchIdea)
     app.button("Surprise me").tap()
     let bar = app.bar("The Watchtower")
     XCTAssertTrue(bar.appears())
+    bar.buttons.firstMatch.tap()
+    let field = app.descendants(
+      matching: .any
+    )
+    .matching(identifier: "pitch")
+    .firstMatch
+    XCTAssertTrue(field.appears())
+    XCTAssertEqual(
+      field.value as? String,
+      "A stolen queen bee"
+    )
   }
 }

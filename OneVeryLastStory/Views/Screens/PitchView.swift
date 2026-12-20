@@ -11,7 +11,8 @@ import SwiftUI
 /// their plan.
 /// The sample adventure is a tap away.
 /// The idea is kept as it's typed (see
-/// `Opening.draftKey`), until it begins.
+/// `Opening.draftKey`), until it begins;
+/// a surprise or the sample leaves it.
 struct PitchView: View {
   @Environment(\.modelContext)
   private var context
@@ -181,9 +182,13 @@ struct PitchView: View {
       problem = await Opening.write(
         pitch,
         with: writer,
-        at: now,
-        begin: open
-      )
+        at: now
+      ) {
+        idea = Opening.kept(
+          idea, writing: pitch
+        )
+        open($0)
+      }
       writing = false
     }
   }
@@ -191,7 +196,6 @@ struct PitchView: View {
   /// Keeps `campaign` and opens it.
   private func open(_ campaign: Campaign) {
     context.insert(campaign)
-    idea = ""
     begin(campaign)
   }
 }
