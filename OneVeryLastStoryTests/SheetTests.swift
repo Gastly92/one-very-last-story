@@ -13,6 +13,10 @@ final class SheetTests: XCTestCase {
     cost: 2
   )
 
+  private let hum = Trait(
+    name: "Hum", kind: .skill, note: ""
+  )
+
   private func grow(
     _ pool: String,
     _ amount: Int
@@ -86,22 +90,24 @@ final class SheetTests: XCTestCase {
       name: "SPARK", kind: .passive, note: ""
     )
     var save = try Save.start().applying(
-      [.power(.learn(loose))]
+      [
+        grow("mana", 3),
+        .power(.learn(loose)),
+      ]
     )
     XCTAssertNil(save.traits[0].price)
     save = try save.applying(
       [.power(.learn(spark))]
     )
-    XCTAssertEqual(save.traits, [spark])
     XCTAssertEqual(
-      save.traits[0].price, "2 Mana"
+      save.traits[0].price, "2 mana"
     )
     save = try save.applying(
       [.power(.learn(changed))]
     )
     XCTAssertEqual(save.traits, [changed])
     save = try save.applying(
-      [.power(.forget("spark"))]
+      [.power(.forget(" spark "))]
     )
     XCTAssertEqual(save.traits, [])
   }
@@ -117,6 +123,8 @@ final class SheetTests: XCTestCase {
     let nameless = Trait(
       name: " ", kind: .skill, note: ""
     )
+    var vigor = spark
+    vigor.pool = "Stamina"
     let refused: [(Effect, LedgerError)] = [
       (spend(4), .missing("mana")),
       (spend(0), .notPositive),
@@ -136,6 +144,10 @@ final class SheetTests: XCTestCase {
       (
         .power(.learn(nameless)),
         .missing(" ")
+      ),
+      (
+        .power(.learn(vigor)),
+        .missing("Stamina")
       ),
     ]
     for (effect, expected) in refused {
@@ -168,7 +180,7 @@ final class SheetTests: XCTestCase {
       )
     }
     let full = try Save.start().applying(
-      pools + skills + [grow("P0", 1)]
+      pools + skills + [grow(" P0 ", 1)]
     )
     XCTAssertEqual(full.pools[0].full, 2)
     XCTAssertThrowsError(
@@ -181,12 +193,12 @@ final class SheetTests: XCTestCase {
     }
     XCTAssertThrowsError(
       try full.applying(
-        [.power(.learn(spark))]
+        [.power(.learn(hum))]
       )
     ) {
       XCTAssertEqual(
         $0 as? LedgerError,
-        .tooMany("Spark")
+        .tooMany("Hum")
       )
     }
   }
@@ -221,18 +233,20 @@ final class SheetTests: XCTestCase {
     tool = ToolEffect(.power(.learn(spark)))
     tool.skill = nil
     XCTAssertThrowsError(try tool.effect())
+    for who in ["Bram", " "] {
+      tool = ToolEffect(spend(2))
+      tool.who = who
+      XCTAssertThrowsError(
+        try tool.effect()
+      )
+    }
     let json = Data(
       #"{"name": "Hum", "kind": "odd"}"#.utf8
     )
     let odd = try JSONDecoder().decode(
       ToolTrait.self, from: json
     )
-    XCTAssertEqual(
-      odd.trait,
-      Trait(
-        name: "Hum", kind: .skill, note: ""
-      )
-    )
+    XCTAssertEqual(odd.trait, hum)
   }
 
   /// Receipts say what changed, and the

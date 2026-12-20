@@ -30,7 +30,10 @@ struct Opening: Decodable, Equatable,
   /// The opening's save. Pools and skills
   /// go through the ledger one by one, so
   /// one it refuses (a blank name, one too
-  /// many) is left out and the rest stay.
+  /// many, a skill drawing on a pool
+  /// that isn't there) is left out and
+  /// the rest stay. A pool named twice
+  /// is the first.
   var save: Save {
     var begun = Save(
       health: health,
@@ -42,17 +45,16 @@ struct Opening: Decodable, Equatable,
       suggestions: suggestions,
       revision: 0
     )
-    let powers = (pools ?? []).map {
-      Power.grow(
-        pool: $0.name, amount: $0.size
+    for pool in pools ?? []
+    where !begun.hasPool(pool.name) {
+      begun.award(
+        .grow(
+          pool: pool.name, amount: pool.size
+        )
       )
-    } + (skills ?? []).map {
-      Power.learn($0.trait)
     }
-    for power in powers {
-      begun = (try? begun.applying(
-        [.power(power)]
-      )) ?? begun
+    for skill in skills ?? [] {
+      begun.award(.learn(skill.trait))
     }
     return begun
   }
@@ -119,6 +121,16 @@ struct Opening: Decodable, Equatable,
     !pitch.trimmingCharacters(
       in: .whitespacesAndNewlines
     ).isEmpty
+  }
+}
+
+private extension Save {
+  /// Applies `power` if the ledger takes
+  /// it.
+  mutating func award(_ power: Power) {
+    self = (try? applying(
+      [.power(power)]
+    )) ?? self
   }
 }
 

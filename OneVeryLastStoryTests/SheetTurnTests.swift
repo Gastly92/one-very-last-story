@@ -36,19 +36,25 @@ final class SheetTurnTests: XCTestCase {
   }
 
   /// `begin`'s pools start full and its
-  /// skills are kept; a nameless one is
-  /// left out, and the rest stay.
+  /// skills are kept. Left out, while
+  /// the rest stay: a nameless one, a
+  /// pool named again (trimmed, in any
+  /// case) and a skill that draws on a
+  /// pool that isn't there.
   func testOpening() throws {
     let json = """
       {"title": "Ash", "intro": ["Go."],
       "health": 10, "items": [],
       "suggestions": ["Wait"],
       "pools": [{"name": "Mana", "size": 6},
+      {"name": " mana ", "size": 3},
       {"name": " ", "size": 2}],
       "skills": [{"name": "Spark",
       "kind": "ability",
       "note": "Lights a flame.",
-      "pool": "Mana", "cost": 2},
+      "pool": " mana", "cost": 2},
+      {"name": "Leap", "pool": "Stamina",
+      "cost": 1},
       {"name": ""}]}
       """
     let opening = try ChatGPTWriter.opening(

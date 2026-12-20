@@ -239,11 +239,17 @@ struct ToolEffect: Codable {
   /// naming its kind if there's no such
   /// change (or `item`, `amount` or `who`
   /// is missing or blank, or `item` extra,
-  /// or `who` is on a change to health).
+  /// or `who` is on a change to health,
+  /// a pool or a skill).
   /// Only a change with no `who` at all is
   /// the character's own.
   func effect() throws -> Effect {
     if let power = try power() {
+      // Pools and skills are only the
+      // character's: none for `who`.
+      guard who == nil else {
+        throw ToolError.invalid(kind)
+      }
       return .power(power)
     }
     guard who != nil else {

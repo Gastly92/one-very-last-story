@@ -175,8 +175,8 @@ extension Save {
   /// rules: a pool pays only what it has,
   /// refills no further than full, and
   /// grows to `Pool.ceiling` at most; a
-  /// new pool starts full. Names match in
-  /// any case.
+  /// new pool starts full. Names match
+  /// trimmed, in any case.
   mutating func apply(
     _ power: Power
   ) throws {
@@ -203,11 +203,18 @@ extension Save {
     }
   }
 
+  /// Whether there's a pool named `name`.
+  func hasPool(_ name: String) -> Bool {
+    (try? well(name)) != nil
+  }
+
   /// Where the pool named `name` is.
   private func well(
     _ name: String
   ) throws -> Int {
-    let key = name.lowercased()
+    let key = name
+      .cut(to: Pool.nameLength)
+      .lowercased()
     let slot = pools.firstIndex {
       $0.name.lowercased() == key
     }
@@ -221,7 +228,9 @@ extension Save {
   private func knack(
     _ name: String
   ) throws -> Int {
-    let key = name.lowercased()
+    let key = name
+      .cut(to: Trait.nameLength)
+      .lowercased()
     let slot = traits.firstIndex {
       $0.name.lowercased() == key
     }
@@ -264,12 +273,17 @@ extension Save {
   }
 
   /// Adds `trait`, or changes the one of
-  /// its name.
+  /// its name. One that draws on a pool
+  /// needs that pool to exist, and is
+  /// kept under the pool's own name.
   private mutating func learn(
     _ trait: Trait
   ) throws {
-    guard let entry = trait.kept else {
+    guard var entry = trait.kept else {
       throw LedgerError.missing(trait.name)
+    }
+    if let pool = entry.pool {
+      entry.pool = pools[try well(pool)].name
     }
     if let slot = try? knack(entry.name) {
       traits[slot] = entry

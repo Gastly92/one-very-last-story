@@ -184,7 +184,8 @@ extension ChatGPT {
     for join and leave, and on add, use \
     or move when the thing is theirs. \
     Leave out for the character's own \
-    things."},
+    things, and on spend, restore, grow, \
+    learn and forget."},
     "pool": {"type": "string",
     "description": "for spend, restore \
     and grow: the pool's name."},
