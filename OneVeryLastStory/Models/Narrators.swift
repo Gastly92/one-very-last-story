@@ -135,6 +135,25 @@ enum Narrators {
     )
   }
 
+  /// The painter of scenes: ChatGPT with
+  /// the picked model, or the sample's in
+  /// tests.
+  static func painter(
+    access: any ChatGPTAccess,
+    defaults: UserDefaults
+  ) -> any Painter {
+    if defaults.bool(forKey: sampleKey) {
+      return SamplePainter()
+    }
+    return ChatGPTPainter(
+      access: access,
+      transport: URLSession.shared,
+      preferred: defaults.string(
+        forKey: modelKey
+      )
+    )
+  }
+
   /// The narrator: ChatGPT with the picked
   /// model, or the sample in tests. A turn
   /// played signed out stops and asks to

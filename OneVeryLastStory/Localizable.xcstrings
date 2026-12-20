@@ -76,6 +76,7 @@
     "Animals": {
       "comment": "The journal’s heading for animals the character met."
     },
+    "Ask ChatGPT for a picture of where you are. It uses more of your ChatGPT plan than a turn does, and isn’t kept once you leave this screen.": {},
     "At the top, a stranger sits by a candle. “Stay,” they say. “Let me tell you one very last story.”": {},
     "Begin": {},
     "Can carry %@": {
@@ -94,7 +95,9 @@
     "ChatGPT can’t play this turn right now. It’s kept up to its last saved step, so try again in a little while.": {
       "comment": "A turn stopped because ChatGPT is unavailable for now."
     },
+    "ChatGPT couldn’t paint the scene. Your plan may not allow pictures in this app. You can try again.": {},
     "ChatGPT couldn’t write that adventure. Try again.": {},
+    "ChatGPT is painting the scene. This can take a minute.": {},
     "ChatGPT turned this turn down for your account. Try again, and if it keeps happening, sign out and sign in again under Settings.": {
       "comment": "A turn stopped because ChatGPT refused the signed-in account’s token for it."
     },
@@ -136,6 +139,9 @@
       "comment": "What the character carries against what they can (the Character screen)."
     },
     "Lockpicks": {},
+    "Look around": {
+      "comment": "Opens a picture of the scene (an adventure), and that screen’s title."
+    },
     "Lost: %@": {
       "comment": "A skill the character lost, e.g. Lost: Spark."
     },
@@ -157,6 +163,12 @@
     "Offer them a gold coin": {},
     "On you": {
       "comment": "Items the character has out of the pack: held, worn and so on."
+    },
+    "Paint it again": {
+      "comment": "Asks ChatGPT for another picture of the scene."
+    },
+    "Paint the scene": {
+      "comment": "Asks ChatGPT for a picture of the scene."
     },
     "Passives": {},
     "People": {
@@ -197,6 +209,9 @@
     "The lock clicks open. Inside are five gold coins and a coil of rope. You take them and climb the stairs.": {},
     "The narrator is writing…": {},
     "The people, animals and important things you meet are noted here as the story goes.": {},
+    "The scene": {
+      "comment": "The painted picture, for VoiceOver."
+    },
     "The stranger laughs, blows out the candle, and is gone.": {},
     "The tower is quiet. Only the rain is left.": {},
     "They bite the coin, smile, and press a lucky charm into your hand. Then they are gone.": {},

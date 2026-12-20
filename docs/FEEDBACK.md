@@ -38,8 +38,22 @@ first, then item details), pictures
    lets this app generate images (not
    checked yet). A walkable 3D view
    can't be generated; the closest is a
-   360° panorama image. Status: after a
-   test of image generation.
+   360° panorama image. Built as the
+   test: Look around, under an
+   adventure's story, asks ChatGPT for
+   one picture of the scene through the
+   image tool of the same sign-in, and
+   shows it or the error it got. The
+   picture isn't kept yet. Whether the
+   plan allows it is only known once
+   it's tried on a phone: other apps
+   that sign in the same way report it
+   works, but that's their word, not a
+   test here. Status: PR 5p
+   (`v0.5.15`), untested live; keeping
+   pictures, the character viewer (5)
+   and item images (10) wait on that
+   test.
 4. **Check the starting kit.** "Is there
    also a second model call that
    verifies the starting inventory? One
