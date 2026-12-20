@@ -127,6 +127,56 @@ final class PartyJudgeTests: XCTestCase {
     XCTAssertEqual(after.health, 9)
   }
 
+  /// The character gives Bram an arrow
+  /// and is hurt; Bram's shot then costs
+  /// him one, and he leaves. A review that
+  /// differs only on the wound can't be
+  /// staged around his cost without
+  /// dropping the gift and his leaving, so
+  /// the narrator's whole turn stands.
+  func testAcrossCost() {
+    let cost = Effect.ally(
+      "Bram", .use(item: arrow, count: 1)
+    )
+    let pending = turn(
+      [
+        Stage(
+          action: "give",
+          effects: [
+            .use(item: arrow, count: 1),
+            .ally(
+              "Bram",
+              .add(item: arrow, count: 1)
+            ),
+            .hurt(1),
+          ]
+        ),
+        Stage(
+          action: "shoot",
+          effects: [cost],
+          isCost: true
+        ),
+        Stage(
+          action: "part",
+          effects: [.leave("Bram")]
+        ),
+      ]
+    )
+    XCTAssertNoThrow(
+      try save.applying(pending.effects)
+    )
+    XCTAssertNil(
+      TurnRunner.staging(
+        [
+          .use(item: arrow, count: 1),
+          .hurt(2),
+        ],
+        of: pending,
+        save
+      )
+    )
+  }
+
   /// A change with no `who` is the
   /// character's own; a blank `who` is
   /// refused, never taken for the

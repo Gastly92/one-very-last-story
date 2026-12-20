@@ -46,7 +46,8 @@ extension TurnRunner {
   /// (`read`, rolls' costs included) staged
   /// in place of the narrator's, its costs
   /// kept, and the narrator's moves after
-  /// them if the ledger takes them. The
+  /// them if the ledger takes them, its
+  /// companions' changes always. The
   /// review's own moves are ignored, as in
   /// agreement. A companion's cost stays
   /// paid as staged: the review doesn't
@@ -83,7 +84,14 @@ extension TurnRunner {
       .filter { !$0.isCost }
       .flatMap(\.effects)
       .filter { !$0.counts }
-    for fixed in [own + moves, own] {
+    // Placing may be dropped if the
+    // ledger refuses it (no bell to hold);
+    // a companion's changes never are, so
+    // a hand-over keeps both sides.
+    let allied = moves.filter(\.isAllied)
+    for fixed in [
+      own + moves, own + allied,
+    ] {
       guard
         let staged = stages(
           pending.stages, fixed: fixed
