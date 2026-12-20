@@ -88,6 +88,10 @@ final class OpeningTests: XCTestCase {
     let start = Save.start()
     let sample = SampleWriter().open("Bees")
     XCTAssertEqual(sample.title, "Bees")
+    XCTAssertEqual(
+      SampleWriter().open("").title,
+      Sample.title
+    )
     XCTAssertEqual(sample.intro, start.intro)
     XCTAssertEqual(
       sample.health, start.health

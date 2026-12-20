@@ -13,7 +13,6 @@ struct ScreenHost: View {
       .localizedDescription
 
   let screen: ScreenID
-  let notifier: any Notifier
   let defaults: UserDefaults
   /// The ChatGPT sign-in, for Settings and
   /// the narrator.
@@ -21,12 +20,10 @@ struct ScreenHost: View {
 
   init(
     screen: ScreenID,
-    notifier: any Notifier,
     defaults: UserDefaults,
     chatGPT: ChatGPTAccount
   ) {
     self.screen = screen
-    self.notifier = notifier
     self.defaults = defaults
     self.chatGPT = chatGPT
   }
@@ -40,7 +37,6 @@ struct ScreenHost: View {
     switch screen {
     case .campaigns, .campaignsEmpty:
       CampaignListView(
-        notifier: notifier,
         defaults: defaults,
         account: chatGPT
       )
@@ -53,7 +49,7 @@ struct ScreenHost: View {
     case .campaign, .campaignFailed,
       .campaignPending, .campaignTelling,
       .campaignQuestion,
-      .campaignUnreadable,
+      .campaignUnreadable, .campaignEnded,
       .campaignSignedOut,
       .campaignSignedOutPending,
       .campaignPlanNotice:
@@ -83,12 +79,10 @@ struct ScreenHost: View {
           }
         }
       }
-    case .settings, .settingsOn,
-      .settingsSignedIn,
+    case .settings, .settingsSignedIn,
       .settingsSignInFailed:
       NavigationStack {
         SettingsView(
-          notifier: notifier,
           defaults: defaults,
           account: chatGPT,
           problem: screen.signInProblem,

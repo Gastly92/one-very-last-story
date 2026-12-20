@@ -10,7 +10,7 @@ import SwiftData
 enum SeedData {
   enum Kind {
     case played, pending, telling
-    case question, damaged
+    case question, damaged, ended
   }
 
   /// The reviewer's question. It stands for
@@ -74,6 +74,8 @@ enum SeedData {
       save.pending = telling(save)
     case .question:
       save.pending = drafted(save)
+    case .ended:
+      save.suggestions = []
     case .played, .damaged:
       break
     }

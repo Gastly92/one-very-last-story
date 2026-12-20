@@ -65,4 +65,18 @@ final class PitchTests: XCTestCase {
       field.value as? String, idea
     )
   }
+
+  /// Surprise me needs no idea: the writer
+  /// comes up with one (the sample writer
+  /// opens the sample) and it opens.
+  @MainActor
+  func testSurprise() {
+    let app = App.start(screen: .pitch)
+    XCTAssertFalse(
+      app.button("Begin").isEnabled
+    )
+    app.button("Surprise me").tap()
+    let bar = app.bar("The Watchtower")
+    XCTAssertTrue(bar.appears())
+  }
 }

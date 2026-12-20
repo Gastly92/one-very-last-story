@@ -581,21 +581,9 @@ live campaign state, or connector URLs.
   `-seedData`). Its text stands for
   what a user typed, so
   `LocalizationTests` lets it through.
-- Notifications go through a `Notifier`
-  that `AppLaunch` passes in: the phone's
-  notification center normally,
-  `SilentNotifier` in UI tests (no
-  permission prompt, nothing scheduled),
-  and `RecordingNotifier` in unit tests to
-  check what's scheduled. `PhoneNotifier`
-  talks to the center through
-  `NotificationHub`, which unit tests fake:
-  on iOS 27, XCTest can't see or answer
-  the permission prompt (SpringBoard
-  hosts it in another process), so no UI
-  test touches it. What to schedule is
-  decided in `Models/` (e.g. `Reminder`)
-  and unit tested.
+- No notifications: the daily reminder
+  was removed in 0.5.9. `AppLaunch` only
+  drops one an older build scheduled.
 - Settings use `@AppStorage` with the
   `UserDefaults` `AppLaunch` passes in (an
   emptied suite in UI tests, set up per

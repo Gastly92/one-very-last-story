@@ -48,7 +48,6 @@ enum TestScreens {
     screen.prepare(defaults)
     return ScreenHost(
       screen: screen,
-      notifier: SilentNotifier(),
       defaults: defaults,
       chatGPT: screen.account()
     )

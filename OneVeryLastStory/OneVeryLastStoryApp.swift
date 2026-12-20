@@ -31,7 +31,6 @@ struct OneVeryLastStoryApp: App {
     case .success(let container):
       ScreenHost(
         screen: launch.screen,
-        notifier: launch.notifier,
         defaults: launch.defaults,
         chatGPT: launch.chatGPT
       )

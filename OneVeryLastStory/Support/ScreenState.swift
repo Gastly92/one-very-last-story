@@ -10,7 +10,7 @@ extension ScreenID {
     case .campaigns, .campaign,
       .campaignFailed, .campaignPending,
       .campaignTelling, .campaignQuestion,
-      .campaignUnreadable,
+      .campaignUnreadable, .campaignEnded,
       .campaignSignedOut,
       .campaignSignedOutPending,
       .campaignPlanNotice, .character,
@@ -33,6 +33,8 @@ extension ScreenID {
       .question
     case .campaignUnreadable:
       .damaged
+    case .campaignEnded:
+      .ended
     default:
       .played
     }
@@ -75,19 +77,14 @@ extension ScreenID {
     self == .pitchFailed ? .failed : nil
   }
 
-  /// Sets `defaults` up for this screen: the
-  /// reminder on for `settingsOn`, off
-  /// otherwise; the idea kept as typed;
+  /// Sets `defaults` up for this screen:
+  /// the idea kept as typed;
   /// and turns played by the scripted
   /// sample, except on the screens that
   /// show ChatGPT's own notices.
   func prepare(_ defaults: UserDefaults) {
     defaults.set(
       idea, forKey: Opening.draftKey
-    )
-    let isOn = self == .settingsOn
-    defaults.set(
-      isOn, forKey: Reminder.onKey
     )
     defaults.set(
       !showsChatGPT,

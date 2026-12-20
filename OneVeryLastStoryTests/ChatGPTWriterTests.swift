@@ -128,6 +128,17 @@ final class ChatGPTWriterTests: XCTestCase {
     )
   }
 
+  /// With no idea, the writer is asked to
+  /// surprise the player.
+  func testSurprise() throws {
+    let request = try ChatGPT.writing(
+      "", model: "gpt-test", token: "token"
+    )
+    XCTAssertEqual(
+      try request.prompt(), ChatGPT.surprise
+    )
+  }
+
   /// An answer with no opening gives none.
   func testNoOpening() async {
     let transport = FakeTransport(

@@ -241,17 +241,14 @@ extension Save {
       : String(localized: "\(count) rolls")
   }
 
-  /// Under the story.
-  var footer: String {
+  /// Under the story, once it has ended.
+  var footer: String? {
     isOver
       ? String(localized: """
         This adventure has ended. Tap + in \
         the list to start a new one.
         """)
-      : String(localized: """
-        ChatGPT tells the story, and the \
-        app rolls the dice.
-        """)
+      : nil
   }
 }
 
