@@ -1,4 +1,4 @@
-import Foundation
+import UIKit
 
 /// Paints a picture of where the story
 /// is: PNG or JPEG data.
@@ -8,9 +8,21 @@ protocol Painter: Sendable {
   ) async throws -> Data
 }
 
+extension Data {
+  /// Whether it's a picture the phone
+  /// can draw.
+  var isPicture: Bool {
+    UIImage(data: self) != nil
+  }
+}
+
 /// The painter in UI and snapshot tests:
-/// a small plain picture.
+/// a small plain picture. One that
+/// `stalls` never finishes, for tests of
+/// leaving mid-picture.
 struct SamplePainter: Painter {
+  var stalls = false
+
   /// A two-by-three blue PNG.
   static let picture = Data([
     0x89, 0x50, 0x4E, 0x47, 0x0D, 0x0A,
@@ -28,8 +40,15 @@ struct SamplePainter: Painter {
     0x82
   ])
 
-  func paint(_: Save) -> Data {
-    Self.picture
+  func paint(
+    _: Save
+  ) async throws -> Data {
+    if stalls {
+      try await Task.sleep(
+        for: .seconds(3600)
+      )
+    }
+    return Self.picture
   }
 }
 

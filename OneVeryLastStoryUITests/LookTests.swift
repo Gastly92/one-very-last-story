@@ -15,4 +15,29 @@ final class LookTests: XCTestCase {
         .appears()
     )
   }
+
+  /// Back while a picture is still being
+  /// painted drops the request: the
+  /// screen opens afresh, ready to ask
+  /// again, with no picture.
+  @MainActor
+  func testBackWhilePainting() {
+    let app = App.start(
+      screen: .campaign,
+      arguments: ["-slowPainter"]
+    )
+    let open = app.button("Look around")
+    let paint = app.button("Paint the scene")
+    open.tap()
+    paint.tap()
+    XCTAssertFalse(paint.isEnabled)
+    app.navigationBars.buttons
+      .firstMatch.tap()
+    open.tap()
+    XCTAssertTrue(paint.appears())
+    XCTAssertTrue(paint.isEnabled)
+    XCTAssertFalse(
+      app.images["scene"].exists
+    )
+  }
 }

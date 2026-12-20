@@ -20,6 +20,9 @@ enum Narrators {
   /// (`ScreenID.prepare`): play the
   /// scripted sample.
   static let sampleKey = "sampleNarrator"
+  /// Set in UI tests whose sample painter
+  /// never finishes (`-slowPainter`).
+  static let slowKey = "slowPainter"
 
   /// Set once an adventure has told the
   /// player that ChatGPT plays turns on
@@ -143,7 +146,11 @@ enum Narrators {
     defaults: UserDefaults
   ) -> any Painter {
     if defaults.bool(forKey: sampleKey) {
-      return SamplePainter()
+      return SamplePainter(
+        stalls: defaults.bool(
+          forKey: slowKey
+        )
+      )
     }
     return ChatGPTPainter(
       access: access,

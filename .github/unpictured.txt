@@ -100,11 +100,11 @@ CampaignView.swift
 # Taps: Paint the scene asks for the
 # picture (UI test).
 LookView.swift
-  private func paint() {
+  private func ask() {
   look = .painting
+  asks += 1
   let painter = Narrators.painter(
   access: chatGPT, defaults: defaults
-  Task {
   look = await Look.paint(
   save, with: painter
 

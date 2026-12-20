@@ -33,7 +33,8 @@ struct ChatGPTPainter: Painter {
     let picture = answer.picture.flatMap {
       Data(base64Encoded: $0)
     }
-    guard let picture else {
+    guard let picture, picture.isPicture
+    else {
       throw ChatGPTError.failed(
         ChatGPT.noPicture
       )

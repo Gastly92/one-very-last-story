@@ -76,7 +76,7 @@
     "Animals": {
       "comment": "The journal’s heading for animals the character met."
     },
-    "Ask ChatGPT for a picture of where you are. It uses more of your ChatGPT plan than a turn does, and isn’t kept once you leave this screen.": {},
+    "Ask ChatGPT for a picture of where you are. The story so far and your journal are sent to paint it, which uses more of your ChatGPT plan than a turn does. The app doesn’t keep the picture once you leave this screen.": {},
     "At the top, a stranger sits by a candle. “Stay,” they say. “Let me tell you one very last story.”": {},
     "Begin": {},
     "Can carry %@": {

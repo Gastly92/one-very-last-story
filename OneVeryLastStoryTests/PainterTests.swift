@@ -80,9 +80,17 @@ final class PainterTests: XCTestCase {
   }
 
   /// An answer with no picture, or one
-  /// that isn't base64, fails.
+  /// that isn't base64, or whose bytes
+  /// aren't a picture, fails.
   func testNoPicture() async {
-    for events in [[], [painted("%%")]] {
+    let text = Data("words".utf8)
+    let words = text.base64EncodedString()
+    XCTAssertFalse(text.isPicture)
+    XCTAssertTrue(picture.isPicture)
+    let answers = [
+      [], [painted("%%")], [painted(words)],
+    ]
+    for events in answers {
       let (painter, _) = self.painter(events)
       do {
         _ = try await painter.paint(
@@ -140,6 +148,22 @@ final class PainterTests: XCTestCase {
         String(describing: error)
       )
     }
+  }
+
+  /// A stalled painter stops when its
+  /// task is cancelled (the screen
+  /// closed): no picture.
+  func testCancelled() async {
+    let task = Task {
+      await Look.paint(
+        Save.start(),
+        with: SamplePainter(stalls: true)
+      )
+    }
+    task.cancel()
+    let look = await task.value
+    XCTAssertNil(look.picture)
+    XCTAssertNotNil(look.detail)
   }
 
   /// ChatGPT paints with the picked model,
