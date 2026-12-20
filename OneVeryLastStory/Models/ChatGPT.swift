@@ -249,17 +249,7 @@ enum ChatGPT {
     "description": "people, animals and \
     important things this turn introduced \
     or changed, for the journal.",
-    "items": {"type": "object",
-    "properties": {
-    "name": {"type": "string"},
-    "kind": {"type": "string", "enum": [
-    "person", "animal", "thing"]},
-    "note": {"type": "string",
-    "description": "who or what it is \
-    and how things stand now, in a \
-    sentence."}},
-    "required": ["name", "kind",
-    "note"]}}},
+    "items": \(figure)}},
     "required": ["suggestions",
     "summary"]}}]
     """

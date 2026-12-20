@@ -226,7 +226,7 @@ extension TurnRunner {
       suggestions: draft.suggestions,
       scene: draft.scene,
       gist: correction.gist ?? draft.gist,
-      met: draft.met
+      met: correction.met ?? draft.met
     )
     return true
   }

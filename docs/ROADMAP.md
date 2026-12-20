@@ -246,17 +246,22 @@ As of 2026-12-19:
   (`Save.journal`: an entry per name,
   updated in place, at most 200), shown
   on the new Journal screen. Each
-  request now carries the opening, up
-  to 150 summaries of older turns, the
-  last 6 turns in full and the last 60
-  journal entries, in place of the
-  story's last 24 lines. A correction
-  may replace the turn's summary. No
-  extra model call. Limits: turns from
-  before this build have no summary, so
-  they drop out once they're old; the
-  review doesn't check summaries or
-  journal notes.
+  request now carries the opening, the
+  last 6 turns in full, and the newest
+  older summaries and journal entries
+  that fit a shared budget of 16,000
+  characters (the journal at most 6,000
+  of it), in place of the story's last
+  24 lines. A correction may replace the
+  turn's summary and its journal
+  entries. No extra model call. Limits:
+  turns from before this build have no
+  summary, so they go in full only
+  while they fit the 24 lines sent
+  before; past the budget the oldest
+  summaries drop out; the review
+  doesn't check summaries or journal
+  notes.
 
 ### Next (proposed order)
 

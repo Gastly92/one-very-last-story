@@ -96,6 +96,10 @@ struct Correction: Equatable, Sendable {
   /// The turn's summary, if the correction
   /// changes it; `nil` keeps the draft's.
   var gist: String?
+  /// The turn's journal entries, if the
+  /// correction changes them (none drops
+  /// them); `nil` keeps the draft's.
+  var met: [Figure]?
 
   /// The turn as the narrator wrote it.
   static func keeping(

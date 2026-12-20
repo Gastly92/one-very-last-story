@@ -258,9 +258,10 @@ private struct FinishCall: Codable {
   var met: [ToolFigure]?
 }
 
-/// A journal entry as `finish` writes it.
-/// A kind the app doesn't know is a thing.
-private struct ToolFigure: Codable {
+/// A journal entry as `finish` and the
+/// narrator's `correct` write it. A kind
+/// the app doesn't know is a thing.
+struct ToolFigure: Codable {
   let name: String
   var kind: String?
   var note: String?

@@ -219,9 +219,7 @@ final class StoryMemoryTests: XCTestCase {
   /// summaries.
   func testStory() {
     var save = Save.start()
-    save.log = [
-      entry(0), entry(1, bare: true),
-    ]
+    save.log = [entry(0), entry(1)]
     XCTAssertFalse(
       ChatGPT.story(save).contains("Sum")
     )
@@ -232,47 +230,43 @@ final class StoryMemoryTests: XCTestCase {
     XCTAssertTrue(
       story.contains(
         "Earlier, in short:\n"
-          + "- Sum 0.\n\nDo 2"
+          + "- Sum 0.\n- Sum 1.\n\nDo 2"
       )
     )
     XCTAssertFalse(story.contains("Told 1."))
     XCTAssertTrue(story.hasSuffix("Told 7."))
   }
 
-  /// A request carries the journal's last
-  /// entries, each with its kind and note.
+  /// A request carries the journal's
+  /// entries, each with its kind and note,
+  /// and the turn's prompt has them.
   func testJournal() {
     XCTAssertEqual(
       ChatGPT.journal([mara, soot]),
       "Mara (person): Keeps the inn.; "
         + "Soot (animal): "
     )
-    let many = (0...ChatGPT.figures).map {
-      Figure(
-        name: "n\($0)",
-        kind: .thing,
-        note: ""
-      )
-    }
-    let sent = ChatGPT.journal(many)
-    XCTAssertFalse(sent.contains("n0 "))
-    XCTAssertTrue(sent.contains("n1 "))
     var save = Save.start()
     save.journal = [mara]
-    let pending = Pending(
-      id: "t", start: 0, message: "Wait"
-    )
-    let prompt = ChatGPT.prompt(
-      TurnContext(
-        save: save,
-        pending: pending,
-        staged: save,
-        telling: Telling()
+    XCTAssertTrue(
+      prompt(save).contains(
+        "The journal: Mara (person): Keeps"
       )
     )
-    XCTAssertTrue(
-      prompt.contains(
-        "The journal: Mara (person): Keeps"
+  }
+
+  /// The prompt for a new turn on `save`.
+  private func prompt(
+    _ save: Save
+  ) -> String {
+    ChatGPT.prompt(
+      TurnContext(
+        save: save,
+        pending: Pending(
+          id: "t", start: 0, message: "Wait"
+        ),
+        staged: save,
+        telling: Telling()
       )
     )
   }

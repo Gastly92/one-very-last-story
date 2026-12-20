@@ -104,14 +104,19 @@ details (9, 10, with growth), pictures
     every turn. Each turn now ends with
     the narrator's one-or-two-sentence
     summary of it. A request carries the
-    opening, the summaries of older
-    turns (up to 150), the last 6 turns
-    in full and the journal (60
-    entries), so a 20,000-word story
-    costs about the same per turn as a
-    short one. Turns played before this
-    build have no summary. Status: PR 5l
-    (`v0.5.11`).
+    opening, the last 6 turns in full,
+    and the newest older summaries and
+    journal entries that fit a shared
+    budget of 16,000 characters. So a
+    turn's cost grows with the story
+    only up to that budget, then stays
+    level; past it, the oldest
+    summaries drop out and the journal
+    is what's left of them. Turns
+    played before this build have no
+    summary: they're sent in full while
+    they fit the 24 lines sent before.
+    Status: PR 5l (`v0.5.11`).
 
 ## Earlier
 
