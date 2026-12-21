@@ -34,11 +34,11 @@ The first build played since build 10
    `subscription_sharing_unsupported_capability`:
    OpenAI doesn't let an app signed in
    with a ChatGPT plan use image
-   generation. Status: next, its own
-   PR removes Look around; pictures
-   would need another way to pay for
-   them (an OpenAI API key), which
-   nobody asked for.
+   generation. Status: Look around
+   removed in PR 5r (`v0.5.17`);
+   pictures would need another way to
+   pay for them (an OpenAI API key),
+   which nobody asked for.
 4. **A turn that didn't finish.** "Why
    does this failure happen?" The
    screen said only "Couldn't finish
@@ -107,7 +107,9 @@ first, then item details), pictures
    test here. Status: PR 5p
    (`v0.5.15`). Tried on build 11: the
    plan refuses it (see build 11,
-   point 3), so the character viewer
+   point 3), so it was removed in PR
+   5r (`v0.5.17`), and the character
+   viewer
    (5) and item images (10) can't be
    built this way either.
 4. **Check the starting kit.** "Is there

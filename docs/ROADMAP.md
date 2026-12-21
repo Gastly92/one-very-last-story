@@ -359,7 +359,7 @@ As of 2026-12-19:
 - Build 11 (`v0.5.15`) is the first
   played since build 10; its feedback
   is in [Feedback](FEEDBACK.md).
-- PR 5q: `v0.5.16`, in review. A turn
+- PR 5q: `v0.5.16`, merged. A turn
   that fails for a reason the app has
   no words for shows the error's code
   (its kind, never a name from the
@@ -367,11 +367,16 @@ As of 2026-12-19:
   turn"
   (build 11, point 4), so a failure on
   the phone can be reported and fixed.
-  Next: remove Look around; fold the
-  dice into the journal (build 11,
-  point 2); tell the narrator about a
-  change the inventory refused so it
-  corrects it within the turn.
+- PR 5r: `v0.5.17`, in review. Look
+  around removed (build 11, point 3):
+  the screen, the painter and its
+  request, the row under the story,
+  and its lines on the support and
+  privacy pages. Next: fold the dice
+  into the journal (build 11, point
+  2); tell the narrator about a change
+  the inventory refused so it corrects
+  it within the turn.
 
 ### Next (proposed order)
 

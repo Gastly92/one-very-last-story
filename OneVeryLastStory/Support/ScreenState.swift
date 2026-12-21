@@ -14,9 +14,7 @@ extension ScreenID {
       .campaignSignedOut,
       .campaignSignedOutPending,
       .campaignPlanNotice, .character,
-      .skills, .journal, .dice, .look,
-      .lookPainting, .lookShown,
-      .lookFailed:
+      .skills, .journal, .dice:
       true
     default:
       false
@@ -70,25 +68,6 @@ extension ScreenID {
       SeedData.idea
     default:
       ""
-    }
-  }
-
-  /// What the Look around screen shows
-  /// first.
-  var look: Look {
-    switch self {
-    case .lookPainting:
-      .painting
-    case .lookShown:
-      .shown(SamplePainter.picture)
-    case .lookFailed:
-      Look.failure(
-        ChatGPTError.failed(
-          ChatGPT.noPicture
-        )
-      )
-    default:
-      .idle
     }
   }
 

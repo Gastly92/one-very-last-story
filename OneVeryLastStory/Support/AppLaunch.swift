@@ -72,10 +72,6 @@ struct AppLaunch {
       return
     }
     screen.prepare(defaults)
-    defaults.set(
-      args.contains("-slowPainter"),
-      forKey: Narrators.slowKey
-    )
     let flag = "-seedData"
     let seed = args.contains(flag)
       || screen.isSeeded

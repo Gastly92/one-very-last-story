@@ -19,7 +19,7 @@ enum Diagnosis {
     "model_not_found",
     "rate_limit_exceeded",
     "server_error",
-    // What refused Look around.
+    // What refuses image generation.
     "subscription_sharing_"
       + "unsupported_capability",
   ]

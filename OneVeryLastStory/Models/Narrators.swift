@@ -20,9 +20,6 @@ enum Narrators {
   /// (`ScreenID.prepare`): play the
   /// scripted sample.
   static let sampleKey = "sampleNarrator"
-  /// Set in UI tests whose sample painter
-  /// never finishes (`-slowPainter`).
-  static let slowKey = "slowPainter"
 
   /// Set once an adventure has told the
   /// player that ChatGPT plays turns on
@@ -130,29 +127,6 @@ enum Narrators {
       return SampleWriter()
     }
     return ChatGPTWriter(
-      access: access,
-      transport: URLSession.shared,
-      preferred: defaults.string(
-        forKey: modelKey
-      )
-    )
-  }
-
-  /// The painter of scenes: ChatGPT with
-  /// the picked model, or the sample's in
-  /// tests.
-  static func painter(
-    access: any ChatGPTAccess,
-    defaults: UserDefaults
-  ) -> any Painter {
-    if defaults.bool(forKey: sampleKey) {
-      return SamplePainter(
-        stalls: defaults.bool(
-          forKey: slowKey
-        )
-      )
-    }
-    return ChatGPTPainter(
       access: access,
       transport: URLSession.shared,
       preferred: defaults.string(
