@@ -9,7 +9,7 @@ private struct Named: Error,
 }
 
 final class DiagnosisTests: XCTestCase {
-  private let name = "Bram"
+  private let hero = "Bram"
 
   private func check(
     _ codes: [(any Error, String)]
@@ -31,19 +31,19 @@ final class DiagnosisTests: XCTestCase {
         "LedgerError.notPositive"
       ),
       (
-        LedgerError.missing(name),
+        LedgerError.missing(hero),
         "LedgerError.missing"
       ),
       (
-        LedgerError.tooMany(name),
+        LedgerError.tooMany(hero),
         "LedgerError.tooMany"
       ),
       (
-        ToolError.unknown(name),
+        ToolError.unknown(hero),
         "ToolError.unknown"
       ),
       (
-        ToolError.invalid(name),
+        ToolError.invalid(hero),
         "ToolError.invalid"
       ),
       (TurnError.stale, "TurnError.stale"),
@@ -64,7 +64,7 @@ final class DiagnosisTests: XCTestCase {
       String.self,
       .init(
         codingPath: [],
-        debugDescription: name
+        debugDescription: hero
       )
     )
     check([
@@ -81,7 +81,7 @@ final class DiagnosisTests: XCTestCase {
         "ChatGPTError.failed.server_error"
       ),
       (
-        ChatGPTError.failed(name),
+        ChatGPTError.failed(hero),
         "ChatGPTError.failed"
       ),
       (
@@ -90,7 +90,7 @@ final class DiagnosisTests: XCTestCase {
       ),
       (unread, "DecodingError"),
       (
-        Named(description: name),
+        Named(description: hero),
         Diagnosis.unknown
       ),
     ])
