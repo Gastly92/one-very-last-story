@@ -14,7 +14,9 @@ enum Diagnosis {
       // The provider's own error code.
       return "\(kind).failed.\(word(code))"
     case let error as URLError:
-      return "\(kind).\(error.code.rawValue)"
+      // Its type reads as NSError here.
+      let code = error.code.rawValue
+      return "URLError.\(code)"
     default:
       let text = String(describing: error)
       return "\(kind).\(word(text))"
