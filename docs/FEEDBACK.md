@@ -53,8 +53,10 @@ The first build played since build 10
    Status: PR 5q (`v0.5.16`) shows the
    error's code under the message (its
    kind, such as `LedgerError.missing`
-   or `URLError.-1005`, never a name
-   from the story).
+   or `URLError.-1005`, each spelled
+   out in `Diagnosis`; an error it
+   doesn't know shows as `unknown`,
+   never as its own text).
    Then: tell the narrator about a
    refused change so it can correct it
    within the turn, instead of
