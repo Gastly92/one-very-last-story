@@ -79,19 +79,6 @@ struct ScreenHost: View {
           }
         }
       }
-    case .look, .lookPainting, .lookShown,
-      .lookFailed:
-      NavigationStack {
-        FirstCampaign {
-          if let save = $0.save {
-            LookView(
-              save: save,
-              defaults: defaults,
-              look: screen.look
-            )
-          }
-        }
-      }
     case .journal:
       NavigationStack {
         FirstCampaign {

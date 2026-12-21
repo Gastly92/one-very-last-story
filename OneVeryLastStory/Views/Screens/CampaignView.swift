@@ -12,8 +12,6 @@ import SwiftUI
 /// that ChatGPT plays on their plan.
 /// The story is written out as it's told,
 /// and each roll shows once it's saved.
-/// Look around, under the story, asks for
-/// a picture of the scene.
 /// Each step of a turn is saved as it
 /// happens; an unfinished turn can be
 /// finished, or dropped if nothing was
@@ -94,23 +92,12 @@ struct CampaignView: View {
         canPlay, !needsNotice {
         ideas(save)
       }
-      if canPlay, !needsNotice {
-        NavigationLink {
-          LookView(
-            save: save, defaults: defaults
-          )
-        } label: {
-          Label(
-            "Look around", systemImage: "eye"
-          )
-        }
-      }
     }
     .defaultScrollAnchor(.bottom)
     .safeAreaInset(edge: .bottom) {
       bar(save)
     }
-    .toolbar { SheetLinks(save: save) }
+    .toolbar { toolbar(save) }
   }
 
   private func line(
@@ -217,6 +204,43 @@ struct CampaignView: View {
         it was, so update the app and try \
         again.
         """)
+    }
+  }
+
+  @ToolbarContentBuilder
+  private func toolbar(
+    _ save: Save
+  ) -> some ToolbarContent {
+    ToolbarItemGroup(
+      placement: .primaryAction
+    ) {
+      NavigationLink {
+        CharacterView(save: save)
+      } label: {
+        Label(
+          "Character",
+          systemImage: "person"
+        )
+      }
+      NavigationLink {
+        SkillsView(save: save)
+      } label: {
+        Label(
+          "Skills", systemImage: "sparkles"
+        )
+      }
+      NavigationLink {
+        JournalView(save: save)
+      } label: {
+        Label(
+          "Journal", systemImage: "book"
+        )
+      }
+      NavigationLink {
+        DiceView(save: save)
+      } label: {
+        Label("Dice", systemImage: "dice")
+      }
     }
   }
 

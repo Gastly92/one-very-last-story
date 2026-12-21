@@ -97,17 +97,6 @@ CampaignView.swift
   told = true
   Narrators.agree(defaults)
 
-# Taps: Paint the scene asks for the
-# picture (UI test).
-LookView.swift
-  private func ask() {
-  look = .painting
-  asks += 1
-  let painter = Narrators.painter(
-  access: chatGPT, defaults: defaults
-  look = await Look.paint(
-  save, with: painter
-
 # Taps: Sign in opens ChatGPT's page (a UI
 # test closes it), Sign Out signs out (UI
 # test).
