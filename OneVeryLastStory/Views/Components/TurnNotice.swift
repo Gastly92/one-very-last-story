@@ -1,6 +1,8 @@
 import SwiftUI
 
-/// Why the last try at a turn stopped.
+/// Why the last try at a turn stopped,
+/// with the error's code when that's all
+/// that's known.
 struct TurnNotice: View {
   let problem: TurnProblem
 
@@ -24,7 +26,15 @@ struct TurnNotice: View {
     .accessibilityHidden(true)
   }
 
-  private var message: Text {
-    Text(problem.message)
+  private var message: some View {
+    VStack(alignment: .leading, spacing: 4) {
+      Text(problem.message)
+      if let detail = problem.detail {
+        Text(detail)
+          .font(.footnote)
+          .lineLimit(4)
+          .testID("errorDetails")
+      }
+    }
   }
 }

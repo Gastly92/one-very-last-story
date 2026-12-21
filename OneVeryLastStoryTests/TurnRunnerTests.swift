@@ -178,14 +178,18 @@ final class TurnRunnerTests: XCTestCase {
     let failed = await TurnRunner.run {
       throw TurnError.busy
     }
-    XCTAssertEqual(failed, .failed)
+    let busy = "TurnError.busy"
+    XCTAssertEqual(failed, .failed(busy))
+    XCTAssertEqual(failed?.detail, busy)
+    XCTAssertNil(TurnProblem.refused.detail)
     let errors: [ChatGPTError] = [
       .signedOut, .refused, .usageLimit,
       .unavailable, .notAllowed, .cutOff,
     ]
     let problems: [TurnProblem] = [
       .signedOut, .refused, .usageLimit,
-      .unavailable, .notAllowed, .failed,
+      .unavailable, .notAllowed,
+      .failed("ChatGPTError.cutOff"),
     ]
     for (error, problem) in zip(
       errors, problems

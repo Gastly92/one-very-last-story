@@ -48,17 +48,20 @@ enum ChatGPTError: Error, Equatable {
   /// The answer called more than one tool
   /// (each answer is one step).
   case manyCalls
-  /// Anything else, by its error code (or
-  /// HTTP status).
+  /// Anything else that came with an
+  /// error code: the code, as sent.
   case failed(String)
+  /// Anything else without one: the HTTP
+  /// status (0 for a failed stream).
+  case status(Int)
 
   init(status: Int, code: String?) {
     let key = code ?? ""
     let mapped = Self.known[key]
       ?? Self(status: status)
-    self = mapped ?? .failed(
-      key.isEmpty ? "\(status)" : key
-    )
+    let other: Self = key.isEmpty
+      ? .status(status) : .failed(key)
+    self = mapped ?? other
   }
 
   /// The plan-use error codes.

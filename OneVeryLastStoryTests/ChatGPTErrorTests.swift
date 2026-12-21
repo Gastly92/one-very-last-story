@@ -52,7 +52,7 @@ final class ChatGPTErrorTests: XCTestCase {
         .usageLimit
       ),
       (.failed(403), .notAllowed),
-      (.failed(500), .failed("500")),
+      (.failed(500), .status(500)),
       (
         .failed(400, code: "bad_input"),
         .failed("bad_input")
@@ -82,7 +82,7 @@ final class ChatGPTErrorTests: XCTestCase {
         SSE.line(
           ["type": "response.failed"]
         ),
-        .failed("0")
+        .status(0)
       ),
       (
         SSE.line(
@@ -150,7 +150,7 @@ final class ChatGPTErrorTests: XCTestCase {
       403: .notAllowed,
       429: .usageLimit,
       503: .unavailable,
-      502: .failed("502"),
+      502: .status(502),
     ]
     for (status, error) in statuses {
       XCTAssertEqual(

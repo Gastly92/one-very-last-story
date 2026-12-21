@@ -7,6 +7,61 @@ what was decided and where it stands.
 The order of work is in
 [the roadmap](ROADMAP.md).
 
+## Build 11 (2026-12-21)
+
+The first build played since build 10
+(`v0.5.15`: PRs 5j to 5p).
+
+1. **On you and Inventory.** "What's
+   the difference between 'on you' and
+   'inventory'?" On you: things with a
+   place the story gave them (held,
+   worn, sheathed, balanced on your
+   head). Inventory: everything else
+   you carry, in your pack. Both count
+   toward your load. Asked as a
+   question, so the names may not say
+   it well enough. Status: answered;
+   open whether to rename or explain
+   them on the screen.
+2. **Dice tab.** "The dice tab I think
+   is not needed and can be combined
+   with journal." Status: next, its
+   own PR.
+3. **Look around.** "Seems like 'look
+   around' is not supported." The
+   screen showed
+   `subscription_sharing_unsupported_capability`:
+   OpenAI doesn't let an app signed in
+   with a ChatGPT plan use image
+   generation. Status: next, its own
+   PR removes Look around; pictures
+   would need another way to pay for
+   them (an OpenAI API key), which
+   nobody asked for.
+4. **A turn that didn't finish.** "Why
+   does this failure happen?" The
+   screen said only "Couldn't finish
+   that turn", which covers anything
+   that isn't a sign-in, plan or
+   outage problem: a dropped
+   connection, a change the inventory
+   refused (the narrator isn't told,
+   so the turn stops), or an answer
+   the app couldn't read. Which one it
+   was can't be told from the screen.
+   Status: PR 5q (`v0.5.16`) shows the
+   error's code under the message (its
+   kind, such as `LedgerError.missing`
+   or `URLError.-1005`, each spelled
+   out in `Diagnosis`; an error it
+   doesn't know shows as `unknown`,
+   never as its own text).
+   Then: tell the narrator about a
+   refused change so it can correct it
+   within the turn, instead of
+   stopping.
+
 ## Build 10 (2026-12-20)
 
 Agreed order, one PR each: cleanup (1, 2,
@@ -50,10 +105,11 @@ first, then item details), pictures
    that sign in the same way report it
    works, but that's their word, not a
    test here. Status: PR 5p
-   (`v0.5.15`), untested live; keeping
-   pictures, the character viewer (5)
-   and item images (10) wait on that
-   test.
+   (`v0.5.15`). Tried on build 11: the
+   plan refuses it (see build 11,
+   point 3), so the character viewer
+   (5) and item images (10) can't be
+   built this way either.
 4. **Check the starting kit.** "Is there
    also a second model call that
    verifies the starting inventory? One

@@ -70,8 +70,8 @@ final class AccountRaceTests: XCTestCase {
         XCTFail("old caller got \(token)")
       } catch {
         XCTAssertNil(error as? ChatGPTError)
-        XCTAssertEqual(
-          TurnProblem(error), .failed
+        XCTAssertNotNil(
+          TurnProblem(error).detail
         )
       }
       XCTAssertEqual(account.session, newer)
