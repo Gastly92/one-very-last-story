@@ -4,8 +4,9 @@ import Foundation
 /// report. Each is spelled out here:
 /// nothing an error carries or describes
 /// itself with is shown (a name from the
-/// story, an address), except a status
-/// number and the provider codes listed.
+/// story, an address), except a
+/// response's status number and the
+/// provider codes listed.
 enum Diagnosis {
   /// For an error this doesn't know.
   static let unknown = "unknown"
@@ -71,21 +72,23 @@ enum Diagnosis {
     }
   }
 
-  /// A failure shows its code only if
-  /// it's a status number or listed in
-  /// `provider`; the other cases carry
-  /// nothing.
+  /// A status shows its number (it's the
+  /// response's own). A failure's code is
+  /// whatever was sent, so it shows only
+  /// if listed in `provider`. The other
+  /// cases carry nothing.
   private static func chatGPT(
     _ error: ChatGPTError
   ) -> String {
-    guard case .failed(let code) = error
-    else {
-      return "ChatGPTError.\(error)"
+    switch error {
+    case .status(let status):
+      "ChatGPTError.status.\(status)"
+    case .failed(let code):
+      provider.contains(code)
+        ? "ChatGPTError.failed.\(code)"
+        : "ChatGPTError.failed"
+    default:
+      "ChatGPTError.\(error)"
     }
-    let shown = Int(code) != nil
-      || provider.contains(code)
-    return shown
-      ? "ChatGPTError.failed.\(code)"
-      : "ChatGPTError.failed"
   }
 }

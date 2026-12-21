@@ -52,7 +52,7 @@ final class ChatGPTHoldTests: XCTestCase {
           ["type": "response.failed"]
         ),
       ],
-      as: ChatGPTError.failed("0")
+      as: ChatGPTError.status(0)
     )
   }
 

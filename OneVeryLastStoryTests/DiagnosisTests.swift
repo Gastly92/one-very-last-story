@@ -54,8 +54,10 @@ final class DiagnosisTests: XCTestCase {
     ])
   }
 
-  /// A provider's code shows only if it's
-  /// a status number or a listed code;
+  /// A response's status number shows,
+  /// and a provider's code only if it's
+  /// listed (a number sent as a code
+  /// doesn't);
   /// errors of other kinds show nothing
   /// of themselves.
   func testOtherErrors() {
@@ -73,8 +75,14 @@ final class DiagnosisTests: XCTestCase {
         "ChatGPTError.cutOff"
       ),
       (
-        ChatGPTError.failed("404"),
-        "ChatGPTError.failed.404"
+        ChatGPTError(status: 404, code: nil),
+        "ChatGPTError.status.404"
+      ),
+      (
+        ChatGPTError(
+          status: 400, code: "123456789"
+        ),
+        "ChatGPTError.failed"
       ),
       (
         ChatGPTError.failed(listed),
