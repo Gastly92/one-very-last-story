@@ -3,7 +3,8 @@ import Foundation
 /// What the screen says when a turn stops.
 enum TurnProblem: Equatable {
   /// Something failed: try again. With
-  /// the error itself, to report.
+  /// the error's code, to report
+  /// (`Diagnosis`).
   case failed(String)
   /// ChatGPT needs a sign-in.
   case signedOut
@@ -30,13 +31,11 @@ enum TurnProblem: Equatable {
     case ChatGPTError.notAllowed:
       self = .notAllowed
     default:
-      self = .failed(
-        String(describing: error)
-      )
+      self = .failed(Diagnosis.code(error))
     }
   }
 
-  /// The error itself, when nothing more
+  /// The error's code, when nothing more
   /// is known about it.
   var detail: String? {
     if case .failed(let detail) = self {

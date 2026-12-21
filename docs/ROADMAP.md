@@ -361,8 +361,10 @@ As of 2026-12-19:
   is in [Feedback](FEEDBACK.md).
 - PR 5q: `v0.5.16`, in review. A turn
   that fails for a reason the app has
-  no words for shows the error itself
-  under "Couldn't finish that turn"
+  no words for shows the error's code
+  (its kind, never a name from the
+  story) under "Couldn't finish that
+  turn"
   (build 11, point 4), so a failure on
   the phone can be reported and fixed.
   Next: remove Look around; fold the

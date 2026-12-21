@@ -51,7 +51,10 @@ The first build played since build 10
    the app couldn't read. Which one it
    was can't be told from the screen.
    Status: PR 5q (`v0.5.16`) shows the
-   error itself under the message.
+   error's code under the message (its
+   kind, such as `LedgerError.missing`
+   or `URLError.-1005`, never a name
+   from the story).
    Then: tell the narrator about a
    refused change so it can correct it
    within the turn, instead of

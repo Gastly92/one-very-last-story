@@ -1,7 +1,7 @@
 import SwiftUI
 
 /// Why the last try at a turn stopped,
-/// with the error itself when that's all
+/// with the error's code when that's all
 /// that's known.
 struct TurnNotice: View {
   let problem: TurnProblem
