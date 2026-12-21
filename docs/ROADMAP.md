@@ -307,7 +307,8 @@ As of 2026-12-19:
   and growth are the narrator's call,
   with no clock or experience points;
   nothing spans stories yet.
-- PR 5o: `v0.5.14`, in review. Item
+- PR 5o: #38, `v0.5.14`, merged after
+  Dot's review. Item
   details and load (feedback point 10;
   `Models/Load.swift`). An item can
   have a note, a weight and how much
@@ -335,8 +336,25 @@ As of 2026-12-19:
   and no limit until the narrator sets
   them; the review doesn't read
   details.
+- PR 5p: `v0.5.15`, in review. Look
+  around (feedback point 3;
+  `Models/ChatGPTPainter.swift`): the
+  test of image generation. A row under
+  an adventure's story opens a screen
+  that asks ChatGPT for one picture of
+  the scene (the Responses API's
+  `image_generation` tool, on the same
+  sign-in) and shows it, or what went
+  wrong with the error itself. Limits:
+  whether the plan allows it is unknown
+  until tried on a phone; the picture
+  isn't saved; each one sends the
+  story so far and uses more plan usage
+  than a turn. Next, if it works: keep
+  pictures, a character portrait
+  (point 5) and item images (point 10).
 - Nothing after build 10 has been
-  played on a phone yet: PRs 5j to 5o
+  played on a phone yet: PRs 5j to 5p
   are tested only in CI.
 
 ### Next (proposed order)

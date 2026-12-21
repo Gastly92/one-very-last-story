@@ -221,6 +221,19 @@ extension ChatGPT {
     over transport: any Transport,
     yield: (String) -> Void
   ) async throws -> ToolCall? {
+    try await read(
+      request, over: transport, yield: yield
+    ).call
+  }
+
+  /// As `send`, returning all that was
+  /// read: the call, and a picture if the
+  /// answer painted one.
+  static func read(
+    _ request: URLRequest,
+    over transport: any Transport,
+    yield: (String) -> Void
+  ) async throws -> EventReader {
     var reader = EventReader()
     let status = try await transport.send(
       request
@@ -241,7 +254,7 @@ extension ChatGPT {
     guard reader.isDone else {
       throw ChatGPTError.cutOff
     }
-    return reader.call
+    return reader
   }
 }
 
@@ -273,6 +286,9 @@ struct EventReader {
   private(set) var isDone = false
   /// The answer's tool call, if any.
   private(set) var call: ToolCall?
+  /// The picture the answer painted, if
+  /// any, as base64.
+  private(set) var picture: String?
   /// A failed answer's body, as read.
   var body = ""
 
@@ -294,6 +310,8 @@ struct EventReader {
       return event.delta ?? ""
     case "response.output_item.done":
       try hold(event.item?.call)
+      picture = event.item?.picture
+        ?? picture
       return nil
     case "response.completed":
       isDone = true
@@ -337,6 +355,14 @@ private struct StreamEvent: Decodable {
     let name: String?
     let namespace: String?
     let arguments: String?
+    let result: String?
+
+    /// The picture this item is, if it's
+    /// the image tool's.
+    var picture: String? {
+      type == "image_generation_call"
+        ? result : nil
+    }
 
     /// The tool call this item is, if any.
     /// A call from another namespace keeps
