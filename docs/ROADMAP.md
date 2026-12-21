@@ -336,7 +336,7 @@ As of 2026-12-19:
   and no limit until the narrator sets
   them; the review doesn't read
   details.
-- PR 5p: `v0.5.15`, in review. Look
+- PR 5p: `v0.5.15`, merged. Look
   around (feedback point 3;
   `Models/ChatGPTPainter.swift`): the
   test of image generation. A row under
@@ -350,12 +350,26 @@ As of 2026-12-19:
   until tried on a phone; the picture
   isn't saved; each one sends the
   story so far and uses more plan usage
-  than a turn. Next, if it works: keep
-  pictures, a character portrait
-  (point 5) and item images (point 10).
-- Nothing after build 10 has been
-  played on a phone yet: PRs 5j to 5p
-  are tested only in CI.
+  than a turn. Result on build 11: the
+  plan refuses image generation
+  (`subscription_sharing_unsupported_capability`),
+  so Look around comes out again and
+  the portrait (point 5) and item
+  images (point 10) are dropped.
+- Build 11 (`v0.5.15`) is the first
+  played since build 10; its feedback
+  is in [Feedback](FEEDBACK.md).
+- PR 5q: `v0.5.16`, in review. A turn
+  that fails for a reason the app has
+  no words for shows the error itself
+  under "Couldn't finish that turn"
+  (build 11, point 4), so a failure on
+  the phone can be reported and fixed.
+  Next: remove Look around; fold the
+  dice into the journal (build 11,
+  point 2); tell the narrator about a
+  change the inventory refused so it
+  corrects it within the turn.
 
 ### Next (proposed order)
 

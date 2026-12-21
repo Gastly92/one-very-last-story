@@ -52,7 +52,7 @@ extension ScreenID {
   var problem: TurnProblem? {
     switch self {
     case .campaignFailed:
-      .failed
+      TurnProblem(TurnError.stale)
     default:
       nil
     }
