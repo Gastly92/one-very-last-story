@@ -367,16 +367,21 @@ As of 2026-12-19:
   turn"
   (build 11, point 4), so a failure on
   the phone can be reported and fixed.
-- PR 5r: `v0.5.17`, in review. Look
+- PR 5r: `v0.5.17`, merged. Look
   around removed (build 11, point 3):
   the screen, the painter and its
   request, the row under the story,
   and its lines on the support and
-  privacy pages. Next: fold the dice
-  into the journal (build 11, point
-  2); tell the narrator about a change
-  the inventory refused so it corrects
-  it within the turn.
+  privacy pages.
+- PR 5s: `v0.5.18`, in review. The
+  dice screen is folded into the
+  journal (build 11, point 2): a Rolls
+  section at its end, newest first,
+  with the count; the toolbar is down
+  to Character, Skills and Journal.
+  Next: tell the narrator about a
+  change the inventory refused so it
+  corrects it within the turn.
 
 ### Next (proposed order)
 
