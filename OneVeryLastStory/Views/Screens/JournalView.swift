@@ -3,7 +3,8 @@ import SwiftUI
 /// The journal: the people, animals and
 /// important things the character met, by
 /// kind, newest first, each with the
-/// narrator's note on it.
+/// narrator's note on it; then every d20
+/// rolled in the adventure, newest first.
 struct JournalView: View {
   let save: Save
 
@@ -16,8 +17,9 @@ struct JournalView: View {
       Section {
         Text("""
           The people, animals and important \
-          things you meet are noted here \
-          as the story goes.
+          things you meet, and every roll \
+          of the dice, are noted here as \
+          the story goes.
           """)
           .foregroundStyle(.secondary)
       }
@@ -28,8 +30,29 @@ struct JournalView: View {
           )
         }
       }
+      Section {
+        ForEach(save.rolls, content: roll)
+      } header: {
+        Text("Rolls")
+      } footer: {
+        Text(save.rollSummary)
+      }
     }
     .navigationTitle("Journal")
+  }
+
+  /// A roll: what it was for, and how it
+  /// came out.
+  private func roll(
+    _ roll: RollRow
+  ) -> some View {
+    VStack(alignment: .leading) {
+      Text(roll.title)
+      Text(roll.detail)
+        .font(.footnote)
+        .foregroundStyle(.secondary)
+    }
+    .accessibilityElement(children: .combine)
   }
 
   /// An entry: its name, and its note if

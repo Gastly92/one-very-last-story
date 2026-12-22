@@ -87,7 +87,7 @@ final class CampaignsTests: XCTestCase {
   }
 
   /// A turn with a check plays; its roll
-  /// shows in the dice history, and the
+  /// shows in the journal's rolls, and the
   /// sample ends. No typing: a tap on the
   /// box can be lost when CI's runner
   /// stalls. Typed turns are unit tested
@@ -102,7 +102,10 @@ final class CampaignsTests: XCTestCase {
     app.button("Draw your dagger").tap()
     // The story ends, so the box goes.
     XCTAssertTrue(field.disappears())
-    app.button("Dice").tap()
+    app.button("Journal").tap()
+    // The rolls are the journal's last
+    // section: scroll to their count.
+    app.swipeUp()
     let count = app.text("2 rolls")
     XCTAssertTrue(count.appears())
   }
@@ -196,7 +199,10 @@ final class CampaignsTests: XCTestCase {
     let finish = app.button("Finish turn")
     finish.tap()
     XCTAssertTrue(finish.disappears())
-    app.button("Dice").tap()
+    app.button("Journal").tap()
+    // The rolls are the journal's last
+    // section: scroll to their count.
+    app.swipeUp()
     let count = app.text("2 rolls")
     XCTAssertTrue(count.appears())
   }

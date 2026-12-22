@@ -87,14 +87,6 @@ struct ScreenHost: View {
           }
         }
       }
-    case .dice:
-      NavigationStack {
-        FirstCampaign {
-          if let save = $0.save {
-            DiceView(save: save)
-          }
-        }
-      }
     case .settings, .settingsSignedIn,
       .settingsSignInFailed:
       NavigationStack {

@@ -26,8 +26,10 @@ The first build played since build 10
    them on the screen.
 2. **Dice tab.** "The dice tab I think
    is not needed and can be combined
-   with journal." Status: next, its
-   own PR.
+   with journal." Status: done in PR
+   5s (`v0.5.18`): the journal ends
+   with a Rolls section, and the dice
+   button and screen are gone.
 3. **Look around.** "Seems like 'look
    around' is not supported." The
    screen showed
