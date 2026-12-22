@@ -178,7 +178,8 @@ final class LayerTests: XCTestCase {
     )
     XCTAssertEqual(kept, effects)
     XCTAssertEqual(
-      covers.map(\.receipt),
+      covers.map(Effect.layer)
+        .map(\.receipt),
       [
         "Ward +4 layer", "Mail lost",
         "Grit −2", "Grit +1",
