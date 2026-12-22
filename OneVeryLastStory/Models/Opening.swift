@@ -185,7 +185,9 @@ struct SampleWriter: Writer {
         ? Sample.title : pitch,
       intro: start.intro,
       layers: start.layers.map {
-        Reserve(name: $0.name, size: $0.full)
+        Opening.Reserve(
+          name: $0.name, size: $0.full
+        )
       },
       items: start.items,
       suggestions: start.suggestions
