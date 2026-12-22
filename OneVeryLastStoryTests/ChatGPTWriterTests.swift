@@ -179,8 +179,10 @@ final class ChatGPTWriterTests: XCTestCase {
     let request = try ChatGPT.writing(
       "", model: "gpt-test", token: "token"
     )
+    let told = ChatGPT.manner(nil)
     XCTAssertEqual(
-      try request.prompt(), ChatGPT.surprise
+      try request.prompt(),
+      "\(ChatGPT.surprise)\n\n\(told)"
     )
   }
 
