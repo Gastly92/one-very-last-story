@@ -6,7 +6,7 @@ final class PitchTests: XCTestCase {
   /// and opens the new adventure.
   @MainActor
   func testBeginsFromAnIdea() {
-    let app = App.start(screen: .pitchIdea)
+    let app = App.show(.pitchIdea)
     app.button("Begin").tap()
     let bar = app.bar("A stolen queen bee")
     XCTAssertTrue(bar.appears())
@@ -22,9 +22,7 @@ final class PitchTests: XCTestCase {
   /// write.
   @MainActor
   func testPlanNotice() {
-    let app = App.start(
-      screen: .pitchPlanNotice
-    )
+    let app = App.show(.pitchPlanNotice)
     let carryOn = app.button("Continue")
     XCTAssertTrue(carryOn.appears())
     let says = NSPredicate(
@@ -45,7 +43,7 @@ final class PitchTests: XCTestCase {
   /// still there.
   @MainActor
   func testKeepsTheIdea() {
-    let app = App.start(screen: .campaigns)
+    let app = App.show(.campaigns)
     let idea = "A stolen queen bee"
     let field = app.descendants(
       matching: .any
@@ -72,7 +70,7 @@ final class PitchTests: XCTestCase {
   /// idea already typed stays for later.
   @MainActor
   func testSurprise() {
-    let app = App.start(screen: .pitchIdea)
+    let app = App.show(.pitchIdea)
     app.button("Surprise me").tap()
     let bar = app.bar("The Watchtower")
     XCTAssertTrue(bar.appears())

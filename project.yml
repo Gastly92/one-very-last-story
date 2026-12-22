@@ -31,12 +31,22 @@ settings:
 packages:
   TestSupport:
     path: Packages/TestSupport
+  # Shared with every app, from the
+  # template's .github at the release CI
+  # is pinned to (.ci), so a release bump
+  # brings its fixes. Screen jumps for UI
+  # tests and the localization check.
+  Screens:
+    path: .ci/.github/packages/Screens
 targets:
   OneVeryLastStory:
     type: application
     platform: iOS
     sources:
       - OneVeryLastStory
+    dependencies:
+      - package: Screens
+        product: ScreenJumps
     settings:
       base:
         PRODUCT_BUNDLE_IDENTIFIER:
@@ -83,6 +93,8 @@ targets:
           OneVeryLastStory/Support/ScreenID.swift
     dependencies:
       - target: OneVeryLastStory
+      - package: Screens
+        product: ScreenTests
     settings:
       base:
         PRODUCT_BUNDLE_IDENTIFIER:

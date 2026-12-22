@@ -32,7 +32,8 @@ struct OneVeryLastStoryApp: App {
       ScreenHost(
         screen: launch.screen,
         defaults: launch.defaults,
-        chatGPT: launch.chatGPT
+        chatGPT: launch.chatGPT,
+        jumpable: launch.jumpable
       )
       .modelContainer(container)
     case .failure(let error):

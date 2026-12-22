@@ -6,7 +6,7 @@ final class CampaignsTests: XCTestCase {
   /// The list, with the seeded campaign.
   @MainActor
   private func list() -> App {
-    App.start(screen: .campaigns)
+    App.show(.campaigns)
   }
 
   /// Static text containing `words`.
@@ -94,7 +94,7 @@ final class CampaignsTests: XCTestCase {
   /// (`SampleTests`).
   @MainActor
   func testCheckRolls() {
-    let app = App.start(screen: .campaign)
+    let app = App.show(.campaign)
     let field = field(app)
     // The story is long: scroll its ideas
     // out from under the text box first.
@@ -114,9 +114,7 @@ final class CampaignsTests: XCTestCase {
   /// can be dropped.
   @MainActor
   func testDiscardsUnfinishedTurn() {
-    let app = App.start(
-      screen: .campaignPending
-    )
+    let app = App.show(.campaignPending)
     app.button("Discard turn").tap()
     XCTAssertTrue(field(app).appears())
     XCTAssertFalse(
@@ -159,8 +157,8 @@ final class CampaignsTests: XCTestCase {
   /// dropped.
   @MainActor
   func testSignedOutUnfinishedTurn() {
-    let app = App.start(
-      screen: .campaignSignedOutPending
+    let app = App.show(
+      .campaignSignedOutPending
     )
     let discard = app.button("Discard turn")
     XCTAssertTrue(discard.appears())
@@ -177,9 +175,7 @@ final class CampaignsTests: XCTestCase {
   /// the turn box shows.
   @MainActor
   func testPlanNotice() {
-    let app = App.start(
-      screen: .campaignPlanNotice
-    )
+    let app = App.show(.campaignPlanNotice)
     let carryOn = app.button("Continue")
     XCTAssertTrue(carryOn.appears())
     XCTAssertTrue(
@@ -193,9 +189,7 @@ final class CampaignsTests: XCTestCase {
   /// An unfinished turn plays to its end.
   @MainActor
   func testFinishesUnfinishedTurn() {
-    let app = App.start(
-      screen: .campaignPending
-    )
+    let app = App.show(.campaignPending)
     let finish = app.button("Finish turn")
     finish.tap()
     XCTAssertTrue(finish.disappears())

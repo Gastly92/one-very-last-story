@@ -23,6 +23,10 @@ struct AppLaunch {
   /// or in UI tests the one given with
   /// `-showScreen <id>`.
   let screen: ScreenID
+  /// In UI tests, with `-screenJumps`:
+  /// hidden buttons show any screen
+  /// without relaunching (`ScreenHost`).
+  let jumpable: Bool
   /// The opened store, or the error that
   /// stopped it from opening.
   let store:
@@ -54,6 +58,8 @@ struct AppLaunch {
       ? id.flatMap(ScreenID.init(rawValue:))
       : nil
     screen = shown ?? .campaigns
+    jumpable = testing
+      && args.contains("-screenJumps")
     defaults = testing
       ? Self.cleanDefaults() : .standard
     chatGPT = testing
@@ -82,6 +88,32 @@ struct AppLaunch {
       into: container.mainContext,
       kind: screen.seed
     )
+  }
+
+  /// Empties `context` and UI tests'
+  /// settings, then sets both up as a
+  /// launch on `screen` does, so a jump
+  /// (`ScreenHost`) shows the screen as a
+  /// fresh launch would.
+  static func reset(
+    _ context: ModelContext,
+    defaults: UserDefaults,
+    for screen: ScreenID
+  ) throws {
+    let all = FetchDescriptor<Campaign>()
+    for campaign in try context.fetch(all) {
+      context.delete(campaign)
+    }
+    defaults.removePersistentDomain(
+      forName: testSuite
+    )
+    screen.prepare(defaults)
+    if screen.isSeeded {
+      SeedData.insert(
+        into: context, kind: screen.seed
+      )
+    }
+    try context.save()
   }
 
   /// Where the store is: on disk normally.
