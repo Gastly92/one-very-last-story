@@ -230,7 +230,7 @@ struct Pending: Codable, Equatable,
   enum CodingKeys: String, CodingKey {
     case id, start, message, rolls, stages
     case told, draft, question, answers
-    case corrected
+    case corrected, refused
   }
 
   let id: String
@@ -254,6 +254,10 @@ struct Pending: Codable, Equatable,
   /// refused), so another disagreement is
   /// disputed.
   var corrected = false
+  /// The narrator's steps the app refused
+  /// (since 0.5.19), each as the narrator
+  /// is told of it (`Refused.note`).
+  var refused: [String] = []
 
   /// Every staged change, in order.
   var effects: [Effect] {

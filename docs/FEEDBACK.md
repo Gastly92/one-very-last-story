@@ -59,10 +59,17 @@ The first build played since build 10
    out in `Diagnosis`; an error it
    doesn't know shows as `unknown`,
    never as its own text).
-   Then: tell the narrator about a
-   refused change so it can correct it
-   within the turn, instead of
-   stopping.
+   PR 5t (`v0.5.19`): a step the app
+   refuses (a change the inventory
+   won't take, or a tool call it can't
+   read) no longer stops the turn. The
+   turn saves why, the narrator is told
+   in its next request and corrects it;
+   only the fourth refusal in one turn
+   stops it, with the code as before.
+   Which error the build 11 turn hit is
+   still unknown: that build showed no
+   code.
 
 ## Build 10 (2026-12-20)
 

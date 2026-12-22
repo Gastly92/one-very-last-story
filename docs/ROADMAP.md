@@ -373,15 +373,22 @@ As of 2026-12-19:
   request, the row under the story,
   and its lines on the support and
   privacy pages.
-- PR 5s: `v0.5.18`, in review. The
+- PR 5s: `v0.5.18`, merged. The
   dice screen is folded into the
   journal (build 11, point 2): a Rolls
   section at its end, newest first,
   with the count; the toolbar is down
   to Character, Skills and Journal.
-  Next: tell the narrator about a
-  change the inventory refused so it
-  corrects it within the turn.
+- PR 5t: `v0.5.19`, in review. A step
+  the app refuses is told to the
+  narrator instead of stopping the turn
+  (build 11, point 4): the turn saves
+  each refusal with why
+  (`Pending.refused`), the next request
+  lists them, and the narrator calls
+  again with what fits the sheet. A
+  turn takes three; the fourth stops it
+  with the error's code.
 
 ### Next (proposed order)
 

@@ -35,7 +35,11 @@ enum TurnError: Error, Equatable {
 /// words the narrator wrote on the way to
 /// it, so a turn cut short resumes with the
 /// same rolls, words and draft; a roll that
-/// couldn't be saved is never shown.
+/// couldn't be saved is never shown. A step
+/// the app refuses (a change the ledger
+/// won't take, a call the tools don't) is
+/// saved as refused and told to the
+/// narrator, which goes on from there.
 @MainActor
 struct TurnRunner {
   /// The most steps one turn may take.
@@ -44,6 +48,9 @@ struct TurnRunner {
   let narrator: any Narrator
   let reviewer: any Reviewer
   let store: any Saving
+  /// How many refused steps a turn may
+  /// have; the next stops it, with why.
+  var patience = 3
   /// The narrator's words as it writes
   /// them, for the screen, until they're
   /// saved with their step.
@@ -138,7 +145,10 @@ struct TurnRunner {
   /// The turn after the narrator's next
   /// step, with the words it wrote on the
   /// way, or `nil` if that step was taken
-  /// already (its words are dropped).
+  /// already (its words are dropped). A
+  /// step the app refuses is noted in the
+  /// turn for the narrator's next answer,
+  /// while the turn has the patience.
   private func advance(
     _ pending: Pending,
     _ save: Save,
@@ -147,14 +157,20 @@ struct TurnRunner {
     let staged = try save.applying(
       pending.effects
     )
-    let step = try await narrator.next(
-      TurnContext(
-        save: save,
-        pending: pending,
-        staged: staged,
-        telling: telling
-      )
+    let context = TurnContext(
+      save: save,
+      pending: pending,
+      staged: staged,
+      telling: telling
     )
+    let answer: Result<Step, Refused>
+    do {
+      let step = try await narrator
+        .next(context)
+      answer = .success(step)
+    } catch let error as ToolError {
+      answer = .failure(Refused(error))
+    }
     // The save may have changed while the
     // narrator answered (a discard, or
     // another turn): its answer is stale.
@@ -163,28 +179,15 @@ struct TurnRunner {
     }
     var turn = pending
     turn.told += telling.take()
-    switch step {
-    case .roll(let request):
-      return try rolling(
-        request, turn, staged: staged
+    do {
+      return try take(
+        answer.get(), turn, staged: staged
       )
-    case let .stage(action, effects):
-      return try staging(
-        action,
-        effects,
-        turn,
-        staged: staged
-      )
-    case .finish(let ending):
-      var drafted = turn
-      drafted.draft = Ending(
-        text: turn.told + ending.text,
-        suggestions: ending.suggestions,
-        scene: ending.scene,
-        gist: ending.gist,
-        met: ending.met
-      )
-      return drafted
+    } catch let refused as Refused {
+      guard turn.refused.count < patience
+      else { throw refused.cause }
+      turn.refused.append(refused.note)
+      return turn
     }
   }
 
@@ -200,63 +203,6 @@ struct TurnRunner {
     }
     save.pending = nil
     try keep(save, in: campaign)
-  }
-
-  /// The turn with `request` rolled (its
-  /// cost, if any, staged with it), or `nil`
-  /// if it was already rolled. Its cost is
-  /// always paid: changes staged for the
-  /// same action don't stand in for it.
-  private func rolling(
-    _ request: Request,
-    _ pending: Pending,
-    staged: Save
-  ) throws -> Pending? {
-    let action = request.action
-    guard pending.roll(for: action) == nil
-    else { return nil }
-    var next = pending
-    let cost = request.cost
-    if !cost.isEmpty {
-      _ = try staged.applying(cost)
-      next.stages.append(
-        Stage(
-          action: action,
-          effects: cost,
-          isCost: true
-        )
-      )
-    }
-    next.rolls.append(
-      Roll(
-        action: action,
-        label: request.label,
-        target: request.target,
-        result: roll(),
-        after: next.told.count
-      )
-    )
-    return next
-  }
-
-  /// The turn with `effects` staged for
-  /// `action`, or `nil` if it already has
-  /// changes staged.
-  private func staging(
-    _ action: String,
-    _ effects: [Effect],
-    _ pending: Pending,
-    staged: Save
-  ) throws -> Pending? {
-    guard !pending.isStaged(action) else {
-      return nil
-    }
-    _ = try staged.applying(effects)
-    var next = pending
-    next.stages.append(
-      Stage(action: action, effects: effects)
-    )
-    return next
   }
 
   /// Applies the turn's changes and adds it

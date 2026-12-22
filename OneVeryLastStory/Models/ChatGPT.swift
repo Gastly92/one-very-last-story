@@ -161,7 +161,12 @@ enum ChatGPT {
     Call one tool at a time: its result \
     comes back in the turn so far, with \
     the words you already wrote. Never \
-    make up a roll.
+    make up a roll. A call the app \
+    refused is listed under Refused with \
+    why, and changed nothing: the sheet is \
+    right. Call again with what fits the \
+    sheet, or go on without it, and tell \
+    the story so it agrees with the sheet.
     """
 
   /// The game as the narrator sees it: the
@@ -178,6 +183,8 @@ enum ChatGPT {
       .map(\.receipt)
     let told = pending.told
       .joined(separator: "\n\n")
+    let refused = pending.refused
+      .joined(separator: "; ")
     return """
       The story so far:
       \(story(context.save))
@@ -199,6 +206,7 @@ enum ChatGPT {
       Rolls: \(rolls.joined(separator: "; "))
       Changes: \
       \(changes.joined(separator: "; "))
+      Refused: \(refused)
       You wrote: \
       \(told)
       """
