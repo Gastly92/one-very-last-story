@@ -96,7 +96,10 @@ extension ChatGPT {
     _ entries: [Figure]
   ) -> String {
     let lines = entries.map {
-      let kind = $0.kind.rawValue
+      var kind = $0.kind.rawValue
+      if let bond = $0.bond {
+        kind += ", \(bond)"
+      }
       return "\($0.name) (\(kind)): "
         + $0.note
     }
@@ -134,7 +137,13 @@ extension ChatGPT {
     "note": {"type": "string",
     "description": "who or what it is \
     and how things stand now, in a \
-    sentence."}},
+    sentence."},
+    "bond": {"type": "string",
+    "description": "for a person or \
+    animal: what they are to the \
+    character now, in a word or two \
+    (stranger, acquaintance, friend, \
+    rival, sworn enemy, lover)."}},
     "required": ["name", "kind", "note"]}
     """
 }

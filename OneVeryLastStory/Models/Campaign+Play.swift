@@ -34,6 +34,18 @@ extension Campaign {
     )
   }
 
+  /// Has the story told in `style` from
+  /// the next turn. Not while a turn is
+  /// being played: it began on the save
+  /// as it was.
+  func restyle(_ style: Style) {
+    guard var next = save,
+      next.pending == nil
+    else { return }
+    next.style = style
+    keep(next)
+  }
+
   /// Replaces the state with `save`.
   func keep(_ save: Save) {
     let json = try? JSONEncoder()

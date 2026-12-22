@@ -11,7 +11,8 @@ final class LoadPromptTests: XCTestCase {
   func testOpening() throws {
     let json = """
       {"title": "Ash", "intro": ["Go."],
-      "health": 10, "carry": 30,
+      "layers": [{"name": "grit",
+      "size": 10}], "carry": 30,
       "suggestions": ["Wait"],
       "items": [{"item": "rope",
       "count": 2, "weight": 4,

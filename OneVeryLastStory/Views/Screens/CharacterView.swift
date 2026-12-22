@@ -1,44 +1,87 @@
 import SwiftUI
 
-/// The character sheet: health, how much
-/// they carry against what they can, what
-/// they have on them (held, worn,
-/// balanced on their head: where the
-/// story put it),
-/// what's in their pack, coins too, and
-/// what each companion carries.
+/// The character sheet: their layers (what
+/// keeps them in the fight), how much
+/// they carry against what they can,
+/// everything they have in one list (each
+/// thing's place under its name, if the
+/// story gave it one), what each companion
+/// carries, and how the story is told,
+/// which the player can change between
+/// turns.
 struct CharacterView: View {
   let save: Save
+  /// Restyles the adventure; `nil` where
+  /// there's none to change (snapshots).
+  private let restyle: ((Style) -> Void)?
 
-  init(save: Save) {
+  init(
+    save: Save,
+    restyle: ((Style) -> Void)? = nil
+  ) {
     self.save = save
+    self.restyle = restyle
   }
 
   var body: some View {
     List {
-      Section {
-        LabeledContent(
-          "Health", value: save.healthLabel
-        )
+      layers
+      Section("Inventory") {
         if let load = save.loadLabel {
           LabeledContent("Load", value: load)
         }
-      }
-      if !save.placed.isEmpty {
-        Section("On you") {
-          ForEach(save.placed, content: row)
-        }
-      }
-      Section("Inventory") {
-        ForEach(save.packed, content: row)
+        ForEach(save.items, content: row)
       }
       ForEach(save.party) { companion in
         Section(companion.name) {
           carried(companion.items)
         }
       }
+      StylePickers(
+        tone: bound(\.tone),
+        will: bound(\.will),
+        length: bound(\.length),
+        note: """
+          Changes count from your next \
+          turn.
+          """
+      )
+      .disabled(save.pending != nil)
     }
     .navigationTitle("Character")
+  }
+
+  private var layers: some View {
+    Section {
+      ForEach(save.layers) {
+        LabeledContent(
+          $0.name, value: $0.label
+        )
+      }
+    } header: {
+      Text("Layers")
+    } footer: {
+      Text("""
+        Harm comes off the top layer \
+        first. With nothing left in any, \
+        you’re out of the fight.
+        """)
+    }
+  }
+
+  /// One of the style's choices; setting
+  /// it restyles the adventure.
+  private func bound<Choice>(
+    _ path: WritableKeyPath<Style, Choice>
+  ) -> Binding<Choice> {
+    let style = save.style ?? Style()
+    return Binding {
+      style[keyPath: path]
+    } set: {
+      var next = style
+      next[keyPath: path] = $0
+      restyle?(next)
+    }
   }
 
   /// What a companion carries.
@@ -72,10 +115,10 @@ struct CharacterView: View {
         Text(note)
       }
       if let heft = stack.heft {
-        Text(heft)
+        Label(heft, systemImage: "scalemass")
       }
       if let bonus = stack.bonus {
-        Text(bonus)
+        Label(bonus, systemImage: "bag")
       }
     }
   }

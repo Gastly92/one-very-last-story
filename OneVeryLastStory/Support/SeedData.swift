@@ -131,7 +131,10 @@ enum SeedData {
     _ note: String
   ) -> Figure {
     Figure(
-      name: name, kind: kind, note: note
+      name: name,
+      kind: kind,
+      note: note,
+      bond: kind == .thing ? nil : "wary"
     )
   }
 

@@ -12,7 +12,10 @@
 /// and skills (`Power`). `detail` notes
 /// what's known about an item they have
 /// (`Detail`), and `limit` sets how much
-/// they can carry.
+/// they can carry. `hurt` and `heal` go
+/// through the character's layers
+/// (`Save.harm`, `Save.mend`), and `layer`
+/// changes one by name (`Cover`).
 enum Effect: Codable, Equatable, Sendable {
   case add(item: String, count: Int)
   case use(item: String, count: Int)
@@ -25,6 +28,7 @@ enum Effect: Codable, Equatable, Sendable {
   case power(Power)
   case detail(item: String, Detail)
   case limit(Double)
+  case layer(Cover)
 
   init(from decoder: any Decoder) throws {
     self = try Stored(from: decoder).effect
@@ -54,6 +58,7 @@ private enum Stored: Codable {
   case power(Power)
   case detail(item: String, detail: Detail)
   case limit(Double)
+  case layer(Cover)
 
   init(_ effect: Effect) {
     switch effect {
@@ -81,6 +86,8 @@ private enum Stored: Codable {
       )
     case .limit(let most):
       self = .limit(most)
+    case .layer(let cover):
+      self = .layer(cover)
     }
   }
 
@@ -113,6 +120,8 @@ private enum Stored: Codable {
       .detail(item: item, detail)
     case .limit(let most):
       .limit(most)
+    case .layer(let cover):
+      .layer(cover)
     }
   }
 }

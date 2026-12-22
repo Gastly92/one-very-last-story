@@ -9,7 +9,11 @@ final class OpeningTests: XCTestCase {
   private let opening = Opening(
     title: "The Tide Bargain",
     intro: ["The sea speaks.", "It waits."],
-    health: 12,
+    layers: [
+      Opening.Reserve(
+        name: "grit", size: 12
+      ),
+    ],
     items: [
       Stack(item: "gold", count: 3),
       Stack(
@@ -54,12 +58,16 @@ final class OpeningTests: XCTestCase {
     let fine = await Opening.write(
       "  The sea talks \n",
       with: writer,
+      style: Style(tone: .dark),
       at: testNow
     ) { begun.append($0) }
     XCTAssertNil(fine)
     XCTAssertEqual(
       begun.map(\.title),
       ["The Tide Bargain"]
+    )
+    XCTAssertEqual(
+      begun.first?.save?.style?.tone, .dark
     )
     let pitches = await writer.pitches
     XCTAssertEqual(
@@ -68,6 +76,7 @@ final class OpeningTests: XCTestCase {
     let problem = await Opening.write(
       "The sea talks",
       with: Fails(ChatGPTError.usageLimit),
+      style: nil,
       at: testNow
     ) { begun.append($0) }
     XCTAssertEqual(problem, .usageLimit)
@@ -97,17 +106,21 @@ final class OpeningTests: XCTestCase {
 
   /// The sample writer opens the sample,
   /// titled with the idea.
-  func testSampleWriter() {
+  func testSampleWriter() async {
     let start = Save.start()
-    let sample = SampleWriter().open("Bees")
+    var steps: [WritingStep] = []
+    let sample = await SampleWriter {
+      steps.append($0)
+    }
+    .open("Bees")
+    XCTAssertEqual(steps, [.checking])
     XCTAssertEqual(sample.title, "Bees")
-    XCTAssertEqual(
-      SampleWriter().open("").title,
-      Sample.title
-    )
+    let plain = await SampleWriter()
+      .open("")
+    XCTAssertEqual(plain.title, Sample.title)
     XCTAssertEqual(sample.intro, start.intro)
     XCTAssertEqual(
-      sample.health, start.health
+      sample.layers.map(\.size), [10]
     )
     XCTAssertEqual(sample.items, start.items)
     XCTAssertEqual(

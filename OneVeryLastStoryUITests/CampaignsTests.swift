@@ -23,7 +23,8 @@ final class CampaignsTests: XCTestCase {
   }
 
   /// Starts the sample from the
-  /// new-adventure sheet, plays a turn, then
+  /// new-adventure sheet (the sample
+  /// writer's surprise), plays a turn, then
   /// quits and reopens to the same story and
   /// character sheet. The store is kept on
   /// disk across the launches.
@@ -36,14 +37,19 @@ final class CampaignsTests: XCTestCase {
       arguments: keep + ["-resetData"]
     )
     app.button("New adventure").tap()
-    app.button("Play the sample adventure")
-      .tap()
+    // The sample writer opens the sample.
+    app.button("Surprise me").tap()
     // A tap plays a suggestion.
     app.button("Climb the stairs").tap()
     let stranger = text(
       app, containing: "a stranger sits"
     )
     XCTAssertTrue(stranger.appears())
+    // Up to what the player did, and back
+    // down to the latest line.
+    app.button("Previous message").tap()
+    app.button("Latest").tap()
+    XCTAssertTrue(stranger.exists)
 
     app = App.start(
       screen: .campaignsEmpty,
@@ -60,9 +66,17 @@ final class CampaignsTests: XCTestCase {
     XCTAssertFalse(
       app.button("Climb the stairs").exists
     )
+    checkCharacter(app)
+  }
+
+  /// The character sheet shows the
+  /// sample's layer, and how the story is
+  /// told can be changed there.
+  @MainActor
+  private func checkCharacter(_ app: App) {
     app.button("Character").tap()
     // A LabeledContent row can read as one
-    // element: "Health", with its value.
+    // element: the layer, with its value.
     let shown = "10 of 10"
     let has = NSPredicate(
       format: "label CONTAINS %@ OR "
@@ -73,6 +87,23 @@ final class CampaignsTests: XCTestCase {
     let all = app.descendants(matching: .any)
     let health = all.matching(has).firstMatch
     XCTAssertTrue(health.appears())
+    // How it's told is the last section.
+    app.swipeUp()
+    let tone = NSPredicate(
+      format: "label BEGINSWITH %@", "Tone"
+    )
+    app.buttons.matching(tone)
+      .firstMatch.tap()
+    app.button("Dark").tap()
+    let dark = NSPredicate(
+      format: "label CONTAINS %@ OR "
+        + "value == %@",
+      "Dark",
+      "Dark"
+    )
+    let picked = app.buttons.matching(dark)
+      .firstMatch
+    XCTAssertTrue(picked.appears())
   }
 
   /// The turn box, a text field or, as it

@@ -163,13 +163,21 @@ extension ChatGPT {
     {"type": "object", "properties": {
     "kind": {"type": "string", "enum": [
     "add", "use", "hurt", "heal",
+    "shield", "shed",
     "move", "join", "leave", "spend",
     "restore", "grow", "learn",
     "forget", "describe", "limit"]},
     "amount": {"type": "integer",
     "minimum": 1, "description": "for \
-    add, use, hurt, heal, spend, restore \
-    and grow."},
+    add, use, hurt, heal, shield, spend, \
+    restore and grow."},
+    "layer": {"type": "string",
+    "description": "for shield and shed: \
+    the layer's name. On hurt or heal: \
+    the one layer it goes to; leave out \
+    for harm to come off the outermost \
+    layer in, and mending to fill the \
+    innermost out."},
     "item": {"type": "string",
     "description": "for add, use, move \
     and describe. Coins are items: gold \

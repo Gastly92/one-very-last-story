@@ -3,7 +3,7 @@ import SwiftUI
 
 /// The adventures, oldest first: + writes
 /// a new one from the player's idea (or
-/// starts the sample) and opens it, a tap
+/// its own) and opens it, a tap
 /// opens one, and a long-press offers
 /// Delete. The gear opens Settings.
 struct CampaignListView: View {
@@ -52,7 +52,7 @@ struct CampaignListView: View {
           systemImage: "book.closed",
           description: Text("""
             Tap + to write one from your \
-            idea, or to play the sample.
+            idea.
             """)
         )
       }

@@ -121,9 +121,13 @@ struct Correction: Equatable, Sendable {
 extension Save {
   /// Whether `reviewed` leaves the save
   /// holding what `proposed` does, by the
-  /// ledger's rules (a heal stops at full
-  /// health; items match by exact name, in
-  /// any order). Where things are doesn't
+  /// ledger's rules (mending stops at
+  /// whole; items match by exact name, in
+  /// any order). Harm and mending count
+  /// by how much is left in all the
+  /// layers together, whichever layer the
+  /// narrator named. Where things are
+  /// doesn't
   /// count: the story places them, and
   /// either reading's `move` is left out.
   /// Changes the ledger refuses never
@@ -134,9 +138,11 @@ extension Save {
   ) -> Bool {
     let ours = try? applying(
       proposed.filter(\.counts)
+        .map(\.tallied)
     )
     let theirs = try? applying(
       reviewed.filter(\.counts)
+        .map(\.tallied)
     )
     guard let ours, let theirs else {
       return false
@@ -167,16 +173,29 @@ struct SampleReviewer: Reviewer {
 
 extension Effect {
   /// Whether it changes what the character
-  /// has or their health (`move` only
-  /// moves things, and companions' things
-  /// are their own).
+  /// has or how much harm they can still
+  /// take (`move` only moves things,
+  /// companions' things are their own,
+  /// and a layer gained or lost is the
+  /// narrator's alone).
   var counts: Bool {
     switch self {
     case .add, .use, .hurt, .heal:
       true
+    case .layer(let cover):
+      cover.tally != nil
     case .move, .join, .leave, .ally,
       .power, .detail, .limit:
       false
     }
+  }
+
+  /// The change as the review counts it:
+  /// harm or mending to a named layer as
+  /// that much to the character.
+  var tallied: Self {
+    guard case .layer(let cover) = self
+    else { return self }
+    return cover.tally ?? self
   }
 }

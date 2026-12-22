@@ -8,7 +8,11 @@ final class ChatGPTOutfitTests: XCTestCase {
   private let opening = Opening(
     title: "The Tide Bargain",
     intro: ["The sea speaks."],
-    health: 12,
+    layers: [
+      Opening.Reserve(
+        name: "grit", size: 12
+      ),
+    ],
     items: [
       Stack(item: "gold", count: 3),
       Stack(
@@ -25,7 +29,8 @@ final class ChatGPTOutfitTests: XCTestCase {
   private let begin = """
     {"title": "The Tide Bargain", \
     "intro": ["The sea speaks."], \
-    "health": 12, \
+    "layers": [{"name": "grit", \
+    "size": 12}], \
     "items": [{"item": "gold", \
     "count": 3}], \
     "suggestions": ["Answer it"]}
@@ -204,7 +209,7 @@ final class ChatGPTOutfitTests: XCTestCase {
       added.intro, opening.intro
     )
     XCTAssertEqual(
-      added.health, opening.health
+      added.layers, opening.layers
     )
     XCTAssertEqual(
       added.suggestions, opening.suggestions

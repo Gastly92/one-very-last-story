@@ -3,7 +3,7 @@ import Foundation
 /// How a new adventure opens, written from
 /// the player's idea: its title, the
 /// story's first words, the character's
-/// full health, what they carry (each item
+/// layers, what they carry (each item
 /// with a place, if it isn't in the pack)
 /// and what the player might do first.
 /// Also what the character can do, if the
@@ -21,7 +21,9 @@ struct Opening: Decodable, Equatable,
 
   let title: String
   let intro: [String]
-  let health: Int
+  /// What keeps the character in the
+  /// fight, outermost first, each whole.
+  let layers: [Reserve]
   var items: [Stack]
   let suggestions: [String]
   var pools: [Reserve]?
@@ -39,8 +41,12 @@ struct Opening: Decodable, Equatable,
   /// is the first.
   var save: Save {
     var begun = Save(
-      health: health,
-      maxHealth: health,
+      layers: layers.map {
+        Layer(
+          $0.name.cut(to: Layer.nameLength),
+          $0.size
+        )
+      },
       items: items.map(\.tidy),
       intro: intro,
       log: [],
@@ -66,25 +72,33 @@ struct Opening: Decodable, Equatable,
   }
 
   /// A new adventure that opens this way,
-  /// started at `date`.
+  /// started at `date` and told in
+  /// `style`.
   @MainActor
-  func campaign(at date: Date) -> Campaign {
+  func campaign(
+    at date: Date,
+    style: Style? = nil
+  ) -> Campaign {
     let campaign = Campaign(
       title: title, created: date
     )
-    campaign.keep(save)
+    var begun = save
+    begun.style = style
+    campaign.keep(begun)
     return campaign
   }
 
   /// Has `writer` open an adventure from
   /// `pitch` (its own idea, if blank), and
   /// gives it to `begin`, started at
-  /// `date`; what to show if it
-  /// couldn't (`nil`: it began).
+  /// `date` and told in `style`; what to
+  /// show if it couldn't (`nil`: it
+  /// began).
   @MainActor
   static func write(
     _ pitch: String,
     with writer: any Writer,
+    style: Style?,
     at date: Date,
     begin: (Campaign) -> Void
   ) async -> PitchProblem? {
@@ -94,7 +108,11 @@ struct Opening: Decodable, Equatable,
           in: .whitespacesAndNewlines
         )
       )
-      begin(opening.campaign(at: date))
+      begin(
+        opening.campaign(
+          at: date, style: style
+        )
+      )
       return nil
     } catch {
       return PitchProblem(error)
@@ -154,13 +172,21 @@ protocol Writer: Sendable {
 /// player's idea, or as the sample if
 /// there's none.
 struct SampleWriter: Writer {
-  func open(_ pitch: String) -> Opening {
+  /// Told the last step, as it gets there.
+  var progress: Progress?
+
+  func open(
+    _ pitch: String
+  ) async -> Opening {
+    await progress?(.checking)
     let start = Save.start()
     return Opening(
       title: pitch.isEmpty
         ? Sample.title : pitch,
       intro: start.intro,
-      health: start.health,
+      layers: start.layers.map {
+        Reserve(name: $0.name, size: $0.full)
+      },
       items: start.items,
       suggestions: start.suggestions
     )

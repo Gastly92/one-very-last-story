@@ -16,6 +16,18 @@ struct Line: Identifiable, Equatable {
   let kind: Kind
 }
 
+extension [Line] {
+  /// The player's line before the line
+  /// `id` (their last, with no `id`), if
+  /// there is one.
+  func turn(before id: Int?) -> Int? {
+    let end = id ?? count
+    return last {
+      $0.kind == .player && $0.id < end
+    }?.id
+  }
+}
+
 /// A roll for the dice history.
 struct RollRow: Identifiable, Equatable {
   let turn: Int
@@ -84,9 +96,11 @@ extension Effect {
           """
       )
     case .hurt(let amount):
-      String(localized: "Health −\(amount)")
+      String(localized: "Harm \(amount)")
     case .heal(let amount):
-      String(localized: "Health +\(amount)")
+      String(localized: "Mended \(amount)")
+    case .layer(let cover):
+      cover.receipt
     case let .move(item, place?):
       String(
         localized: """
@@ -133,17 +147,6 @@ extension Effect {
 }
 
 extension Save {
-  /// What the character has out of the
-  /// pack (held, worn and so on), in order.
-  var placed: [Stack] {
-    items.filter { $0.place != nil }
-  }
-
-  /// What's in the pack, in order.
-  var packed: [Stack] {
-    items.filter { $0.place == nil }
-  }
-
   /// The recap: the opening, then each turn
   /// (what the player did, what happened
   /// with its rolls in the order they came,
@@ -254,13 +257,6 @@ extension Save {
     let open = pending == nil && !isOver
     let asked = pending?.question != nil
     return (open || asked) && !text.isEmpty
-  }
-
-  /// E.g. "8 of 10".
-  var healthLabel: String {
-    String(
-      localized: "\(health) of \(maxHealth)"
-    )
   }
 
   /// How many dice were rolled.

@@ -20,6 +20,19 @@ left without reading the whole chat.
   nonpositive quantities, and unsupported
   changes. Remove empty stacks. Apply the
   approved batch atomically.
+- The character has no health number:
+  the story names their layers
+  (`Save.layers`), such as grit, a mail
+  coat or a ward, each with how much is
+  left. Harm comes off the outermost
+  first and mending fills the innermost
+  first, unless the narrator names one.
+  The narrator can add or grow a layer
+  (`shield`) or take one away (`shed`),
+  up to six. With nothing left in any,
+  the character is out of the fight.
+  The review counts harm and mending
+  across all layers, not which one.
 - Followers and allies carry their own
   things (`Save.party`), under the same
   ledger rules: the narrator names whose

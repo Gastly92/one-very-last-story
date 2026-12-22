@@ -67,7 +67,7 @@ struct CampaignView: View {
       if let save = campaign.save {
         playing(save)
       } else {
-        unreadable
+        Unreadable()
       }
     }
     .navigationTitle(campaign.title)
@@ -76,11 +76,30 @@ struct CampaignView: View {
   private func playing(
     _ save: Save
   ) -> some View {
+    let lines = save.story(
+      writing: telling.words
+    )
+    return ScrollViewReader { proxy in
+      story(save, lines)
+        .safeAreaInset(edge: .bottom) {
+          VStack(spacing: 0) {
+            StoryJumps(lines: lines) {
+              proxy.scrollTo($0, anchor: $1)
+            }
+            bar(save)
+          }
+        }
+    }
+    .toolbar { toolbar(save) }
+  }
+
+  private func story(
+    _ save: Save,
+    _ lines: [Line]
+  ) -> some View {
     List {
       Section {
-        ForEach(
-          save.story(writing: telling.words)
-        ) { line($0) }
+        ForEach(lines) { line($0) }
       } header: {
         Text("Story")
       } footer: {
@@ -94,10 +113,6 @@ struct CampaignView: View {
       }
     }
     .defaultScrollAnchor(.bottom)
-    .safeAreaInset(edge: .bottom) {
-      bar(save)
-    }
-    .toolbar { toolbar(save) }
   }
 
   private func line(
@@ -188,25 +203,6 @@ struct CampaignView: View {
     }
   }
 
-  /// A save this version can't read: kept
-  /// as it is, with nothing to tap.
-  private var unreadable: some View {
-    List {
-      Label(
-        "Can’t open this adventure",
-        systemImage:
-          "exclamationmark.triangle"
-      )
-      .foregroundStyle(.red)
-      Text("""
-        It may be from a newer version of \
-        the app, or damaged. It’s kept as \
-        it was, so update the app and try \
-        again.
-        """)
-    }
-  }
-
   @ToolbarContentBuilder
   private func toolbar(
     _ save: Save
@@ -215,7 +211,9 @@ struct CampaignView: View {
       placement: .primaryAction
     ) {
       NavigationLink {
-        CharacterView(save: save)
+        CharacterView(save: save) {
+          campaign.restyle($0)
+        }
       } label: {
         Label(
           "Character",

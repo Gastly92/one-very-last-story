@@ -234,8 +234,8 @@ extension ChatGPT {
       \(story(save))
 
       The character before the turn: \
-      health \(save.health) of \
-      \(save.maxHealth), items: \
+      layers \(layers(save.layers)), \
+      items: \
       \(items(save.items)).
       Companions: \(party(save.party))
       \(powers(save))

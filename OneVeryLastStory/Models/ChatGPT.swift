@@ -105,7 +105,25 @@ enum ChatGPT {
     telling the outcome of an action that \
     could fail, call `roll`. Call `change` \
     for anything the character gains, \
-    spends, uses, loses or suffers. Coins \
+    spends, uses, loses or suffers.
+
+    The character has no health number, \
+    only layers: what keeps them in the \
+    fight, outermost first (armour, a \
+    ward, their own grit). `hurt` takes \
+    harm off the outermost layer in, and \
+    `heal` mends the innermost out; give \
+    `layer` only when the story sends it \
+    to one layer (poison past the armour, \
+    a smith mending the mail). `shield` \
+    adds a layer the story gives (or \
+    makes one larger) and `shed` loses \
+    one for good. A layer at 0 is broken \
+    until mended. With nothing left in \
+    any layer the character is out of \
+    the fight: beaten, captured, left \
+    for dead or worse, as the story and \
+    its tone decide. Coins \
     are items like any other: gold is \
     `gold`, and what a seller takes is up \
     to the story (most take gold; a witch \
@@ -158,6 +176,12 @@ enum ChatGPT {
     a short note on who or what it is and \
     how things stand now. Use the \
     journal's name to update an entry. \
+    For a person or an animal give \
+    `bond` too, what they are to the \
+    character now (stranger, friend, \
+    rival, sworn enemy, lover), and \
+    update it when it changes; play them \
+    by it. \
     Call one tool at a time: its result \
     comes back in the turn so far, with \
     the words you already wrote. Never \
@@ -192,9 +216,8 @@ enum ChatGPT {
       The story so far:
       \(story(context.save))
 
-      The character: health \
-      \(sheet.health) of \
-      \(sheet.maxHealth), items: \
+      The character: layers \
+      \(layers(sheet.layers)), items: \
       \(items(sheet.items)).
       Companions: \(party(sheet.party))
       \(powers(sheet))
@@ -202,6 +225,8 @@ enum ChatGPT {
 
       The journal: \
       \(journal(context.save.journal))
+
+      \(manner(context.save.style))
 
       The player: \(context.message)
 
@@ -213,6 +238,22 @@ enum ChatGPT {
       You wrote: \
       \(told)
       """
+  }
+
+  /// `layers`, outermost first, each with
+  /// what's left of what it holds.
+  static func layers(
+    _ layers: [Layer]
+  ) -> String {
+    guard layers.contains(where: {
+      $0.now > 0
+    }) else {
+      return "none left (out of the fight)"
+    }
+    return layers.map {
+      "\($0.name) \($0.now) of \($0.full)"
+    }
+    .joined(separator: ", ")
   }
 
   /// `stacks`, with how many of each and

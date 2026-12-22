@@ -116,22 +116,28 @@ enum Narrators {
     )
   }
 
-  /// The writer of new adventures: ChatGPT
-  /// with the picked model, or the
-  /// sample's in tests.
+  /// The writer of new adventures, told
+  /// in `style`: ChatGPT with the picked
+  /// model, saying each step it reaches
+  /// to `progress`, or the sample's in
+  /// tests.
   static func writer(
     access: any ChatGPTAccess,
-    defaults: UserDefaults
+    defaults: UserDefaults,
+    style: Style? = nil,
+    progress: Progress? = nil
   ) -> any Writer {
     if defaults.bool(forKey: sampleKey) {
-      return SampleWriter()
+      return SampleWriter(progress: progress)
     }
     return ChatGPTWriter(
       access: access,
       transport: URLSession.shared,
       preferred: defaults.string(
         forKey: modelKey
-      )
+      ),
+      style: style,
+      progress: progress
     )
   }
 

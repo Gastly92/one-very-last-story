@@ -128,7 +128,7 @@ final class JudgeTests: XCTestCase {
   /// so the narrator's changes stand.
   func testCappedHealBeforeCost() {
     var hurt = save
-    hurt.health = 9
+    hurt.layers[0].now = 9
     var pending = Pending(
       id: "t", start: 0, message: "Go"
     )

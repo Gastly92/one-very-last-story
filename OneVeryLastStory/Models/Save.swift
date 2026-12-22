@@ -7,21 +7,24 @@ import Foundation
 /// JSON in `Campaign.data`.
 struct Save: Codable, Equatable, Sendable {
   enum CodingKeys: String, CodingKey {
-    case health, maxHealth, items
+    case layers, items
     case intro, log, scene, suggestions
     case revision, pending, journal
     case party, pools, traits, limit
+    case style
   }
 
   /// Keys only older saves have: 0.2.0's
-  /// turns, and gold kept apart from the
-  /// items before 0.5.6.
+  /// turns, gold kept apart from the
+  /// items before 0.5.6, and health
+  /// before 0.6.0's layers.
   private enum Legacy: String, CodingKey {
-    case turns
+    case turns, health, maxHealth
   }
 
-  var health: Int
-  var maxHealth: Int
+  /// What keeps the character in the
+  /// fight, outermost first (`Layer`).
+  var layers: [Layer]
   var items: [Stack]
   /// How the story opened.
   var intro: [String]
@@ -54,10 +57,12 @@ struct Save: Codable, Equatable, Sendable {
   /// by themselves (`Save.room`); `nil`:
   /// no limit.
   var limit: Double?
+  /// How the story is told (since 0.6.0);
+  /// `nil`: as the narrator sees fit.
+  var style: Style?
 
   init(
-    health: Int,
-    maxHealth: Int,
+    layers: [Layer],
     items: [Stack],
     intro: [String],
     log: [Entry],
@@ -70,8 +75,7 @@ struct Save: Codable, Equatable, Sendable {
     pools: [Pool] = [],
     traits: [Trait] = []
   ) {
-    self.health = health
-    self.maxHealth = maxHealth
+    self.layers = layers
     self.items = items
     self.intro = intro
     self.log = log
@@ -86,7 +90,8 @@ struct Save: Codable, Equatable, Sendable {
   }
 
   /// Reads this version's saves, older
-  /// ones' gold as a gold item, and 0.2.0's
+  /// ones' gold as a gold item and health
+  /// as one layer, and 0.2.0's
   /// (sample turns as scene and choice
   /// numbers), rebuilding their story from
   /// the sample.
@@ -94,11 +99,8 @@ struct Save: Codable, Equatable, Sendable {
     let keys = try decoder.container(
       keyedBy: CodingKeys.self
     )
-    health = try keys.decode(
-      Int.self, forKey: .health
-    )
-    maxHealth = try keys.decode(
-      Int.self, forKey: .maxHealth
+    layers = try Self.layers(
+      keys, from: decoder
     )
     items = try Self.items(from: decoder)
     scene = try keys.decode(
@@ -110,6 +112,9 @@ struct Save: Codable, Equatable, Sendable {
     traits = try Self.list(keys, .traits)
     limit = try keys.decodeIfPresent(
       Double.self, forKey: .limit
+    )
+    style = try keys.decodeIfPresent(
+      Style.self, forKey: .style
     )
     guard keys.contains(.log) else {
       let turns = try decoder
@@ -141,6 +146,34 @@ struct Save: Codable, Equatable, Sendable {
     )
   }
 
+  /// The layers, or the one a save from
+  /// before 0.6.0 kept as health.
+  private static func layers(
+    _ keys: KeyedDecodingContainer<
+      CodingKeys
+    >,
+    from decoder: any Decoder
+  ) throws -> [Layer] {
+    if keys.contains(.layers) {
+      return try keys.decode(
+        [Layer].self, forKey: .layers
+      )
+    }
+    let old = try decoder.container(
+      keyedBy: Legacy.self
+    )
+    var body = Layer(
+      String(localized: "Health"),
+      try old.decode(
+        Int.self, forKey: .maxHealth
+      )
+    )
+    body.now = try old.decode(
+      Int.self, forKey: .health
+    )
+    return [body]
+  }
+
   /// The list saved under `key`, empty
   /// in a save from before it had one.
   private static func list<Kept: Decodable>(
@@ -158,8 +191,9 @@ struct Save: Codable, Equatable, Sendable {
   /// scene.
   static func start() -> Self {
     Self(
-      health: 10,
-      maxHealth: 10,
+      layers: [
+        Layer(String(localized: "Grit"), 10),
+      ],
       items: [
         Stack(.gold, count: 5),
         Stack(.lantern, count: 1),

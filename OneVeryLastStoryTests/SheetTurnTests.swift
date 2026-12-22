@@ -44,7 +44,8 @@ final class SheetTurnTests: XCTestCase {
   func testOpening() throws {
     let json = """
       {"title": "Ash", "intro": ["Go."],
-      "health": 10, "items": [],
+      "layers": [{"name": "grit",
+      "size": 10}], "items": [],
       "suggestions": ["Wait"],
       "pools": [{"name": "Mana", "size": 6},
       {"name": " mana ", "size": 3},
