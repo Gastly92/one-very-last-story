@@ -2,8 +2,9 @@ extension Pending {
   /// Reads a turn, including one 0.3.0
   /// saved before review existed (no draft,
   /// question, answers or correction yet),
-  /// and one saved before 0.5.0 wrote as it
-  /// went (no words told).
+  /// one saved before 0.5.0 wrote as it
+  /// went (no words told), and one saved
+  /// before 0.5.19 noted refused steps.
   init(from decoder: any Decoder) throws {
     let keys = try decoder.container(
       keyedBy: CodingKeys.self
@@ -38,5 +39,8 @@ extension Pending {
     corrected = try keys.decodeIfPresent(
       Bool.self, forKey: .corrected
     ) ?? false
+    refused = try keys.decodeIfPresent(
+      [String].self, forKey: .refused
+    ) ?? []
   }
 }

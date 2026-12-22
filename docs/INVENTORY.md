@@ -113,7 +113,14 @@ as incorrect proposed effects.
 3. Validate and stage inventory, sheet,
    quest and log changes in the pending
    turn. Later tools can see staged
-   state. The last committed save stays
+   state. A change the ledger refuses,
+   or a call the tools can't read, is
+   saved in the turn with why and told
+   to the narrator, which corrects it
+   (the words written with the refused
+   step are dropped);
+   past three in a turn, the turn
+   stops. The last committed save stays
    unchanged. Show durable dice results
    and provisional narration, but only
    saved receipts show final changes.

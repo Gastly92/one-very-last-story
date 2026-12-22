@@ -334,17 +334,22 @@ struct TurnKit {
   }
 
   /// A runner whose reviewer agrees, unless
-  /// a test gives one.
+  /// a test gives one. A refused step
+  /// stops the turn at once unless a test
+  /// gives `patience`: most scripts end
+  /// where their turn stops.
   @MainActor
   func runner(
     _ narrator: any Narrator,
     _ die: FakeDie = FakeDie([]),
-    reviewer: (any Reviewer)? = nil
+    reviewer: (any Reviewer)? = nil,
+    patience: Int = 0
   ) -> TurnRunner {
     TurnRunner(
       narrator: narrator,
       reviewer: reviewer ?? Agreeing(watch),
       store: store,
+      patience: patience,
       roll: die.roll
     ) { "turn" }
   }
