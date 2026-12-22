@@ -1,3 +1,4 @@
+import ScreenJumps
 import SwiftData
 import SwiftUI
 
@@ -12,24 +13,47 @@ struct ScreenHost: View {
     CocoaError(.fileWriteOutOfSpace)
       .localizedDescription
 
-  let screen: ScreenID
+  @State private var screen: ScreenID
   let defaults: UserDefaults
   /// The ChatGPT sign-in, for Settings and
-  /// the narrator.
-  let chatGPT: ChatGPTAccount
+  /// the narrator. A jump swaps in the
+  /// new screen's own.
+  @State private var chatGPT: ChatGPTAccount
+  /// For UI tests: hidden buttons, one a
+  /// screen, that show it afresh without
+  /// relaunching the app (`screenJumps`,
+  /// from the template's package).
+  let jumpable: Bool
+
+  @Environment(\.modelContext)
+  private var context
 
   init(
     screen: ScreenID,
     defaults: UserDefaults,
-    chatGPT: ChatGPTAccount
+    chatGPT: ChatGPTAccount,
+    jumpable: Bool
   ) {
-    self.screen = screen
+    _screen = State(initialValue: screen)
     self.defaults = defaults
-    self.chatGPT = chatGPT
+    _chatGPT = State(initialValue: chatGPT)
+    self.jumpable = jumpable
   }
 
   var body: some View {
-    page.environment(\.chatGPT, chatGPT)
+    page
+      .environment(\.chatGPT, chatGPT)
+      .screenJumps(
+        jumpable,
+        screen: $screen
+      ) { target in
+        try? AppLaunch.reset(
+          context,
+          defaults: defaults,
+          for: target
+        )
+        chatGPT = target.account()
+      }
   }
 
   @ViewBuilder

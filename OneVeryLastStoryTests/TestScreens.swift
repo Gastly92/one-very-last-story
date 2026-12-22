@@ -49,7 +49,8 @@ enum TestScreens {
     return ScreenHost(
       screen: screen,
       defaults: defaults,
-      chatGPT: screen.account()
+      chatGPT: screen.account(),
+      jumpable: false
     )
     .modelContainer(store)
     .environment(\.now, now)

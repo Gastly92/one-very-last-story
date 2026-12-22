@@ -7,7 +7,7 @@ final class SettingsTests: XCTestCase {
   @MainActor
   func testSignInOpensChatGPT() {
     continueAfterFailure = false
-    let app = App.start(screen: .settings)
+    let app = App.show(.settings)
     let signIn = app.button(
       "Sign in with ChatGPT"
     )
@@ -33,9 +33,7 @@ final class SettingsTests: XCTestCase {
   @MainActor
   func testSignOut() {
     continueAfterFailure = false
-    let app = App.start(
-      screen: .settingsSignedIn
-    )
+    let app = App.show(.settingsSignedIn)
     app.button("Sign Out").tap()
     XCTAssertTrue(
       app.button("Sign in with ChatGPT")
@@ -58,9 +56,7 @@ final class SettingsTests: XCTestCase {
   @MainActor
   func testPickModel() {
     continueAfterFailure = false
-    let app = App.start(
-      screen: .settingsSignedIn
-    )
+    let app = App.show(.settingsSignedIn)
     let model = app.buttons.matching(
       NSPredicate(
         format: "label BEGINSWITH %@",
