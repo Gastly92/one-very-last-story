@@ -100,7 +100,7 @@ final class ChatGPTWriterTests: XCTestCase {
         ),
       ]
     )
-    let seen = await Seen()
+    let seen = Seen()
     _ = try await ChatGPTWriter(
       access: FakeAccess(),
       transport: transport,
