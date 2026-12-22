@@ -81,29 +81,59 @@ final class RefusedTests: XCTestCase {
     )
   }
 
-  /// A call the tools don't take is noted
-  /// with the words written before it, and
-  /// the model's next answer goes on.
-  func testCorrectsACall() async throws {
+  /// Words written with a refused step
+  /// tell what didn't happen: they're
+  /// dropped, earlier ones kept, and the
+  /// turn, cut short and resumed, ends as
+  /// the narrator corrects it.
+  func testDropsRefusedWords()
+    async throws {
     let game = kit.campaign()
-    let cues: [Cue] = [
-      .text("You reach out."),
-      .raw("teleport", "{}"),
-      .raw("roll", "{}"),
-      .text("Done."),
-      .call(.finish(kit.done)),
-    ]
-    let runner = kit.runner(
-      ModelNarrator(
-        model: ScriptModel(cues)
-      ),
+    let loot = Step.stage(
+      action: "loot", effects: [.gainGold(1)]
+    )
+    let first = kit.model(
+      [
+        .text("You draw."),
+        .call(loot),
+        .text("You vanish."),
+        .raw("teleport", "{}"),
+        .text("You fly."),
+        .call(
+          .stage(
+            action: "fly",
+            effects: [.spendGold(9)]
+          )
+        ),
+        .fail,
+      ],
       patience: 2
     )
-    try await runner.play("Go", in: game)
-    XCTAssertEqual(
-      game.save?.log.last?.text,
-      ["You reach out.", "Done."]
+    do {
+      try await first.play("Go", in: game)
+      XCTFail("The model was down")
+    } catch {
+      XCTAssertTrue(error is ModelDown)
+    }
+    let turn = try XCTUnwrap(
+      game.save?.pending
     )
+    XCTAssertEqual(turn.told, ["You draw."])
+    XCTAssertEqual(turn.refused.count, 2)
+    let second = kit.model(
+      [
+        .text("You stay put."),
+        .call(.finish(kit.done)),
+      ],
+      patience: 2
+    )
+    try await second.resume(game)
+    let save = try XCTUnwrap(game.save)
+    XCTAssertEqual(
+      save.log.last?.text,
+      ["You draw.", "You stay put."]
+    )
+    XCTAssertEqual(save.gold, 6)
   }
 
   func testNotes() {
@@ -164,5 +194,21 @@ final class RefusedTests: XCTestCase {
       )
     )
     XCTAssertEqual(old.refused, [])
+  }
+}
+
+private extension TurnKit {
+  /// A runner whose model answers `cues`.
+  @MainActor
+  func model(
+    _ cues: [Cue],
+    patience: Int
+  ) -> TurnRunner {
+    runner(
+      ModelNarrator(
+        model: ScriptModel(cues)
+      ),
+      patience: patience
+    )
   }
 }

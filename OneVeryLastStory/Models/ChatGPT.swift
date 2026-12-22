@@ -164,9 +164,12 @@ enum ChatGPT {
     make up a roll. A call the app \
     refused is listed under Refused with \
     why, and changed nothing: the sheet is \
-    right. Call again with what fits the \
-    sheet, or go on without it, and tell \
-    the story so it agrees with the sheet.
+    right. The words you wrote with that \
+    call were dropped, so they aren't \
+    under You wrote. Call again with what \
+    fits the sheet, or go on without it, \
+    and write that part again so it \
+    agrees with the sheet.
     """
 
   /// The game as the narrator sees it: the

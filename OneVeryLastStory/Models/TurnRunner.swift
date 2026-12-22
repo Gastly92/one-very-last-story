@@ -148,7 +148,9 @@ struct TurnRunner {
   /// already (its words are dropped). A
   /// step the app refuses is noted in the
   /// turn for the narrator's next answer,
-  /// while the turn has the patience.
+  /// while the turn has the patience; the
+  /// words written with it are dropped,
+  /// as they tell what didn't happen.
   private func advance(
     _ pending: Pending,
     _ save: Save,
@@ -184,10 +186,12 @@ struct TurnRunner {
         answer.get(), turn, staged: staged
       )
     } catch let refused as Refused {
-      guard turn.refused.count < patience
+      guard
+        pending.refused.count < patience
       else { throw refused.cause }
-      turn.refused.append(refused.note)
-      return turn
+      var noted = pending
+      noted.refused.append(refused.note)
+      return noted
     }
   }
 

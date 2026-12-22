@@ -116,7 +116,9 @@ as incorrect proposed effects.
    state. A change the ledger refuses,
    or a call the tools can't read, is
    saved in the turn with why and told
-   to the narrator, which corrects it;
+   to the narrator, which corrects it
+   (the words written with the refused
+   step are dropped);
    past three in a turn, the turn
    stops. The last committed save stays
    unchanged. Show durable dice results
