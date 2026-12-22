@@ -45,6 +45,7 @@ struct StoryJumps: View {
     .labelStyle(.iconOnly)
     .buttonStyle(.bordered)
     .buttonBorderShape(.circle)
+    .controlSize(.large)
     .padding(.horizontal)
     .padding(.bottom, 8)
     .fullWidth(.trailing)

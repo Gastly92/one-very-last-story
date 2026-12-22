@@ -115,11 +115,25 @@ struct CharacterView: View {
         Text(note)
       }
       if let heft = stack.heft {
-        Label(heft, systemImage: "scalemass")
+        fact(heft, "scalemass")
       }
       if let bonus = stack.bonus {
-        Label(bonus, systemImage: "bag")
+        fact(bonus, "bag")
       }
     }
+  }
+
+  /// A line about an item, after its icon.
+  private func fact(
+    _ text: String,
+    _ symbol: String
+  ) -> some View {
+    HStack(spacing: 4) {
+      Image(systemName: symbol)
+        .accessibilityHidden(true)
+      Text(text)
+    }
+    .font(.footnote)
+    .foregroundStyle(.secondary)
   }
 }
