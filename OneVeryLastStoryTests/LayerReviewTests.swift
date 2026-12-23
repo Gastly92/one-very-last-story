@@ -5,6 +5,7 @@ import XCTest
 /// the narrator's changes, and where the
 /// judge's reading puts the layers the
 /// narrator gained or lost.
+@MainActor
 final class LayerReviewTests: XCTestCase {
   private let gold = Effect.add(
     item: "gold", count: 1
