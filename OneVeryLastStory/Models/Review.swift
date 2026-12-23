@@ -120,15 +120,6 @@ struct Correction: Equatable, Sendable {
   }
 }
 
-/// What a list of changes did, as the
-/// review compares it: how much harm and
-/// mending really moved what's left in
-/// the layers, and the items held.
-private struct Tally: Equatable {
-  var swing = 0
-  var stock: [String: Int] = [:]
-}
-
 extension Save {
   /// Whether `reviewed` leaves the
   /// character as `proposed` does, by the
@@ -170,21 +161,23 @@ extension Save {
     return ours == theirs
   }
 
-  /// Plays `effects` one by one.
+  /// Plays `effects` one by one: how
+  /// much harm and mending really moved
+  /// what's left in the layers, and the
+  /// items held after.
   private func tallying(
     _ effects: [Effect]
-  ) throws -> Tally {
+  ) throws -> (Int, [String: Int]) {
     var save = self
-    var tally = Tally()
+    var swing = 0
     for effect in effects {
       let before = save.health
       save = try save.applying([effect])
       if !effect.reshapes {
-        tally.swing += save.health - before
+        swing += save.health - before
       }
     }
-    tally.stock = save.stock
-    return tally
+    return (swing, save.stock)
   }
 
   /// How many of each item, by name.
