@@ -228,7 +228,9 @@ final class ReviewTests: XCTestCase {
       ]
     )
     XCTAssertEqual(seen.text, ["Miss."])
-    XCTAssertEqual(seen.health, 10)
+    XCTAssertEqual(
+      seen.layers.map(\.now), [10]
+    )
     XCTAssertEqual(
       seen.items.first,
       Stack(.gold, count: 5)
