@@ -312,7 +312,7 @@ extension TurnRunner {
   ) -> ReviewRequest {
     ReviewRequest(
       message: pending.message,
-      health: save.health,
+      layers: save.layers,
       items: save.items,
       rolls: pending.rolls,
       text: draft.text,

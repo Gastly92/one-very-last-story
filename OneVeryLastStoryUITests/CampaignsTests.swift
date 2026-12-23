@@ -119,7 +119,9 @@ final class CampaignsTests: XCTestCase {
 
   /// A turn with a check plays; its roll
   /// shows in the journal's rolls, and the
-  /// sample ends. No typing: a tap on the
+  /// sample ends; the way up starts again
+  /// from the new turn. No typing: a tap
+  /// on the
   /// box can be lost when CI's runner
   /// stalls. Typed turns are unit tested
   /// (`SampleTests`).
@@ -127,12 +129,23 @@ final class CampaignsTests: XCTestCase {
   func testCheckRolls() {
     let app = App.start(screen: .campaign)
     let field = field(app)
+    // Up to the first turn's message:
+    // there's none before it.
+    let previous = app.button(
+      "Previous message"
+    )
+    previous.tap()
+    XCTAssertFalse(previous.isEnabled)
     // The story is long: scroll its ideas
     // out from under the text box first.
     app.swipeUp()
     app.button("Draw your dagger").tap()
     // The story ends, so the box goes.
     XCTAssertTrue(field.disappears())
+    // The new turn's message is one to
+    // go up to.
+    XCTAssertTrue(previous.isEnabled)
+    previous.tap()
     app.button("Journal").tap()
     // The rolls are the journal's last
     // section: scroll to their count.

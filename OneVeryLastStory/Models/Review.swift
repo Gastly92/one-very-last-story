@@ -8,7 +8,9 @@ import Foundation
 /// costs: it reads the story for itself.
 struct ReviewRequest: Equatable, Sendable {
   let message: String
-  let health: Int
+  /// The character's layers before the
+  /// turn.
+  let layers: [Layer]
   let items: [Stack]
   let rolls: [Roll]
   let text: [String]
@@ -118,37 +120,71 @@ struct Correction: Equatable, Sendable {
   }
 }
 
+/// What a list of changes did, as the
+/// review compares it: how much harm and
+/// mending really moved what's left in
+/// the layers, and the items held.
+private struct Tally: Equatable {
+  var swing = 0
+  var stock: [String: Int] = [:]
+}
+
 extension Save {
-  /// Whether `reviewed` leaves the save
-  /// holding what `proposed` does, by the
-  /// ledger's rules (mending stops at
-  /// whole; items match by exact name, in
-  /// any order). Harm and mending count
-  /// by how much is left in all the
-  /// layers together, whichever layer the
-  /// narrator named. Where things are
-  /// doesn't
-  /// count: the story places them, and
-  /// either reading's `move` is left out.
-  /// Changes the ledger refuses never
-  /// agree.
+  /// Whether `reviewed` leaves the
+  /// character as `proposed` does, by the
+  /// ledger's rules: the same items (by
+  /// exact name, in any order) and as
+  /// much really lost and mended across
+  /// the layers, whichever layer the
+  /// narrator named. Each side is played
+  /// on the real layers, so harm past
+  /// what a layer holds or mending past
+  /// whole counts as what it did. The
+  /// layers `proposed` gains or loses are
+  /// the narrator's: its own are played
+  /// in its order, and the review's
+  /// reading gets the gains first and the
+  /// losses last. Where things are
+  /// doesn't count: the story places
+  /// them, and either reading's `move` is
+  /// left out. Changes the ledger refuses
+  /// never agree.
   func agrees(
     _ reviewed: [Effect],
     with proposed: [Effect]
   ) -> Bool {
-    let ours = try? applying(
-      proposed.filter(\.counts)
-        .map(\.tallied)
+    let made = proposed.filter(\.reshapes)
+    let ours = try? tallying(
+      proposed.filter {
+        $0.counts || $0.reshapes
+      }
     )
-    let theirs = try? applying(
-      reviewed.filter(\.counts)
-        .map(\.tallied)
+    let theirs = try? tallying(
+      made.filter(\.isGain)
+        + reviewed.filter(\.counts)
+        + made.filter { !$0.isGain }
     )
     guard let ours, let theirs else {
       return false
     }
-    return ours.health == theirs.health
-      && ours.stock == theirs.stock
+    return ours == theirs
+  }
+
+  /// Plays `effects` one by one.
+  private func tallying(
+    _ effects: [Effect]
+  ) throws -> Tally {
+    var save = self
+    var tally = Tally()
+    for effect in effects {
+      let before = save.health
+      save = try save.applying([effect])
+      if !effect.reshapes {
+        tally.swing += save.health - before
+      }
+    }
+    tally.stock = save.stock
+    return tally
   }
 
   /// How many of each item, by name.
@@ -183,19 +219,38 @@ extension Effect {
     case .add, .use, .hurt, .heal:
       true
     case .layer(let cover):
-      cover.tally != nil
+      !cover.reshapes
     case .move, .join, .leave, .ally,
       .power, .detail, .limit:
       false
     }
   }
 
-  /// The change as the review counts it:
-  /// harm or mending to a named layer as
-  /// that much to the character.
-  var tallied: Self {
+  /// Whether it's a layer gained or lost.
+  var reshapes: Bool {
     guard case .layer(let cover) = self
-    else { return self }
-    return cover.tally ?? self
+    else { return false }
+    return cover.reshapes
   }
+
+  /// Whether it's a layer gained.
+  var isGain: Bool {
+    guard case .layer(let cover) = self
+    else { return false }
+    return cover.isGain
+  }
+
+  /// Whether it's harm or mending.
+  var wounds: Bool {
+    switch self {
+    case .hurt, .heal:
+      true
+    case .layer(let cover):
+      !cover.reshapes
+    case .add, .use, .move, .join, .leave,
+      .ally, .power, .detail, .limit:
+      false
+    }
+  }
+}
 }

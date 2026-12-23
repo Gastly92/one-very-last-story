@@ -202,8 +202,15 @@ extension ChatGPT {
     find every change it shows to the \
     character: items gained, used or lost \
     (coins are items: gold is `gold`, \
-    whatever a seller took), health lost \
-    or healed. Include what an action took \
+    whatever a seller took), harm taken \
+    or mended. The character has no \
+    health number, only the layers \
+    listed (what keeps them in the \
+    fight): report harm as `hurt` and \
+    mending as `heal`, by how much, \
+    whichever layer it lands on; a layer \
+    gained or lost isn't yours to report. \
+    Include what an action took \
     whatever its roll, like an arrow shot \
     that missed, and what the character \
     takes up to use, like a bell from a \
@@ -246,7 +253,8 @@ extension ChatGPT {
     let rolls = turn.rolls.map(\.summary)
     return """
       The character before the turn: \
-      health \(turn.health), items: \
+      layers \(layers(turn.layers)), \
+      items: \
       \(items(turn.items)).
       Companions' own things: \
       \(party(turn.party))

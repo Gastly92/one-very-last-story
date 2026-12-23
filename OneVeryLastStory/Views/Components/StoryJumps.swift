@@ -49,5 +49,10 @@ struct StoryJumps: View {
     .padding(.horizontal)
     .padding(.bottom, 8)
     .fullWidth(.trailing)
+    // A new turn starts the way up from
+    // its own message again.
+    .onChange(of: lines.turn(before: nil)) {
+      cursor = nil
+    }
   }
 }

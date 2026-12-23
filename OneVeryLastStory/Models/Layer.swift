@@ -65,18 +65,23 @@ enum Cover: Codable, Equatable, Sendable {
     }
   }
 
-  /// The harm or mending it does whatever
-  /// the layer, as the review counts it;
-  /// `nil` for a layer gained or lost.
-  var tally: Effect? {
+  /// Whether it's a layer gained or lost,
+  /// not harm or mending.
+  var reshapes: Bool {
     switch self {
     case .gain, .lose:
-      nil
-    case .hurt(_, let amount):
-      .hurt(amount)
-    case .heal(_, let amount):
-      .heal(amount)
+      true
+    case .hurt, .heal:
+      false
     }
+  }
+
+  /// Whether it's a layer gained.
+  var isGain: Bool {
+    if case .gain = self {
+      return true
+    }
+    return false
   }
 }
 

@@ -209,29 +209,42 @@ final class LayerTests: XCTestCase {
     }
   }
 
-  /// The review counts harm and mending
-  /// by how much is left in all, whatever
-  /// layer the narrator named, and leaves
-  /// layers gained or lost to it.
-  func testReview() {
+  /// Harm and mending count for the
+  /// review; a layer gained or lost is
+  /// the narrator's.
+  func testCounts() {
+    let effects = covers.map(Effect.layer)
     XCTAssertEqual(
-      covers.map { Effect.layer($0).counts },
+      effects.map(\.counts),
       [false, false, true, true]
     )
-    let named = Effect.layer(covers[2])
-    XCTAssertEqual(named.tallied, .hurt(2))
     XCTAssertEqual(
-      Effect.layer(covers[0]).tallied,
-      .layer(covers[0])
+      effects.map(\.reshapes),
+      [true, true, false, false]
     )
     XCTAssertEqual(
-      Effect.hurt(1).tallied, .hurt(1)
+      effects.map(\.isGain),
+      [true, false, false, false]
     )
-    XCTAssertTrue(
-      save.agrees([.hurt(2)], with: [named])
+    XCTAssertEqual(
+      effects.map(\.wounds),
+      [false, false, true, true]
     )
-    XCTAssertFalse(
-      save.agrees([.hurt(1)], with: [named])
+    let plain: [Effect] = [
+      .hurt(1), .heal(1),
+      .add(item: "gold", count: 1),
+    ]
+    XCTAssertEqual(
+      plain.map(\.wounds),
+      [true, true, false]
+    )
+    XCTAssertEqual(
+      plain.map(\.reshapes),
+      [false, false, false]
+    )
+    XCTAssertEqual(
+      plain.map(\.isGain),
+      [false, false, false]
     )
   }
 

@@ -44,7 +44,7 @@ final class JudgeTests: XCTestCase {
     Dispute(
       turn: ReviewRequest(
         message: "Go",
-        health: 10,
+        layers: [Layer("Grit", 10)],
         items: save.items,
         rolls: [],
         text: ["You ring the bell."],

@@ -45,7 +45,10 @@ extension TurnRunner {
   /// `pending` with the review's changes
   /// (`read`, rolls' costs included) staged
   /// in place of the narrator's, its costs
-  /// kept, and the narrator's moves after
+  /// kept, the layers the narrator gained
+  /// or lost where it put them round the
+  /// harm (`framing`), and the narrator's
+  /// moves after
   /// them if the ledger takes them, its
   /// companions' changes and the
   /// character's pools and skills always.
@@ -82,10 +85,23 @@ extension TurnRunner {
     // What only places things or is a
     // companion's, apart from costs (they
     // stay staged as they are).
-    let moves = pending.stages
+    let flow = pending.stages
       .filter { !$0.isCost }
       .flatMap(\.effects)
-      .filter { !$0.counts }
+    let moves = flow.filter {
+      !$0.counts && !$0.reshapes
+    }
+    // Layers gained or lost stay where
+    // the narrator put them around the
+    // harm and mending.
+    let costly = costs.contains(
+      where: \.wounds
+    )
+    guard
+      let frame = framing(
+        flow, around: own, costly: costly
+      )
+    else { return nil }
     // Placing may be dropped if the
     // ledger refuses it (no bell to hold);
     // a companion's changes and the
@@ -96,9 +112,9 @@ extension TurnRunner {
     let firm = moves.filter {
       !$0.isPlacing
     }
-    for fixed in [
-      own + moves, own + firm,
-    ] {
+    for rest in [moves, firm] {
+      let fixed = frame.before + own
+        + rest + frame.after
       guard
         let staged = stages(
           pending.stages, fixed: fixed
@@ -116,6 +132,47 @@ extension TurnRunner {
       }
     }
     return nil
+  }
+
+  /// The layers the narrator's changes
+  /// (`flow`) gain or lose, split into
+  /// those before its harm and mending
+  /// and those after, to go round the
+  /// reading's (`own`). `nil` if their
+  /// order to the reading's harm can't
+  /// be told: the narrator has no harm
+  /// of its own to place them by, one
+  /// sits between two of its hurts, or a
+  /// roll's cost does harm too (`costly`).
+  static func framing(
+    _ flow: [Effect],
+    around own: [Effect],
+    costly: Bool
+  ) -> (before: [Effect], after: [Effect])? {
+    let made = flow.indices.filter {
+      flow[$0].reshapes
+    }
+    let wounds = flow.indices.filter {
+      flow[$0].wounds
+    }
+    let read = own.contains(where: \.wounds)
+    guard !made.isEmpty, read || costly
+    else {
+      return (made.map { flow[$0] }, [])
+    }
+    guard !costly,
+      let first = wounds.first,
+      let last = wounds.last,
+      !made.contains(where: {
+        $0 > first && $0 < last
+      })
+    else { return nil }
+    let before = made.filter { $0 < first }
+    let after = made.filter { $0 > last }
+    return (
+      before.map { flow[$0] },
+      after.map { flow[$0] }
+    )
   }
 
   /// Whether `read` would leave the
