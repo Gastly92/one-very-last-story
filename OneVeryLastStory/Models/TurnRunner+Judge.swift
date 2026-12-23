@@ -47,7 +47,7 @@ extension TurnRunner {
   /// in place of the narrator's, its costs
   /// kept, the layers the narrator gained
   /// or lost where it put them round the
-  /// harm (`framing`), and the narrator's
+  /// harm (`settling`), and the narrator's
   /// moves after
   /// them if the ledger takes them, its
   /// companions' changes and the
@@ -91,15 +91,9 @@ extension TurnRunner {
     let moves = flow.filter {
       !$0.counts && !$0.reshapes
     }
-    // Layers gained or lost stay where
-    // the narrator put them around the
-    // harm and mending.
-    let costly = costs.contains(
-      where: \.wounds
-    )
     guard
-      let frame = framing(
-        flow, around: own, costly: costly
+      let core = settling(
+        own, for: read, of: pending, save
       )
     else { return nil }
     // Placing may be dropped if the
@@ -113,8 +107,7 @@ extension TurnRunner {
       !$0.isPlacing
     }
     for rest in [moves, firm] {
-      let fixed = frame.before + own
-        + rest + frame.after
+      let fixed = core + rest
       guard
         let staged = stages(
           pending.stages, fixed: fixed
@@ -134,45 +127,52 @@ extension TurnRunner {
     return nil
   }
 
-  /// The layers the narrator's changes
-  /// (`flow`) gain or lose, split into
-  /// those before its harm and mending
-  /// and those after, to go round the
-  /// reading's (`own`). `nil` if their
-  /// order to the reading's harm can't
-  /// be told: the narrator has no harm
-  /// of its own to place them by, one
-  /// sits between two of its hurts, or a
-  /// roll's cost does harm too (`costly`).
-  static func framing(
-    _ flow: [Effect],
-    around own: [Effect],
-    costly: Bool
-  ) -> (before: [Effect], after: [Effect])? {
-    let made = flow.indices.filter {
-      flow[$0].reshapes
+  /// The reading's counted changes (`own`,
+  /// its costs taken out) with the layers
+  /// the narrator gained or lost, in the
+  /// order to stage them. Where the
+  /// reading's harm and mending do what
+  /// the narrator's did, the narrator's
+  /// stay as they are, named layers and
+  /// all, and only the items are the
+  /// reading's. Otherwise the reading's
+  /// go between the layers the narrator
+  /// changed before its harm and those
+  /// after (`framing`); `nil` if that
+  /// order can't be told.
+  static func settling(
+    _ own: [Effect],
+    for read: [Effect],
+    of pending: Pending,
+    _ save: Save
+  ) -> [Effect]? {
+    let flow = pending.stages
+      .filter { !$0.isCost }
+      .flatMap(\.effects)
+    let told = pending.effects.filter {
+      $0.wounds || $0.reshapes
     }
-    let wounds = flow.indices.filter {
-      flow[$0].wounds
-    }
-    let read = own.contains(where: \.wounds)
-    guard !made.isEmpty, read || costly
-    else {
-      return (made.map { flow[$0] }, [])
-    }
-    guard !costly,
-      let first = wounds.first,
-      let last = wounds.last,
-      !made.contains(where: {
-        $0 > first && $0 < last
-      })
-    else { return nil }
-    let before = made.filter { $0 < first }
-    let after = made.filter { $0 > last }
-    return (
-      before.map { flow[$0] },
-      after.map { flow[$0] }
+    let same = save.agrees(
+      read.filter(\.wounds), with: told
     )
+    if same {
+      let kept = flow.filter {
+        $0.wounds || $0.reshapes
+      }
+      return kept + own.filter {
+        !$0.wounds
+      }
+    }
+    let costly = pending.stages
+      .filter(\.isCost)
+      .flatMap(\.effects)
+      .contains(where: \.wounds)
+    let frame = flow.framing(
+      around: own, costly: costly
+    )
+    return frame.map {
+      $0.before + own + $0.after
+    }
   }
 
   /// Whether `read` would leave the

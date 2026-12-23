@@ -134,8 +134,9 @@ extension Save {
   /// layers `proposed` gains or loses are
   /// the narrator's: its own are played
   /// in its order, and the review's
-  /// reading gets the gains first and the
-  /// losses last. Where things are
+  /// reading goes between those before
+  /// the narrator's harm and those after
+  /// (`framing`). Where things are
   /// doesn't count: the story places
   /// them, and either reading's `move` is
   /// left out. Changes the ledger refuses
@@ -145,20 +146,31 @@ extension Save {
     with proposed: [Effect]
   ) -> Bool {
     let made = proposed.filter(\.reshapes)
+    let read = reviewed.filter(\.counts)
     let ours = try? tallying(
       proposed.filter {
         $0.counts || $0.reshapes
       }
     )
-    let theirs = try? tallying(
-      made.filter(\.isGain)
-        + reviewed.filter(\.counts)
-        + made.filter { !$0.isGain }
-    )
-    guard let ours, let theirs else {
+    guard let ours else {
       return false
     }
-    return ours == theirs
+    // Where the order can't be told,
+    // either end will do.
+    let frame = proposed.framing(
+      around: read, costly: false
+    )
+    let frames = frame.map { [$0] } ?? [
+      (before: made, after: []),
+      (before: [], after: made),
+    ]
+    return frames.contains { ends in
+      let theirs = try? tallying(
+        ends.before + read + ends.after
+      )
+      return theirs.map { $0 == ours }
+        ?? false
+    }
   }
 
   /// Plays `effects` one by one: how
@@ -244,5 +256,47 @@ extension Effect {
       .ally, .power, .detail, .limit:
       false
     }
+  }
+}
+
+extension [Effect] {
+  /// The layers these changes (the
+  /// narrator's) gain or lose, split into
+  /// those before their harm and mending
+  /// and those after, to go round another
+  /// reading's (`own`). `nil` if their
+  /// order to that reading's harm can't
+  /// be told: there's no harm here to
+  /// place them by, one sits between two
+  /// hurts, or a roll's cost does harm
+  /// too (`costly`).
+  func framing(
+    around own: Self,
+    costly: Bool
+  ) -> (before: Self, after: Self)? {
+    let made = indices.filter {
+      self[$0].reshapes
+    }
+    let wounds = indices.filter {
+      self[$0].wounds
+    }
+    let read = own.contains(where: \.wounds)
+    guard !made.isEmpty, read || costly
+    else {
+      return (made.map { self[$0] }, [])
+    }
+    guard !costly,
+      let first = wounds.first,
+      let last = wounds.last,
+      !made.contains(where: {
+        $0 > first && $0 < last
+      })
+    else { return nil }
+    let before = made.filter { $0 < first }
+    let after = made.filter { $0 > last }
+    return (
+      before.map { self[$0] },
+      after.map { self[$0] }
+    )
   }
 }
