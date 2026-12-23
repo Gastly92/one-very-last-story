@@ -8,7 +8,9 @@ import Foundation
 /// costs: it reads the story for itself.
 struct ReviewRequest: Equatable, Sendable {
   let message: String
-  let health: Int
+  /// The character's layers before the
+  /// turn.
+  let layers: [Layer]
   let items: [Stack]
   let rolls: [Roll]
   let text: [String]
@@ -119,30 +121,75 @@ struct Correction: Equatable, Sendable {
 }
 
 extension Save {
-  /// Whether `reviewed` leaves the save
-  /// holding what `proposed` does, by the
-  /// ledger's rules (a heal stops at full
-  /// health; items match by exact name, in
-  /// any order). Where things are doesn't
-  /// count: the story places them, and
-  /// either reading's `move` is left out.
-  /// Changes the ledger refuses never
-  /// agree.
+  /// Whether `reviewed` leaves the
+  /// character as `proposed` does, by the
+  /// ledger's rules: the same items (by
+  /// exact name, in any order) and as
+  /// much really lost and mended across
+  /// the layers, whichever layer the
+  /// narrator named. Each side is played
+  /// on the real layers, so harm past
+  /// what a layer holds or mending past
+  /// whole counts as what it did. The
+  /// layers `proposed` gains or loses are
+  /// the narrator's: its own are played
+  /// in its order, and the review's
+  /// reading goes between those before
+  /// the narrator's harm and those after
+  /// (`framing`). Where things are
+  /// doesn't count: the story places
+  /// them, and either reading's `move` is
+  /// left out. Changes the ledger refuses
+  /// never agree.
   func agrees(
     _ reviewed: [Effect],
     with proposed: [Effect]
   ) -> Bool {
-    let ours = try? applying(
-      proposed.filter(\.counts)
+    let made = proposed.filter(\.reshapes)
+    let read = reviewed.filter(\.counts)
+    let ours = try? tallying(
+      proposed.filter {
+        $0.counts || $0.reshapes
+      }
     )
-    let theirs = try? applying(
-      reviewed.filter(\.counts)
-    )
-    guard let ours, let theirs else {
+    guard let ours else {
       return false
     }
-    return ours.health == theirs.health
-      && ours.stock == theirs.stock
+    // Where the order can't be told,
+    // either end will do.
+    let frame = proposed.framing(
+      around: read, costly: false
+    )
+    let frames = frame.map { [$0] } ?? [
+      (before: made, after: []),
+      (before: [], after: made),
+    ]
+    return frames.contains { ends in
+      let theirs = try? tallying(
+        ends.before + read + ends.after
+      )
+      return theirs.map { $0 == ours }
+        ?? false
+    }
+  }
+
+  /// Plays `effects` one by one: how
+  /// much harm and mending really moved
+  /// what's left in the layers, and the
+  /// items held after.
+  private func tallying(
+    _ effects: [Effect]
+  ) throws -> (Int, [String: Int]) {
+    var save = self
+    var swing = 0
+    for effect in effects {
+      let before = save.health
+      save = try save.applying([effect])
+      if !effect.reshapes {
+        swing += save.health - before
+      }
+    }
+    return (swing, save.stock)
   }
 
   /// How many of each item, by name.
@@ -167,16 +214,89 @@ struct SampleReviewer: Reviewer {
 
 extension Effect {
   /// Whether it changes what the character
-  /// has or their health (`move` only
-  /// moves things, and companions' things
-  /// are their own).
+  /// has or how much harm they can still
+  /// take (`move` only moves things,
+  /// companions' things are their own,
+  /// and a layer gained or lost is the
+  /// narrator's alone).
   var counts: Bool {
     switch self {
     case .add, .use, .hurt, .heal:
       true
+    case .layer(let cover):
+      !cover.reshapes
     case .move, .join, .leave, .ally,
       .power, .detail, .limit:
       false
     }
+  }
+
+  /// Whether it's a layer gained or lost.
+  var reshapes: Bool {
+    guard case .layer(let cover) = self
+    else { return false }
+    return cover.reshapes
+  }
+
+  /// Whether it's a layer gained.
+  var isGain: Bool {
+    guard case .layer(let cover) = self
+    else { return false }
+    return cover.isGain
+  }
+
+  /// Whether it's harm or mending.
+  var wounds: Bool {
+    switch self {
+    case .hurt, .heal:
+      true
+    case .layer(let cover):
+      !cover.reshapes
+    case .add, .use, .move, .join, .leave,
+      .ally, .power, .detail, .limit:
+      false
+    }
+  }
+}
+
+extension [Effect] {
+  /// The layers these changes (the
+  /// narrator's) gain or lose, split into
+  /// those before their harm and mending
+  /// and those after, to go round another
+  /// reading's (`own`). `nil` if their
+  /// order to that reading's harm can't
+  /// be told: there's no harm here to
+  /// place them by, one sits between two
+  /// hurts, or a roll's cost does harm
+  /// too (`costly`).
+  func framing(
+    around own: Self,
+    costly: Bool
+  ) -> (before: Self, after: Self)? {
+    let made = indices.filter {
+      self[$0].reshapes
+    }
+    let wounds = indices.filter {
+      self[$0].wounds
+    }
+    let read = own.contains(where: \.wounds)
+    guard !made.isEmpty, read || costly
+    else {
+      return (made.map { self[$0] }, [])
+    }
+    guard !costly,
+      let first = wounds.first,
+      let last = wounds.last,
+      !made.contains(where: {
+        $0 > first && $0 < last
+      })
+    else { return nil }
+    let before = made.filter { $0 < first }
+    let after = made.filter { $0 > last }
+    return (
+      before.map { self[$0] },
+      after.map { self[$0] }
+    )
   }
 }

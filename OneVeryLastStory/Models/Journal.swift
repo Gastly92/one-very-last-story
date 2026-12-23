@@ -31,6 +31,7 @@ struct Figure: Codable, Equatable,
   /// bounded.
   static let nameLength = 80
   static let noteLength = 300
+  static let bondLength = 40
   static let most = 200
 
   let name: String
@@ -38,6 +39,11 @@ struct Figure: Codable, Equatable,
   /// Who or what it is, and how things
   /// stand, as the narrator last put it.
   var note: String
+  /// What they are to the character
+  /// (since 0.6.0): a rival, a friend, a
+  /// sworn enemy, as the narrator last
+  /// put it; `nil` if it never said.
+  var bond: String?
 
   var id: String { name }
 
@@ -55,12 +61,16 @@ struct Figure: Codable, Equatable,
     guard !short.isEmpty else {
       return nil
     }
+    let tie = Self.cut(
+      bond ?? "", to: Self.bondLength
+    )
     return Self(
       name: short,
       kind: kind,
       note: Self.cut(
         note, to: Self.noteLength
-      )
+      ),
+      bond: tie.isEmpty ? nil : tie
     )
   }
 
@@ -88,8 +98,9 @@ extension [Figure] {
   /// The journal with `met` noted: a new
   /// name is added, and a known one (in
   /// any case) takes the new kind and
-  /// note, keeping its own note if the
-  /// new one is blank. Each noted entry
+  /// note, keeping its own note or bond
+  /// if the new one is blank. Each noted
+  /// entry
   /// moves to the end, so the newest
   /// `Figure.most` are the ones kept.
   func noting(_ met: [Figure]) -> Self {
@@ -104,6 +115,8 @@ extension [Figure] {
         if entry.note.isEmpty {
           entry.note = old.note
         }
+        entry.bond = entry.bond
+          ?? old.bond
       }
       journal.append(entry)
     }

@@ -11,7 +11,7 @@ final class LiveReviewTests: XCTestCase {
   /// A turn: an arrow shot that missed.
   private let turn = ReviewRequest(
     message: "Shoot the guard",
-    health: 10,
+    layers: [Layer("Grit", 10)],
     items: [
       Stack(.gold, count: 5),
       Stack(
@@ -120,7 +120,7 @@ final class LiveReviewTests: XCTestCase {
     )
     let answered = ReviewRequest(
       message: turn.message,
-      health: turn.health,
+      layers: turn.layers,
       items: turn.items,
       rolls: turn.rolls,
       text: turn.text,
@@ -311,7 +311,7 @@ private func check(
     "Shoot the guard", "arrow ×5",
     "It misses.", "The left pouch",
     "gold ×5, arrow ×5 (in the quiver)",
-    "health 10",
+    "layers Grit 10 of 10",
   ] {
     XCTAssertTrue(
       prompt.contains(part), part

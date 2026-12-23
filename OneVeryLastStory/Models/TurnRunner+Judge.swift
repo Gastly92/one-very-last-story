@@ -45,7 +45,10 @@ extension TurnRunner {
   /// `pending` with the review's changes
   /// (`read`, rolls' costs included) staged
   /// in place of the narrator's, its costs
-  /// kept, and the narrator's moves after
+  /// kept, the layers the narrator gained
+  /// or lost where it put them round the
+  /// harm (`settling`), and the narrator's
+  /// moves after
   /// them if the ledger takes them, its
   /// companions' changes and the
   /// character's pools and skills always.
@@ -82,10 +85,17 @@ extension TurnRunner {
     // What only places things or is a
     // companion's, apart from costs (they
     // stay staged as they are).
-    let moves = pending.stages
+    let flow = pending.stages
       .filter { !$0.isCost }
       .flatMap(\.effects)
-      .filter { !$0.counts }
+    let moves = flow.filter {
+      !$0.counts && !$0.reshapes
+    }
+    guard
+      let core = settling(
+        own, for: read, of: pending, save
+      )
+    else { return nil }
     // Placing may be dropped if the
     // ledger refuses it (no bell to hold);
     // a companion's changes and the
@@ -96,9 +106,8 @@ extension TurnRunner {
     let firm = moves.filter {
       !$0.isPlacing
     }
-    for fixed in [
-      own + moves, own + firm,
-    ] {
+    for rest in [moves, firm] {
+      let fixed = core + rest
       guard
         let staged = stages(
           pending.stages, fixed: fixed
@@ -116,6 +125,54 @@ extension TurnRunner {
       }
     }
     return nil
+  }
+
+  /// The reading's counted changes (`own`,
+  /// its costs taken out) with the layers
+  /// the narrator gained or lost, in the
+  /// order to stage them. Where the
+  /// reading's harm and mending do what
+  /// the narrator's did, the narrator's
+  /// stay as they are, named layers and
+  /// all, and only the items are the
+  /// reading's. Otherwise the reading's
+  /// go between the layers the narrator
+  /// changed before its harm and those
+  /// after (`framing`); `nil` if that
+  /// order can't be told.
+  static func settling(
+    _ own: [Effect],
+    for read: [Effect],
+    of pending: Pending,
+    _ save: Save
+  ) -> [Effect]? {
+    let flow = pending.stages
+      .filter { !$0.isCost }
+      .flatMap(\.effects)
+    let told = pending.effects.filter {
+      $0.wounds || $0.reshapes
+    }
+    let same = save.agrees(
+      read.filter(\.wounds), with: told
+    )
+    if same {
+      let kept = flow.filter {
+        $0.wounds || $0.reshapes
+      }
+      return kept + own.filter {
+        !$0.wounds
+      }
+    }
+    let costly = pending.stages
+      .filter(\.isCost)
+      .flatMap(\.effects)
+      .contains(where: \.wounds)
+    let frame = flow.framing(
+      around: own, costly: costly
+    )
+    return frame.map {
+      $0.before + own + $0.after
+    }
   }
 
   /// Whether `read` would leave the

@@ -12,7 +12,7 @@ final class ChatGPTJudgeTests: XCTestCase {
   private let dispute = Dispute(
     turn: ReviewRequest(
       message: "Go",
-      health: 10,
+      layers: [Layer("Grit", 10)],
       items: Save.start().items,
       rolls: [],
       text: ["You ring the bell."],

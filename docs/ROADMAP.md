@@ -379,7 +379,7 @@ As of 2026-12-19:
   section at its end, newest first,
   with the count; the toolbar is down
   to Character, Skills and Journal.
-- PR 5t: `v0.5.19`, in review. A step
+- PR 5t: `v0.5.19`, merged. A step
   the app refuses is told to the
   narrator instead of stopping the turn
   (build 11, point 4): the turn saves
@@ -389,6 +389,43 @@ As of 2026-12-19:
   again with what fits the sheet. A
   turn takes three; the fourth stops it
   with the error's code.
+- PR 5u: `v0.6.0`, in review. All ten
+  points of the build 12 feedback
+  ([Feedback](FEEDBACK.md)) in one PR:
+  - New adventure: the idea box shows
+    one of a few example ideas, the
+    sample button is gone, Begin is the
+    main button with Surprise me under
+    it, and while ChatGPT writes, the
+    sheet lists the steps and marks
+    each as it's reached
+    (`WritingStep`).
+  - How it's told (`Style`): tone,
+    how readily other characters go
+    along, and reply length, picked per
+    adventure on the New adventure
+    screen (Surprise me uses them) and
+    changed on the character sheet
+    between turns.
+  - Relationships: a journal entry can
+    say what someone is to the
+    character (`Figure.bond`), set and
+    updated by the narrator.
+  - Story: two buttons jump up to the
+    player's previous message and down
+    to the latest line.
+  - Character: one Inventory list with
+    each item's place under its name,
+    and icons on what it weighs and
+    lets you carry.
+  - Layers replace health (`Layer`):
+    the story names what keeps the
+    character in the fight, harm comes
+    off the outermost first, and the
+    narrator can add, grow or remove
+    one (`shield`, `shed`). A save from
+    before keeps its health as one
+    layer.
 
 ### Next (proposed order)
 

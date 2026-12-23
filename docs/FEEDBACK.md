@@ -7,6 +7,93 @@ what was decided and where it stands.
 The order of work is in
 [the roadmap](ROADMAP.md).
 
+## Build 12 (2026-12-22)
+
+Played on `v0.5.19`. The maintainer
+asked for all ten in one PR, "to
+conserve Mac runners on CI" (PR 5u,
+`v0.6.0`).
+
+1. **Placeholder ideas.** "Perhaps the
+   idea placeholders could pull from a
+   list of a few pre-recorded
+   possibilities?" Status: PR 5u.
+2. **The sample adventure.** "Don't
+   need the sample adventure anymore?
+   At least not a button for it?"
+   Status: PR 5u removes the button;
+   the sample stays for tests.
+3. **Begin and Surprise me.** "The UX
+   of the buttons for begin and
+   surprise me could be better."
+   Status: PR 5u.
+4. **Feedback while writing.**
+   "'Surprise me' took about 44 seconds
+   and offered no feedback while it was
+   running. A player could interpret
+   this as a crash or app hang. Is
+   there a way to offer responsive
+   feedback? Or perhaps transition to
+   an animated 'writing your story'
+   page that provides updates?"
+   Status: PR 5u, a writing page that
+   shows each step as it's reached.
+5. **Tone, stubbornness and
+   relationships.** "It would be nice
+   to be able to tune a couple specific
+   levels, included by 'surprise me'.
+   Similar to how reasoning is tuned in
+   this app. It would be 2 things to
+   tune. One is seriousness, from
+   chaotic, fun, serious, dark. Maybe
+   that's not really a spectrum and
+   more of a picker? It would change
+   the way the prose is written. And
+   then also 'strictness'/'leniency'
+   setting. Should the player encounter
+   very stubborn NPC who are unmoving
+   and require convincing or force, or
+   do the NPC more or less go along
+   with the players ideas. It's doesn't
+   make sense to track across the board
+   either. It also gives way to another
+   useful thing to track. Which is a
+   per NPC record and relationship
+   status. Whether it's a rival,
+   acquaintance, sworn enemy, lover,
+   etc." Decided 2026-12-22: set "per
+   adventure": picked on the New
+   adventure screen and changeable
+   inside the adventure. Status: PR 5u.
+6. **Length.** "Another tune on
+   response length or wordiness would
+   be nice too." Status: PR 5u, with
+   point 5's settings.
+7. **Jumping in the story.** "A button
+   to go down to the most recent
+   message. As well as up to the
+   previous user message, would be nice
+   to have." Status: PR 5u.
+8. **On you and Inventory, again.**
+   "The 'on you' and 'inventory'
+   separation is still there and is
+   still confusing." Decided
+   2026-12-22: "One list", each item's
+   place under its name. Status: PR 5u.
+9. **Weight.** "The item 'weighs' could
+   probably have an icon to standout."
+   Status: PR 5u.
+10. **Health.** "We haven't really
+    designed a combat system yet so I'm
+    not sure about 'health'. Maybe in
+    this game health could work similar
+    to layers in Novarena?" Decided
+    2026-12-22: "Layers replace
+    health": no health number; the
+    character has only layers the story
+    names, and losing the last is being
+    out of the fight. Status: PR 5u.
+
 ## Build 11 (2026-12-21)
 
 The first build played since build 10

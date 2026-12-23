@@ -44,7 +44,7 @@ final class JudgeTests: XCTestCase {
     Dispute(
       turn: ReviewRequest(
         message: "Go",
-        health: 10,
+        layers: [Layer("Grit", 10)],
         items: save.items,
         rolls: [],
         text: ["You ring the bell."],
@@ -128,7 +128,7 @@ final class JudgeTests: XCTestCase {
   /// so the narrator's changes stand.
   func testCappedHealBeforeCost() {
     var hurt = save
-    hurt.health = 9
+    hurt.layers[0].now = 9
     var pending = Pending(
       id: "t", start: 0, message: "Go"
     )

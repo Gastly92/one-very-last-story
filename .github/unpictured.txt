@@ -25,34 +25,53 @@ CampaignListView.swift
   .environment(\.chatGPT, account)
 
 # Taps: Begin and Surprise me write and
-# open the new adventure, the sample
-# button opens the
-# sample, Cancel closes the sheet, and
+# open the new adventure, showing each
+# step, Cancel closes the sheet, and
 # Continue on the plan notice (UI tests).
 PitchView.swift
   told = true
   Narrators.agree(defaults)
   dismiss()
-  open(Campaign.sample(at: now))
   write(idea)
   write("")
   private func write(_ pitch: String) {
   writing = true
+  step = .asking
   problem = nil
+  let style = Style(
+  tone: tone, will: will, length: pace
   let writer = Narrators.writer(
-  access: chatGPT, defaults: defaults
+  access: chatGPT,
+  defaults: defaults,
+  style: style
+  ) { step = $0 }
   Task {
   problem = await Opening.write(
   pitch,
   with: writer,
+  style: style,
   at: now
   idea = Opening.kept(
   idea, writing: pitch
-  open($0)
+  context.insert($0)
+  begin($0)
   writing = false
-  private func open(_ campaign: Campaign) {
-  context.insert(campaign)
-  begin(campaign)
+
+# Taps: the jump buttons scroll the story
+# (UI test).
+StoryJumps.swift
+  let turn = lines.turn(before: cursor)
+  cursor = turn
+  jump(turn ?? 0, .top)
+  cursor = nil
+  jump(lines.count - 1, .bottom)
+
+# Taps: a picker restyles the adventure
+# (UI test).
+CharacterView.swift
+  var next = style
+  next[keyPath: path] = $0
+  restyle?(next)
 
 # Taps: a new-adventure screen opens what
 # it begins (UI test).
@@ -64,8 +83,12 @@ ScreenHost.swift
 # Taps: sending, picking, finishing or
 # dropping a turn plays it, and Edit in a
 # suggestion's long-press menu fills the
-# box (UI tests).
+# box; a jump button scrolls the story
+# and a picker on the character sheet
+# restyles it (UI tests).
 CampaignView.swift
+  proxy.scrollTo($0, anchor: $1)
+  campaign.restyle($0)
   draft = idea
   var runner: TurnRunner {
   TurnRunner(

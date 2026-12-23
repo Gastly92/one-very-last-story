@@ -29,7 +29,8 @@ final class LocalizationTests: XCTestCase {
       systemIDs: ["errorDetails"],
       // The reviewer's question stands for
       // what an AI wrote (`SeedData`), as
-      // do the journal's entries, the
+      // do the journal's entries and what
+      // each is to the character, the
       // companions' names, the pools and
       // skills, and an item's name and
       // note,
@@ -44,6 +45,7 @@ final class LocalizationTests: XCTestCase {
         "A crow that follows you.",
         "The stranger",
         "Came in from the rain.",
+        "wary",
         "Mana",
         "Stamina",
         "Spark",

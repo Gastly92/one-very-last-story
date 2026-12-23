@@ -7,7 +7,8 @@ final class SaveTests: XCTestCase {
   func testStart() {
     let save = Save.start()
     XCTAssertEqual(
-      save.healthLabel, "10 of 10"
+      save.layers.map(\.label),
+      ["10 of 10"]
     )
     XCTAssertEqual(save.gold, 5)
     XCTAssertEqual(
@@ -140,7 +141,7 @@ final class SaveTests: XCTestCase {
       effects.map(\.receipt),
       [
         "Gold +2", "Gold −1", "Rope +1",
-        "arrow −3", "Health −2", "Health +1",
+        "arrow −3", "Harm 2", "Mended 1",
       ]
     )
   }

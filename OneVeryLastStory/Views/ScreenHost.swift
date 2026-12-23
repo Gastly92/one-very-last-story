@@ -170,7 +170,8 @@ private struct PitchHost: View {
       PitchView(
         defaults: defaults,
         problem: screen.pitchProblem,
-        writing: screen == .pitchWriting
+        writing: screen == .pitchWriting,
+        hint: 0
       ) {
         opened = [$0]
       }

@@ -7,7 +7,7 @@ import Foundation
 /// Settings (or the first listed one). Its
 /// one tool call, `begin`, gives the title,
 /// the story's first words, the
-/// character's health, what they carry,
+/// character's layers, what they carry,
 /// their skills and pools, and what the
 /// player might do first. A
 /// second request then checks the kit is
@@ -21,6 +21,10 @@ struct ChatGPTWriter: Writer {
   /// before the adventure opens without
   /// it.
   var patience = Duration.seconds(20)
+  /// How the adventure is to be told.
+  var style: Style?
+  /// Told each step as it's reached.
+  var progress: Progress?
 
   func open(
     _ pitch: String
@@ -30,9 +34,13 @@ struct ChatGPTWriter: Writer {
       token: token, transport: transport
     )
     .pick(preferred)
+    await progress?(.writing)
     let call = try await ChatGPT.send(
       try ChatGPT.writing(
-        pitch, model: model, token: token
+        pitch,
+        model: model,
+        token: token,
+        style: style
       ),
       over: transport
     ) { _ in
@@ -41,10 +49,10 @@ struct ChatGPTWriter: Writer {
     guard let call else {
       throw ReviewError.noCall
     }
+    let opening = try Self.opening(call)
+    await progress?(.checking)
     return await outfitted(
-      try Self.opening(call),
-      model: model,
-      token: token
+      opening, model: model, token: token
     )
   }
 
@@ -71,8 +79,10 @@ struct ChatGPTWriter: Writer {
 
 extension Opening {
   /// Whether an adventure can start this
-  /// way: a title, some story, health from
-  /// 1 to 100, each item named once with a
+  /// way: a title, some story, one to
+  /// `Layer.most` layers, each named once
+  /// and holding 1 to `Layer.ceiling`,
+  /// each item named once with a
   /// count from 1 to `Stack.most`, and one
   /// to four
   /// different suggestions, none blank
@@ -80,6 +90,10 @@ extension Opening {
   /// words).
   var isPlayable: Bool {
     let names = items.map(\.item)
+    let shells = layers.map {
+      $0.name.cut(to: Layer.nameLength)
+        .lowercased()
+    }
     let ideas = suggestions.map {
       $0.trimmingCharacters(
         in: .whitespacesAndNewlines
@@ -88,7 +102,13 @@ extension Opening {
     return !title.isBlank
       && !intro.isEmpty
       && !intro.contains(where: \.isBlank)
-      && (1...100).contains(health)
+      && (1...Layer.most)
+        .contains(layers.count)
+      && layers.allSatisfy {
+        (1...Layer.ceiling).contains($0.size)
+      }
+      && !shells.contains(where: \.isEmpty)
+      && Set(shells).count == shells.count
       && items.allSatisfy {
         $0.isCounted && !$0.item.isBlank
       }
@@ -112,11 +132,13 @@ extension ChatGPT {
   static let begin = "begin"
 
   /// The request for an adventure's
-  /// opening, written from `pitch`.
+  /// opening, written from `pitch` and
+  /// told in `style`.
   static func writing(
     _ pitch: String,
     model: String,
-    token: String
+    token: String,
+    style: Style? = nil
   ) throws -> URLRequest {
     let tools = try JSONSerialization
       .jsonObject(
@@ -128,12 +150,17 @@ extension ChatGPT {
       "description": "the new adventure.",
       "tools": tools,
     ]
+    let idea = pitch.isEmpty
+      ? surprise
+      : """
+      The player's idea: \(pitch)
+      """
     let message = [
       "role": "user",
-      "content": pitch.isEmpty
-        ? surprise
-        : """
-        The player's idea: \(pitch)
+      "content": """
+        \(idea)
+
+        \(manner(style))
         """,
     ]
     let body: [String: Any] = [
@@ -171,9 +198,18 @@ extension ChatGPT {
     title. Write the story's first one to \
     three paragraphs, in the second \
     person, ending where the player can \
-    act. Set the character's full health: \
-    10 for an ordinary person, more for a \
-    hardy one.
+    act.
+
+    There is no health number. Give the \
+    character one to four layers: what \
+    keeps them in the fight, outermost \
+    first, each named from the story \
+    with how much harm it takes (a \
+    padded coat 3, a ward 4, their own \
+    grit 8). An ordinary person has \
+    about 10 in all, a hardy one more. \
+    The last is always something of \
+    their own (grit, nerve, resolve).
 
     List everything the character carries, \
     thoroughly, as a lived-in kit fitting \
@@ -232,8 +268,17 @@ extension ChatGPT {
     "intro": {"type": "array",
     "items": {"type": "string"},
     "description": "paragraphs."},
-    "health": {"type": "integer",
-    "minimum": 1, "maximum": 100},
+    "layers": {"type": "array",
+    "minItems": 1, "maxItems": 4,
+    "description": "outermost first.",
+    "items": {"type": "object",
+    "properties": {
+    "name": {"type": "string"},
+    "size": {"type": "integer",
+    "minimum": 1, "maximum": 100,
+    "description": "how much harm it \
+    takes; it starts whole."}},
+    "required": ["name", "size"]}},
     "items": {"type": "array",
     "items": {"type": "object",
     "properties": {
@@ -274,7 +319,7 @@ extension ChatGPT {
     "items": {"type": "string"},
     "minItems": 1, "maxItems": 4}},
     "required": ["title", "intro",
-    "health", "items",
+    "layers", "items",
     "suggestions"]}}]
     """
 }

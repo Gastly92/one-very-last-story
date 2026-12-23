@@ -82,8 +82,12 @@ extension ChatGPT {
     correction didn't settle it. Read the \
     turn as told and decide which list of \
     changes it shows better: items gained, \
-    used or lost (coins are items), health \
-    lost or healed, including what a roll \
+    used or lost (coins are items), harm \
+    taken or mended (`hurt` and `heal`, \
+    off the layers listed, which stand \
+    in for health; a layer gained or \
+    lost is the narrator's and isn't in \
+    question), including what a roll \
     cost. Where things are doesn't \
     matter, nor do companions' own things \
     (changes with `who`, `join`, `leave`) \
@@ -110,7 +114,8 @@ extension ChatGPT {
     let read = try json(dispute.read)
     return """
       The character before the turn: \
-      health \(turn.health), items: \
+      layers \(layers(turn.layers)), \
+      items: \
       \(items(turn.items)).
 
       The player: \(turn.message)

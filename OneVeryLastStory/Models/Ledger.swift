@@ -32,12 +32,11 @@ extension Save {
   ) throws {
     switch effect {
     case .hurt(let amount):
-      let loss = try Self.positive(amount)
-      health -= min(loss, max(health, 0))
+      harm(try Self.positive(amount))
     case .heal(let amount):
-      let gain = try Self.positive(amount)
-      let room = max(maxHealth - health, 0)
-      health += min(gain, room)
+      mend(try Self.positive(amount))
+    case .layer(let cover):
+      try apply(cover)
     case .join(let who):
       _ = try joining(who)
     case .leave(let who):

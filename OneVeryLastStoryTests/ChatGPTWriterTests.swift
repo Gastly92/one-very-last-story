@@ -10,7 +10,8 @@ final class ChatGPTWriterTests: XCTestCase {
   private let begin = """
     {"title": "The Tide Bargain", \
     "intro": ["The sea speaks."], \
-    "health": 12, \
+    "layers": [{"name": "grit", \
+    "size": 12}], \
     "items": [{"item": "gold", \
     "count": 3}, {"item": "lamp", \
     "count": 1, "place": "in hand"}], \
@@ -36,10 +37,14 @@ final class ChatGPTWriterTests: XCTestCase {
       begin.replacingOccurrences(
         of: "The Tide Bargain", with: " "
       ),
-      // No health.
+      // An empty layer.
       begin.replacingOccurrences(
-        of: "\"health\": 12",
-        with: "\"health\": 0"
+        of: "\"size\": 12",
+        with: "\"size\": 0"
+      ),
+      // A layer with no name.
+      begin.replacingOccurrences(
+        of: "\"grit\"", with: "\" \""
       ),
       // More of an item than is kept.
       begin.replacingOccurrences(
@@ -84,6 +89,37 @@ final class ChatGPTWriterTests: XCTestCase {
   /// The writer gets the idea, unstored,
   /// with only `begin`, on the picked
   /// model, and opens what it calls.
+  /// It says each step as it gets there,
+  /// and asks for the style it was given.
+  func testSaysEachStep() async throws {
+    let transport = FakeTransport(
+      [
+        .models,
+        .answer(
+          [SSE.function("begin", begin)]
+        ),
+      ]
+    )
+    let seen = Seen()
+    _ = try await ChatGPTWriter(
+      access: FakeAccess(),
+      transport: transport,
+      preferred: "gpt-test",
+      style: Style(tone: .dark)
+    ) { seen.steps.append($0) }
+    .open("Bees")
+    let steps = await seen.steps
+    XCTAssertEqual(
+      steps, [.writing, .checking]
+    )
+    let sent = await transport.replies
+      .requests
+    let asked = try sent[1].prompt()
+    XCTAssertTrue(
+      asked.contains("tone dark (grim")
+    )
+  }
+
   func testWhatTheWriterIsAsked()
     async throws {
     let transport = FakeTransport(
@@ -100,7 +136,9 @@ final class ChatGPTWriterTests: XCTestCase {
       preferred: "gpt-test"
     )
     .open("A lighthouse keeper")
-    XCTAssertEqual(opening.health, 12)
+    XCTAssertEqual(
+      opening.layers.map(\.size), [12]
+    )
     XCTAssertEqual(
       opening.items.last?.place, "in hand"
     )
@@ -141,8 +179,10 @@ final class ChatGPTWriterTests: XCTestCase {
     let request = try ChatGPT.writing(
       "", model: "gpt-test", token: "token"
     )
+    let told = ChatGPT.manner(nil)
     XCTAssertEqual(
-      try request.prompt(), ChatGPT.surprise
+      try request.prompt(),
+      "\(ChatGPT.surprise)\n\n\(told)"
     )
   }
 
@@ -196,4 +236,10 @@ final class ChatGPTWriterTests: XCTestCase {
       }
     }
   }
+}
+
+/// The steps a writer said it reached.
+@MainActor
+private final class Seen {
+  var steps: [WritingStep] = []
 }

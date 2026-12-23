@@ -157,7 +157,7 @@ final class RefusedTests: XCTestCase {
       [
         "`fly`: there's no such tool",
         "`roll`: its arguments don't fit",
-        "`change` (Health −0, Health +2): "
+        "`change` (Harm 0, Mended 2): "
           + "an amount must be 1 or more",
         "`change` (): the sheet has no "
           + "room for Ana",

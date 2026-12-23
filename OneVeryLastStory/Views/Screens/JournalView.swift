@@ -3,7 +3,8 @@ import SwiftUI
 /// The journal: the people, animals and
 /// important things the character met, by
 /// kind, newest first, each with the
-/// narrator's note on it; then every d20
+/// narrator's note on it and what they
+/// are to the character; then every d20
 /// rolled in the adventure, newest first.
 struct JournalView: View {
   let save: Save
@@ -55,13 +56,21 @@ struct JournalView: View {
     .accessibilityElement(children: .combine)
   }
 
-  /// An entry: its name, and its note if
-  /// it has one.
+  /// An entry: its name, what it is to
+  /// the character and its note, if it
+  /// has them.
   private func row(
     _ figure: Figure
   ) -> some View {
     VStack(alignment: .leading) {
-      Text(figure.name)
+      HStack {
+        Text(figure.name)
+        if let bond = figure.bond {
+          Spacer()
+          Text(bond)
+            .foregroundStyle(.secondary)
+        }
+      }
       if !figure.note.isEmpty {
         Text(figure.note)
           .font(.footnote)

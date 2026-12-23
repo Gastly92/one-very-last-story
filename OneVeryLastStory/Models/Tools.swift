@@ -43,7 +43,11 @@ enum ToolError: Error, Equatable {
 ///
 /// A change is `{kind, amount?, item?,
 /// place?, who?}`: `hurt` or `heal` by
-/// `amount`, `add` or `use` `amount` of
+/// `amount` (through the layers, or the
+/// one `layer` named), `shield` adds a
+/// `layer` of `amount` (or makes it
+/// larger) and `shed` loses one, `add`
+/// or `use` `amount` of
 /// `item` (coins too: gold is the item
 /// `gold`), or `move` `item` to the
 /// `place` the story puts it (back in the
@@ -188,6 +192,7 @@ struct ToolEffect: Codable {
   var note: String?
   var weight: Double?
   var holds: Double?
+  var layer: String?
 
   /// The companion named, trimmed and cut
   /// to `Companion.nameLength`; `nil` if
@@ -229,14 +234,7 @@ struct ToolEffect: Codable {
       kind = "leave"
       self.who = who
     case let .ally(who, trade):
-      let own = Self(trade.own)
-      kind = own.kind
-      amount = own.amount
-      item = own.item
-      place = own.place
-      note = own.note
-      weight = own.weight
-      holds = own.holds
+      self = Self(trade.own)
       self.who = who
     case .power(let power):
       kind = power.kind
@@ -252,6 +250,10 @@ struct ToolEffect: Codable {
     case .limit(let most):
       kind = "limit"
       weight = most
+    case .layer(let cover):
+      kind = cover.kind
+      amount = cover.amount
+      layer = cover.name
     }
   }
 
@@ -300,9 +302,18 @@ struct ToolEffect: Codable {
     case let ("use", item?, count?):
       .use(item: item, count: count)
     case let ("hurt", nil, amount?):
-      .hurt(amount)
+      harm(amount)
     case let ("heal", nil, amount?):
-      .heal(amount)
+      mending(amount)
+    case let ("shield", nil, amount?):
+      .layer(
+        .gain(
+          layer: try layered(),
+          amount: amount
+        )
+      )
+    case ("shed", nil, nil):
+      .layer(.lose(layer: try layered()))
     case let ("move", item?, _):
       .move(item: item, place: place)
     case let ("describe", item?, nil):
@@ -355,29 +366,4 @@ private struct FinishCall: Codable {
   var scene: Int?
   var summary: String?
   var met: [ToolFigure]?
-}
-
-/// A journal entry as `finish` and the
-/// narrator's `correct` write it. A kind
-/// the app doesn't know is a thing.
-struct ToolFigure: Codable {
-  let name: String
-  var kind: String?
-  var note: String?
-
-  var figure: Figure {
-    Figure(
-      name: name,
-      kind: Figure.Kind(
-        rawValue: kind ?? ""
-      ) ?? .thing,
-      note: note ?? ""
-    )
-  }
-
-  init(_ figure: Figure) {
-    name = figure.name
-    kind = figure.kind.rawValue
-    note = figure.note
-  }
 }

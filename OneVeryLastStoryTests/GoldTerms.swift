@@ -48,3 +48,22 @@ extension Save {
     }
   }
 }
+
+extension Save {
+  /// What the character has out of the
+  /// pack (held, worn and so on), in order.
+  var placed: [Stack] {
+    items.filter { $0.place != nil }
+  }
+
+  /// What's in the pack, in order.
+  var packed: [Stack] {
+    items.filter { $0.place == nil }
+  }
+
+  /// How much all the layers hold when
+  /// whole.
+  var maxHealth: Int {
+    layers.reduce(0) { $0 + $1.full }
+  }
+}
