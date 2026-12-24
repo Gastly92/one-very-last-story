@@ -389,7 +389,7 @@ As of 2026-12-19:
   again with what fits the sheet. A
   turn takes three; the fourth stops it
   with the error's code.
-- PR 5u: `v0.6.0`, in review. All ten
+- PR 5u: #47, `v0.6.0`, merged. All ten
   points of the build 12 feedback
   ([Feedback](FEEDBACK.md)) in one PR:
   - New adventure: the idea box shows
@@ -433,6 +433,13 @@ As of 2026-12-19:
   now draws a kind of story, a place, a
   character and a trouble (`Spark`) and
   the writer builds on them.
+- PR 5w: `v0.6.2`. From the phone on
+  0.6.1: an item's count stays beside
+  its name (a long note pushed it under
+  the row, `ItemRow`), and How it's told
+  moves off the Character screen to its
+  own, behind a fourth button on the
+  adventure (`StyleView`).
 
 ### Next (proposed order)
 

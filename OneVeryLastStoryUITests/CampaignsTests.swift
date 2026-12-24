@@ -71,7 +71,8 @@ final class CampaignsTests: XCTestCase {
 
   /// The character sheet shows the
   /// sample's layer, and how the story is
-  /// told can be changed there.
+  /// told can be changed on its own
+  /// screen.
   @MainActor
   private func checkCharacter(_ app: App) {
     app.button("Character").tap()
@@ -87,8 +88,9 @@ final class CampaignsTests: XCTestCase {
     let all = app.descendants(matching: .any)
     let health = all.matching(has).firstMatch
     XCTAssertTrue(health.appears())
-    // How it's told is the last section.
-    app.swipeUp()
+    app.navigationBars.buttons
+      .element(boundBy: 0).tap()
+    app.button("How it’s told").tap()
     let tone = NSPredicate(
       format: "label BEGINSWITH %@", "Tone"
     )
