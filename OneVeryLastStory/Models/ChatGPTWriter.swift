@@ -138,7 +138,8 @@ extension ChatGPT {
     _ pitch: String,
     model: String,
     token: String,
-    style: Style? = nil
+    style: Style? = nil,
+    spark: Spark = Spark()
   ) throws -> URLRequest {
     let tools = try JSONSerialization
       .jsonObject(
@@ -151,7 +152,7 @@ extension ChatGPT {
       "tools": tools,
     ]
     let idea = pitch.isEmpty
-      ? surprise
+      ? surprise(spark)
       : """
       The player's idea: \(pitch)
       """
@@ -181,13 +182,25 @@ extension ChatGPT {
   }
 
   /// What the writer is asked when the
-  /// player wants a surprise.
-  static let surprise = """
-    The player gave no idea: surprise \
-    them. Invent one yourself, of any \
-    genre, setting and kind of character, \
-    and not the first that comes to mind.
+  /// player wants a surprise: an adventure
+  /// from what the app drew, so each one
+  /// differs.
+  static func surprise(
+    _ spark: Spark
+  ) -> String {
     """
+    The player gave no idea: surprise \
+    them. So that no two surprises are \
+    alike, the app drew these at random: \
+    \(spark.kind), \(spark.place), about \
+    \(spark.hero), with \(spark.trouble). \
+    Invent the adventure from them. Take \
+    them loosely: change one that won't \
+    fit the rest, and make everything \
+    else your own, far from your usual \
+    choices.
+    """
+  }
 
   /// What the writer is told, every
   /// request.

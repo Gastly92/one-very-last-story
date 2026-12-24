@@ -426,6 +426,13 @@ As of 2026-12-19:
     one (`shield`, `shed`). A save from
     before keeps its health as one
     layer.
+- PR 5v: `v0.6.1`. Surprise me kept
+  inventing much the same adventure
+  (bells, mostly): the writer had
+  nothing random to start from. The app
+  now draws a kind of story, a place, a
+  character and a trouble (`Spark`) and
+  the writer builds on them.
 
 ### Next (proposed order)
 
