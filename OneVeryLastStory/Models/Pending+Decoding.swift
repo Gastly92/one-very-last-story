@@ -4,7 +4,8 @@ extension Pending {
   /// question, answers or correction yet),
   /// one saved before 0.5.0 wrote as it
   /// went (no words told), and one saved
-  /// before 0.5.19 noted refused steps.
+  /// before 0.5.19 noted refused steps,
+  /// or before 0.7.0 timed the wait.
   init(from decoder: any Decoder) throws {
     let keys = try decoder.container(
       keyedBy: CodingKeys.self
@@ -42,5 +43,8 @@ extension Pending {
     refused = try keys.decodeIfPresent(
       [String].self, forKey: .refused
     ) ?? []
+    waited = try keys.decodeIfPresent(
+      Wait.self, forKey: .waited
+    ) ?? Wait()
   }
 }

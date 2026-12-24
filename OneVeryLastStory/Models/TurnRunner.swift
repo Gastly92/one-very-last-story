@@ -55,6 +55,10 @@ struct TurnRunner {
   /// them, for the screen, until they're
   /// saved with their step.
   var telling = Telling()
+  /// The clock the wait is timed by.
+  var now: @MainActor () -> Date = {
+    Date()
+  }
   var roll: @MainActor () -> Int = Dice.d20
   var newID: @MainActor () -> String = {
     UUID().uuidString
@@ -165,6 +169,7 @@ struct TurnRunner {
       staged: staged,
       telling: telling
     )
+    let began = now()
     let answer: Result<Step, Refused>
     do {
       let step = try await narrator
@@ -179,7 +184,9 @@ struct TurnRunner {
     guard campaign.save == save else {
       throw TurnError.stale
     }
-    var turn = pending
+    var timed = pending
+    timed.waited.telling += since(began)
+    var turn = timed
     turn.told += telling.take()
     do {
       return try take(
@@ -189,7 +196,7 @@ struct TurnRunner {
       guard
         pending.refused.count < patience
       else { throw refused.cause }
-      var noted = pending
+      var noted = timed
       noted.refused.append(refused.note)
       return noted
     }
@@ -210,13 +217,16 @@ struct TurnRunner {
   }
 
   /// Applies the turn's changes and adds it
-  /// to the story, in one save. The caller
-  /// checked the turn isn't stale.
+  /// to the story, in one save, marked
+  /// with how its review came out
+  /// (`outcome`). The caller checked the
+  /// turn isn't stale.
   func commit(
     _ ending: Ending,
     of pending: Pending,
     _ save: Save,
-    in campaign: Campaign
+    in campaign: Campaign,
+    as outcome: Mark.Outcome
   ) throws {
     var next = try save.applying(
       pending.effects
@@ -228,7 +238,8 @@ struct TurnRunner {
         rolls: pending.rolls,
         text: ending.text,
         effects: pending.effects,
-        gist: ending.gist?.brief
+        gist: ending.gist?.brief,
+        mark: pending.mark(outcome)
       )
     )
     next.journal = next.journal.noting(
@@ -239,6 +250,11 @@ struct TurnRunner {
     next.pending = nil
     next.revision += 1
     try keep(next, in: campaign)
+  }
+
+  /// Seconds since `start`.
+  func since(_ start: Date) -> Double {
+    now().timeIntervalSince(start)
   }
 
   func read(

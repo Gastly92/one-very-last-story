@@ -19,6 +19,7 @@ extension TurnRunner {
     _ save: Save,
     in campaign: Campaign
   ) async throws {
+    let began = now()
     let ruling: Ruling
     do {
       ruling = try await reviewer.judge(
@@ -30,15 +31,18 @@ extension TurnRunner {
     guard campaign.save == save else {
       throw TurnError.stale
     }
+    var turn = pending
+    turn.waited.reviewing += since(began)
     let kept = ruling == .review
       ? Self.staging(
-        dispute.read, of: pending, save
+        dispute.read, of: turn, save
       ) : nil
     try commit(
       draft,
-      of: kept ?? pending,
+      of: kept ?? turn,
       save,
-      in: campaign
+      in: campaign,
+      as: kept == nil ? .narrator : .review
     )
   }
 

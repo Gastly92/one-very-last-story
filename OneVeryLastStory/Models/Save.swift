@@ -11,7 +11,7 @@ struct Save: Codable, Equatable, Sendable {
     case intro, log, scene, suggestions
     case revision, pending, journal
     case party, pools, traits, limit
-    case style
+    case style, flagged
   }
 
   /// Keys only older saves have: 0.2.0's
@@ -60,6 +60,10 @@ struct Save: Codable, Equatable, Sendable {
   /// How the story is told (since 0.6.0);
   /// `nil`: as the narrator sees fit.
   var style: Style?
+  /// The turns (`Entry.id`) the player
+  /// flagged as ones the story got wrong
+  /// (since 0.7.0).
+  var flagged: [String] = []
 
   init(
     layers: [Layer],
@@ -110,6 +114,7 @@ struct Save: Codable, Equatable, Sendable {
     party = try Self.list(keys, .party)
     pools = try Self.list(keys, .pools)
     traits = try Self.list(keys, .traits)
+    flagged = try Self.list(keys, .flagged)
     limit = try keys.decodeIfPresent(
       Double.self, forKey: .limit
     )
@@ -248,6 +253,9 @@ struct Entry: Codable, Equatable, Sendable {
   /// must remember of it once the turn is
   /// too old to send in full.
   var gist: String?
+  /// How the turn's review went (since
+  /// 0.7.0); `nil` on turns from before.
+  var mark: Mark?
 
   /// The longest summary kept, in
   /// characters.
@@ -264,7 +272,7 @@ struct Pending: Codable, Equatable,
   enum CodingKeys: String, CodingKey {
     case id, start, message, rolls, stages
     case told, draft, question, answers
-    case corrected, refused
+    case corrected, refused, waited
   }
 
   let id: String
@@ -292,6 +300,9 @@ struct Pending: Codable, Equatable,
   /// (since 0.5.19), each as the narrator
   /// is told of it (`Refused.note`).
   var refused: [String] = []
+  /// How long the turn has kept the
+  /// player waiting so far (since 0.7.0).
+  var waited = Wait()
 
   /// Every staged change, in order.
   var effects: [Effect] {

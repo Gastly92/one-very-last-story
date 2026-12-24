@@ -46,6 +46,29 @@ extension Campaign {
     keep(next)
   }
 
+  /// Flags the turn `id` as one the story
+  /// got wrong, or takes its flag off. Not
+  /// while a turn is being played: it
+  /// began on the save as it was.
+  func flag(_ id: String) {
+    guard var next = save,
+      next.pending == nil
+    else { return }
+    if next.flagged.contains(id) {
+      next.flagged.removeAll { $0 == id }
+    } else {
+      next.flagged.append(id)
+    }
+    keep(next)
+  }
+
+  /// The Turns screen's counts and turns;
+  /// none if the save can't be read.
+  var tally: [Fact] { save?.tally ?? [] }
+  var turnRows: [TurnRow] {
+    save?.turnRows ?? []
+  }
+
   /// Replaces the state with `save`.
   func keep(_ save: Save) {
     let json = try? JSONEncoder()

@@ -5,12 +5,16 @@ import SwiftUI
 /// kind, newest first, each with the
 /// narrator's note on it and what they
 /// are to the character; then every d20
-/// rolled in the adventure, newest first.
+/// rolled in the adventure, newest first,
+/// and the way to how its turns went
+/// (`TurnsView`).
 struct JournalView: View {
   let save: Save
+  let campaign: Campaign
 
-  init(save: Save) {
+  init(save: Save, in campaign: Campaign) {
     self.save = save
+    self.campaign = campaign
   }
 
   var body: some View {
@@ -37,6 +41,13 @@ struct JournalView: View {
         Text("Rolls")
       } footer: {
         Text(save.rollSummary)
+      }
+      Section {
+        NavigationLink {
+          TurnsView(campaign: campaign)
+        } label: {
+          Text("How turns went")
+        }
       }
     }
     .navigationTitle("Journal")
