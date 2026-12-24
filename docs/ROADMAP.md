@@ -519,10 +519,24 @@ maintainer settles it.
    larger when the story earns it.
    Still open: growth that spans
    stories.
-7. **Replay playtest turns:** with a real
-   reviewer to measure, replay sanitized
-   turns and measure misses, false alarms
-   and latency (see
+7. **Turn markers** (in place of
+   replaying playtest turns, decided
+   2026-12-24): each saved turn keeps
+   how its review went: whether the
+   review disagreed, whether the
+   narrator's correction settled it or
+   the judge ruled, the questions asked,
+   the steps the app refused, and how
+   long narration and review took. The
+   journal sums them up (so many of so
+   many turns corrected), and the
+   player can flag a turn the story got
+   wrong, which is the only way a miss
+   shows: one both the narrator and the
+   review let through. It measures real
+   play at no extra plan usage. Not
+   covered: comparing no reviewer or a
+   second model (see
    [Inventory and turns](INVENTORY.md)).
 8. **PR 6, local data controls:** it
    needs no narrator, so it can go
