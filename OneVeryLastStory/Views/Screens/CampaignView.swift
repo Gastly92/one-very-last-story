@@ -211,9 +211,7 @@ struct CampaignView: View {
       placement: .primaryAction
     ) {
       NavigationLink {
-        CharacterView(save: save) {
-          campaign.restyle($0)
-        }
+        CharacterView(save: save)
       } label: {
         Label(
           "Character",
@@ -234,6 +232,23 @@ struct CampaignView: View {
           "Journal", systemImage: "book"
         )
       }
+      styleLink(save)
+    }
+  }
+
+  /// Opens how the story is told.
+  private func styleLink(
+    _ save: Save
+  ) -> some View {
+    NavigationLink {
+      StyleView(save: save) {
+        campaign.restyle($0)
+      }
+    } label: {
+      Label(
+        "How it’s told",
+        systemImage: "slider.horizontal.3"
+      )
     }
   }
 

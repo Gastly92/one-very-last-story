@@ -229,13 +229,22 @@ a different ruling.
 - During playtesting run the reviewer on
   every turn, including turns with no
   tool calls. That is how we find misses.
-  Replay a labeled, sanitized set of MCP
-  turns plus intentionally clean cases.
-  Compare no reviewer, same-model fresh
-  review and a second model if available.
-  Track missed changes, false alarms,
-  player interruptions and extra wait
-  (median and slow turns), plus usage.
+  Measure it in play, not by replaying
+  turns (decided 2026-12-24): each saved
+  turn keeps a marker of how its review
+  went (disagreed, corrected, ruled by
+  the judge, questions asked, steps
+  refused, the wait for narration and
+  for review), the journal sums them
+  up, and the player flags a turn the
+  story got wrong. Flags are the missed
+  changes; corrections the player
+  wouldn't have wanted are the false
+  alarms. This doesn't compare no
+  reviewer or a second model: replay a
+  labeled, sanitized set of turns for
+  that only if the markers leave it in
+  doubt.
   Keep live campaign text out of the repo.
   Change when review runs only if the data
   shows we still catch silent omissions.

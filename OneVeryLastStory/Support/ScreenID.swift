@@ -29,6 +29,7 @@ enum ScreenID: String, CaseIterable,
   case campaignSignedOutPending
   case campaignPlanNotice
   case character, skills, journal
+  case style
   case settings, settingsSignedIn
   case settingsSignInFailed
   case storeError

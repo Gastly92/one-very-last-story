@@ -610,13 +610,17 @@ live campaign state, or connector URLs.
   than ignore it; no `periphery:ignore`
   comments. For a real false positive,
   restructure the code or ask the user.
-- Saved data (SwiftData) must never be
-  lost. The models are in
+- Saved data (SwiftData): until 1.0.0
+  the schema may change and break old
+  saves (the maintainer, 2026-12-24: the
+  only tester). From 1.0.0 on, saved data
+  must never be lost. The models are in
   `Models/Schema.swift` (`SchemaV2`, used
   through aliases such as `Campaign`),
-  frozen from the first release on: never
-  edit a released schema. To change a stored
-  model, follow the steps in that file: a
+  frozen from 1.0.0 on: never edit a
+  schema released then. To change a stored
+  model after that, follow the steps in
+  that file: a
   new schema version, a migration stage,
   and a test that the previous version's
   data opens (`StoreTests`). `AppStore`

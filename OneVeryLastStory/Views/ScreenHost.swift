@@ -111,6 +111,14 @@ struct ScreenHost: View {
           }
         }
       }
+    case .style:
+      NavigationStack {
+        FirstCampaign {
+          if let save = $0.save {
+            StyleView(save: save)
+          }
+        }
+      }
     case .settings, .settingsSignedIn,
       .settingsSignInFailed:
       NavigationStack {

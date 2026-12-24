@@ -389,7 +389,7 @@ As of 2026-12-19:
   again with what fits the sheet. A
   turn takes three; the fourth stops it
   with the error's code.
-- PR 5u: `v0.6.0`, in review. All ten
+- PR 5u: #47, `v0.6.0`, merged. All ten
   points of the build 12 feedback
   ([Feedback](FEEDBACK.md)) in one PR:
   - New adventure: the idea box shows
@@ -433,6 +433,13 @@ As of 2026-12-19:
   now draws a kind of story, a place, a
   character and a trouble (`Spark`) and
   the writer builds on them.
+- PR 5w: `v0.6.2`. From the phone on
+  0.6.1: an item's count stays beside
+  its name (a long note pushed it under
+  the row, `ItemRow`), and How it's told
+  moves off the Character screen to its
+  own, behind a fourth button on the
+  adventure (`StyleView`).
 
 ### Next (proposed order)
 
@@ -512,10 +519,24 @@ maintainer settles it.
    larger when the story earns it.
    Still open: growth that spans
    stories.
-7. **Replay playtest turns:** with a real
-   reviewer to measure, replay sanitized
-   turns and measure misses, false alarms
-   and latency (see
+7. **Turn markers** (in place of
+   replaying playtest turns, decided
+   2026-12-24): each saved turn keeps
+   how its review went: whether the
+   review disagreed, whether the
+   narrator's correction settled it or
+   the judge ruled, the questions asked,
+   the steps the app refused, and how
+   long narration and review took. The
+   journal sums them up (so many of so
+   many turns corrected), and the
+   player can flag a turn the story got
+   wrong, which is the only way a miss
+   shows: one both the narrator and the
+   review let through. It measures real
+   play at no extra plan usage. Not
+   covered: comparing no reviewer or a
+   second model (see
    [Inventory and turns](INVENTORY.md)).
 8. **PR 6, local data controls:** it
    needs no narrator, so it can go

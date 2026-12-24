@@ -68,7 +68,7 @@ StoryJumps.swift
 
 # Taps: a picker restyles the adventure
 # (UI test).
-CharacterView.swift
+StyleView.swift
   var next = style
   next[keyPath: path] = $0
   restyle?(next)
@@ -84,7 +84,7 @@ ScreenHost.swift
 # dropping a turn plays it, and Edit in a
 # suggestion's long-press menu fills the
 # box; a jump button scrolls the story
-# and a picker on the character sheet
+# and a picker on How it's told
 # restyles it (UI tests).
 CampaignView.swift
   proxy.scrollTo($0, anchor: $1)
