@@ -174,15 +174,38 @@ final class ChatGPTWriterTests: XCTestCase {
   }
 
   /// With no idea, the writer is asked to
-  /// surprise the player.
+  /// surprise the player, from what the
+  /// app drew.
   func testSurprise() throws {
+    let spark = Spark { _ in 0 }
     let request = try ChatGPT.writing(
-      "", model: "gpt-test", token: "token"
+      "",
+      model: "gpt-test",
+      token: "token",
+      spark: spark
     )
+    let asked = ChatGPT.surprise(spark)
     let told = ChatGPT.manner(nil)
     XCTAssertEqual(
       try request.prompt(),
-      "\(ChatGPT.surprise)\n\n\(told)"
+      "\(asked)\n\n\(told)"
+    )
+    for drawn in [
+      "a heist",
+      "in a desert caravan town",
+      "a disgraced cook",
+      "a wedding that must not happen",
+    ] {
+      XCTAssertTrue(asked.contains(drawn))
+    }
+    // A typed idea gets no draw.
+    let typed = try ChatGPT.writing(
+      "Bees",
+      model: "gpt-test",
+      token: "token"
+    )
+    XCTAssertFalse(
+      try typed.prompt().contains("drew")
     )
   }
 
