@@ -55,9 +55,11 @@ struct TurnRunner {
   /// them, for the screen, until they're
   /// saved with their step.
   var telling = Telling()
-  /// The clock the wait is timed by.
-  var now: @MainActor () -> Date = {
-    Date()
+  /// The clock the wait is timed by: one
+  /// that only runs forward, whatever the
+  /// phone's date is set to.
+  var now: @MainActor () -> Moment = {
+    .now
   }
   var roll: @MainActor () -> Int = Dice.d20
   var newID: @MainActor () -> String = {
@@ -148,8 +150,9 @@ struct TurnRunner {
 
   /// The turn after the narrator's next
   /// step, with the words it wrote on the
-  /// way, or `nil` if that step was taken
-  /// already (its words are dropped). A
+  /// way. A step taken already adds only
+  /// the wait for it (its words are
+  /// dropped; `nil` if it took no time). A
   /// step the app refuses is noted in the
   /// turn for the narrator's next answer,
   /// while the turn has the patience; the
@@ -189,9 +192,14 @@ struct TurnRunner {
     var turn = timed
     turn.told += telling.take()
     do {
-      return try take(
+      let taken = try take(
         answer.get(), turn, staged: staged
       )
+      // A step taken already changes
+      // nothing, but its wait counts.
+      let waited = timed == pending
+        ? nil : timed
+      return taken ?? waited
     } catch let refused as Refused {
       guard
         pending.refused.count < patience
@@ -253,8 +261,12 @@ struct TurnRunner {
   }
 
   /// Seconds since `start`.
-  func since(_ start: Date) -> Double {
-    now().timeIntervalSince(start)
+  func since(_ start: Moment) -> Double {
+    let parts = start.duration(to: now())
+      .components
+    let rest = Double(parts.attoseconds)
+    return Double(parts.seconds)
+      + rest / 1e18
   }
 
   func read(

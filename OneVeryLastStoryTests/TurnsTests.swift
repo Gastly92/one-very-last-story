@@ -70,8 +70,32 @@ final class TurnsTests: XCTestCase {
     XCTAssertEqual(
       played().tally.map(\.value),
       [
-        "2 of 3", "1", "1", "1", "2", "1",
-        "20 seconds", "10 seconds",
+        "2 of 3", "1", "1", "0", "0", "1",
+        "2", "1", "20 seconds", "10 seconds",
+      ]
+    )
+    var more = played()
+    more.log += [
+      entry("e", .review),
+      entry("f", .fallback),
+      entry("g", .reread),
+    ]
+    XCTAssertEqual(
+      more.tally.map(\.value).prefix(5),
+      ["5 of 6", "1", "2", "1", "1"]
+    )
+    XCTAssertEqual(
+      more.turnRows.prefix(2).map(\.notes),
+      [
+        [
+          "Review agreed on a second look",
+          "Waited 0 seconds",
+        ],
+        [
+          "Judge couldn’t rule; "
+            + "narrator’s changes kept",
+          "Waited 0 seconds",
+        ],
       ]
     )
     let none = Save.start().tally
@@ -161,7 +185,7 @@ final class TurnsTests: XCTestCase {
       game.save?.flagged, ["b", "a"]
     )
     XCTAssertEqual(
-      game.tally.map(\.value)[5], "2"
+      game.tally.map(\.value)[7], "2"
     )
     game.flag("b")
     XCTAssertEqual(game.save?.flagged, ["a"])
@@ -197,6 +221,9 @@ final class TurnsTests: XCTestCase {
     XCTAssertNotNil(
       old.removeValue(forKey: "waited")
     )
+    XCTAssertNotNil(
+      old.removeValue(forKey: "fixed")
+    )
     tree["pending"] = old
     XCTAssertNotNil(
       tree.removeValue(forKey: "flagged")
@@ -210,6 +237,9 @@ final class TurnsTests: XCTestCase {
     XCTAssertEqual(save.flagged, [])
     XCTAssertEqual(
       save.pending?.waited, Wait()
+    )
+    XCTAssertEqual(
+      save.pending?.fixed, false
     )
     XCTAssertEqual(save.log, new.log)
   }

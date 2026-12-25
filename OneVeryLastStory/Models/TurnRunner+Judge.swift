@@ -20,13 +20,13 @@ extension TurnRunner {
     in campaign: Campaign
   ) async throws {
     let began = now()
-    let ruling: Ruling
+    let ruling: Ruling?
     do {
       ruling = try await reviewer.judge(
         dispute
       )
     } catch is ToolError, is ReviewError {
-      ruling = .narrator
+      ruling = nil
     }
     guard campaign.save == save else {
       throw TurnError.stale
@@ -42,8 +42,27 @@ extension TurnRunner {
       of: kept ?? turn,
       save,
       in: campaign,
-      as: kept == nil ? .narrator : .review
+      as: Self.outcome(
+        ruling, staged: kept != nil
+      )
     )
+  }
+
+  /// How the mark tells a ruling: the
+  /// review's reading if it was staged,
+  /// the narrator's if the judge chose
+  /// it, and otherwise the fallback (no
+  /// usable ruling, or a reading that
+  /// couldn't be staged).
+  static func outcome(
+    _ ruling: Ruling?,
+    staged: Bool
+  ) -> Mark.Outcome {
+    if staged {
+      return .review
+    }
+    return ruling == .narrator
+      ? .narrator : .fallback
   }
 
   /// `pending` with the review's changes

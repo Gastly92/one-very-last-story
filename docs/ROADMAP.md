@@ -444,9 +444,11 @@ As of 2026-12-19:
   7 below; `Models/Mark.swift`). Each
   finished turn keeps how its review
   came out (agreed, corrected by the
-  narrator, or ruled by the judge for
-  the narrator's or the review's
-  changes), the questions asked, the
+  narrator, ruled by the judge for the
+  narrator's or the review's changes,
+  left as the narrator had it when the
+  judge couldn't rule, or agreed on a
+  second look), the questions asked, the
   steps refused, and the seconds spent
   waiting on the narrator and on the
   review. The Journal's "How turns

@@ -114,6 +114,9 @@
     },
     "Abilities": {},
     "Adventures": {},
+    "Agreed on a second look": {
+      "comment": "Count of turns."
+    },
     "Animals": {
       "comment": "The journal’s heading for animals the character met."
     },
@@ -206,6 +209,12 @@
     "Journal": {
       "comment": "The screen listing who and what the character met."
     },
+    "Judge couldn’t rule": {
+      "comment": "Count of turns."
+    },
+    "Judge couldn’t rule; narrator’s changes kept": {
+      "comment": "How a turn’s review came out: the judge’s answer or pick couldn’t be used."
+    },
     "Judge kept the narrator’s changes": {
       "comment": "How a turn’s review came out."
     },
@@ -279,6 +288,9 @@
     },
     "Review agreed": {
       "comment": "How a turn’s review came out: it read the same changes as the narrator."
+    },
+    "Review agreed on a second look": {
+      "comment": "How a turn’s review came out: it disagreed, no correction was used, and read again it agreed."
     },
     "Review disagreed": {
       "comment": "Count: turns whose review read other changes than the narrator."

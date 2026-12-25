@@ -115,8 +115,7 @@ extension TurnRunner {
         of: pending,
         save,
         in: campaign,
-        as: pending.corrected
-          ? .corrected : .agreed
+        as: pending.agreement
       )
       return true
     }
@@ -192,6 +191,8 @@ extension TurnRunner {
       ) && (try? save.applying(next.effects))
         != nil
     }
+    // Used, and not the turn as it was.
+    next.fixed = usable && next != spent
     var saved = save
     saved.pending = usable ? next : spent
     try keep(saved, in: campaign)

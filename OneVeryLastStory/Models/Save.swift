@@ -272,7 +272,7 @@ struct Pending: Codable, Equatable,
   enum CodingKeys: String, CodingKey {
     case id, start, message, rolls, stages
     case told, draft, question, answers
-    case corrected, refused, waited
+    case corrected, refused, waited, fixed
   }
 
   let id: String
@@ -303,6 +303,11 @@ struct Pending: Codable, Equatable,
   /// How long the turn has kept the
   /// player waiting so far (since 0.7.0).
   var waited = Wait()
+  /// Whether the narrator's correction
+  /// was used and changed the turn (since
+  /// 0.7.0): `corrected` says only that
+  /// its one try is spent.
+  var fixed = false
 
   /// Every staged change, in order.
   var effects: [Effect] {

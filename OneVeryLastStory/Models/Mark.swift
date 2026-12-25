@@ -15,12 +15,22 @@ struct Mark: Codable, Equatable, Sendable {
     /// It read others, and the narrator's
     /// correction settled it.
     case corrected
-    /// The judge ruled, or couldn't, and
-    /// the narrator's changes stood.
+    /// It read others, the narrator's
+    /// correction changed nothing or
+    /// wasn't used, and read again it
+    /// agreed.
+    case reread
+    /// The judge ruled for the narrator's
+    /// changes.
     case narrator
     /// The judge ruled, and the review's
     /// changes replaced the narrator's.
     case review
+    /// The judge's answer couldn't be
+    /// used, or it ruled for a reading
+    /// that couldn't be staged: the
+    /// narrator's changes stood.
+    case fallback
 
     /// The Turns screen's line for it.
     var title: String {
@@ -31,9 +41,18 @@ struct Mark: Codable, Equatable, Sendable {
         String(
           localized: "Narrator corrected it"
         )
+      case .reread:
+        String(localized: """
+          Review agreed on a second look
+          """)
       case .narrator:
         String(localized: """
           Judge kept the narrator’s changes
+          """)
+      case .fallback:
+        String(localized: """
+          Judge couldn’t rule; narrator’s \
+          changes kept
           """)
       case .review:
         String(localized: """
@@ -53,6 +72,10 @@ struct Mark: Codable, Equatable, Sendable {
   var waited: Wait
 }
 
+/// A reading of the clock waits are timed
+/// by.
+typealias Moment = ContinuousClock.Instant
+
 /// Seconds a turn kept the player
 /// waiting: for the narrator's steps, and
 /// for its review (the reviewer's
@@ -68,6 +91,18 @@ struct Wait: Codable, Equatable, Sendable {
 }
 
 extension Pending {
+  /// How the review came out, now that it
+  /// reads the turn's changes: at once,
+  /// after the narrator's correction, or
+  /// on a second look at a turn no
+  /// correction changed.
+  var agreement: Mark.Outcome {
+    guard corrected else {
+      return .agreed
+    }
+    return fixed ? .corrected : .reread
+  }
+
   /// The turn's mark, once its review
   /// came out as `outcome`.
   func mark(
@@ -188,18 +223,23 @@ extension Save {
   }
 
   /// How the marked turns' reviews came
-  /// out, what they asked and refused,
+  /// out (each disputed turn under one
+  /// of the four ways it ended), what
+  /// they asked and refused,
   /// the turns flagged as wrong, and the
   /// typical wait.
   var tally: [Fact] {
     let marks = log.compactMap(\.mark)
     let all = marks.count
-    let disputed = marks.filter {
-      $0.outcome != .agreed
-    }.count
-    let fixed = marks.filter {
-      $0.outcome == .corrected
-    }.count
+    let outcomes = marks.map(\.outcome)
+    func count(
+      _ wanted: Mark.Outcome...
+    ) -> Int {
+      outcomes.filter {
+        wanted.contains($0)
+      }.count
+    }
+    let disputed = all - count(.agreed)
     let asked = marks.map(\.questions)
       .reduce(0, +)
     let refused = marks.map(\.refused)
@@ -220,13 +260,25 @@ extension Save {
         String(localized: """
           Corrected by the narrator
           """),
-        fixed.formatted()
+        count(.corrected).formatted()
       ),
       Fact(
         String(
           localized: "Settled by the judge"
         ),
-        (disputed - fixed).formatted()
+        count(.narrator, .review).formatted()
+      ),
+      Fact(
+        String(
+          localized: "Judge couldn’t rule"
+        ),
+        count(.fallback).formatted()
+      ),
+      Fact(
+        String(localized: """
+          Agreed on a second look
+          """),
+        count(.reread).formatted()
       ),
       Fact(
         String(localized: "Questions asked"),

@@ -5,13 +5,27 @@ import XCTest
 /// so each timed step takes one second.
 @MainActor
 private final class Ticker {
-  private var ticks = 0.0
+  private let start = Moment.now
+  private var ticks = 0
 
-  func now() -> Date {
+  func now() -> Moment {
     ticks += 1
-    return Date(
-      timeIntervalSince1970: ticks
+    return start.advanced(
+      by: .seconds(ticks)
     )
+  }
+}
+
+/// Reads a coin the narrator never
+/// staged, and can't rule: its answer
+/// calls no tool.
+private struct MuteJudge: Reviewer {
+  func review(_: ReviewRequest) -> Review {
+    .changes([.gainGold(1)], evidence: "")
+  }
+
+  func judge(_: Dispute) throws -> Ruling {
+    throw ReviewError.noCall
   }
 }
 
@@ -110,6 +124,100 @@ final class MarkTests: XCTestCase {
     )
     XCTAssertEqual(mark.outcome, .narrator)
     XCTAssertEqual(mark.waited, waited(1, 4))
+  }
+
+  /// A ruling that can't be used (no
+  /// tool call), or for a reading that
+  /// can't be staged (99 gold spent),
+  /// keeps the narrator's changes, marked
+  /// as the fallback it is.
+  func testJudgeCantRule() async throws {
+    let game = kit.campaign()
+    let narrator = ScriptNarrator(
+      [.finish(kit.done)]
+    )
+    try await runner(narrator, MuteJudge())
+      .play("Look", in: game)
+    XCTAssertEqual(
+      game.save?.log.last?.mark?.outcome,
+      .fallback
+    )
+    XCTAssertEqual(game.save?.gold, 5)
+    let broke = Review.changes(
+      [.spendGold(99)], evidence: ""
+    )
+    let mark = try await play(
+      ScriptReviewer(
+        [broke, broke], rulings: [.review]
+      )
+    )
+    XCTAssertEqual(mark.outcome, .fallback)
+  }
+
+  /// A correction that can't be used and
+  /// a judge that can't be reached: read
+  /// again, the review agrees with the
+  /// turn as written, which no correction
+  /// changed.
+  func testAgreesOnASecondLook()
+    async throws {
+    let game = kit.campaign()
+    let fix = Correction(
+      effects: [.spendGold(99)],
+      text: ["Done."]
+    )
+    let narrator = ScriptNarrator(
+      [.finish(kit.done)], fixes: [fix]
+    )
+    let reviewer = ScriptReviewer(
+      [gold, .changes([], evidence: "")],
+      rulings: [nil]
+    )
+    let turns = runner(narrator, reviewer)
+    do {
+      try await turns.play("Look", in: game)
+      XCTFail("The judge was down")
+    } catch {
+      XCTAssertTrue(error is ReviewDown)
+    }
+    let spent = game.save?.pending
+    XCTAssertEqual(spent?.corrected, true)
+    XCTAssertEqual(spent?.fixed, false)
+    try await turns.resume(game)
+    let mark = game.save?.log.last?.mark
+    XCTAssertEqual(mark?.outcome, .reread)
+    XCTAssertEqual(
+      mark?.waited, waited(1, 3)
+    )
+    XCTAssertEqual(game.save?.gold, 5)
+  }
+
+  /// A step the turn already took adds
+  /// its wait, and nothing else: one coin,
+  /// not two.
+  func testTimesARepeatedStep()
+    async throws {
+    let game = kit.campaign()
+    let loot = Step.stage(
+      action: "loot",
+      effects: [.gainGold(1)]
+    )
+    let narrator = ScriptNarrator(
+      [loot, loot, .finish(kit.done)]
+    )
+    try await runner(
+      narrator, ScriptReviewer([gold])
+    )
+    .play("Loot", in: game)
+    let save = try XCTUnwrap(game.save)
+    XCTAssertEqual(save.gold, 6)
+    XCTAssertEqual(
+      save.log.last?.effects, [.gainGold(1)]
+    )
+    XCTAssertEqual(
+      save.log.last?.mark?.waited,
+      waited(3, 1)
+    )
   }
 
   /// The judge takes the review's changes.

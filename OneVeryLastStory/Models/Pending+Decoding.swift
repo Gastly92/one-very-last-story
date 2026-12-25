@@ -46,5 +46,8 @@ extension Pending {
     waited = try keys.decodeIfPresent(
       Wait.self, forKey: .waited
     ) ?? Wait()
+    fixed = try keys.decodeIfPresent(
+      Bool.self, forKey: .fixed
+    ) ?? false
   }
 }

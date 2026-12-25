@@ -334,9 +334,9 @@ struct TurnKit {
   }
 
   /// A clock that stands still: no wait.
-  static func still() -> Date {
-    .distantPast
-  }
+  static let start = Moment.now
+
+  static func still() -> Moment { start }
 
   /// A runner whose reviewer agrees, unless
   /// a test gives one. A refused step
