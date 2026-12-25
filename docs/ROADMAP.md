@@ -547,8 +547,11 @@ maintainer settles it.
    `v0.7.0`): each saved turn keeps
    how its review went: whether the
    review disagreed, whether the
-   narrator's correction settled it or
-   the judge ruled, the questions asked,
+   narrator's correction settled it,
+   the judge ruled, the judge couldn't
+   rule (the narrator's changes stand)
+   or the review agreed on a second
+   look, the questions asked,
    the steps the app refused, and how
    long narration and review took. The
    journal sums them up (so many of so
@@ -797,8 +800,9 @@ Keep the scripted app available.
 and reopen a real multi-roll turn.
 Verify allowed distribution separately
 from whether the internal spike works.
-Replay sanitized playtest turns and
-measure misses, false alarms and latency.
+Measure misses, false alarms and latency
+in play with turn markers (item 7 under
+Next), not by replaying turns.
 Don't promise a second provider before
 there's evidence it helps and it's allowed.
 
