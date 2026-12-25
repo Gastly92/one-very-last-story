@@ -73,6 +73,11 @@ StyleView.swift
   next[keyPath: path] = $0
   restyle?(next)
 
+# Taps: a flag marks a turn as wrong
+# (UI test).
+TurnsView.swift
+  campaign.flag(row.id)
+
 # Taps: a new-adventure screen opens what
 # it begins (UI test).
 ScreenHost.swift

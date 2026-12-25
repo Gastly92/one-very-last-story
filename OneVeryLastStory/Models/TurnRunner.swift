@@ -55,6 +55,12 @@ struct TurnRunner {
   /// them, for the screen, until they're
   /// saved with their step.
   var telling = Telling()
+  /// The clock the wait is timed by: one
+  /// that only runs forward, whatever the
+  /// phone's date is set to.
+  var now: @MainActor () -> Moment = {
+    .now
+  }
   var roll: @MainActor () -> Int = Dice.d20
   var newID: @MainActor () -> String = {
     UUID().uuidString
@@ -144,8 +150,9 @@ struct TurnRunner {
 
   /// The turn after the narrator's next
   /// step, with the words it wrote on the
-  /// way, or `nil` if that step was taken
-  /// already (its words are dropped). A
+  /// way. A step taken already adds only
+  /// the wait for it (its words are
+  /// dropped; `nil` if it took no time). A
   /// step the app refuses is noted in the
   /// turn for the narrator's next answer,
   /// while the turn has the patience; the
@@ -165,6 +172,7 @@ struct TurnRunner {
       staged: staged,
       telling: telling
     )
+    let began = now()
     let answer: Result<Step, Refused>
     do {
       let step = try await narrator
@@ -179,17 +187,24 @@ struct TurnRunner {
     guard campaign.save == save else {
       throw TurnError.stale
     }
-    var turn = pending
+    var timed = pending
+    timed.waited.telling += since(began)
+    var turn = timed
     turn.told += telling.take()
     do {
-      return try take(
+      let taken = try take(
         answer.get(), turn, staged: staged
       )
+      // A step taken already changes
+      // nothing, but its wait counts.
+      let waited = timed == pending
+        ? nil : timed
+      return taken ?? waited
     } catch let refused as Refused {
       guard
         pending.refused.count < patience
       else { throw refused.cause }
-      var noted = pending
+      var noted = timed
       noted.refused.append(refused.note)
       return noted
     }
@@ -210,13 +225,16 @@ struct TurnRunner {
   }
 
   /// Applies the turn's changes and adds it
-  /// to the story, in one save. The caller
-  /// checked the turn isn't stale.
+  /// to the story, in one save, marked
+  /// with how its review came out
+  /// (`outcome`). The caller checked the
+  /// turn isn't stale.
   func commit(
     _ ending: Ending,
     of pending: Pending,
     _ save: Save,
-    in campaign: Campaign
+    in campaign: Campaign,
+    as outcome: Mark.Outcome
   ) throws {
     var next = try save.applying(
       pending.effects
@@ -228,7 +246,8 @@ struct TurnRunner {
         rolls: pending.rolls,
         text: ending.text,
         effects: pending.effects,
-        gist: ending.gist?.brief
+        gist: ending.gist?.brief,
+        mark: pending.mark(outcome)
       )
     )
     next.journal = next.journal.noting(
@@ -239,6 +258,15 @@ struct TurnRunner {
     next.pending = nil
     next.revision += 1
     try keep(next, in: campaign)
+  }
+
+  /// Seconds since `start`.
+  func since(_ start: Moment) -> Double {
+    let parts = start.duration(to: now())
+      .components
+    let rest = Double(parts.attoseconds)
+    return Double(parts.seconds)
+      + rest / 1e18
   }
 
   func read(

@@ -75,6 +75,29 @@
         }
       }
     },
+    "%lld seconds": {
+      "comment": "A typical wait for a turn.",
+      "localizations": {
+        "en": {
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld second"
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld seconds"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
     "A botanist on a station where something else is growing": {
       "comment": "An example idea for an adventure."
     },
@@ -91,6 +114,9 @@
     },
     "Abilities": {},
     "Adventures": {},
+    "Agreed on a second look": {
+      "comment": "Count of turns."
+    },
     "Animals": {
       "comment": "The journal’s heading for animals the character met."
     },
@@ -134,6 +160,9 @@
     "Continue": {
       "comment": "The plan notice: carries on to the first turn or new adventure."
     },
+    "Corrected by the narrator": {
+      "comment": "Count of turns."
+    },
     "Couldn’t finish that turn. It’s kept up to its last saved step, so try again.": {},
     "Couldn’t sign in with ChatGPT. Try again.": {
       "comment": "Settings: signing in with ChatGPT failed."
@@ -145,11 +174,19 @@
     "Delete": {},
     "Discard turn": {},
     "Draw your dagger": {},
+    "Each turn’s changes are checked against its story. Counted from the turns played since version 0.7.0.": {},
     "Easygoing": {
       "comment": "How other characters take the player’s ideas."
     },
     "Edit": {},
     "Finish turn": {},
+    "Flag a turn the story got wrong anyway, such as a thing you used and still have.": {},
+    "Flag as wrong": {
+      "comment": "Button: flags a turn as one the story got wrong."
+    },
+    "Flagged as wrong": {
+      "comment": "Count of turns the player flagged."
+    },
     "Fun": {
       "comment": "A tone for the story."
     },
@@ -163,11 +200,26 @@
     "Harm comes off the top layer first. With nothing left in any, you’re out of the fight.": {},
     "Health": {},
     "How it’s told": {},
+    "How turns went": {
+      "comment": "Journal row: opens the Turns screen."
+    },
     "Ideas for your next turn: tap one to play it, or touch and hold to edit it first. You can always type your own.": {},
     "Inventory": {},
     "It may be from a newer version of the app, or damaged. It’s kept as it was, so update the app and try again.": {},
     "Journal": {
       "comment": "The screen listing who and what the character met."
+    },
+    "Judge couldn’t rule": {
+      "comment": "Count of turns."
+    },
+    "Judge couldn’t rule; narrator’s changes kept": {
+      "comment": "How a turn’s review came out: the judge’s answer or pick couldn’t be used."
+    },
+    "Judge kept the narrator’s changes": {
+      "comment": "How a turn’s review came out."
+    },
+    "Judge took the review’s changes": {
+      "comment": "How a turn’s review came out."
     },
     "Lantern": {},
     "Latest": {
@@ -204,6 +256,9 @@
     "Narrator": {
       "comment": "Settings: the heading over the ChatGPT sign-in."
     },
+    "Narrator corrected it": {
+      "comment": "How a turn’s review came out: the narrator corrected the turn."
+    },
     "New adventure": {},
     "No adventures yet": {},
     "No rolls yet.": {},
@@ -218,12 +273,28 @@
       "comment": "The journal’s heading for people the character met."
     },
     "Pick the chest’s lock": {},
+    "Played before turns were marked": {},
     "Pools": {},
     "Previous message": {
       "comment": "Button: scrolls up to what the player wrote before."
     },
+    "Questions asked": {
+      "comment": "Count: questions the review asked the player."
+    },
     "Rain drums on the roof of an old watchtower. By the cold hearth sits an iron chest, and stairs climb into the dark.": {},
     "Reaching ChatGPT": {},
+    "Remove flag": {
+      "comment": "Button: takes the flag off a turn."
+    },
+    "Review agreed": {
+      "comment": "How a turn’s review came out: it read the same changes as the narrator."
+    },
+    "Review agreed on a second look": {
+      "comment": "How a turn’s review came out: it disagreed, no correction was used, and read again it agreed."
+    },
+    "Review disagreed": {
+      "comment": "Count: turns whose review read other changes than the narrator."
+    },
     "Rich": {
       "comment": "How long each reply is."
     },
@@ -237,6 +308,9 @@
       "comment": "A tone for the story."
     },
     "Settings": {},
+    "Settled by the judge": {
+      "comment": "Count of turns."
+    },
     "Sign Out": {
       "comment": "Settings: signs out of ChatGPT."
     },
@@ -256,6 +330,9 @@
     "Skills": {},
     "Standard": {
       "comment": "How long each reply is."
+    },
+    "Steps refused": {
+      "comment": "Count: steps of the narrator the app refused."
     },
     "Story": {},
     "Stubborn": {
@@ -286,9 +363,39 @@
     "Turn %lld: %@": {
       "comment": "A roll's turn and what was tried."
     },
+    "Turns": {},
     "Type your turn": {},
+    "Typical review": {
+      "comment": "The middle wait for a turn’s review."
+    },
+    "Typical wait": {
+      "comment": "The middle wait for a whole turn."
+    },
     "Under the cold ashes you find two gold coins. Then you climb the stairs.": {},
     "Wait out the rain": {},
+    "Waited %lld seconds": {
+      "comment": "How long a turn kept the player waiting.",
+      "localizations": {
+        "en": {
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "Waited %lld second"
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "Waited %lld seconds"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
     "Weighs %@": {
       "comment": "What all of an item weighs, e.g. Weighs 4."
     },

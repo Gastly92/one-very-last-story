@@ -120,7 +120,8 @@ final class CampaignsTests: XCTestCase {
   }
 
   /// A turn with a check plays; its roll
-  /// shows in the journal's rolls, and the
+  /// shows in the journal's rolls, the
+  /// turn can be flagged as wrong, and the
   /// sample ends; the way up starts again
   /// from the new turn. No typing: a tap
   /// on the
@@ -154,6 +155,13 @@ final class CampaignsTests: XCTestCase {
     app.swipeUp()
     let count = app.text("2 rolls")
     XCTAssertTrue(count.appears())
+    // Under the rolls, how the turns went:
+    // the newest turn takes a flag.
+    app.button("How turns went").tap()
+    app.button("Flag as wrong")
+      .firstMatch.tap()
+    let flagged = app.button("Remove flag")
+    XCTAssertTrue(flagged.appears())
   }
 
   /// An unfinished turn with no roll yet

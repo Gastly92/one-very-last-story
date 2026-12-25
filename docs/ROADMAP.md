@@ -440,6 +440,28 @@ As of 2026-12-19:
   moves off the Character screen to its
   own, behind a fourth button on the
   adventure (`StyleView`).
+- PR 5x: `v0.7.0`. Turn markers (item
+  7 below; `Models/Mark.swift`). Each
+  finished turn keeps how its review
+  came out (agreed, corrected by the
+  narrator, ruled by the judge for the
+  narrator's or the review's changes,
+  left as the narrator had it when the
+  judge couldn't rule, or agreed on a
+  second look), the questions asked, the
+  steps refused, and the seconds spent
+  waiting on the narrator and on the
+  review. The Journal's "How turns
+  went" row opens the Turns screen:
+  the counts, the typical wait, and
+  every turn, newest first, each with
+  a flag for one the story got wrong
+  (`Save.flagged`). Limits: turns from
+  before this build have no mark; a
+  step that failed before it was saved
+  isn't timed; a flag is only a note
+  for now, nothing reads it back to
+  the narrator.
 
 ### Next (proposed order)
 
@@ -521,7 +543,8 @@ maintainer settles it.
    stories.
 7. **Turn markers** (in place of
    replaying playtest turns, decided
-   2026-12-24): each saved turn keeps
+   2026-12-24; built in PR 5x,
+   `v0.7.0`): each saved turn keeps
    how its review went: whether the
    review disagreed, whether the
    narrator's correction settled it or

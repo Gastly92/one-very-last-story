@@ -105,10 +105,18 @@ struct ScreenHost: View {
       }
     case .journal:
       NavigationStack {
-        FirstCampaign {
-          if let save = $0.save {
-            JournalView(save: save)
+        FirstCampaign { campaign in
+          if let save = campaign.save {
+            JournalView(
+              save: save, in: campaign
+            )
           }
+        }
+      }
+    case .turns:
+      NavigationStack {
+        FirstCampaign {
+          TurnsView(campaign: $0)
         }
       }
     case .style:

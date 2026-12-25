@@ -15,7 +15,7 @@ extension ScreenID {
       .campaignSignedOut,
       .campaignSignedOutPending,
       .campaignPlanNotice, .character,
-      .skills, .journal, .style:
+      .skills, .journal, .style, .turns:
       true
     default:
       false

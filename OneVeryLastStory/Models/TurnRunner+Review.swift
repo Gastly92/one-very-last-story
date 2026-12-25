@@ -58,32 +58,36 @@ extension TurnRunner {
     in campaign: Campaign
   ) async throws -> Bool {
     let asked = request(draft, save, pending)
+    let began = now()
     let review = try await reviewer.review(
       asked
     )
     guard campaign.save == save else {
       throw TurnError.stale
     }
+    var turn = pending
+    turn.waited.reviewing += since(began)
     switch review {
     case .unclear(let question):
       guard asked.canAsk else {
         throw TurnError.asked
       }
       var next = save
-      next.pending?.question = question
+      turn.question = question
+      next.pending = turn
       try keep(next, in: campaign)
       return true
     case let .changes(effects, evidence):
       let dispute = Dispute(
         turn: asked,
-        told: pending.effects,
+        told: turn.effects,
         read: effects,
         evidence: evidence
       )
       return try await resolve(
         dispute,
         draft,
-        of: pending,
+        of: turn,
         save,
         in: campaign
       )
@@ -110,7 +114,8 @@ extension TurnRunner {
         draft,
         of: pending,
         save,
-        in: campaign
+        in: campaign,
+        as: pending.agreement
       )
       return true
     }
@@ -160,6 +165,7 @@ extension TurnRunner {
       ),
       telling: telling
     )
+    let began = now()
     let correction: Correction?
     do {
       correction = try await narrator
@@ -176,6 +182,7 @@ extension TurnRunner {
     }
     var spent = pending
     spent.corrected = true
+    spent.waited.reviewing += since(began)
     var next = spent
     var usable = false
     if let correction {
@@ -184,6 +191,8 @@ extension TurnRunner {
       ) && (try? save.applying(next.effects))
         != nil
     }
+    // Used, and not the turn as it was.
+    next.fixed = usable && next != spent
     var saved = save
     saved.pending = usable ? next : spent
     try keep(saved, in: campaign)

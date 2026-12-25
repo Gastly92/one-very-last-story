@@ -153,9 +153,15 @@ enum SeedData {
     let turn = Turn(
       scene: 0, choice: 0, roll: roll
     )
-    guard let entry = Sample.entry(
+    guard var entry = Sample.entry(
       for: turn, id: "seed"
     ) else { return save }
+    entry.mark = Mark(
+      outcome: .agreed,
+      questions: 0,
+      refused: 0,
+      waited: Wait(telling: 9, reviewing: 4)
+    )
     save = (try? save.applying(
       entry.effects
     )) ?? save

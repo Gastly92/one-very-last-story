@@ -333,6 +333,11 @@ struct TurnKit {
     return campaign
   }
 
+  /// A clock that stands still: no wait.
+  static let start = Moment.now
+
+  static func still() -> Moment { start }
+
   /// A runner whose reviewer agrees, unless
   /// a test gives one. A refused step
   /// stops the turn at once unless a test
@@ -350,6 +355,7 @@ struct TurnKit {
       reviewer: reviewer ?? Agreeing(watch),
       store: store,
       patience: patience,
+      now: Self.still,
       roll: die.roll
     ) { "turn" }
   }
