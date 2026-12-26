@@ -462,7 +462,8 @@ As of 2026-12-19:
   isn't timed; a flag is only a note
   for now, nothing reads it back to
   the narrator.
-- PR 5y: #59, `v0.7.1-build17`. From the phone on
+- PR 5y: #59, `v0.7.1-build17`. From
+  the phone on
   0.7.0 ([Feedback](FEEDBACK.md), build
   13). The app says "story" where it
   said "adventure", and nothing on
@@ -485,7 +486,8 @@ As of 2026-12-19:
   turn stops with that refusal noted,
   and isn't asked again by itself.
 
-- PR 5z: #60, `v0.7.2-build18`. A new story that
+- PR 5z: #60, `v0.7.2-build18`. A new
+  story that
   fails shows the error's code
   (`PitchProblem.failed`), and a code
   naming a usage or rate limit or a
