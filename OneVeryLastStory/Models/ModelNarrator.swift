@@ -40,7 +40,9 @@ extension NarratorModel {
 /// step (anything after waits for the next
 /// answer, which sees the saved result). An
 /// answer with no call ends the turn,
-/// keeping the scene and suggestions.
+/// keeping the scene and suggestions. A
+/// call the tools don't take is refused
+/// with what it sent (`Refused`).
 struct ModelNarrator: Narrator {
   let model: any NarratorModel
 
@@ -54,8 +56,8 @@ struct ModelNarrator: Narrator {
       case .text(let words):
         await context.telling.write(words)
       case .call(let call):
-        return try Tools.step(
-          for: call, scene: save.scene
+        return try Self.step(
+          call, scene: save.scene
         )
       }
     }
@@ -66,6 +68,22 @@ struct ModelNarrator: Narrator {
         scene: save.scene
       )
     )
+  }
+
+  /// The step `call` asks for, or why
+  /// the tools refuse it, with what it
+  /// sent.
+  static func step(
+    _ call: ToolCall,
+    scene: Int
+  ) throws -> Step {
+    do {
+      return try Tools.step(
+        for: call, scene: scene
+      )
+    } catch let error as ToolError {
+      throw Refused(error, call: call)
+    }
   }
 
   /// The model's correction: ChatGPT's

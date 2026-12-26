@@ -269,7 +269,12 @@ final class MarkTests: XCTestCase {
         outcome: .agreed,
         questions: 1,
         refused: 1,
-        waited: waited(2, 2)
+        waited: waited(2, 2),
+        notes: [
+          "`change` (Gold −9): the sheet "
+            + "has no gold, or not that "
+            + "much",
+        ]
       )
     )
   }

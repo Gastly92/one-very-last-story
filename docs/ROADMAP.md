@@ -462,6 +462,25 @@ As of 2026-12-19:
   isn't timed; a flag is only a note
   for now, nothing reads it back to
   the narrator.
+- PR 5y: `v0.7.1`. From the phone on
+  0.7.0 ([Feedback](FEEDBACK.md), build
+  13). The app says "story" where it
+  said "adventure", and nothing on
+  screen says "kit". The pickers read
+  Easygoing, Reasonable, Stubborn and
+  Brief, Medium, Detailed. The down
+  arrow goes to the last suggestion. A
+  refused tool call's note quotes what
+  the narrator sent (`Refused`), and
+  the Turns screen lists each note,
+  for the unfinished turn too. Once a
+  turn's patience is spent, the
+  narrator's next answer is offered
+  only `finish` (`TurnContext.last`,
+  `ChatGPTLast.swift`), so the turn
+  ends and its review works out what
+  the words changed. It still stops if
+  that answer is refused too.
 
 ### Next (proposed order)
 

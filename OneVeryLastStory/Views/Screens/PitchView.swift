@@ -105,7 +105,7 @@ struct PitchView: View {
         form
       }
     }
-    .navigationTitle("New adventure")
+    .navigationTitle("New story")
     .navigationBarTitleDisplayMode(.inline)
     .interactiveDismissDisabled(writing)
     .toolbar {
@@ -131,7 +131,7 @@ struct PitchView: View {
         length: $pace,
         note: """
           You can change these inside the \
-          adventure, under Character.
+          story, under How it’s told.
           """
       )
       Section {
@@ -203,7 +203,7 @@ struct PitchView: View {
     } else if !canWrite {
       Text("""
         Sign in with ChatGPT under Settings \
-        to write your own adventure.
+        to write your own story.
         """)
         .padding(.top, 8)
     }

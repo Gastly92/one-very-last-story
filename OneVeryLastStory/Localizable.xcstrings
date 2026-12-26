@@ -113,7 +113,6 @@
       "comment": "An example idea for an adventure."
     },
     "Abilities": {},
-    "Adventures": {},
     "Agreed on a second look": {
       "comment": "Count of turns."
     },
@@ -121,9 +120,6 @@
       "comment": "The journal’s heading for animals the character met."
     },
     "At the top, a stranger sits by a candle. “Stay,” they say. “Let me tell you one very last story.”": {},
-    "Balanced": {
-      "comment": "How other characters take the player’s ideas."
-    },
     "Begin": {},
     "Brief": {
       "comment": "How long each reply is."
@@ -133,7 +129,7 @@
     },
     "Can't open your data": {},
     "Cancel": {},
-    "Can’t open this adventure": {},
+    "Can’t open this story": {},
     "Carries %@ more": {
       "comment": "How much more the character can carry with an item, e.g. Carries 20 more."
     },
@@ -148,14 +144,14 @@
     "ChatGPT can’t play this turn right now. It’s kept up to its last saved step, so try again in a little while.": {
       "comment": "A turn stopped because ChatGPT is unavailable for now."
     },
-    "ChatGPT couldn’t write that adventure. Try again.": {},
+    "ChatGPT couldn’t write that story. Try again.": {},
     "ChatGPT turned this turn down for your account. Try again, and if it keeps happening, sign out and sign in again under Settings.": {
       "comment": "A turn stopped because ChatGPT refused the signed-in account’s token for it."
     },
-    "ChatGPT writes each new adventure and plays each turn on your plan. Both count toward the same usage limits as your other ChatGPT apps. A new adventure sends your idea to OpenAI, and each turn sends the story so far and your character.": {
+    "ChatGPT writes each new story and plays each turn on your plan. Both count toward the same usage limits as your other ChatGPT apps. A new story sends your idea to OpenAI, and each turn sends the story so far and your character.": {
       "comment": "Settings: under the ChatGPT sign-in; and the plan notice, shown once before ChatGPT first writes an adventure or plays a turn."
     },
-    "Checking nothing is missing from your kit": {},
+    "Checking your character has everything they need": {},
     "Climb the stairs": {},
     "Continue": {
       "comment": "The plan notice: carries on to the first turn or new adventure."
@@ -172,6 +168,9 @@
       "comment": "A tone for the story."
     },
     "Delete": {},
+    "Detailed": {
+      "comment": "How long each reply is."
+    },
     "Discard turn": {},
     "Draw your dagger": {},
     "Each turn’s changes are checked against its story. Counted from the turns played since version 0.7.0.": {},
@@ -247,6 +246,9 @@
     "Manage usage": {
       "comment": "Opens ChatGPT’s page showing how much of the plan’s usage is left (Settings, and an adventure’s plan notice)."
     },
+    "Medium": {
+      "comment": "How long each reply is."
+    },
     "Mended %lld": {
       "comment": "Layers mended by this much, e.g. Mended 2."
     },
@@ -259,9 +261,9 @@
     "Narrator corrected it": {
       "comment": "How a turn’s review came out: the narrator corrected the turn."
     },
-    "New adventure": {},
-    "No adventures yet": {},
+    "New story": {},
     "No rolls yet.": {},
+    "No stories yet": {},
     "Nothing comes of that. This scripted sample only follows its suggestions, so try one of those.": {},
     "Off": {},
     "Offer them a gold coin": {},
@@ -283,6 +285,12 @@
     },
     "Rain drums on the roof of an old watchtower. By the cold hearth sits an iron chest, and stairs climb into the dark.": {},
     "Reaching ChatGPT": {},
+    "Reasonable": {
+      "comment": "How other characters take the player’s ideas."
+    },
+    "Refused: %@": {
+      "comment": "The Turns screen: a step of the narrator’s the app refused, with why."
+    },
     "Remove flag": {
       "comment": "Button: takes the flag off a turn."
     },
@@ -294,9 +302,6 @@
     },
     "Review disagreed": {
       "comment": "Count: turns whose review read other changes than the narrator."
-    },
-    "Rich": {
-      "comment": "How long each reply is."
     },
     "Rolled %lld, needed %lld: failure": {},
     "Rolled %lld, needed %lld: success": {},
@@ -311,6 +316,7 @@
     "Settled by the judge": {
       "comment": "Count of turns."
     },
+    "Sign in with ChatGPT under Settings to write your own story.": {},
     "Sign Out": {
       "comment": "Settings: signs out of ChatGPT."
     },
@@ -320,7 +326,6 @@
     "Sign in with ChatGPT under Settings to play. ChatGPT plays each turn on your plan.": {
       "comment": "An adventure, signed out of ChatGPT: shown in place of the text box."
     },
-    "Sign in with ChatGPT under Settings to write your own adventure.": {},
     "Signed in as": {
       "comment": "Settings: names the ChatGPT account that’s signed in, e.g. an email address."
     },
@@ -328,12 +333,10 @@
       "comment": "Settings: signed out, but ChatGPT didn’t confirm it revoked the app’s access."
     },
     "Skills": {},
-    "Standard": {
-      "comment": "How long each reply is."
-    },
     "Steps refused": {
       "comment": "Count: steps of the narrator the app refused."
     },
+    "Stories": {},
     "Story": {},
     "Stubborn": {
       "comment": "How other characters take the player’s ideas."
@@ -355,10 +358,10 @@
     "Things": {
       "comment": "The journal’s heading for important things the character met."
     },
-    "This adventure has ended. Tap + in the list to start a new one.": {
+    "This can take a minute. Keep the app open.": {},
+    "This story has ended. Tap + in the list to start a new one.": {
       "comment": "An adventure: under the story once it has ended."
     },
-    "This can take a minute. Keep the app open.": {},
     "Tone": {},
     "Turn %lld: %@": {
       "comment": "A roll's turn and what was tried."
@@ -372,6 +375,9 @@
       "comment": "The middle wait for a whole turn."
     },
     "Under the cold ashes you find two gold coins. Then you climb the stairs.": {},
+    "Unfinished turn: %@": {
+      "comment": "The Turns screen: the turn that hasn’t finished, with what the player did."
+    },
     "Wait out the rain": {},
     "Waited %lld seconds": {
       "comment": "How long a turn kept the player waiting.",
@@ -402,8 +408,8 @@
     "What do you do?": {},
     "What your character can do is noted here as the story goes. Some abilities draw on a pool, which refills with rest and grows as the story earns it.": {},
     "Writing the opening and your character": {},
-    "Writing your adventure": {},
-    "You can change these inside the adventure, under Character.": {},
+    "Writing your story": {},
+    "You can change these inside the story, under How it’s told.": {},
     "You don’t have what that takes.": {},
     "You doze by the hearth until the rain eases, then climb the stairs.": {},
     "You leave the chest and climb the creaking stairs.": {},

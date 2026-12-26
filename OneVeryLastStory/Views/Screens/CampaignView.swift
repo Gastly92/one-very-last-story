@@ -79,11 +79,14 @@ struct CampaignView: View {
     let lines = save.story(
       writing: telling.words
     )
+    let ideas = shown(save)
     return ScrollViewReader { proxy in
-      story(save, lines)
+      story(save, lines, ideas)
         .safeAreaInset(edge: .bottom) {
           VStack(spacing: 0) {
-            StoryJumps(lines: lines) {
+            StoryJumps(
+              lines: lines, end: ideas.last
+            ) {
               proxy.scrollTo($0, anchor: $1)
             }
             bar(save)
@@ -95,7 +98,8 @@ struct CampaignView: View {
 
   private func story(
     _ save: Save,
-    _ lines: [Line]
+    _ lines: [Line],
+    _ ideas: [String]
   ) -> some View {
     List {
       Section {
@@ -107,9 +111,8 @@ struct CampaignView: View {
           Text(footer)
         }
       }
-      if save.pending == nil, !save.isOver,
-        canPlay, !needsNotice {
-        ideas(save)
+      if !ideas.isEmpty {
+        picks(ideas)
       }
     }
     .defaultScrollAnchor(.bottom)
@@ -131,16 +134,11 @@ struct CampaignView: View {
 
   /// The suggestions: a tap plays one;
   /// touch and hold to edit it first.
-  private func ideas(
-    _ save: Save
+  private func picks(
+    _ ideas: [String]
   ) -> some View {
     Section("What do you do?") {
-      ForEach(
-        Suggestions.shown(
-          save.suggestions, count: count
-        ),
-        id: \.self
-      ) { idea in
+      ForEach(ideas, id: \.self) { idea in
         Button(idea) { pick(idea) }
           .contextMenu {
             Button(
@@ -325,7 +323,12 @@ private extension CampaignView {
       }
     } else if let pending = save.pending,
       pending.question == nil {
-      unfinished(pending)
+      UnfinishedTurn(
+        canDiscard: pending.rolls.isEmpty,
+        resume: resume,
+        discard: discard
+      )
+      .disabled(busy)
     } else if let question = save.pending?
       .question {
       asking(question, save)
@@ -334,32 +337,17 @@ private extension CampaignView {
     }
   }
 
-  func unfinished(
-    _ pending: Pending
-  ) -> some View {
-    VStack(spacing: 12) {
-      Text("""
-        Your last turn didn’t finish. \
-        Finish it to carry on.
-        """)
-        .wrapsText()
-      HStack {
-        Button("Finish turn", action: resume)
-          .buttonStyle(.borderedProminent)
-        if pending.rolls.isEmpty {
-          Button(
-            "Discard turn",
-            role: .destructive,
-            action: discard
-          )
-          .buttonStyle(.bordered)
-        }
-      }
-    }
-    .padding()
-    .fullWidth()
-    .background(.bar)
-    .disabled(busy)
+  /// The suggestions to show, as many as
+  /// Settings asks for: none while a turn
+  /// is unfinished, the story is over or
+  /// turns can't be played yet.
+  func shown(_ save: Save) -> [String] {
+    guard save.pending == nil, !save.isOver,
+      canPlay, !needsNotice
+    else { return [] }
+    return Suggestions.shown(
+      save.suggestions, count: count
+    )
   }
 
   /// Whether to show the plan notice (see

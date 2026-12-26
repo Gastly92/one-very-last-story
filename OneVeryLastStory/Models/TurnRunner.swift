@@ -40,6 +40,11 @@ enum TurnError: Error, Equatable {
 /// won't take, a call the tools don't) is
 /// saved as refused and told to the
 /// narrator, which goes on from there.
+/// Once a turn's patience is spent, the
+/// narrator's next answer can only end
+/// it (`TurnContext.last`), so the turn
+/// still finishes: its review works out
+/// what the words changed.
 @MainActor
 struct TurnRunner {
   /// The most steps one turn may take.
@@ -170,7 +175,9 @@ struct TurnRunner {
       save: save,
       pending: pending,
       staged: staged,
-      telling: telling
+      telling: telling,
+      last: patience > 0
+        && pending.refused.count >= patience
     )
     let began = now()
     let answer: Result<Step, Refused>
@@ -178,6 +185,8 @@ struct TurnRunner {
       let step = try await narrator
         .next(context)
       answer = .success(step)
+    } catch let refused as Refused {
+      answer = .failure(refused)
     } catch let error as ToolError {
       answer = .failure(Refused(error))
     }

@@ -57,8 +57,7 @@ enum ChatGPT {
     model: String,
     token: String
   ) throws -> URLRequest {
-    let functions = try JSONSerialization
-      .jsonObject(with: Data(tools.utf8))
+    let functions = try offered(context)
     // Plan use takes function tools only in
     // a namespace (or as input items).
     let story: [String: Any] = [
@@ -70,7 +69,7 @@ enum ChatGPT {
     ]
     let message = [
       "role": "user",
-      "content": prompt(context),
+      "content": asked(context),
     ]
     let body: [String: Any] = [
       "model": model,

@@ -64,7 +64,7 @@ StoryJumps.swift
   cursor = turn
   jump(turn ?? 0, .top)
   cursor = nil
-  jump(lines.count - 1, .bottom)
+  jump(lines.bottom(end), .bottom)
 
 # Taps: a picker restyles the adventure
 # (UI test).

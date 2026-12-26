@@ -26,6 +26,17 @@ extension [Line] {
       $0.kind == .player && $0.id < end
     }?.id
   }
+
+  /// The row at the very bottom of the
+  /// story's screen: `idea`, the last
+  /// suggestion shown, or the latest line
+  /// with none.
+  func bottom(
+    _ idea: String?
+  ) -> AnyHashable {
+    idea.map(AnyHashable.init)
+      ?? AnyHashable(count - 1)
+  }
 }
 
 /// A roll for the dice history.
@@ -271,7 +282,7 @@ extension Save {
   var footer: String? {
     isOver
       ? String(localized: """
-        This adventure has ended. Tap + in \
+        This story has ended. Tap + in \
         the list to start a new one.
         """)
       : nil

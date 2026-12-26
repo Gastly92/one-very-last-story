@@ -6,7 +6,7 @@ struct Unreadable: View {
   var body: some View {
     List {
       Label(
-        "Can’t open this adventure",
+        "Can’t open this story",
         systemImage:
           "exclamationmark.triangle"
       )

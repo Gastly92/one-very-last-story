@@ -70,6 +70,11 @@ struct Mark: Codable, Equatable, Sendable {
   /// app refused.
   var refused: Int
   var waited: Wait
+  /// Why each was refused, with what the
+  /// narrator sent (`Refused`), for the
+  /// Turns screen (since 0.7.1; `nil`
+  /// with none).
+  var notes: [String]?
 }
 
 /// A reading of the clock waits are timed
@@ -112,7 +117,8 @@ extension Pending {
       outcome: outcome,
       questions: answers.count,
       refused: refused.count,
-      waited: waited
+      waited: waited,
+      notes: refused.isEmpty ? nil : refused
     )
   }
 }
@@ -135,8 +141,8 @@ struct TurnRow: Identifiable, Equatable {
   let id: String
   /// E.g. "Turn 1: Pick the lock".
   let title: String
-  /// How its review came out, and the
-  /// wait.
+  /// How its review came out, the wait,
+  /// and each step the app refused.
   let notes: [String]
   /// Whether the player flagged it as one
   /// the story got wrong.
@@ -169,12 +175,27 @@ extension Entry {
     let whole = Int(
       mark.waited.total.rounded()
     )
-    return [
+    let lines = [
       mark.outcome.title,
       String(
         localized: "Waited \(whole) seconds"
       ),
     ]
+    return lines + Self.refusals(
+      mark.notes ?? []
+    )
+  }
+
+  /// The Turns screen's lines for the
+  /// steps the app refused: each note as
+  /// the narrator was told it, which
+  /// isn't translated.
+  static func refusals(
+    _ notes: [String]
+  ) -> [String] {
+    notes.map {
+      String(localized: "Refused: \($0)")
+    }
   }
 }
 
@@ -202,8 +223,40 @@ extension Wait {
 }
 
 extension Save {
-  /// Every finished turn, newest first.
+  /// The unfinished turn, with the steps
+  /// the app refused so far: why a turn
+  /// stopped shows here.
+  var unfinished: [TurnRow] {
+    guard let pending else {
+      return []
+    }
+    let message = pending.message
+    return [
+      TurnRow(
+        id: pending.id,
+        title: String(
+          localized: """
+            Unfinished turn: \(message)
+            """
+        ),
+        notes: Entry.refusals(
+          pending.refused
+        ),
+        wrong: false,
+        canFlag: false
+      ),
+    ]
+  }
+
+  /// The unfinished turn, if there is
+  /// one, then every finished turn,
+  /// newest first.
   var turnRows: [TurnRow] {
+    unfinished + finished
+  }
+
+  /// Every finished turn, newest first.
+  private var finished: [TurnRow] {
     let turns = log.enumerated().reversed()
     return turns.map { index, entry in
       let number = index + 1

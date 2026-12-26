@@ -4,11 +4,15 @@
 /// changes staged. It writes the story as
 /// it goes to `telling`, which the screen
 /// shows and the engine saves with the step.
+/// `last`: the app refused as many of its
+/// steps as the turn has patience for, so
+/// this answer can only end the turn.
 struct TurnContext: Sendable {
   let save: Save
   let pending: Pending
   let staged: Save
   let telling: Telling
+  var last = false
 
   /// What the player did.
   var message: String { pending.message }

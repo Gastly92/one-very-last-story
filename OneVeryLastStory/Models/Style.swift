@@ -70,7 +70,7 @@ struct Style: Codable, Equatable, Sendable {
       case .easy:
         String(localized: "Easygoing")
       case .fair:
-        String(localized: "Balanced")
+        String(localized: "Reasonable")
       case .stubborn:
         String(localized: "Stubborn")
       }
@@ -113,9 +113,9 @@ struct Style: Codable, Equatable, Sendable {
       case .brief:
         String(localized: "Brief")
       case .medium:
-        String(localized: "Standard")
+        String(localized: "Medium")
       case .rich:
-        String(localized: "Rich")
+        String(localized: "Detailed")
       }
     }
 

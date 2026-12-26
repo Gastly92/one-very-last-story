@@ -50,14 +50,14 @@ final class PitchTests: XCTestCase {
     )
     .matching(identifier: "pitch")
     .firstMatch
-    app.button("New adventure").tap()
+    app.button("New story").tap()
     XCTAssertTrue(field.appears())
     XCTAssertEqual(
       field.value as? String, idea
     )
     app.button("Cancel").tap()
     XCTAssertTrue(field.disappears())
-    app.button("New adventure").tap()
+    app.button("New story").tap()
     XCTAssertTrue(field.appears())
     XCTAssertEqual(
       field.value as? String, idea

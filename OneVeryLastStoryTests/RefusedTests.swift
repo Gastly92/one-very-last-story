@@ -141,6 +141,16 @@ final class RefusedTests: XCTestCase {
       Refused(ToolError.unknown("fly")),
       Refused(ToolError.invalid("roll")),
       Refused(
+        .unknown("fly"), call: call("fly")
+      ),
+      Refused(
+        .invalid("roll"), call: call("roll")
+      ),
+      Refused(
+        .invalid("hurt"),
+        call: call("change")
+      ),
+      Refused(
         .notPositive,
         call: "`change`",
         effects: [.hurt(0), .heal(2)]
@@ -157,11 +167,26 @@ final class RefusedTests: XCTestCase {
       [
         "`fly`: there's no such tool",
         "`roll`: its arguments don't fit",
+        "`fly`: there's no such tool",
+        "`roll`: its arguments don't fit: "
+          + #"{"a":1}"#,
+        "`change`: its `hurt` doesn't fit: "
+          + #"{"a":1}"#,
         "`change` (Harm 0, Mended 2): "
           + "an amount must be 1 or more",
         "`change` (): the sheet has no "
           + "room for Ana",
       ]
+    )
+  }
+
+  /// A call to `name`.
+  private func call(
+    _ name: String
+  ) -> ToolCall {
+    ToolCall(
+      name: name,
+      arguments: Data(#"{"a":1}"#.utf8)
     )
   }
 

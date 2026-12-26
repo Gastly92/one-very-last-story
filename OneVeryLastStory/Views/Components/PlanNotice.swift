@@ -13,11 +13,11 @@ struct PlanNotice: View {
   var body: some View {
     VStack(spacing: 12) {
       Text("""
-        ChatGPT writes each new adventure \
+        ChatGPT writes each new story \
         and plays each turn on your plan. \
         Both count toward the same usage \
         limits as your other ChatGPT apps. \
-        A new adventure sends your idea to \
+        A new story sends your idea to \
         OpenAI, and each turn sends the \
         story so far and your character.
         """)

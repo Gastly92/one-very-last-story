@@ -16,7 +16,7 @@ struct WritingView: View {
           WritingStep.allCases, content: row
         )
       } header: {
-        Text("Writing your adventure")
+        Text("Writing your story")
       } footer: {
         Text("""
           This can take a minute. Keep the \
