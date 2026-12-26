@@ -39,7 +39,35 @@ extension TurnRunner {
     try await resume(campaign)
   }
 
-  /// Has the reviewer read `draft`. If it
+  /// How many times a turn asks for its
+  /// review before going on without one.
+  static let readings = 2
+
+  /// The review of `asked`, asked for
+  /// again while its answer can't be used
+  /// (`readings`), with a note of each
+  /// such answer. `nil` if none could.
+  private func reviewed(
+    _ asked: ReviewRequest
+  ) async throws -> (Review?, [String]) {
+    var notes: [String] = []
+    while notes.count < Self.readings {
+      do {
+        let review = try await reviewer
+          .review(asked)
+        return (review, notes)
+      } catch let refused as Refused {
+        notes.append(refused.note)
+      }
+    }
+    return (nil, notes)
+  }
+
+  /// Has the reviewer read `draft`. If its
+  /// answer can't be used, even asked
+  /// again, commits the turn as the
+  /// narrator told it, so a turn never
+  /// sticks on its review. If it
   /// reads the same changes, commits the
   /// turn; if it asks something, saves the
   /// question for the player, unless it has
@@ -59,14 +87,24 @@ extension TurnRunner {
   ) async throws -> Bool {
     let asked = request(draft, save, pending)
     let began = now()
-    let review = try await reviewer.review(
-      asked
-    )
+    let (review, notes) =
+      try await reviewed(asked)
     guard campaign.save == save else {
       throw TurnError.stale
     }
     var turn = pending
     turn.waited.reviewing += since(began)
+    turn.refused += notes
+    guard let review else {
+      try commit(
+        draft,
+        of: turn,
+        save,
+        in: campaign,
+        as: .unread
+      )
+      return true
+    }
     switch review {
     case .unclear(let question):
       guard asked.canAsk else {

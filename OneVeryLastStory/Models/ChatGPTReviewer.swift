@@ -10,7 +10,10 @@ import Foundation
 /// reports the changes (`report`) or asks
 /// the player a question (`ask`). It also
 /// judges a turn the narrator's correction
-/// didn't settle (`judge`).
+/// didn't settle (`judge`). A review
+/// that can't be used (no call, or one
+/// that doesn't fit) fails as `Refused`,
+/// quoting what was sent.
 struct ChatGPTReviewer: Reviewer {
   /// The reviewer's tools' names.
   enum Name: String {
@@ -49,9 +52,13 @@ struct ChatGPTReviewer: Reviewer {
       // Its words aren't the review.
     }
     guard let call else {
-      throw ReviewError.noCall
+      throw Refused.silent
     }
-    return try Self.review(call)
+    do {
+      return try Self.review(call)
+    } catch let error as ToolError {
+      throw Refused(error, call: call)
+    }
   }
 
   func judge(

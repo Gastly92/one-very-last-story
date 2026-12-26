@@ -46,6 +46,13 @@ extension Refused {
     }
   }
 
+  /// A review that called none of its
+  /// tools.
+  static let silent = Self(
+    note: "the review called no tool",
+    cause: ReviewError.noCall
+  )
+
   /// `step`, asked for in the narrator's
   /// last answer, which can only end the
   /// turn.

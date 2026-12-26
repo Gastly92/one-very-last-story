@@ -494,6 +494,15 @@ As of 2026-12-19:
   hidden, now with its answer's status
   ([Feedback](FEEDBACK.md), build 17).
 
+- PR 6a: `v0.7.3`. A review whose
+  answer can't be used no longer stops
+  the turn ([Feedback](FEEDBACK.md),
+  build 17): it's asked once more
+  (`TurnRunner.readings`), then the
+  turn is saved unreviewed
+  (`Mark.Outcome.unread`), with a note
+  of what the review sent.
+
 ### Next (proposed order)
 
 The maintainer's feedback on build 10

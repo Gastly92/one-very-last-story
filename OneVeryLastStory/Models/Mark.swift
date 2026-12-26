@@ -31,6 +31,10 @@ struct Mark: Codable, Equatable, Sendable {
     /// that couldn't be staged: the
     /// narrator's changes stood.
     case fallback
+    /// The review's answer couldn't be
+    /// used, twice: the narrator's
+    /// changes stood, unreviewed.
+    case unread
 
     /// The Turns screen's line for it.
     var title: String {
@@ -57,6 +61,11 @@ struct Mark: Codable, Equatable, Sendable {
       case .review:
         String(localized: """
           Judge took the review’s changes
+          """)
+      case .unread:
+        String(localized: """
+          Review couldn’t be read; \
+          narrator’s changes kept
           """)
       }
     }
@@ -292,7 +301,8 @@ extension Save {
         wanted.contains($0)
       }.count
     }
-    let disputed = all - count(.agreed)
+    let disputed = all
+      - count(.agreed, .unread)
     let asked = marks.map(\.questions)
       .reduce(0, +)
     let refused = marks.map(\.refused)

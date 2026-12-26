@@ -48,6 +48,9 @@ enum Review: Equatable, Sendable {
 /// changed, before the turn is saved. It
 /// has no tools and can't write the save.
 protocol Reviewer: Sendable {
+  /// Fails as `Refused` if its answer
+  /// can't be used: the turn asks once
+  /// more, then goes on without a review.
   func review(
     _ request: ReviewRequest
   ) async throws -> Review

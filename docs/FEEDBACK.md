@@ -41,6 +41,29 @@ Played on `v0.7.1`.
    which kind of failure it was, not
    the new code itself.
 
+2. **A turn stuck after its story.** "I
+   take out my rice ball and start
+   eating it": the story came, "then it
+   waited a bit and then error'd out"
+   with `ToolError.invalid`, leaving
+   "Your last turn didn't finish". The
+   story was saved, so the narrator had
+   finished; what failed came after.
+   Of the steps after it, only the
+   review let a tool call that doesn't
+   fit stop the turn (the correction
+   and the judge already fall back), so
+   the review's call is the likely
+   cause; what it sent wasn't kept.
+   Status: PR 6a (`v0.7.3`). A review
+   that can't be used is asked for once
+   more; if that one can't be used
+   either, the turn is saved as the
+   narrator told it, marked "Review
+   couldn't be read". Each such answer
+   leaves a note quoting what the
+   review sent, on the Turns screen.
+
 ## Build 13 (2026-12-26)
 
 Played on `v0.7.0`. Status of all

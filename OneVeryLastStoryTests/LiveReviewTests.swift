@@ -196,8 +196,12 @@ final class LiveReviewTests: XCTestCase {
         .review(turn)
       XCTFail("no error", line: line)
     } catch {
+      // An answer that can't be used
+      // comes wrapped, with its note.
+      let refused = error as? Refused
+      let cause = refused?.cause ?? error
       XCTAssertEqual(
-        error as? Expected,
+        cause as? Expected,
         expected,
         line: line
       )
