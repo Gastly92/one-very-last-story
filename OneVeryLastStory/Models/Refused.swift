@@ -46,6 +46,18 @@ extension Refused {
     }
   }
 
+  /// `step`, asked for in the narrator's
+  /// last answer, which can only end the
+  /// turn.
+  init(beyond step: Step) {
+    cause = TurnError.overstepped
+    let name = Tools.call(for: step).name
+    note = """
+      `\(name)`: this answer can only \
+      call `finish`
+      """
+  }
+
   /// A call a model's adapter refused
   /// before the tools saw it.
   init(_ error: ToolError) {

@@ -57,6 +57,14 @@ enum Step: Equatable, Sendable {
     effects: [Effect]
   )
   case finish(Ending)
+
+  /// Whether it ends the turn.
+  var isFinish: Bool {
+    if case .finish = self {
+      return true
+    }
+    return false
+  }
 }
 
 /// Tells the story. It can ask for rolls and

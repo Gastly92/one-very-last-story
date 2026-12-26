@@ -479,8 +479,11 @@ As of 2026-12-19:
   only `finish` (`TurnContext.last`,
   `ChatGPTLast.swift`), so the turn
   ends and its review works out what
-  the words changed. It still stops if
-  that answer is refused too.
+  the words changed. The engine takes
+  nothing but the turn's end from that
+  answer. If it is refused too, the
+  turn stops with that refusal noted,
+  and isn't asked again by itself.
 
 ### Next (proposed order)
 

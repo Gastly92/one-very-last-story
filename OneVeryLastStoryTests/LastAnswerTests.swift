@@ -20,6 +20,43 @@ private struct Flier: Narrator {
   }
 }
 
+/// Calls a tool the app lacks, then asks
+/// for a roll, counting its answers.
+private actor Pushy: Narrator {
+  private(set) var answers = 0
+
+  func next(
+    _: TurnContext
+  ) throws -> Step {
+    answers += 1
+    guard answers > 1 else {
+      throw ToolError.unknown("fly")
+    }
+    return .roll(
+      Request(
+        action: "push",
+        label: "Push on",
+        target: 10,
+        cost: [.spendGold(1)]
+      )
+    )
+  }
+}
+
+/// A clock a second later each reading.
+@MainActor
+private final class Ticks {
+  private let start = Moment.now
+  private var ticks = 0
+
+  func now() -> Moment {
+    ticks += 1
+    return start.advanced(
+      by: .seconds(ticks)
+    )
+  }
+}
+
 /// What a refused call is noted with, and
 /// the narrator's last answer once a
 /// turn's patience is spent.
@@ -94,6 +131,105 @@ final class LastAnswerTests: XCTestCase {
       entry?.text, ["You stay."]
     )
     XCTAssertEqual(entry?.mark?.refused, 2)
+  }
+
+  /// A valid roll in the last answer
+  /// isn't taken: nothing is rolled or
+  /// staged, the turn stops with why
+  /// noted, and the narrator isn't asked
+  /// again.
+  func testLastCanOnlyFinish() async {
+    let game = kit.campaign()
+    let pushy = Pushy()
+    let die = FakeDie([20])
+    do {
+      try await kit
+        .runner(pushy, die, patience: 1)
+        .play("Push", in: game)
+      XCTFail("Rolled in its last answer")
+    } catch {
+      XCTAssertEqual(
+        error as? TurnError, .overstepped
+      )
+    }
+    let turn = game.save?.pending
+    XCTAssertEqual(turn?.rolls, [])
+    XCTAssertEqual(turn?.stages, [])
+    XCTAssertEqual(
+      turn?.refused,
+      [
+        "`fly`: there's no such tool",
+        "`roll`: this answer can only "
+          + "call `finish`",
+      ]
+    )
+    XCTAssertEqual(die.rolls, 0)
+    XCTAssertEqual(game.save?.gold, 5)
+    let answers = await pushy.answers
+    XCTAssertEqual(answers, 2)
+  }
+
+  /// A last answer the tools can't read
+  /// is noted with what it sent and its
+  /// wait before the turn stops, and is
+  /// still there when the turn is
+  /// finished later.
+  func testKeepsTheLastRefusal()
+    async throws {
+    let game = kit.campaign()
+    let bad = ScriptModel(
+      [
+        .raw("change", #"{"first":1}"#),
+        .raw("finish", #"{"second":2}"#),
+      ]
+    )
+    do {
+      try await ticking(bad)
+        .play("Go", in: game)
+      XCTFail("Finished unread")
+    } catch {
+      XCTAssertEqual(
+        error as? ToolError,
+        .invalid("finish")
+      )
+    }
+    let notes = [
+      "`change`: its arguments don't fit: "
+        + #"{"first":1}"#,
+      "`finish`: its arguments don't fit: "
+        + #"{"second":2}"#,
+    ]
+    let turn = try XCTUnwrap(
+      game.save?.pending
+    )
+    XCTAssertEqual(turn.refused, notes)
+    XCTAssertEqual(turn.waited.telling, 2)
+    XCTAssertEqual(
+      game.save?.turnRows.first?.notes,
+      notes.map { "Refused: " + $0 }
+    )
+    let good = ScriptModel(
+      [.call(.finish(kit.done))]
+    )
+    try await ticking(good).resume(game)
+    let mark = game.save?.log.last?.mark
+    XCTAssertEqual(mark?.notes, notes)
+    XCTAssertEqual(mark?.refused, 2)
+  }
+
+  /// A runner on `model` with a ticking
+  /// clock and patience for one refusal.
+  private func ticking(
+    _ model: ScriptModel
+  ) -> TurnRunner {
+    TurnRunner(
+      narrator: ModelNarrator(model: model),
+      reviewer: Agreeing(kit.watch),
+      store: kit.store,
+      patience: 1,
+      now: Ticks().now,
+      roll: FakeDie([]).roll
+    ) { "turn" }
   }
 
   /// The last answer is offered only

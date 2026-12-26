@@ -51,9 +51,10 @@ final class RefusedTests: XCTestCase {
   }
 
   /// A roll whose cost is refused isn't
-  /// rolled; asked again past the turn's
-  /// patience, the turn stops with why,
-  /// keeping what it noted.
+  /// rolled; asked for again in the last
+  /// answer, which can only end the turn,
+  /// the turn stops with why, keeping
+  /// both refusals.
   func testOutOfPatience() async {
     let game = Campaign.sample(at: .now)
     let die = FakeDie([15])
@@ -66,8 +67,7 @@ final class RefusedTests: XCTestCase {
       XCTFail("Shot with no arrow")
     } catch {
       XCTAssertEqual(
-        error as? LedgerError,
-        .missing("arrow")
+        error as? TurnError, .overstepped
       )
     }
     XCTAssertEqual(die.rolls, 1)
@@ -77,6 +77,8 @@ final class RefusedTests: XCTestCase {
         "the cost of `roll` (arrow −1): "
           + "the sheet has no arrow, or "
           + "not that much",
+        "`roll`: this answer can only "
+          + "call `finish`",
       ]
     )
   }
