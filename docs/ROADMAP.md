@@ -485,6 +485,15 @@ As of 2026-12-19:
   turn stops with that refusal noted,
   and isn't asked again by itself.
 
+- PR 5z: `v0.7.2`. A new story that
+  fails shows the error's code
+  (`PitchProblem.failed`), and a code
+  naming a usage or rate limit or a
+  quota counts as the usage limit. An
+  unlisted provider code still stays
+  hidden, now with its answer's status
+  ([Feedback](FEEDBACK.md), build 17).
+
 ### Next (proposed order)
 
 The maintainer's feedback on build 10

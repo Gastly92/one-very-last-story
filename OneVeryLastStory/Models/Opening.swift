@@ -198,8 +198,10 @@ struct SampleWriter: Writer {
 /// What the new-adventure screen says when
 /// an opening couldn't be written.
 enum PitchProblem: Equatable {
-  /// Something failed: try again.
-  case failed
+  /// Something failed: try again. With
+  /// the error's code, to report
+  /// (`Diagnosis`).
+  case failed(String)
   /// ChatGPT needs a sign-in.
   case signedOut
   /// The ChatGPT plan's usage ran out.
@@ -212,8 +214,17 @@ enum PitchProblem: Equatable {
     case ChatGPTError.usageLimit:
       self = .usageLimit
     default:
-      self = .failed
+      self = .failed(Diagnosis.code(error))
     }
+  }
+
+  /// The error's code, when nothing more
+  /// is known about it.
+  var detail: String? {
+    if case .failed(let detail) = self {
+      return detail
+    }
+    return nil
   }
 
   /// What the screen shows.

@@ -83,6 +83,31 @@ final class OpeningTests: XCTestCase {
     XCTAssertEqual(begun.count, 1)
   }
 
+  /// A code the app doesn't know never
+  /// shows, whatever it says: the screen
+  /// gets the answer's status instead.
+  func testUnknownCodeStaysHidden() async {
+    let secret = "Mira of Saltmarsh"
+    let problem = await Opening.write(
+      "The sea talks",
+      with: Fails(
+        ChatGPTError(
+          status: 400, code: secret
+        )
+      ),
+      style: nil,
+      at: testNow
+    ) { _ in XCTFail("It began") }
+    XCTAssertEqual(
+      problem,
+      .failed("ChatGPTError.failed.400")
+    )
+    XCTAssertEqual(
+      problem?.detail,
+      "ChatGPTError.failed.400"
+    )
+  }
+
   /// Beginning from the typed idea uses it
   /// up; a surprise leaves it for later.
   func testKept() {
@@ -142,13 +167,19 @@ final class OpeningTests: XCTestCase {
     )
     XCTAssertEqual(
       PitchProblem(ReviewError.noCall),
-      .failed
+      .failed("ReviewError.noCall")
     )
-    let messages = [
-      PitchProblem.failed, .signedOut,
-      .usageLimit,
-    ].map(\.message)
+    let problems = [
+      PitchProblem.failed("code"),
+      .signedOut, .usageLimit,
+    ]
+    let messages = problems.map(\.message)
     XCTAssertEqual(Set(messages).count, 3)
+    // Only an unknown failure shows a code.
+    XCTAssertEqual(
+      problems.map(\.detail),
+      ["code", nil, nil]
+    )
   }
 
   /// The new-adventure screen tells a
