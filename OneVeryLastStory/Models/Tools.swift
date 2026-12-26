@@ -279,11 +279,9 @@ struct ToolEffect: Codable {
       }
       return .power(power)
     }
-    guard who != nil else {
-      return try own()
-    }
+    // A blank `who` is gone (`plain`).
     guard let name = companion else {
-      throw ToolError.invalid(kind)
+      return try own()
     }
     switch kind {
     case "join":
