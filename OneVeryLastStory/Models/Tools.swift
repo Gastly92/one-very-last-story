@@ -193,6 +193,9 @@ struct ToolEffect: Codable {
   var weight: Double?
   var holds: Double?
   var layer: String?
+  /// On `describe`: which of `weight` and
+  /// `holds` are meant as zero (`Zero`).
+  var zero: String?
 
   /// The companion named, trimmed and cut
   /// to `Companion.nameLength`; `nil` if
@@ -247,6 +250,7 @@ struct ToolEffect: Codable {
       note = detail.note
       weight = detail.weight
       holds = detail.holds
+      zero = Zero(detail)?.rawValue
     case .limit(let most):
       kind = "limit"
       weight = most

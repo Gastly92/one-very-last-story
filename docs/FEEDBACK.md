@@ -100,7 +100,12 @@ Played on `v0.7.3`.
    blank text, an amount on a kind
    that takes none, a zero weight or
    `holds` on `describe`. A blank
-   `who` is the character's own.
+   `who` is the character's own. A
+   description that means a zero (a
+   bag torn open holds nothing) names
+   it in a new `zero` field, since a
+   bare zero can't be told from a
+   filled-in one.
 2. **Slow.** "It's quite slow, from the
    start of 'Surprise me' to waiting
    for the turn narrator to the

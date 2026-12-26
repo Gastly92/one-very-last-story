@@ -101,6 +101,82 @@ final class FilledFieldsTests: XCTestCase {
     }
   }
 
+  /// A zero that `zero` names is set: the
+  /// torn bag holds nothing, so the
+  /// character can carry less. One it
+  /// doesn't name leaves the old number.
+  func testNamedZero() throws {
+    let bag = Effect.detail(
+      item: "bag",
+      Detail(weight: 1, holds: 10)
+    )
+    let save = try Save.start().applying(
+      [.add(item: "bag", count: 1), bag]
+    )
+    let filled = try effect("""
+      "kind":"describe","item":"bag",\
+      "note":"Scuffed.","weight":0,\
+      "holds":0,"zero":"none"
+      """)
+    XCTAssertEqual(
+      try save.applying([filled])
+        .items.last?.holds,
+      10
+    )
+    let torn = try effect("""
+      "kind":"describe","item":"bag",\
+      "note":"Torn open.","weight":0,\
+      "holds":0,"zero":"holds"
+      """)
+    XCTAssertEqual(
+      torn,
+      .detail(
+        item: "bag",
+        Detail(note: "Torn open.", holds: 0)
+      )
+    )
+    let after = try save.applying([torn])
+    XCTAssertEqual(
+      after.items.last?.holds, 0
+    )
+    XCTAssertEqual(
+      after.items.last?.weight, 1
+    )
+    XCTAssertEqual(
+      try effect("""
+        "kind":"describe","item":"bag",\
+        "zero":"both"
+        """),
+      .detail(
+        item: "bag",
+        Detail(weight: 0, holds: 0)
+      )
+    )
+  }
+
+  /// The tools write a zero and read it
+  /// back.
+  func testWritesZero() throws {
+    let details = [
+      Detail(weight: 0),
+      Detail(note: "Torn.", holds: 0),
+      Detail(weight: 0, holds: 0),
+      Detail(weight: 2, holds: 3),
+    ]
+    let step = Step.stage(
+      action: "tear",
+      effects: details.map {
+        .detail(item: "bag", $0)
+      }
+    )
+    XCTAssertEqual(
+      try Tools.step(
+        for: Tools.call(for: step), scene: 0
+      ),
+      step
+    )
+  }
+
   /// A named companion's thing stays
   /// theirs, and a field a kind doesn't
   /// take is refused when it says

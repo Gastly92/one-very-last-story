@@ -13,8 +13,10 @@ extension ToolEffect {
   /// on the character's own things), an
   /// amount on a kind that takes none,
   /// and on `describe` a zero weight or
-  /// zero `holds` (it can't be told from
-  /// one filled in, and says no more).
+  /// zero `holds` that `zero` doesn't
+  /// name: it can't be told from one
+  /// filled in. One `zero` names is zero,
+  /// whatever number came with it.
   /// A field a kind doesn't take is still
   /// refused when it says something.
   var plain: Self {
@@ -29,10 +31,40 @@ extension ToolEffect {
       read.amount = nil
     }
     if kind == "describe" {
-      read.weight = weight?.some
-      read.holds = holds?.some
+      let meant = Zero(rawValue: zero ?? "")
+      read.weight = meant?.weight == true
+        ? 0 : weight?.some
+      read.holds = meant?.holds == true
+        ? 0 : holds?.some
     }
     return read
+  }
+}
+
+/// Which of a description's numbers are
+/// meant as zero: a model fills unused
+/// numbers with zero, so a real one has
+/// to be named.
+enum Zero: String {
+  case weight, holds, both
+
+  var weight: Bool { self != .holds }
+  var holds: Bool { self != .weight }
+
+  /// What `detail` sets to zero, if
+  /// anything.
+  init?(_ detail: Detail) {
+    let light = detail.weight == 0
+    let empty = detail.holds == 0
+    if light, empty {
+      self = .both
+    } else if light {
+      self = .weight
+    } else if empty {
+      self = .holds
+    } else {
+      return nil
+    }
   }
 }
 

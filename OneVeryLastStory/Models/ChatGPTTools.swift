@@ -195,6 +195,13 @@ extension ChatGPT {
     "minimum": 0, "description": "for \
     describe: how much more the \
     character can carry with the item."},
+    "zero": {"type": "string", "enum": [
+    "none", "weight", "holds", "both"],
+    "description": "for describe: which \
+    of weight and holds are now exactly \
+    zero, like a bag torn open (holds). \
+    A zero not named here is ignored. \
+    Otherwise none."},
     "place": {"type": "string",
     "description": "only for move: where \
     the item is now, as the story says, \
