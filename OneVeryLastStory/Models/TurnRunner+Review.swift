@@ -39,35 +39,14 @@ extension TurnRunner {
     try await resume(campaign)
   }
 
-  /// How many times a turn asks for its
-  /// review before going on without one.
-  static let readings = 2
-
-  /// The review of `asked`, asked for
-  /// again while its answer can't be used
-  /// (`readings`), with a note of each
-  /// such answer. `nil` if none could.
-  private func reviewed(
-    _ asked: ReviewRequest
-  ) async throws -> (Review?, [String]) {
-    var notes: [String] = []
-    while notes.count < Self.readings {
-      do {
-        let review = try await reviewer
-          .review(asked)
-        return (review, notes)
-      } catch let refused as Refused {
-        notes.append(refused.note)
-      }
-    }
-    return (nil, notes)
-  }
-
   /// Has the reviewer read `draft`. If its
   /// answer can't be used, even asked
   /// again, commits the turn as the
   /// narrator told it, so a turn never
-  /// sticks on its review. If it
+  /// sticks on its review. If no answer
+  /// came, the turn stops, keeping the
+  /// notes of any that couldn't be used
+  /// (`consult`). If it
   /// reads the same changes, commits the
   /// turn; if it asks something, saves the
   /// question for the player, unless it has
@@ -86,25 +65,17 @@ extension TurnRunner {
     in campaign: Campaign
   ) async throws -> Bool {
     let asked = request(draft, save, pending)
-    let began = now()
-    let (review, notes) =
-      try await reviewed(asked)
-    guard campaign.save == save else {
-      throw TurnError.stale
-    }
-    var turn = pending
-    turn.waited.reviewing += since(began)
-    turn.refused += notes
-    guard let review else {
-      try commit(
-        draft,
-        of: turn,
-        save,
-        in: campaign,
-        as: .unread
-      )
+    let read = try await consult(
+      asked,
+      on: draft,
+      of: pending,
+      save,
+      in: campaign
+    )
+    guard let review = read.review else {
       return true
     }
+    var turn = read.turn
     switch review {
     case .unclear(let question):
       guard asked.canAsk else {

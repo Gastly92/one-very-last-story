@@ -70,8 +70,9 @@ final class TurnsTests: XCTestCase {
     XCTAssertEqual(
       played().tally.map(\.value),
       [
-        "2 of 3", "1", "1", "0", "0", "1",
-        "2", "1", "20 seconds", "10 seconds",
+        "2 of 3", "1", "1", "0", "0", "0",
+        "1", "2", "1", "20 seconds",
+        "10 seconds",
       ]
     )
     var more = played()
@@ -218,7 +219,7 @@ final class TurnsTests: XCTestCase {
       game.save?.flagged, ["b", "a"]
     )
     XCTAssertEqual(
-      game.tally.map(\.value)[7], "2"
+      game.tally.map(\.value)[8], "2"
     )
     game.flag("b")
     XCTAssertEqual(game.save?.flagged, ["a"])

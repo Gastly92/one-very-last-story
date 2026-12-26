@@ -61,8 +61,16 @@ Played on `v0.7.1`.
    either, the turn is saved as the
    narrator told it, marked "Review
    couldn't be read". Each such answer
-   leaves a note quoting what the
-   review sent, on the Turns screen.
+   (no tool call, two, or one that
+   doesn't fit) leaves a note of what
+   the review sent, on the Turns
+   screen, kept even if the next try
+   gets no answer at all. The Turns
+   screen counts these turns apart:
+   one no review read is neither agreed
+   nor disagreed, and one the review
+   disagreed with before it went unread
+   still counts as disagreed.
 
 ## Build 13 (2026-12-26)
 

@@ -11,8 +11,8 @@ import Foundation
 /// the player a question (`ask`). It also
 /// judges a turn the narrator's correction
 /// didn't settle (`judge`). A review
-/// that can't be used (no call, or one
-/// that doesn't fit) fails as `Refused`,
+/// that can't be used (no call, two, or
+/// one that doesn't fit) fails as `Refused`,
 /// quoting what was sent.
 struct ChatGPTReviewer: Reviewer {
   /// The reviewer's tools' names.
@@ -41,15 +41,20 @@ struct ChatGPTReviewer: Reviewer {
     _ request: ReviewRequest
   ) async throws -> Review {
     let token = try await access.token()
-    let call = try await ChatGPT.send(
-      try ChatGPT.review(
-        request,
-        model: try await model(token),
-        token: token
-      ),
-      over: transport
-    ) { _ in
-      // Its words aren't the review.
+    let call: ToolCall?
+    do {
+      call = try await ChatGPT.send(
+        try ChatGPT.review(
+          request,
+          model: try await model(token),
+          token: token
+        ),
+        over: transport
+      ) { _ in
+        // Its words aren't the review.
+      }
+    } catch ChatGPTError.manyCalls {
+      throw Refused.crowded
     }
     guard let call else {
       throw Refused.silent

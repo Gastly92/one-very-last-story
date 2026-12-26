@@ -500,8 +500,12 @@ As of 2026-12-19:
   build 17): it's asked once more
   (`TurnRunner.readings`), then the
   turn is saved unreviewed
-  (`Mark.Outcome.unread`), with a note
-  of what the review sent.
+  (`Mark.Outcome.unread`, or `lapsed`
+  after a correction), with a note of
+  what the review sent
+  (`TurnRunner+Reading.swift`). The
+  Turns screen counts them as "Review
+  couldn't be read".
 
 ### Next (proposed order)
 
