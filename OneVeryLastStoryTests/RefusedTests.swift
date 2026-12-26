@@ -51,9 +51,10 @@ final class RefusedTests: XCTestCase {
   }
 
   /// A roll whose cost is refused isn't
-  /// rolled; asked again past the turn's
-  /// patience, the turn stops with why,
-  /// keeping what it noted.
+  /// rolled; asked for again in the last
+  /// answer, which can only end the turn,
+  /// the turn stops with why, keeping
+  /// both refusals.
   func testOutOfPatience() async {
     let game = Campaign.sample(at: .now)
     let die = FakeDie([15])
@@ -66,8 +67,7 @@ final class RefusedTests: XCTestCase {
       XCTFail("Shot with no arrow")
     } catch {
       XCTAssertEqual(
-        error as? LedgerError,
-        .missing("arrow")
+        error as? TurnError, .overstepped
       )
     }
     XCTAssertEqual(die.rolls, 1)
@@ -77,6 +77,8 @@ final class RefusedTests: XCTestCase {
         "the cost of `roll` (arrow −1): "
           + "the sheet has no arrow, or "
           + "not that much",
+        "`roll`: this answer can only "
+          + "call `finish`",
       ]
     )
   }
@@ -141,6 +143,16 @@ final class RefusedTests: XCTestCase {
       Refused(ToolError.unknown("fly")),
       Refused(ToolError.invalid("roll")),
       Refused(
+        .unknown("fly"), call: call("fly")
+      ),
+      Refused(
+        .invalid("roll"), call: call("roll")
+      ),
+      Refused(
+        .invalid("hurt"),
+        call: call("change")
+      ),
+      Refused(
         .notPositive,
         call: "`change`",
         effects: [.hurt(0), .heal(2)]
@@ -157,11 +169,26 @@ final class RefusedTests: XCTestCase {
       [
         "`fly`: there's no such tool",
         "`roll`: its arguments don't fit",
+        "`fly`: there's no such tool",
+        "`roll`: its arguments don't fit: "
+          + #"{"a":1}"#,
+        "`change`: its `hurt` doesn't fit: "
+          + #"{"a":1}"#,
         "`change` (Harm 0, Mended 2): "
           + "an amount must be 1 or more",
         "`change` (): the sheet has no "
           + "room for Ana",
       ]
+    )
+  }
+
+  /// A call to `name`.
+  private func call(
+    _ name: String
+  ) -> ToolCall {
+    ToolCall(
+      name: name,
+      arguments: Data(#"{"a":1}"#.utf8)
     )
   }
 

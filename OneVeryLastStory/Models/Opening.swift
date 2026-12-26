@@ -222,7 +222,7 @@ enum PitchProblem: Equatable {
     case .failed:
       String(localized: """
         ChatGPT couldn’t write that \
-        adventure. Try again.
+        story. Try again.
         """)
     case .signedOut:
       String(localized: """

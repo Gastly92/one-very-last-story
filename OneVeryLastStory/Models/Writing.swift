@@ -25,8 +25,8 @@ enum WritingStep: Int, CaseIterable,
         """)
     case .checking:
       String(localized: """
-        Checking nothing is missing from \
-        your kit
+        Checking your character has \
+        everything they need
         """)
     }
   }

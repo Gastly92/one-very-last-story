@@ -3,20 +3,31 @@ import SwiftUI
 /// Two buttons over the turn box: up to
 /// what the player wrote before (each tap
 /// one turn further back), and down to
-/// the latest line of the story.
+/// the very bottom: the last suggestion,
+/// or the story's latest line if none
+/// show.
 struct StoryJumps: View {
+  typealias Jump =
+    (AnyHashable, UnitPoint) -> Void
+
   private let lines: [Line]
-  /// Scrolls the story to a line, placed
-  /// at the anchor.
-  private let jump: (Int, UnitPoint) -> Void
+  /// The last suggestion shown under the
+  /// story, if any are.
+  private let end: String?
+  /// Scrolls the story to a row (a line's
+  /// number, or a suggestion), placed at
+  /// the anchor.
+  private let jump: Jump
   /// The player's line last jumped to.
   @State private var cursor: Int?
 
   init(
     lines: [Line],
-    jump: @escaping (Int, UnitPoint) -> Void
+    end: String?,
+    jump: @escaping Jump
   ) {
     self.lines = lines
+    self.end = end
     self.jump = jump
     _cursor = State(initialValue: nil)
   }
@@ -39,7 +50,7 @@ struct StoryJumps: View {
         systemImage: "chevron.down"
       ) {
         cursor = nil
-        jump(lines.count - 1, .bottom)
+        jump(lines.bottom(end), .bottom)
       }
     }
     .labelStyle(.iconOnly)

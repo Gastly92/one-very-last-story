@@ -1,3 +1,5 @@
+import Foundation
+
 /// A step of the narrator's the app
 /// refused: what the narrator is told of
 /// it, so it can put it right within the
@@ -10,7 +12,54 @@ struct Refused: Error {
 }
 
 extension Refused {
-  /// A call the tools don't take.
+  /// The most of a call's arguments a
+  /// note quotes.
+  static let quoted = 300
+
+  /// `call`, which the tools don't take,
+  /// with what it sent: the narrator
+  /// sees what to put right, and so does
+  /// whoever reads the Turns screen.
+  init(_ error: ToolError, call: ToolCall) {
+    cause = error
+    let sent = String(
+      bytes: call.arguments,
+      encoding: .utf8
+    ) ?? ""
+    let name = call.name
+    let args = sent.prefix(Self.quoted)
+    switch error {
+    case .unknown:
+      note = """
+        `\(name)`: there's no such tool
+        """
+    case .invalid(name):
+      note = """
+        `\(name)`: its arguments don't \
+        fit: \(args)
+        """
+    case .invalid(let kind):
+      note = """
+        `\(name)`: its `\(kind)` doesn't \
+        fit: \(args)
+        """
+    }
+  }
+
+  /// `step`, asked for in the narrator's
+  /// last answer, which can only end the
+  /// turn.
+  init(beyond step: Step) {
+    cause = TurnError.overstepped
+    let name = Tools.call(for: step).name
+    note = """
+      `\(name)`: this answer can only \
+      call `finish`
+      """
+  }
+
+  /// A call a model's adapter refused
+  /// before the tools saw it.
   init(_ error: ToolError) {
     cause = error
     switch error {

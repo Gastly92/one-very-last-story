@@ -125,7 +125,7 @@ final class SaveTests: XCTestCase {
     XCTAssertFalse(over.canSend("Go"))
     XCTAssertEqual(
       over.footer,
-      "This adventure has ended. Tap + in "
+      "This story has ended. Tap + in "
         + "the list to start a new one."
     )
   }

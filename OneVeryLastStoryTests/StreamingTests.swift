@@ -187,7 +187,7 @@ final class StreamingTests: XCTestCase {
   }
 
   /// Calls the tools don't take fail the
-  /// turn, saving nothing.
+  /// turn, rolling nothing.
   func testRefusedCalls() async {
     let calls: [(Cue, ToolError)] = [
       (

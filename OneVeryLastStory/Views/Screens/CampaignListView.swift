@@ -48,7 +48,7 @@ struct CampaignListView: View {
     .overlay {
       if campaigns.isEmpty {
         ContentUnavailableView(
-          "No adventures yet",
+          "No stories yet",
           systemImage: "book.closed",
           description: Text("""
             Tap + to write one from your \
@@ -57,7 +57,7 @@ struct CampaignListView: View {
         )
       }
     }
-    .navigationTitle("Adventures")
+    .navigationTitle("Stories")
     .navigationDestination(
       for: Campaign.self
     ) {
@@ -104,7 +104,7 @@ struct CampaignListView: View {
     }
     ToolbarItem(placement: .primaryAction) {
       Button(
-        "New adventure",
+        "New story",
         systemImage: "plus"
       ) {
         pitching = true

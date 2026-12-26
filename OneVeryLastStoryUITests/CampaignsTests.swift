@@ -36,7 +36,7 @@ final class CampaignsTests: XCTestCase {
       screen: .campaignsEmpty,
       arguments: keep + ["-resetData"]
     )
-    app.button("New adventure").tap()
+    app.button("New story").tap()
     // The sample writer opens the sample.
     app.button("Surprise me").tap()
     // A tap plays a suggestion.

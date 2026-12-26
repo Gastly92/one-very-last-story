@@ -25,6 +25,10 @@ enum TurnError: Error, Equatable {
   /// stays unfinished, as saved, to finish
   /// or discard.
   case asked
+  /// The narrator's last answer asked for
+  /// a roll or a change, when it could
+  /// only end the turn.
+  case overstepped
 }
 
 /// Plays turns: asks the narrator for each
@@ -40,6 +44,14 @@ enum TurnError: Error, Equatable {
 /// won't take, a call the tools don't) is
 /// saved as refused and told to the
 /// narrator, which goes on from there.
+/// Once a turn's patience is spent, the
+/// narrator's next answer can only end
+/// it (`TurnContext.last`), so the turn
+/// still finishes: its review works out
+/// what the words changed. If that answer
+/// is refused too, the turn stops with
+/// why, noted like the rest, and isn't
+/// asked again by itself.
 @MainActor
 struct TurnRunner {
   /// The most steps one turn may take.
@@ -170,17 +182,12 @@ struct TurnRunner {
       save: save,
       pending: pending,
       staged: staged,
-      telling: telling
+      telling: telling,
+      last: patience > 0
+        && pending.refused.count >= patience
     )
     let began = now()
-    let answer: Result<Step, Refused>
-    do {
-      let step = try await narrator
-        .next(context)
-      answer = .success(step)
-    } catch let error as ToolError {
-      answer = .failure(Refused(error))
-    }
+    let answer = try await ask(context)
     // The save may have changed while the
     // narrator answered (a discard, or
     // another turn): its answer is stale.
@@ -201,12 +208,40 @@ struct TurnRunner {
         ? nil : timed
       return taken ?? waited
     } catch let refused as Refused {
-      guard
-        pending.refused.count < patience
-      else { throw refused.cause }
       var noted = timed
       noted.refused.append(refused.note)
+      guard
+        pending.refused.count < patience
+      else {
+        // Out of patience: the turn stops,
+        // keeping why and the wait.
+        var kept = save
+        kept.pending = noted
+        try keep(kept, in: campaign)
+        throw refused.cause
+      }
       return noted
+    }
+  }
+
+  /// The narrator's next step in
+  /// `context`, or why the app refuses
+  /// it: a call the tools don't take, or
+  /// in its last answer, anything but the
+  /// turn's end.
+  private func ask(
+    _ context: TurnContext
+  ) async throws -> Result<Step, Refused> {
+    do {
+      let step = try await narrator
+        .next(context)
+      guard context.last, !step.isFinish
+      else { return .success(step) }
+      return .failure(Refused(beyond: step))
+    } catch let refused as Refused {
+      return .failure(refused)
+    } catch let error as ToolError {
+      return .failure(Refused(error))
     }
   }
 

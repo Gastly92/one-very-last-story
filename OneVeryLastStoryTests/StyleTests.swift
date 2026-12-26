@@ -142,6 +142,15 @@ final class StyleTests: XCTestCase {
     )
     XCTAssertEqual(lines.turn(before: 4), 1)
     XCTAssertNil(lines.turn(before: 1))
+    // Down goes to the last suggestion,
+    // or the latest line with none.
+    XCTAssertEqual(
+      lines.bottom("Wait"),
+      AnyHashable("Wait")
+    )
+    XCTAssertEqual(
+      lines.bottom(nil), AnyHashable(5)
+    )
   }
 
   /// A journal entry says what they are

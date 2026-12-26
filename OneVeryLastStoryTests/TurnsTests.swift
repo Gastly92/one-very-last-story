@@ -170,7 +170,40 @@ final class TurnsTests: XCTestCase {
     )
     XCTAssertTrue(rows[3].canFlag)
     save.pending = turn
-    XCTAssertFalse(save.turnRows[0].canFlag)
+    XCTAssertEqual(
+      save.turnRows.map(\.canFlag),
+      Array(repeating: false, count: 5)
+    )
+  }
+
+  /// The unfinished turn comes first,
+  /// with each step the app refused; a
+  /// finished turn keeps its own.
+  func testRefusals() {
+    var save = played()
+    var stuck = turn
+    stuck.refused = ["`fly`: no such tool"]
+    save.pending = stuck
+    let row = save.turnRows[0]
+    XCTAssertEqual(row.id, "f")
+    XCTAssertEqual(
+      row.title, "Unfinished turn: Wait"
+    )
+    XCTAssertEqual(
+      row.notes,
+      ["Refused: `fly`: no such tool"]
+    )
+    XCTAssertFalse(row.wrong)
+    var done = entry("e", .agreed)
+    done.mark = stuck.mark(.agreed)
+    XCTAssertEqual(
+      done.notes,
+      [
+        "Review agreed",
+        "Waited 0 seconds",
+        "Refused: `fly`: no such tool",
+      ]
+    )
   }
 
   /// A flag goes on and comes off, but

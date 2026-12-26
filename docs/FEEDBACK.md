@@ -7,6 +7,67 @@ what was decided and where it stands.
 The order of work is in
 [the roadmap](ROADMAP.md).
 
+## Build 13 (2026-12-26)
+
+Played on `v0.7.0`. Status of all
+seven: PR 5y (`v0.7.1`), except 6.
+
+1. **Stories, not adventures.** "The
+   app is 'one very last story', but
+   the app still talks about
+   'adventures'." Every screen and the
+   support pages now say story.
+2. **Kit.** "It's not really clear
+   what that means. I don't think
+   anything in this app should require
+   dnd knowledge." The step now reads
+   "Checking your character has
+   everything they need".
+3. **Balanced.** "I don't think
+   'balanced' fits." Now Reasonable,
+   between Easygoing and Stubborn.
+4. **Length.** "Maybe 'verbose'
+   instead of 'rich'. And is there a
+   better word other than 'standard'?"
+   Now Brief, Medium, Detailed
+   (verbose reads as too wordy;
+   the maintainer can still pick it).
+5. **Down arrow.** "Should go to the
+   bottom of the suggested actions?"
+   It does.
+6. **Leaving while it begins.** "What
+   happens to that chat request? Is it
+   cancelled? Is it possible to
+   recover it?" iOS suspends the app
+   a few seconds after it leaves the
+   screen and the connection drops, so
+   the request fails and the form
+   comes back with the idea kept.
+   The answer is streamed and not
+   stored by OpenAI, so it can't be
+   fetched afterwards. Proposed, not
+   built: ask iOS for background time
+   (about 30 seconds) and write again
+   by itself on return.
+7. **An error right away.** "Doesn't
+   seem like anything available for
+   debugging to figure out what went
+   wrong. For players the turn should
+   always resolve." The turn hit
+   `ToolError.invalid`: the narrator
+   sent a tool call the app couldn't
+   read, four times. What it sent
+   wasn't kept, so the cause of that
+   turn is unknown. Now each refusal's
+   note quotes the call's arguments,
+   and the Turns screen (Journal, How
+   turns went) lists them per turn,
+   the unfinished one first. After
+   three refusals the narrator's next
+   answer can only end the turn, and
+   the review works out what the words
+   changed.
+
 ## Build 12 (2026-12-22)
 
 Played on `v0.5.19`. The maintainer
