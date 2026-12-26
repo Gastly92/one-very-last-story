@@ -31,6 +31,15 @@ struct Mark: Codable, Equatable, Sendable {
     /// that couldn't be staged: the
     /// narrator's changes stood.
     case fallback
+    /// The review's answer couldn't be
+    /// used, twice: the narrator's
+    /// changes stood, unreviewed.
+    case unread
+    /// It read others and the narrator
+    /// corrected the turn, but its
+    /// second look couldn't be used: the
+    /// corrected turn stood.
+    case lapsed
 
     /// The Turns screen's line for it.
     var title: String {
@@ -57,6 +66,16 @@ struct Mark: Codable, Equatable, Sendable {
       case .review:
         String(localized: """
           Judge took the review’s changes
+          """)
+      case .unread:
+        String(localized: """
+          Review couldn’t be read; \
+          narrator’s changes kept
+          """)
+      case .lapsed:
+        String(localized: """
+          Review disagreed; its second \
+          look couldn’t be read
           """)
       }
     }
@@ -106,6 +125,14 @@ extension Pending {
       return .agreed
     }
     return fixed ? .corrected : .reread
+  }
+
+  /// How it came out when the review's
+  /// answer couldn't be used: with no
+  /// review at all, or after one that
+  /// disagreed.
+  var unreadable: Mark.Outcome {
+    corrected ? .lapsed : .unread
   }
 
   /// The turn's mark, once its review
@@ -292,7 +319,10 @@ extension Save {
         wanted.contains($0)
       }.count
     }
-    let disputed = all - count(.agreed)
+    // A turn no review read is neither
+    // agreed nor disputed.
+    let read = all - count(.unread)
+    let disputed = read - count(.agreed)
     let asked = marks.map(\.questions)
       .reduce(0, +)
     let refused = marks.map(\.refused)
@@ -306,7 +336,7 @@ extension Save {
           localized: "Review disagreed"
         ),
         String(
-          localized: "\(disputed) of \(all)"
+          localized: "\(disputed) of \(read)"
         )
       ),
       Fact(
@@ -332,6 +362,12 @@ extension Save {
           Agreed on a second look
           """),
         count(.reread).formatted()
+      ),
+      Fact(
+        String(localized: """
+          Review couldn’t be read
+          """),
+        count(.unread, .lapsed).formatted()
       ),
       Fact(
         String(localized: "Questions asked"),

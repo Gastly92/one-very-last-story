@@ -300,8 +300,17 @@
     "Review agreed on a second look": {
       "comment": "How a turn’s review came out: it disagreed, no correction was used, and read again it agreed."
     },
+    "Review couldn’t be read": {
+      "comment": "Count of turns whose review gave no answer the app could use."
+    },
+    "Review couldn’t be read; narrator’s changes kept": {
+      "comment": "How a turn’s review came out: its answer couldn’t be used, so the turn went on without one."
+    },
     "Review disagreed": {
       "comment": "Count: turns whose review read other changes than the narrator."
+    },
+    "Review disagreed; its second look couldn’t be read": {
+      "comment": "How a turn’s review came out: it disagreed, the narrator corrected the turn, and the review’s next answer couldn’t be used."
     },
     "Rolled %lld, needed %lld: failure": {},
     "Rolled %lld, needed %lld: success": {},

@@ -39,7 +39,14 @@ extension TurnRunner {
     try await resume(campaign)
   }
 
-  /// Has the reviewer read `draft`. If it
+  /// Has the reviewer read `draft`. If its
+  /// answer can't be used, even asked
+  /// again, commits the turn as the
+  /// narrator told it, so a turn never
+  /// sticks on its review. If no answer
+  /// came, the turn stops, keeping the
+  /// notes of any that couldn't be used
+  /// (`consult`). If it
   /// reads the same changes, commits the
   /// turn; if it asks something, saves the
   /// question for the player, unless it has
@@ -58,15 +65,17 @@ extension TurnRunner {
     in campaign: Campaign
   ) async throws -> Bool {
     let asked = request(draft, save, pending)
-    let began = now()
-    let review = try await reviewer.review(
-      asked
+    let read = try await consult(
+      asked,
+      on: draft,
+      of: pending,
+      save,
+      in: campaign
     )
-    guard campaign.save == save else {
-      throw TurnError.stale
+    guard let review = read.review else {
+      return true
     }
-    var turn = pending
-    turn.waited.reviewing += since(began)
+    var turn = read.turn
     switch review {
     case .unclear(let question):
       guard asked.canAsk else {
