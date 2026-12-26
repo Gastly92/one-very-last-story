@@ -531,8 +531,10 @@ live campaign state, or connector URLs.
   `.github/setup-ci.sh` makes and
   `.gitignore` lists. Git tracks nothing in
   it, so a file added or edited there never
-  reaches a commit or CI and is gone with the
-  next fetch. This app's own scripts live in
+  reaches a commit or CI; locally it may
+  linger and skew later checks, or be lost
+  when `.ci` is made again, so put nothing
+  there. This app's own scripts live in
   tracked paths outside it (none yet: e.g.
   `.github/<name>.sh`; the Worker's code is
   in `src/`), and workflows and docs name
