@@ -233,13 +233,15 @@ final class SheetTests: XCTestCase {
     tool = ToolEffect(.power(.learn(spark)))
     tool.skill = nil
     XCTAssertThrowsError(try tool.effect())
-    for who in ["Bram", " "] {
-      tool = ToolEffect(spend(2))
-      tool.who = who
-      XCTAssertThrowsError(
-        try tool.effect()
-      )
-    }
+    tool = ToolEffect(spend(2))
+    tool.who = "Bram"
+    XCTAssertThrowsError(try tool.effect())
+    // A blank `who` is no one: ChatGPT
+    // fills it in.
+    tool.who = " "
+    XCTAssertEqual(
+      try tool.effect(), spend(2)
+    )
     let json = Data(
       #"{"name": "Hum", "kind": "odd"}"#.utf8
     )

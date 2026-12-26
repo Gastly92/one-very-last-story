@@ -196,23 +196,20 @@ final class PartyJudgeTests: XCTestCase {
       try own.effect(),
       .use(item: arrow, count: 1)
     )
-    for kind in ["use", "add", "move"] {
-      let blank = try decoder.decode(
-        ToolEffect.self,
-        from: Data(
-          """
-          {"kind": "\(kind)", "who": " ",
-          "item": "arrow", "amount": 1}
-          """.utf8
-        )
+    // A blank `who` is the character's
+    // own too: ChatGPT fills it in.
+    let blank = try decoder.decode(
+      ToolEffect.self,
+      from: Data(
+        """
+        {"kind": "use", "who": " ",
+        "item": "arrow", "amount": 1}
+        """.utf8
       )
-      XCTAssertThrowsError(
-        try blank.effect()
-      ) {
-        XCTAssertEqual(
-          $0 as? ToolError, .invalid(kind)
-        )
-      }
-    }
+    )
+    XCTAssertEqual(
+      try blank.effect(),
+      .use(item: arrow, count: 1)
+    )
   }
 }

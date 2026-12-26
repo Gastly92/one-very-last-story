@@ -193,6 +193,9 @@ struct ToolEffect: Codable {
   var weight: Double?
   var holds: Double?
   var layer: String?
+  /// On `describe`: which of `weight` and
+  /// `holds` are meant as zero (`Zero`).
+  var zero: String?
 
   /// The companion named, trimmed and cut
   /// to `Companion.nameLength`; `nil` if
@@ -247,6 +250,7 @@ struct ToolEffect: Codable {
       note = detail.note
       weight = detail.weight
       holds = detail.holds
+      zero = Zero(detail)?.rawValue
     case .limit(let most):
       kind = "limit"
       weight = most
@@ -263,9 +267,14 @@ struct ToolEffect: Codable {
   /// is missing or blank, or `item` extra,
   /// or `who` is on a change to health,
   /// a pool or a skill).
-  /// Only a change with no `who` at all is
-  /// the character's own.
+  /// A change with no `who`, or a blank
+  /// one, is the character's own
+  /// (`plain`).
   func effect() throws -> Effect {
+    try plain.read()
+  }
+
+  private func read() throws -> Effect {
     if let power = try power() {
       // Pools and skills are only the
       // character's: none for `who`.
@@ -274,11 +283,9 @@ struct ToolEffect: Codable {
       }
       return .power(power)
     }
-    guard who != nil else {
-      return try own()
-    }
+    // A blank `who` is gone (`plain`).
     guard let name = companion else {
-      throw ToolError.invalid(kind)
+      return try own()
     }
     switch kind {
     case "join":

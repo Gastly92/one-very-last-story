@@ -507,6 +507,16 @@ As of 2026-12-19:
   Turns screen counts them as "Review
   couldn't be read".
 
+- PR 6b: `v0.7.4`. ChatGPT fills the
+  fields a change doesn't use, and a
+  blank `who` got every change to the
+  character's own things refused, in
+  the narrator's calls and the
+  review's ([Feedback](FEEDBACK.md),
+  build 20). A change now reads as if
+  those were left out
+  (`Tools+Plain.swift`).
+
 ### Next (proposed order)
 
 The maintainer's feedback on build 10
@@ -698,6 +708,63 @@ each finished turn over the same route
 `ChatGPTModel` asks ChatGPT once
 (`Models/ChatGPTCorrection.swift`); the
 scripted sample keeps the turn.
+
+### Faster turns (to try)
+
+From the phone on build 20
+([Feedback](FEEDBACK.md)): a turn "is
+quite slow". Nothing here is built or
+measured. First play a few turns on
+0.7.4, where a turn's refused requests
+are gone, and read "Typical wait" and
+"Typical review" on the Turns screen:
+that is the number to beat. Then, in
+the order they look worth trying:
+
+1. **Lower reasoning effort.** No
+   request sets one, so each model
+   thinks as long as its default.
+   Asking for low effort is likely the
+   largest saving. Unknown: which of
+   the plan's models take the setting,
+   and what a model that doesn't
+   answers. Cost: weaker rulings on
+   hard turns. Try it on the review
+   first, where a wrong reading is
+   caught by the correction and the
+   judge.
+2. **A faster model for the review.**
+   The review, the correction's
+   re-review and the judge only read a
+   finished turn; they could use the
+   quickest listed model while the
+   narrator keeps the picked one.
+   Unknown: which listed model is
+   quickest, and how to tell from the
+   model list. Cost: more reviews that
+   disagree wrongly, each costing a
+   correction request.
+3. **Show the story before the review
+   ends.** The player reads while the
+   review runs, so the wait feels
+   shorter though it isn't. Cost: a
+   correction can change text already
+   read, and suggestions must wait for
+   the review anyway.
+4. **One request for an easy turn.** A
+   turn with no roll and no changes
+   has nothing for the review to
+   check against. Skipping its review
+   saves a request, but the review is
+   what catches a change the narrator
+   told and never staged (the spent
+   coin with no `use`), which is
+   exactly such a turn. Likely not
+   worth it.
+
+The same wait covers "Surprise me" and
+Begin: one request writes the opening.
+Only 1 applies there.
 
 ### Open notes
 
