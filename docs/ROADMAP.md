@@ -462,7 +462,7 @@ As of 2026-12-19:
   isn't timed; a flag is only a note
   for now, nothing reads it back to
   the narrator.
-- PR 5y: `v0.7.1`. From the phone on
+- PR 5y: #59, `v0.7.1-build17`. From the phone on
   0.7.0 ([Feedback](FEEDBACK.md), build
   13). The app says "story" where it
   said "adventure", and nothing on
@@ -485,7 +485,7 @@ As of 2026-12-19:
   turn stops with that refusal noted,
   and isn't asked again by itself.
 
-- PR 5z: `v0.7.2`. A new story that
+- PR 5z: #60, `v0.7.2-build18`. A new story that
   fails shows the error's code
   (`PitchProblem.failed`), and a code
   naming a usage or rate limit or a
@@ -494,7 +494,8 @@ As of 2026-12-19:
   hidden, now with its answer's status
   ([Feedback](FEEDBACK.md), build 17).
 
-- PR 6a: `v0.7.3`. A review whose
+- PR 6a: #61, `v0.7.3-build20`. A
+  review whose
   answer can't be used no longer stops
   the turn ([Feedback](FEEDBACK.md),
   build 17): it's asked once more
@@ -507,7 +508,8 @@ As of 2026-12-19:
   Turns screen counts them as "Review
   couldn't be read".
 
-- PR 6b: `v0.7.4`. ChatGPT fills the
+- PR 6b: #62, `v0.7.4-build21`. ChatGPT
+  fills the
   fields a change doesn't use, and a
   blank `who` got every change to the
   character's own things refused, in
@@ -515,7 +517,10 @@ As of 2026-12-19:
   review's ([Feedback](FEEDBACK.md),
   build 20). A change now reads as if
   those were left out
-  (`Tools+Plain.swift`).
+  (`Tools+Plain.swift`). A description
+  that means a real zero weight or
+  `holds` names it in a new `zero`
+  field.
 
 ### Next (proposed order)
 
@@ -767,6 +772,42 @@ Begin: one request writes the opening.
 Only 1 applies there.
 
 ### Open notes
+
+- **Check on build 21 (0.7.4), not yet
+  played:** tests use the calls build
+  20 showed, not a live answer.
+  - [ ] A turn that uses or moves an
+    item: the Turns screen shows no
+    "Refused" note and the review
+    agrees or corrects.
+  - [ ] What ChatGPT puts in `zero`.
+    It fills unused fields, sometimes
+    with a likely value, not a blank.
+    If it fills `zero` with `weight`,
+    `holds` or `both` on a plain
+    `describe`, that item's number is
+    set to 0 by mistake: the Items
+    screen would show it. Then the
+    field needs another shape.
+  - [ ] "Typical wait" and "Typical
+    review" over a few turns, before
+    anything under "Faster turns".
+  - [ ] Which code a used-up five-hour
+    window sends (shown under the
+    message since 0.7.2; still not
+    seen).
+- **Open decisions** (the maintainer's;
+  nothing is built):
+  - [ ] Which of "Faster turns (to
+    try)" to build first. Suggested:
+    lower reasoning effort on the
+    review, after the timings above.
+  - [ ] Leaving while a story begins
+    ([Feedback](FEEDBACK.md), build 13,
+    item 6): ask iOS for background
+    time and write again on return?
+    Suggested: yes, a lost opening
+    costs a full wait.
 
 - **Possible template fix (not filed):**
   on Gastly92/ios-template#48, the
