@@ -692,12 +692,18 @@ live campaign state, or connector URLs.
   listing, the privacy manifest and the
   privacy page saying the same thing. A claim
   no test or code path backs is rewritten or
-  dropped. For this app: saves, dice and the
-  ledger are on the phone, but each turn goes
-  to ChatGPT once the player signs in, and
-  the MCP server keeps campaigns in
-  Cloudflare D1. Never say a story stays on
-  the phone without that.
+  dropped. For the iPhone app: stories,
+  dice and the ledger are stored only on the
+  phone (the system's backups include them),
+  and each turn is sent from the phone to
+  OpenAI once the player signs in with
+  ChatGPT; nothing goes through a server of
+  ours. Say both, as `site/privacy.html`
+  does. The MCP server is a separate thing,
+  deployed on its own: only people who use
+  that service have campaigns in its
+  Cloudflare D1, and the app's pages and
+  listing must not imply the app uses it.
 - `site/` holds the App Store support and
   privacy pages; `pages.yml` publishes
   them to GitHub Pages (calling
