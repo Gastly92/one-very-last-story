@@ -49,8 +49,10 @@ enum ChatGPTError: Error, Equatable {
   /// (each answer is one step).
   case manyCalls
   /// Anything else that came with an
-  /// error code: the code, as sent.
-  case failed(String)
+  /// error code: the code, as sent, and
+  /// the HTTP status (0 for a failed
+  /// stream).
+  case failed(String, status: Int = 0)
   /// Anything else without one: the HTTP
   /// status (0 for a failed stream).
   case status(Int)
@@ -59,21 +61,17 @@ enum ChatGPTError: Error, Equatable {
     let key = code ?? ""
     let mapped = Self.known[key]
       ?? Self(status: status)
+      ?? Self(limit: key)
     let other: Self = key.isEmpty
-      ? .status(status) : .failed(key)
+      ? .status(status)
+      : .failed(key, status: status)
     self = mapped ?? other
   }
 
-  /// The plan-use error codes, then the
-  /// API's own for a limit reached (which
-  /// one a used-up five-hour window sends
-  /// isn't documented).
+  /// The plan-use error codes.
   private static let known: [
     String: Self
   ] = [
-    "rate_limit_exceeded": .usageLimit,
-    "insufficient_quota": .usageLimit,
-    "usage_limit_reached": .usageLimit,
     sharing + "usage_limit_exceeded":
       .usageLimit,
     sharing + "usage_unavailable":
@@ -91,6 +89,24 @@ enum ChatGPTError: Error, Equatable {
   private static let sharing =
     "subscription_sharing_"
   private static let scope = "chatpass_v2_"
+
+  /// What a code not listed in `known`
+  /// says about a limit: which code a
+  /// used-up five-hour window sends isn't
+  /// documented, so any that names a
+  /// usage or rate limit or a quota
+  /// counts as the plan's usage running
+  /// out.
+  private static let limits = [
+    "usage_limit", "rate_limit", "quota",
+  ]
+
+  private init?(limit code: String) {
+    guard Self.limits.contains(
+      where: code.contains
+    ) else { return nil }
+    self = .usageLimit
+  }
 
   /// The error an HTTP `status` means by
   /// itself, if any.

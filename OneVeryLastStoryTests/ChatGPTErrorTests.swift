@@ -55,7 +55,15 @@ final class ChatGPTErrorTests: XCTestCase {
       (.failed(500), .status(500)),
       (
         .failed(400, code: "bad_input"),
-        .failed("bad_input")
+        .failed("bad_input", status: 400)
+      ),
+      // A code that names a limit, though
+      // the app doesn't know it.
+      (
+        .failed(
+          400, code: "plan_usage_limit_hit"
+        ),
+        .usageLimit
       ),
     ]
     for (reply, error) in cases {
@@ -126,6 +134,7 @@ final class ChatGPTErrorTests: XCTestCase {
       "rate_limit_exceeded": .usageLimit,
       "insufficient_quota": .usageLimit,
       "usage_limit_reached": .usageLimit,
+      "window_quota_spent": .usageLimit,
       sharing + "usage_limit_exceeded":
         .usageLimit,
       sharing + "usage_unavailable":

@@ -25,13 +25,21 @@ Played on `v0.7.1`.
    what ChatGPT sent is unknown.
    Status: PR 5z (`v0.7.2`) shows the
    error's code under that message, as
-   a turn does, and also takes
-   `rate_limit_exceeded`,
-   `insufficient_quota` and
-   `usage_limit_reached` as the usage
-   limit (guesses at the code). If it
-   still says "couldn't write", the
-   code under it names what to map.
+   a turn does, and takes any code
+   that names a usage limit, a rate
+   limit or a quota as the usage limit
+   (a guess at what the window sends).
+   The code on screen is one of the
+   app's own (`Diagnosis`): a provider
+   code shows only if it is on the
+   app's short list. Any other stays
+   hidden, as it could carry anything,
+   and shows as `ChatGPTError.failed.`
+   plus the answer's status (0: the
+   stream failed). So if it still says
+   "couldn't write", the screen tells
+   which kind of failure it was, not
+   the new code itself.
 
 ## Build 13 (2026-12-26)
 

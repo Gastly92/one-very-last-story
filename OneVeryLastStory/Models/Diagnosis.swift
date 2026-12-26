@@ -75,18 +75,20 @@ enum Diagnosis {
   /// A status shows its number (it's the
   /// response's own). A failure's code is
   /// whatever was sent, so it shows only
-  /// if listed in `provider`. The other
-  /// cases carry nothing.
+  /// if listed in `provider`; any other
+  /// shows the response's status in its
+  /// place (0: the stream failed). The
+  /// other cases carry nothing.
   private static func chatGPT(
     _ error: ChatGPTError
   ) -> String {
     switch error {
     case .status(let status):
       "ChatGPTError.status.\(status)"
-    case .failed(let code):
+    case let .failed(code, status):
       provider.contains(code)
         ? "ChatGPTError.failed.\(code)"
-        : "ChatGPTError.failed"
+        : "ChatGPTError.failed.\(status)"
     default:
       "ChatGPTError.\(error)"
     }

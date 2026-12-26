@@ -82,7 +82,7 @@ final class DiagnosisTests: XCTestCase {
         ChatGPTError(
           status: 400, code: "123456789"
         ),
-        "ChatGPTError.failed"
+        "ChatGPTError.failed.400"
       ),
       (
         ChatGPTError.failed(listed),
@@ -90,7 +90,7 @@ final class DiagnosisTests: XCTestCase {
       ),
       (
         ChatGPTError.failed(hero),
-        "ChatGPTError.failed"
+        "ChatGPTError.failed.0"
       ),
       (
         URLError(.networkConnectionLost),

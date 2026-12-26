@@ -487,8 +487,11 @@ As of 2026-12-19:
 
 - PR 5z: `v0.7.2`. A new story that
   fails shows the error's code
-  (`PitchProblem.failed`), and three
-  more codes count as the usage limit
+  (`PitchProblem.failed`), and a code
+  naming a usage or rate limit or a
+  quota counts as the usage limit. An
+  unlisted provider code still stays
+  hidden, now with its answer's status
   ([Feedback](FEEDBACK.md), build 17).
 
 ### Next (proposed order)
