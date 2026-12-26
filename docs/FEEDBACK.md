@@ -7,6 +7,32 @@ what was decided and where it stands.
 The order of work is in
 [the roadmap](ROADMAP.md).
 
+## Build 17 (2026-12-26)
+
+Played on `v0.7.1`.
+
+1. **Out of usage.** With the plan's
+   five-hour window used up, a new
+   story said only "ChatGPT couldn't
+   write that story. Try again." "Is it
+   possible to know it's because of
+   usage limit?" The app shows the
+   usage message for status 429 and
+   the plan-use code
+   `subscription_sharing_usage_limit_exceeded`;
+   this answer was neither, and the
+   new-story screen showed no code, so
+   what ChatGPT sent is unknown.
+   Status: PR 5z (`v0.7.2`) shows the
+   error's code under that message, as
+   a turn does, and also takes
+   `rate_limit_exceeded`,
+   `insufficient_quota` and
+   `usage_limit_reached` as the usage
+   limit (guesses at the code). If it
+   still says "couldn't write", the
+   code under it names what to map.
+
 ## Build 13 (2026-12-26)
 
 Played on `v0.7.0`. Status of all

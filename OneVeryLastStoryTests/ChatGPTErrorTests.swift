@@ -123,6 +123,9 @@ final class ChatGPTErrorTests: XCTestCase {
     let sharing = "subscription_sharing_"
     let scope = "chatpass_v2_"
     let codes: [String: ChatGPTError] = [
+      "rate_limit_exceeded": .usageLimit,
+      "insufficient_quota": .usageLimit,
+      "usage_limit_reached": .usageLimit,
       sharing + "usage_limit_exceeded":
         .usageLimit,
       sharing + "usage_unavailable":

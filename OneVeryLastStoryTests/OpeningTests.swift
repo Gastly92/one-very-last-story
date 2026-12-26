@@ -142,13 +142,19 @@ final class OpeningTests: XCTestCase {
     )
     XCTAssertEqual(
       PitchProblem(ReviewError.noCall),
-      .failed
+      .failed("ReviewError.noCall")
     )
-    let messages = [
-      PitchProblem.failed, .signedOut,
-      .usageLimit,
-    ].map(\.message)
+    let problems = [
+      PitchProblem.failed("code"),
+      .signedOut, .usageLimit,
+    ]
+    let messages = problems.map(\.message)
     XCTAssertEqual(Set(messages).count, 3)
+    // Only an unknown failure shows a code.
+    XCTAssertEqual(
+      problems.map(\.detail),
+      ["code", nil, nil]
+    )
   }
 
   /// The new-adventure screen tells a

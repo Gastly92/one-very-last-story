@@ -75,7 +75,9 @@ extension ScreenID {
   /// The problem the new-adventure screen
   /// shows.
   var pitchProblem: PitchProblem? {
-    self == .pitchFailed ? .failed : nil
+    self == .pitchFailed
+      ? PitchProblem(ChatGPTError.cutOff)
+      : nil
   }
 
   /// Sets `defaults` up for this screen:

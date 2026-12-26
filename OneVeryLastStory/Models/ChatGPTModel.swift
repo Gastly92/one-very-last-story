@@ -64,10 +64,16 @@ enum ChatGPTError: Error, Equatable {
     self = mapped ?? other
   }
 
-  /// The plan-use error codes.
+  /// The plan-use error codes, then the
+  /// API's own for a limit reached (which
+  /// one a used-up five-hour window sends
+  /// isn't documented).
   private static let known: [
     String: Self
   ] = [
+    "rate_limit_exceeded": .usageLimit,
+    "insufficient_quota": .usageLimit,
+    "usage_limit_reached": .usageLimit,
     sharing + "usage_limit_exceeded":
       .usageLimit,
     sharing + "usage_unavailable":
