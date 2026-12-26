@@ -198,13 +198,15 @@ struct PitchView: View {
   @ViewBuilder
   private var status: some View {
     if let problem {
-      Text(problem.message)
-        .padding(.top, 8)
-      if let detail = problem.detail {
-        Text(detail)
-          .font(.footnote)
-          .testID("errorDetails")
+      VStack(alignment: .leading) {
+        Text(problem.message)
+        if let detail = problem.detail {
+          Text(detail)
+            .font(.caption)
+            .testID("errorDetails")
+        }
       }
+      .padding(.top, 8)
     } else if !canWrite {
       Text("""
         Sign in with ChatGPT under Settings \
