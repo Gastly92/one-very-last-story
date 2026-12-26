@@ -113,7 +113,10 @@ Played on `v0.7.3`.
    same turn is three requests. Status:
    PR 6b removes the wasted ones; what
    a clean turn then takes isn't
-   measured yet.
+   measured yet. What to try after
+   that is in the
+   [roadmap](ROADMAP.md) under "Faster
+   turns (to try)".
 
 ## Build 13 (2026-12-26)
 
