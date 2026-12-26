@@ -1,0 +1,54 @@
+import Foundation
+
+extension ToolEffect {
+  /// The kinds that take an amount.
+  private static let counted: Set = [
+    "add", "use", "hurt", "heal", "shield",
+    "spend", "restore", "grow",
+  ]
+
+  /// The change without what a model
+  /// fills a field it doesn't use with:
+  /// blank text (ChatGPT sends `"who": ""`
+  /// on the character's own things), an
+  /// amount on a kind that takes none,
+  /// and on `describe` a zero weight or
+  /// zero `holds` (it can't be told from
+  /// one filled in, and says no more).
+  /// A field a kind doesn't take is still
+  /// refused when it says something.
+  var plain: Self {
+    var read = self
+    read.item = item?.said
+    read.place = place?.said
+    read.who = who?.said
+    read.pool = pool?.said
+    read.note = note?.said
+    read.layer = layer?.said
+    if !Self.counted.contains(kind) {
+      read.amount = nil
+    }
+    if kind == "describe" {
+      read.weight = weight?.some
+      read.holds = holds?.some
+    }
+    return read
+  }
+}
+
+private extension Double {
+  /// The number, or `nil` if it's zero.
+  var some: Double? {
+    self == 0 ? nil : self
+  }
+}
+
+private extension String {
+  /// The text, or `nil` if it's blank.
+  var said: String? {
+    let text = trimmingCharacters(
+      in: .whitespacesAndNewlines
+    )
+    return text.isEmpty ? nil : self
+  }
+}

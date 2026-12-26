@@ -263,9 +263,14 @@ struct ToolEffect: Codable {
   /// is missing or blank, or `item` extra,
   /// or `who` is on a change to health,
   /// a pool or a skill).
-  /// Only a change with no `who` at all is
-  /// the character's own.
+  /// A change with no `who`, or a blank
+  /// one, is the character's own
+  /// (`plain`).
   func effect() throws -> Effect {
+    try plain.read()
+  }
+
+  private func read() throws -> Effect {
     if let power = try power() {
       // Pools and skills are only the
       // character's: none for `who`.

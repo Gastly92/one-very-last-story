@@ -507,6 +507,16 @@ As of 2026-12-19:
   Turns screen counts them as "Review
   couldn't be read".
 
+- PR 6b: `v0.7.4`. ChatGPT fills the
+  fields a change doesn't use, and a
+  blank `who` got every change to the
+  character's own things refused, in
+  the narrator's calls and the
+  review's ([Feedback](FEEDBACK.md),
+  build 20). A change now reads as if
+  those were left out
+  (`Tools+Plain.swift`).
+
 ### Next (proposed order)
 
 The maintainer's feedback on build 10

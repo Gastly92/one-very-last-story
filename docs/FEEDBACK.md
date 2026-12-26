@@ -72,6 +72,49 @@ Played on `v0.7.1`.
    disagreed with before it went unread
    still counts as disagreed.
 
+## Build 20 (2026-12-26)
+
+Played on `v0.7.3`.
+
+1. **The review didn't work.** "The turn
+   played out, but it seems like the
+   review didn't work." The Turns
+   screen showed why, for the review
+   and the narrator alike: five tool
+   calls refused, three `change` and
+   two `report`, each `its use doesn't
+   fit` (or `move`), each with
+   `"who":""`. ChatGPT fills every
+   field a change doesn't use: blank
+   text, zeroes, an amount of 1, an
+   unnamed skill. The app took a blank
+   `who` for a companion with no name
+   and refused the change, so nothing
+   the character used was ever taken
+   off, and the review was given up.
+   This is also what stopped build
+   17's turn, and likely build 13's.
+   Status: PR 6b (`v0.7.4`). A change
+   reads as if the filled-in fields
+   were left out (`ToolEffect.plain`):
+   blank text, an amount on a kind
+   that takes none, a zero weight or
+   `holds` on `describe`. A blank
+   `who` is the character's own.
+2. **Slow.** "It's quite slow, from the
+   start of 'Surprise me' to waiting
+   for the turn narrator to the
+   review. Any way to speed it up?"
+   That turn waited 37 seconds over
+   seven requests: the narrator's three
+   refused changes and its ending, the
+   review asked twice, each a full
+   answer. With the changes read, the
+   same turn is three requests. Status:
+   PR 6b removes the wasted ones; what
+   a clean turn then takes isn't
+   measured yet.
+
 ## Build 13 (2026-12-26)
 
 Played on `v0.7.0`. Status of all
