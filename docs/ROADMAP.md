@@ -694,8 +694,9 @@ maintainer settles it.
    which abilities draw on, rest
    restores and the narrator makes
    larger when the story earns it.
-   Still open: growth that spans
-   stories.
+   Growth that spans stories: dropped
+   (the maintainer, 2026-12-27: not
+   needed). Each story keeps its own.
 7. **Turn markers** (in place of
    replaying playtest turns, decided
    2026-12-24; built in PR 5x,
@@ -719,9 +720,20 @@ maintainer settles it.
    covered: comparing no reviewer or a
    second model (see
    [Inventory and turns](INVENTORY.md)).
-8. **PR 6, local data controls:** it
-   needs no narrator, so it can go
-   alongside the others.
+8. **PR 6, local data controls:**
+   deferred (the maintainer,
+   2026-12-27) until an outside pilot
+   or the App Store is back in scope.
+   With one tester and saves that may
+   still break before 1.0, export and
+   import aren't needed yet. Until
+   then a lost phone's stories rest on
+   the phone's ordinary backups, if
+   they're on: the app does no backup
+   of its own, no restore of its
+   stories has been tried, and a save
+   restored into a later pre-1.0 build
+   may not open.
 
 ### Decide before PR 5
 
@@ -1098,6 +1110,8 @@ there's evidence it helps and it's allowed.
 ## PR 6: Add local data controls
 
 **Depends on:** 2–3; can overlap 4–5.
+Deferred 2026-12-27 (see item 8 under
+Next): it comes back with PR 7.
 
 **Scope:** Export and import a versioned
 campaign, local delete, narrator
