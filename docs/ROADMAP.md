@@ -584,7 +584,8 @@ As of 2026-12-19:
   stories vary more is a check on the
   phone.
 
-- PR 6e: 0.7.7. What build 23 showed
+- PR 6e: #69, `v0.7.7-build24`. What
+  build 23 showed
   (the maintainer, 2026-12-27, with a
   recording). The keyboard still came
   back: the system gives it back, on
