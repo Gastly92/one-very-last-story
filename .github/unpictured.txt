@@ -89,12 +89,20 @@ ScreenHost.swift
 # dropping a turn plays it, and Edit in a
 # suggestion's long-press menu fills the
 # box; a jump button scrolls the story
-# and a picker on How it's told
-# restyles it (UI tests).
+# and a toolbar button opens its screen
+# with the keyboard put away (UI tests).
 CampaignView.swift
   proxy.scrollTo($0, anchor: $1)
-  campaign.restyle($0)
   draft = idea
+  ToolbarPageView(
+  page: $0, save: save, in: campaign
+  open(.character)
+  open(.skills)
+  open(.journal)
+  open(.style)
+  private func open(_ next: ToolbarPage) {
+  Keyboard.dismiss()
+  page = next
   var runner: TurnRunner {
   TurnRunner(
   narrator: Narrators.make(
@@ -118,6 +126,25 @@ CampaignView.swift
   Task {
   problem = await TurnRunner.run(work)
   busy = false
+
+# Taps: a toolbar button opens its screen
+# (pictured as their own screens; UI
+# tests).
+ToolbarPage.swift
+  var body: some View {
+  switch page {
+  case .character:
+  CharacterView(save: save)
+  case .skills:
+  SkillsView(save: save)
+  case .journal:
+  JournalView(save: save, in: campaign)
+  case .style:
+  StyleView(save: save) {
+  campaign.restyle($0)
+  self.page = page
+  self.save = save
+  self.campaign = campaign
 
 # Taps: Continue on the plan notice (UI
 # test).

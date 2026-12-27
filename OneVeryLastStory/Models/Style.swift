@@ -40,7 +40,7 @@ struct Style: Codable, Equatable, Sendable {
       case .fun:
         """
         fun (light-hearted and playful, \
-        with humour)
+        with humor)
         """
       case .serious:
         """

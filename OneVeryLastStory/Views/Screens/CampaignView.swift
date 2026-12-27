@@ -32,6 +32,8 @@ struct CampaignView: View {
   @State private var busy: Bool
   @State private var problem: TurnProblem?
   @State private var telling = Telling()
+  /// The screen open from the toolbar.
+  @State private var page: ToolbarPage?
 
   let campaign: Campaign
   /// Where the picked model is kept (see
@@ -93,7 +95,12 @@ struct CampaignView: View {
           }
         }
     }
-    .toolbar { toolbar(save) }
+    .toolbar { toolbar }
+    .navigationDestination(item: $page) {
+      ToolbarPageView(
+        page: $0, save: save, in: campaign
+      )
+    }
   }
 
   private func story(
@@ -118,7 +125,7 @@ struct CampaignView: View {
     .defaultScrollAnchor(.bottom)
     // Dragging the story puts the
     // keyboard away.
-    .scrollDismissesKeyboard(.interactively)
+    .scrollDismissesKeyboard(.immediately)
   }
 
   private func line(
@@ -204,53 +211,45 @@ struct CampaignView: View {
     }
   }
 
+  /// The character, skills, journal and
+  /// how the story is told. Each puts the
+  /// keyboard away first (`open`).
   @ToolbarContentBuilder
-  private func toolbar(
-    _ save: Save
-  ) -> some ToolbarContent {
+  private var toolbar: some ToolbarContent {
     ToolbarItemGroup(
       placement: .primaryAction
     ) {
-      NavigationLink {
-        CharacterView(save: save)
-      } label: {
-        Label(
-          "Character",
-          systemImage: "person"
-        )
+      Button(
+        "Character", systemImage: "person"
+      ) {
+        open(.character)
       }
-      NavigationLink {
-        SkillsView(save: save)
-      } label: {
-        Label(
-          "Skills", systemImage: "sparkles"
-        )
+      Button(
+        "Skills", systemImage: "sparkles"
+      ) {
+        open(.skills)
       }
-      NavigationLink {
-        JournalView(save: save, in: campaign)
-      } label: {
-        Label(
-          "Journal", systemImage: "book"
-        )
+      Button(
+        "Journal", systemImage: "book"
+      ) {
+        open(.journal)
       }
-      styleLink(save)
+      Button(
+        "How it’s told",
+        systemImage: "slider.horizontal.3"
+      ) {
+        open(.style)
+      }
     }
   }
 
-  /// Opens how the story is told.
-  private func styleLink(
-    _ save: Save
-  ) -> some View {
-    NavigationLink {
-      StyleView(save: save) {
-        campaign.restyle($0)
-      }
-    } label: {
-      Label(
-        "How it’s told",
-        systemImage: "slider.horizontal.3"
-      )
-    }
+  /// Opens a toolbar screen with the
+  /// keyboard put away: left up, it came
+  /// back on the way back and covered the
+  /// turn box, with no way to close it.
+  private func open(_ next: ToolbarPage) {
+    Keyboard.dismiss()
+    page = next
   }
 
   /// Sends the box: a turn, or the answer

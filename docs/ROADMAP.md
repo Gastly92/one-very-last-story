@@ -545,7 +545,8 @@ As of 2026-12-19:
   ChatGPT. Turns played before 0.7.5
   have no such line.
 
-- PR 6d: 0.7.6. Two things the
+- PR 6d: #68, `v0.7.6-build23`. Two
+  things the
   maintainer found playing build 21
   (2026-12-27). The box for a typed
   turn was hard to notice: it's now a
@@ -582,6 +583,39 @@ As of 2026-12-19:
   `gold`. Not played yet: whether
   stories vary more is a check on the
   phone.
+
+- PR 6e: 0.7.7. What build 23 showed
+  (the maintainer, 2026-12-27, with a
+  recording). The keyboard still came
+  back: the system gives it back, on
+  the way back, to a field that was
+  being typed in when another screen
+  opened, and dropping the field's
+  focus as the screen left came too
+  late. The toolbar's four screens now
+  open from buttons that put the
+  keyboard away first
+  (`Keyboard.dismiss`, then
+  `ToolbarPage`), and any drag of the
+  story puts it away (it took a drag
+  down into the keyboard before).
+  Still not reproduced here; a check
+  on the phone. And stories still read
+  British: nothing told the model
+  which English to write, and a
+  surprise story has no words of the
+  player's to go by. The narrator and
+  the opening writer are now told to
+  write American English when the
+  player's language is English or the
+  idea doesn't show it, in the telling
+  and the names of things, unless the
+  player writes another kind. Not
+  agreed, noted only: telling the
+  model the phone's language and
+  region instead, which would also
+  serve other languages' surprise
+  stories.
 
 ### Next (proposed order)
 
@@ -873,12 +907,20 @@ Only 1 applies there.
     screen names the steps, with a
     "Narrator revised" line under a
     revised turn.
-  - [ ] On 0.7.6: a few new adventures
-    from open ideas: are their worlds
-    and speech less medieval and
-    British? And in a modern or future
-    one, what the money is called.
-  - [ ] On 0.7.6: type a turn, open
+  - [x] Build 23 (0.7.6), 2026-12-27:
+    the turn box is "good enough for
+    now". The first surprise story was
+    set on a terraformed moon (not
+    medieval) but still British: "mum",
+    "custard-coloured", "spanner",
+    "trousers" in the kit. The keyboard
+    still came back over the box
+    (recording): see PR 6e.
+  - [ ] On 0.7.7: a few new adventures
+    from open ideas, and Surprise me:
+    American spelling and words in the
+    story and the kit?
+  - [ ] On 0.7.7: type a turn, open
     the character, come back: the
     keyboard is down, the text still
     in the box. Drag the story with
