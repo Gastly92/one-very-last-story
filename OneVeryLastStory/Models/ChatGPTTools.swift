@@ -63,7 +63,10 @@ extension ChatGPT {
     skills they've trained and passives \
     that always hold. Some draw on a \
     pool, a reserve the story names (mana \
-    for spells, stamina for feats) that \
+    for spells, stamina for feats, focus \
+    for a surgeon's steady hands, charge \
+    for a suit's systems, favors owed at \
+    court, luck for a gambler) that \
     holds only so much and comes back \
     with rest. When the character uses \
     one, `spend` its cost from its `pool` \
@@ -180,8 +183,9 @@ extension ChatGPT {
     innermost out."},
     "item": {"type": "string",
     "description": "for add, use, move \
-    and describe. Coins are items: gold \
-    is gold."},
+    and describe. Money is items, named \
+    for what it is: gold, dollars, \
+    credits."},
     "note": {"type": "string",
     "description": "for describe: what \
     the item is and can do, in a \

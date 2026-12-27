@@ -524,7 +524,8 @@ As of 2026-12-19:
   `holds` names it in a new `zero`
   field.
 
-- PR 6c: 0.7.5. The Turns screen says
+- PR 6c: #67, `v0.7.5-build22`. The
+  Turns screen says
   who did what. Played on build 21, a
   turn read "Narrator corrected it",
   which the maintainer took to mean
@@ -543,6 +544,44 @@ As of 2026-12-19:
   with the turn's mark; not sent to
   ChatGPT. Turns played before 0.7.5
   have no such line.
+
+- PR 6d: 0.7.6. Two things the
+  maintainer found playing build 21
+  (2026-12-27). The box for a typed
+  turn was hard to notice: it's now a
+  card two lines tall, outlined in the
+  tint color (`TurnBox`). And typing a
+  turn, opening the character and
+  coming back left the keyboard up
+  over the box, with no way to put it
+  away: leaving the screen now puts
+  the keyboard away (the text stays),
+  and dragging the story does too.
+  Not reproduced before the fix (no
+  simulator in the cloud session), and
+  no UI test types in the box (a tap
+  on it can be lost when a runner
+  stalls), so the keyboard fix is
+  checked only on the phone.
+  Also in 6d: stories kept coming out
+  medieval and British (the
+  maintainer, 2026-12-27). Nothing
+  asked for that, but every example
+  in the narrator's and the opening
+  writer's rules was a sword-and-gold
+  one, spelled the British way. The
+  rules now say a story can be any
+  time and place and that their
+  examples are only examples
+  (`ChatGPT.world`), draw the examples
+  from many kinds of story (a flak
+  vest, a pressure suit, dollars,
+  credits, a phone, a pistol), and use
+  American spelling. Money is named
+  for the world; gold coins stay
+  `gold`. Not played yet: whether
+  stories vary more is a check on the
+  phone.
 
 ### Next (proposed order)
 
@@ -829,6 +868,21 @@ Only 1 applies there.
     1 agreed, turn 2 was revised by
     the narrator. Waits 19 and 29
     seconds.
+  - [ ] On 0.7.5 or later, a turn the
+    review disagrees with: the Turns
+    screen names the steps, with a
+    "Narrator revised" line under a
+    revised turn.
+  - [ ] On 0.7.6: a few new adventures
+    from open ideas: are their worlds
+    and speech less medieval and
+    British? And in a modern or future
+    one, what the money is called.
+  - [ ] On 0.7.6: type a turn, open
+    the character, come back: the
+    keyboard is down, the text still
+    in the box. Drag the story with
+    the keyboard up: it goes away.
   - [ ] "Typical wait" and "Typical
     review" over a few turns, before
     anything under "Faster turns".

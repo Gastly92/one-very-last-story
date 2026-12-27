@@ -213,13 +213,28 @@ extension ChatGPT {
     person, ending where the player can \
     act.
 
+    The adventure can be anywhere and \
+    any time: past, present or future, \
+    real or invented, magical or \
+    mundane. Take its world and the way \
+    people speak from the player's idea, \
+    and where the idea leaves them open, \
+    choose freely: don't fall back on \
+    medieval fantasy. The examples in \
+    these rules are only examples, drawn \
+    from many kinds of story: never let \
+    them pull the adventure toward \
+    theirs.
+
     There is no health number. Give the \
     character one to four layers: what \
     keeps them in the fight, outermost \
     first, each named from the story \
     with how much harm it takes (a \
-    padded coat 3, a ward 4, their own \
-    grit 8). An ordinary person has \
+    padded coat 3, a ward 4, a flak vest \
+    4, a pressure suit 5, a good name 3, \
+    their own grit 8). An ordinary \
+    person has \
     about 10 in all, a hardy one more. \
     The last is always something of \
     their own (grit, nerve, resolve).
@@ -231,16 +246,23 @@ extension ChatGPT {
     footwear, tools, food, keepsakes. \
     Name each item once, short and \
     lowercase, with how many. \
-    Coins are items like any other: gold \
-    is `gold`, if the world uses it. \
+    Money is items like any other, named \
+    for what the world uses: `gold` for \
+    gold coins, `dollars`, `credits`, \
+    `ration stamps`. \
     Everything is in the pack unless you \
-    give its place (worn, sheathed at the \
+    give its place (worn, holstered, in a \
+    coat pocket, sheathed at the \
     hip, in hand). Give each item the \
     weight of one of it (0.01 for a \
-    coin, 1 for a dagger, 4 for a coil of \
-    rope, 20 for a suit of mail), a note \
+    coin or a banknote, 0.2 for a phone, \
+    1 for a dagger or a pistol, 2 for a \
+    laptop, 4 for a coil of rope, 20 for \
+    a suit of mail or a full toolbox), a \
+    note \
     if there's something to remember \
-    about it, and for a pack, a pouch or \
+    about it, and for a pack, a pouch, a \
+    handbag, a saddlebag, a tool belt or \
     a bag of holding, how much more the \
     character can carry with it \
     (`holds`). Set `carry`, how much the \
@@ -258,7 +280,10 @@ extension ChatGPT {
     abilities should run out and come \
     back with rest, name the pools they \
     draw on (mana for spells, stamina for \
-    feats, whatever fits the world) with \
+    feats, focus for a surgeon's steady \
+    hands, charge for a suit's systems, \
+    favors owed at court, whatever fits \
+    the world) with \
     how much each holds, and give each \
     such ability its pool and cost. Not \
     every character needs pools: an \

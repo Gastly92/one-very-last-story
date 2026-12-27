@@ -70,7 +70,7 @@ enum Ideas {
       """),
     String(localized: """
       A retired thief asked for one more \
-      favour
+      favor
       """),
     String(localized: """
       A botanist on a station where \

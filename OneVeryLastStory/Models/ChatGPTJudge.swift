@@ -82,7 +82,7 @@ extension ChatGPT {
     correction didn't settle it. Read the \
     turn as told and decide which list of \
     changes it shows better: items gained, \
-    used or lost (coins are items), harm \
+    used or lost (money is items), harm \
     taken or mended (`hurt` and `heal`, \
     off the layers listed, which stand \
     in for health; a layer gained or \

@@ -213,8 +213,9 @@ extension ChatGPT {
     it's saved. Read the turn as told and \
     find every change it shows to the \
     character: items gained, used or lost \
-    (coins are items: gold is `gold`, \
-    whatever a seller took), harm taken \
+    (money is items, named as the \
+    character's items name it, whatever a \
+    seller took), harm taken \
     or mended. The character has no \
     health number, only the layers \
     listed (what keeps them in the \
@@ -223,10 +224,11 @@ extension ChatGPT {
     whichever layer it lands on; a layer \
     gained or lost isn't yours to report. \
     Include what an action took \
-    whatever its roll, like an arrow shot \
-    that missed, and what the character \
-    takes up to use, like a bell from a \
-    chest. Name items as the character's \
+    whatever its roll, like an arrow or a \
+    bullet that missed, and what the \
+    character takes up to use, like a \
+    bell from a chest or a wrench from a \
+    bench. Name items as the character's \
     items do; a new item gets a short name \
     of its own. Don't report where things \
     are (no `move`). Companions carry \
