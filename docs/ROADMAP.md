@@ -719,9 +719,15 @@ maintainer settles it.
    covered: comparing no reviewer or a
    second model (see
    [Inventory and turns](INVENTORY.md)).
-8. **PR 6, local data controls:** it
-   needs no narrator, so it can go
-   alongside the others.
+8. **PR 6, local data controls:**
+   deferred (the maintainer,
+   2026-12-27) until an outside pilot
+   or the App Store is back in scope.
+   With one tester, saves that may
+   still break before 1.0, and the
+   system's backups holding the
+   stories, export and import aren't
+   needed yet.
 
 ### Decide before PR 5
 
@@ -1098,6 +1104,8 @@ there's evidence it helps and it's allowed.
 ## PR 6: Add local data controls
 
 **Depends on:** 2–3; can overlap 4–5.
+Deferred 2026-12-27 (see item 8 under
+Next): it comes back with PR 7.
 
 **Scope:** Export and import a versioned
 campaign, local delete, narrator
