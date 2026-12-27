@@ -7,6 +7,100 @@ what was decided and where it stands.
 The order of work is in
 [the roadmap](ROADMAP.md).
 
+## Build 23 (2026-12-27)
+
+Played on `v0.7.6`.
+
+1. **Still British.** "Still got a
+   British story first try. 'Mum'.
+   Inventory has 'trousers'." The story
+   was set on a terraformed moon, so
+   the setting no longer drifted
+   medieval; the English did. Nothing
+   told the model which English to
+   write, and a surprise story has no
+   words of the player's to go by.
+   Status: PR #69 (`v0.7.7-build24`).
+   The narrator and the opening writer
+   are told to write American English
+   when the player's language is
+   English or the idea doesn't show
+   it, unless the player writes
+   another kind. Not played yet.
+   Noted, not agreed: telling the
+   model the phone's language and
+   region instead, which would also
+   serve surprise stories in other
+   languages.
+2. **The turn box.** "A bit better,
+   good enough for now." Status: left
+   as it is. In dark mode the card is
+   about the bar's shade and the
+   outline carries it; lighter was
+   offered, not asked for.
+3. **The keyboard.** "Keyboard issue is
+   still there", with a recording: the
+   keyboard goes when the character
+   opens, comes back on the way back
+   and covers the turn box, and
+   scrolling the story doesn't close
+   it. Status: PR #69
+   (`v0.7.7-build24`). The toolbar's
+   screens open from buttons that put
+   the keyboard away first, and any
+   drag of the story puts it away.
+   Never reproduced in the cloud
+   session and no UI test types in the
+   box, so only the phone can confirm
+   it. Not played yet.
+
+## Build 21 (2026-12-27)
+
+Played on `v0.7.4`: two turns, eating
+a cake each, which left none, as it
+should.
+
+1. **"Narrator corrected it".** "What
+   does it mean that the narrator
+   'corrected'?" "The way it reads
+   makes it seem like the narrator
+   correctly removed the second cake,
+   but that the reviewer deemed it not
+   removed." "I would like it to be
+   less ambiguous since this view is
+   more diagnostic." Status: PR #67
+   (`v0.7.5-build22`). Each line on
+   the Turns screen names who did
+   what, and a revised turn says what
+   the narrator revised. Kept on the
+   phone only, which the maintainer
+   asked about. A disputed turn hasn't
+   been played since.
+2. **The turn box.** "The custom input
+   is hard to notice. I think it
+   should be more prominent", like the
+   box of a chat app. Status: PR #68
+   (`v0.7.6-build23`), a card two
+   lines tall; see build 23.
+3. **Stuck typing.** "If you start
+   typing out a custom turn, hit your
+   character to check inventory, then
+   go back, you get stuck typing and
+   can't exit or see what you are
+   typing anymore." Status: PR #68's
+   fix didn't work; see build 23.
+4. **Medieval and British.** "The
+   stories tend to have a medieval
+   British English vibe to them every
+   time." "These stories work in so
+   many contexts, fantasies, fictions,
+   future past present." Status: PR
+   #68 (`v0.7.6-build23`) draws the
+   rules' examples from many kinds of
+   story and says a story can be any
+   time and place; see build 23 for
+   the English.
+
 ## Build 17 (2026-12-26)
 
 Played on `v0.7.1`.

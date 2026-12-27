@@ -236,6 +236,28 @@ live campaign state, or connector URLs.
   state gets a snapshot. Lines that are never
   drawn (what a tap does, a sheet's contents)
   go in `.github/unpictured.txt` with why.
+- Keyboard: a screen with a text box
+  puts the keyboard away before it opens
+  another screen (`Keyboard.dismiss()` in
+  `Support/`), as `CampaignView`'s toolbar
+  does (`open`): a box still typed in
+  gets the keyboard back on the way back,
+  over what's pinned at the bottom. A new
+  toolbar screen there is a `ToolbarPage`
+  case, not a `NavigationLink`. No UI
+  test types in the box, so check on the
+  phone.
+- The rules sent to the model
+  (`Models/ChatGPT*.swift`) lean on no one
+  kind of story: draw examples from many
+  (fantasy, history, today, the future),
+  spell them the American way, and keep
+  what they say of the story's world and
+  English (`ChatGPT.world`, and the
+  opening writer's own) when editing
+  them. With only swords and gold in the
+  examples, every story came out
+  medieval.
 - Accessibility: use system colors and
   text styles (or `@ScaledMetric` for big
   custom sizes) so text scales and both
