@@ -723,11 +723,16 @@ maintainer settles it.
    deferred (the maintainer,
    2026-12-27) until an outside pilot
    or the App Store is back in scope.
-   With one tester, saves that may
-   still break before 1.0, and the
-   system's backups holding the
-   stories, export and import aren't
-   needed yet.
+   With one tester and saves that may
+   still break before 1.0, export and
+   import aren't needed yet. Until
+   then a lost phone's stories rest on
+   the phone's ordinary backups, if
+   they're on: the app does no backup
+   of its own, no restore of its
+   stories has been tried, and a save
+   restored into a later pre-1.0 build
+   may not open.
 
 ### Decide before PR 5
 
