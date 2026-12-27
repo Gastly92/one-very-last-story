@@ -65,7 +65,9 @@ StoryJumps.swift
   jump(.line(turn ?? 0), .top)
   cursor = nil
   switch spot {
+  case let .line(id):
   scrollTo(id, anchor: anchor)
+  case let .idea(text):
   scrollTo(text, anchor: anchor)
   jump(lines.bottom(end), .bottom)
 
