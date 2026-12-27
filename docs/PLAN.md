@@ -111,34 +111,72 @@ does not authorize campaign access.
 
 ## Bring your own narrator
 
-**ChatGPT plan usage: first native spike.**
+**ChatGPT plan usage: native client.**
 Use the official Sign in with ChatGPT
-plan-consent flow for eligible users. The
-open-source preview documents locally run
-apps; paid or remotely hosted use has a
-separate inquiry path. Confirm whether
-an App Store build with local saves,
-on-device tool execution and direct
-provider calls qualifies. The repo is
-currently private:
-settle source licensing/visibility and
-supported distribution with the maintainer
-before relying on the OSS route. Native
-sign-in docs describe browser callbacks, not
-approval for this specific
-plan-use/distribution combination. Verify
-registration, callback and entitlement
-behavior from a real TestFlight build before
-promising it to users. Don't expose the
-current repo or old deployment details as
-part of that check.
+plan-consent flow for eligible users.
+The project is public and MIT-licensed
+(verified 2026-12-26 PT). The OSS preview
+supports local apps and per-user plan
+use without a partner key. Paid or
+remotely hosted apps have a separate
+inquiry path. Keep OVLS free, with
+credentials, game state and tool calls
+on the device, and direct provider
+requests on each player's own plan.
+Do not imply OpenAI endorsement.
 
-Try an on-device Responses client using
-system browser auth, supported OAuth
-registration, PKCE and the registered HTTPS
-callback. Keep provider tokens on the
-device under the user's control. Don't
-relay them through a project server or
+**iOS distribution evidence (2026-12-26).**
+- [Snipo][snipo] is free on the US App
+  Store. Its author's [write-up][snipo-dev]
+  (Nov 4) describes OAuth with PKCE,
+  an on-phone loopback listener, Keychain
+  storage and direct OpenAI requests
+  using the app user's plan and
+  `store: false`. It offers a signed-out
+  demo and optional on-device AI.
+- [BuildMe][buildme] (formerly Morph)
+  is free on the US App Store and says
+  it generates tools and games using
+  the user's ChatGPT Plus or higher
+  plan, with no separate subscription.
+  Its exact OAuth flow was not verified.
+- Neither is listed in the published
+  [partner directory][partners].
+  Their store listings show that Apple
+  has accepted apps offering plan use.
+  They do not prove whether OpenAI
+  gave separate authorization, nor
+  guarantee approval of OVLS.
+- A [developer forum thread][ios-forum]
+  reports working native iOS loopback
+  sign-in and Responses API calls.
+  No final provider eligibility answer
+  was posted there as of this check.
+
+This is a promising release path, not
+a provider or App Review green light.
+The remaining question is whether this
+free, open-source iPhone distribution
+qualifies under the OSS preview, both
+internal TestFlight and public release.
+Recheck the official terms and docs
+before an external pilot or submission.
+Follow the [iOS forum thread][ios-forum]
+for the promised eligibility answer.
+No dedicated OSS approval channel was
+found. The [interest form][siwc] is
+for commercial partners, not the
+free local OSS path.
+TestFlight success does not establish
+distribution permission. No release
+or enrollment is authorized here.
+
+The native client uses the documented
+OSS dynamic registration, loopback
+callback, PKCE, and a direct Responses
+API connection. Keep provider tokens
+on the device under the user's control.
+Don't relay them through a project server or
 bundle a client secret. Follow preview
 requirements for streaming and
 client-supplied context. Hosted MCP isn't
@@ -157,6 +195,13 @@ and quota exhaustion.
 [Preview limits](https://developers.openai.com/siwc/token-sharing-open-source/preview-limitations) ·
 [Terms](https://openai.com/policies/sign-in-with-chatgpt-terms/) ·
 [User allowances](https://help.openai.com/en/articles/20001542-using-your-chatgpt-plan-in-other-apps-and-sites)
+
+[snipo]: https://apps.apple.com/us/app/snipo-reel-saver-ai-notes/id6759781527
+[snipo-dev]: https://nilesh93.medium.com/how-i-built-snipo-a-local-first-ai-app-for-the-reels-you-save-and-never-open-again-5744c406fd95
+[buildme]: https://apps.apple.com/us/app/buildme-the-self-building-app/id6815397937
+[partners]: https://learn.chatgpt.com/docs/sign-in-with-chatgpt
+[ios-forum]: https://community.openai.com/t/is-sign-in-with-chatgpt-open-source-plan-usage-supported-in-native-ios-apps/1422280
+[siwc]: https://openai.com/form/sign-in-with-chatgpt-interest/
 
 **Claude custom connector: play inside
 Claude.** Once staging MCP is ready, the

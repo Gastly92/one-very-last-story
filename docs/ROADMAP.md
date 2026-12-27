@@ -645,35 +645,38 @@ own eligibility rules.
    are native Claude through API
    credentials, or a user's own key. The
    first session on PR 5 asks this.
-2. **Is this exact build eligible?** The
-   maintainer's go-ahead doesn't settle it.
-   The plan-use preview documents locally
-   run apps, with a separate inquiry for
-   paid or remotely hosted ones. It doesn't
-   say whether an internal TestFlight build
-   of this private repo qualifies. Verify
-   that against the provider's current docs
-   (or its inquiry) before turning the
-   adapter on. 0.5.3 removed the switch:
-   signed in, ChatGPT plays every turn.
-   Solo, private TestFlight with a real
-   ChatGPT sign-in is the intended way to
-   test live turns end to end (the
-   maintainer is the only tester,
-   decided 2026-12-19). Eligibility for
-   that exact use is not yet confirmed:
-   testing alone doesn't settle it, and
-   OpenAI's guidance doesn't address it.
-   Checked
-   2026-12-14: the docs and terms name
-   open-source projects, personal apps
-   that run locally, and "selected private
-   apps"; paid or hosted apps go through
-   the interest form. Nothing mentions
-   iOS, the App Store or TestFlight, so
-   only OpenAI can answer (the form).
-   Their native-app page covers identity
-   sign-in, not plan use.
+2. **Is this exact build eligible?**
+   - [ ] Confirm the OSS plan-use route
+     covers OVLS's internal TestFlight
+     and public iOS distribution.
+
+   The repo is public and MIT-licensed
+   (verified 2026-12-26 PT). The preview
+   supports open-source local apps, not
+   an automatic commercial partnership.
+   See [PLAN.md](PLAN.md) for the dated
+   evidence: Snipo uses the same native
+   architecture and is on the App Store;
+   BuildMe also uses a ChatGPT plan.
+   No public record established their
+   separate provider approval status.
+   The provider's native sign-in docs
+   do not settle OSS plan-use release
+   eligibility. Recheck the docs and
+   follow the iOS forum question linked
+   in PLAN.md before an external pilot.
+   The interest form is for commercial
+   partners, not the OSS path.
+   0.5.3 removed the switch: signed in,
+   ChatGPT plays every turn.
+   The intended live test path remains
+   the maintainer's solo TestFlight
+   (decided 2026-12-19). A successful
+   sign-in and turn prove functionality,
+   not distribution permission. Keep
+   the external pilot and App Store
+   gated; no launch date or provider
+   approval is promised.
 3. **Split PR 5 (recommended).** PR 5a
    builds what needs no provider:
    streaming narration, each roll shown as
@@ -978,8 +981,9 @@ affect other campaigns.
 
 ## PR 7: Run a small external pilot
 
-**Depends on:** 5–6 and an approved
-provider route for public distribution.
+**Depends on:** 5–6 and confirmed
+provider eligibility for distribution
+(decision 2 above).
 
 **Scope:** TestFlight instructions,
 privacy disclosure for narration and
@@ -992,7 +996,7 @@ finish a live turn, understand an
 inventory change and recover a save.
 Record remaining accuracy, accessibility,
 latency, and usage issues. If provider
-approval is unresolved, stay internal.
+eligibility is unresolved, stay internal.
 
 ## PR 8: Prepare App Store submission
 
@@ -1000,9 +1004,10 @@ approval is unresolved, stay internal.
 
 **Scope:** Metadata, screenshots, age
 rating, content rights, privacy answers,
-reviewer sample and release checklist.
-Verify current platform and provider
-requirements before the maintainer
+a playable signed-out reviewer sample,
+plan usage disclosures and release
+checklist. Verify current platform and
+provider requirements before the maintainer
 submits. No automatic publication.
 
 **Done when:** The maintainer can submit
