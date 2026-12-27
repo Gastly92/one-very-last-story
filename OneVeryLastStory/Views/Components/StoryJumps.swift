@@ -7,16 +7,14 @@ import SwiftUI
 /// or the story's latest line if none
 /// show.
 struct StoryJumps: View {
-  typealias Jump =
-    (AnyHashable, UnitPoint) -> Void
+  typealias Jump = (Spot, UnitPoint) -> Void
 
   private let lines: [Line]
   /// The last suggestion shown under the
   /// story, if any are.
   private let end: String?
-  /// Scrolls the story to a row (a line's
-  /// number, or a suggestion), placed at
-  /// the anchor.
+  /// Scrolls the story to a row, placed
+  /// at the anchor.
   private let jump: Jump
   /// The player's line last jumped to.
   @State private var cursor: Int?
@@ -40,7 +38,7 @@ struct StoryJumps: View {
       ) {
         let turn = lines.turn(before: cursor)
         cursor = turn
-        jump(turn ?? 0, .top)
+        jump(.line(turn ?? 0), .top)
       }
       .disabled(
         lines.turn(before: cursor) == nil
@@ -64,6 +62,21 @@ struct StoryJumps: View {
     // its own message again.
     .onChange(of: lines.turn(before: nil)) {
       cursor = nil
+    }
+  }
+}
+
+extension ScrollViewProxy {
+  /// Scrolls to a row by its own id (see
+  /// `Spot`).
+  func show(
+    _ spot: Spot, at anchor: UnitPoint
+  ) {
+    switch spot {
+    case let .line(id):
+      scrollTo(id, anchor: anchor)
+    case let .idea(text):
+      scrollTo(text, anchor: anchor)
     }
   }
 }

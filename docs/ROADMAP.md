@@ -618,6 +618,21 @@ As of 2026-12-19:
   serve other languages' surprise
   stories.
 
+- PR 6f: 0.7.8. The story's two jump
+  buttons did nothing (the maintainer
+  on build 24, 2026-12-27). Since PR
+  #59 the row to scroll to went to the
+  story as an `AnyHashable`, which
+  matched no row; it goes as a `Spot`
+  now, scrolled to by its own number
+  or text. `CampaignsTests` checks that
+  up moves the story and down brings
+  the suggestions above the turn box.
+  The cause is read from the code and
+  the history (build 13's arrows
+  worked), not reproduced before the
+  fix; a check on the phone.
+
 ### Next (proposed order)
 
 The maintainer's feedback on build 10
@@ -938,6 +953,10 @@ Only 1 applies there.
     keyboard is down, the text still
     in the box. Drag the story with
     the keyboard up: it goes away.
+  - [ ] On 0.7.8, in a long story: up
+    goes to your last message (again
+    for the one before), down to under
+    the last suggestion.
   - [ ] "Typical wait" and "Typical
     review" over a few turns, before
     anything under "Faster turns".

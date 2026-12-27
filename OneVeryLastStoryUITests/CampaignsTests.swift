@@ -125,6 +125,18 @@ final class CampaignsTests: XCTestCase {
       .firstMatch
   }
 
+  /// Whether a line of the story is
+  /// somewhere else than `start`, or
+  /// scrolled out of sight.
+  @MainActor
+  private func moved(
+    _ line: XCUIElement,
+    from start: CGFloat
+  ) -> Bool {
+    !line.exists
+      || abs(line.frame.minY - start) > 1
+  }
+
   /// A turn with a check plays; its roll
   /// shows in the journal's rolls, the
   /// turn can be flagged as wrong, and the
@@ -138,17 +150,32 @@ final class CampaignsTests: XCTestCase {
   func testCheckRolls() {
     let app = App.show(.campaign)
     let field = field(app)
-    // Up to the first turn's message:
-    // there's none before it.
+    // Up to the first turn's message
+    // moves the story (0.7.1 to 0.7.7 it
+    // didn't): there's none before it.
+    let opening = text(
+      app, containing: "Rain drums"
+    )
+    XCTAssertTrue(opening.appears())
+    let start = opening.frame.minY
     let previous = app.button(
       "Previous message"
     )
     previous.tap()
+    XCTAssertTrue(
+      moved(opening, from: start)
+    )
     XCTAssertFalse(previous.isEnabled)
-    // The story is long: scroll its ideas
-    // out from under the text box first.
-    app.swipeUp()
-    app.button("Draw your dagger").tap()
+    // The story is long: down brings its
+    // ideas out from under the text box.
+    app.button("Latest").tap()
+    let dagger = app.button(
+      "Draw your dagger"
+    )
+    XCTAssertLessThanOrEqual(
+      dagger.frame.maxY, field.frame.minY
+    )
+    dagger.tap()
     // The story ends, so the box goes.
     XCTAssertTrue(field.disappears())
     // The new turn's message is one to

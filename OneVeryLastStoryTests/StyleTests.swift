@@ -145,11 +145,10 @@ final class StyleTests: XCTestCase {
     // Down goes to the last suggestion,
     // or the latest line with none.
     XCTAssertEqual(
-      lines.bottom("Wait"),
-      AnyHashable("Wait")
+      lines.bottom("Wait"), .idea("Wait")
     )
     XCTAssertEqual(
-      lines.bottom(nil), AnyHashable(5)
+      lines.bottom(nil), .line(5)
     )
   }
 
