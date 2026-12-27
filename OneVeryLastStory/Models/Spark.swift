@@ -73,7 +73,7 @@ struct Spark {
     "in a present-day small town",
     "under the polar ice",
     "in a jungle of ruined temples",
-    "on a travelling circus train",
+    "on a traveling circus train",
     "on a dwarven deep road",
     "in a cyberpunk night market",
     "on a pirate archipelago",

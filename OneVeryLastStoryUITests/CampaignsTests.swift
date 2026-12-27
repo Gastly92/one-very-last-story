@@ -88,8 +88,14 @@ final class CampaignsTests: XCTestCase {
     let all = app.descendants(matching: .any)
     let health = all.matching(has).firstMatch
     XCTAssertTrue(health.appears())
-    app.navigationBars.buttons
-      .element(boundBy: 0).tap()
+    let back = app.navigationBars.buttons
+      .element(boundBy: 0)
+    back.tap()
+    app.button("Skills").tap()
+    XCTAssertTrue(
+      app.bar("Skills").appears()
+    )
+    back.tap()
     app.button("How it’s told").tap()
     let tone = NSPredicate(
       format: "label BEGINSWITH %@", "Tone"

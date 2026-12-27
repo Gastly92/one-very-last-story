@@ -220,7 +220,16 @@ extension ChatGPT {
     people speak from the player's idea, \
     and where the idea leaves them open, \
     choose freely: don't fall back on \
-    medieval fantasy. The examples in \
+    medieval fantasy. When the player's \
+    language is English, or the idea \
+    doesn't show it, write American \
+    English, in its spelling and \
+    everyday words (mom, pants, wrench, \
+    apartment, color), in the telling \
+    and in the names of things, unless \
+    the idea is written in another kind; \
+    people of the story may still talk \
+    as their world would. The examples in \
     these rules are only examples, drawn \
     from many kinds of story: never let \
     them pull the adventure toward \

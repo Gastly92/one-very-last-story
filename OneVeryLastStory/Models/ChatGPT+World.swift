@@ -11,6 +11,14 @@ extension ChatGPT {
     or invented, magical or mundane. Take \
     its world, its things and the way \
     people speak from the story so far. \
+    When the player's language is \
+    English, write American English, in \
+    its spelling and everyday words (mom, \
+    pants, wrench, apartment, color), in \
+    the telling and in the names of \
+    things, unless the player writes \
+    another kind; people of the story \
+    may still talk as their world would. \
     The examples in these rules are only \
     examples, drawn from many kinds of \
     story: never let them pull the story \

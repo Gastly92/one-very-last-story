@@ -4,15 +4,12 @@ import SwiftUI
 /// as a card so it stands out under the
 /// story: two lines tall, growing as the
 /// player writes, up to six, with Send in
-/// its corner. Leaving the screen puts the
-/// keyboard away: coming back with it up,
-/// the box sat hidden under it.
+/// its corner.
 struct TurnBox: View {
   private let prompt: LocalizedStringKey
   @Binding private var text: String
   private let canSend: Bool
   private let send: () -> Void
-  @FocusState private var typing: Bool
 
   var body: some View {
     HStack(alignment: .bottom) {
@@ -20,7 +17,6 @@ struct TurnBox: View {
         prompt, text: $text, axis: .vertical
       )
       .lineLimit(2...6)
-      .focused($typing)
       .testID("turnField")
       Button(
         "Send",
@@ -44,7 +40,6 @@ struct TurnBox: View {
     )
     .padding()
     .background(.bar)
-    .onDisappear { typing = false }
   }
 
   /// A list row's color: lighter than the
