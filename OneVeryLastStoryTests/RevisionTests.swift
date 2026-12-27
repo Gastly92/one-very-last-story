@@ -93,10 +93,10 @@ final class RevisionTests: XCTestCase {
       item: "lantern", place: "in hand"
     )
     var old = turn
-    old.stages.insert(
-      Stage(action: "hold", effects: [place]),
-      at: 0
+    let hold = Stage(
+      action: "hold", effects: [place]
     )
+    old.stages.insert(hold, at: 0)
     var next = old
     next.stages = try XCTUnwrap(
       TurnRunner.stages(
