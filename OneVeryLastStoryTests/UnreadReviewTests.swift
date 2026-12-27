@@ -125,8 +125,9 @@ final class UnreadReviewTests: XCTestCase {
     XCTAssertEqual(tally[5], "1")
     XCTAssertEqual(
       save.turnRows.first?.notes.first,
-      "Review disagreed; its second "
-        + "look couldn’t be read"
+      "Review disagreed; second review "
+        + "couldn’t be read; narrator’s "
+        + "turn kept"
     )
   }
 
@@ -272,8 +273,8 @@ final class UnreadReviewTests: XCTestCase {
     XCTAssertEqual(tally[5], "1")
     XCTAssertEqual(
       save.turnRows.first?.notes.first,
-      "Review couldn’t be read; "
-        + "narrator’s changes kept"
+      "Review couldn’t be read; narrator’s "
+        + "changes kept unreviewed"
     )
   }
 }

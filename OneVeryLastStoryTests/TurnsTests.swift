@@ -89,12 +89,14 @@ final class TurnsTests: XCTestCase {
       more.turnRows.prefix(2).map(\.notes),
       [
         [
-          "Review agreed on a second look",
+          "Review disagreed; agreed on a "
+            + "second look at the same turn",
           "Waited 0 seconds",
         ],
         [
-          "Judge couldn’t rule; "
-            + "narrator’s changes kept",
+          "Review disagreed; judge "
+            + "couldn’t rule; narrator’s "
+            + "changes kept",
           "Waited 0 seconds",
         ],
       ]
@@ -124,21 +126,20 @@ final class TurnsTests: XCTestCase {
     XCTAssertEqual(
       rows[0].title, "Turn 5: Go"
     )
-    let kept =
-      "Judge kept the narrator’s changes"
+    let kept = "Review disagreed; judge "
+      + "kept the narrator’s changes"
+    let took = "Review disagreed; judge "
+      + "took the review’s changes"
+    let revised = "Review disagreed; "
+      + "narrator revised the turn; "
+      + "review agreed"
     XCTAssertEqual(
       rows.map(\.notes),
       [
-        [
-          "Judge took the review’s changes",
-          "Waited 1 second",
-        ],
+        [took, "Waited 1 second"],
         ["Played before turns were marked"],
         [kept, "Waited 20 seconds"],
-        [
-          "Narrator corrected it",
-          "Waited 30 seconds",
-        ],
+        [revised, "Waited 30 seconds"],
         [
           "Review agreed",
           "Waited 10 seconds",

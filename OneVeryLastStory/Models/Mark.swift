@@ -40,45 +40,6 @@ struct Mark: Codable, Equatable, Sendable {
     /// second look couldn't be used: the
     /// corrected turn stood.
     case lapsed
-
-    /// The Turns screen's line for it.
-    var title: String {
-      switch self {
-      case .agreed:
-        String(localized: "Review agreed")
-      case .corrected:
-        String(
-          localized: "Narrator corrected it"
-        )
-      case .reread:
-        String(localized: """
-          Review agreed on a second look
-          """)
-      case .narrator:
-        String(localized: """
-          Judge kept the narrator’s changes
-          """)
-      case .fallback:
-        String(localized: """
-          Judge couldn’t rule; narrator’s \
-          changes kept
-          """)
-      case .review:
-        String(localized: """
-          Judge took the review’s changes
-          """)
-      case .unread:
-        String(localized: """
-          Review couldn’t be read; \
-          narrator’s changes kept
-          """)
-      case .lapsed:
-        String(localized: """
-          Review disagreed; its second \
-          look couldn’t be read
-          """)
-      }
-    }
   }
 
   var outcome: Outcome
@@ -94,6 +55,10 @@ struct Mark: Codable, Equatable, Sendable {
   /// Turns screen (since 0.7.1; `nil`
   /// with none).
   var notes: [String]?
+  /// What the narrator's correction
+  /// changed, if it was used and changed
+  /// the turn (since 0.7.5).
+  var revised: Revision?
 }
 
 /// A reading of the clock waits are timed
@@ -145,7 +110,8 @@ extension Pending {
       questions: answers.count,
       refused: refused.count,
       waited: waited,
-      notes: refused.isEmpty ? nil : refused
+      notes: refused.isEmpty ? nil : refused,
+      revised: revised
     )
   }
 }
@@ -202,13 +168,16 @@ extension Entry {
     let whole = Int(
       mark.waited.total.rounded()
     )
+    let revised = mark.revised.map(\.note)
     let lines = [
       mark.outcome.title,
+      revised,
       String(
         localized: "Waited \(whole) seconds"
       ),
     ]
-    return lines + Self.refusals(
+    return lines.compactMap(\.self)
+      + Self.refusals(
       mark.notes ?? []
     )
   }
@@ -341,7 +310,7 @@ extension Save {
       ),
       Fact(
         String(localized: """
-          Corrected by the narrator
+          Narrator revised; review agreed
           """),
         count(.corrected).formatted()
       ),

@@ -200,8 +200,7 @@ extension TurnRunner {
       ) && (try? save.applying(next.effects))
         != nil
     }
-    // Used, and not the turn as it was.
-    next.fixed = usable && next != spent
+    next.revise(spent, draft, used: usable)
     var saved = save
     saved.pending = usable ? next : spent
     try keep(saved, in: campaign)

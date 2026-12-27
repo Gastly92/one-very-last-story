@@ -5,7 +5,9 @@ extension Pending {
   /// one saved before 0.5.0 wrote as it
   /// went (no words told), and one saved
   /// before 0.5.19 noted refused steps,
-  /// or before 0.7.0 timed the wait.
+  /// before 0.7.0 timed the wait, or
+  /// before 0.7.5 kept what a correction
+  /// changed.
   init(from decoder: any Decoder) throws {
     let keys = try decoder.container(
       keyedBy: CodingKeys.self
@@ -49,5 +51,8 @@ extension Pending {
     fixed = try keys.decodeIfPresent(
       Bool.self, forKey: .fixed
     ) ?? false
+    revised = try keys.decodeIfPresent(
+      Revision.self, forKey: .revised
+    )
   }
 }

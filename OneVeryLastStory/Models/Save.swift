@@ -273,6 +273,7 @@ struct Pending: Codable, Equatable,
     case id, start, message, rolls, stages
     case told, draft, question, answers
     case corrected, refused, waited, fixed
+    case revised
   }
 
   let id: String
@@ -308,6 +309,9 @@ struct Pending: Codable, Equatable,
   /// 0.7.0): `corrected` says only that
   /// its one try is spent.
   var fixed = false
+  /// What that correction changed (since
+  /// 0.7.5; `nil` when none was used).
+  var revised: Revision?
 
   /// Every staged change, in order.
   var effects: [Effect] {

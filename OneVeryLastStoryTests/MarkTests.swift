@@ -111,6 +111,7 @@ final class MarkTests: XCTestCase {
       fixes: [fix]
     )
     XCTAssertEqual(mark.outcome, .corrected)
+    XCTAssertEqual(mark.revised, .changes)
     XCTAssertEqual(mark.waited, waited(1, 3))
   }
 
@@ -123,6 +124,7 @@ final class MarkTests: XCTestCase {
       ScriptReviewer([gold, gold])
     )
     XCTAssertEqual(mark.outcome, .narrator)
+    XCTAssertNil(mark.revised)
     XCTAssertEqual(mark.waited, waited(1, 4))
   }
 
