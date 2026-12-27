@@ -524,6 +524,26 @@ As of 2026-12-19:
   `holds` names it in a new `zero`
   field.
 
+- PR 6c: 0.7.5. The Turns screen says
+  who did what. Played on build 21, a
+  turn read "Narrator corrected it",
+  which the maintainer took to mean
+  the narrator was right and the
+  review wrong (2026-12-27). Each
+  outcome's line now names the steps
+  in order ("Review disagreed;
+  narrator revised the turn; review
+  agreed"), and a turn the narrator
+  revised keeps what it revised
+  (`Revision`: the changes, the story
+  text, both, or only the summary,
+  journal or roll places), shown on
+  its own line, also when the judge
+  settled it after. Kept on the phone
+  with the turn's mark; not sent to
+  ChatGPT. Turns played before 0.7.5
+  have no such line.
+
 ### Next (proposed order)
 
 The maintainer's feedback on build 10
@@ -778,6 +798,15 @@ Only 1 applies there.
 
 ### Open notes
 
+- **Idea, not agreed:** keep what each
+  side read on a disputed turn (the
+  narrator's changes and the
+  review's), and show both on the
+  Turns screen. Offered 2026-12-27
+  with 0.7.5; the maintainer hasn't
+  asked for it. It grows what each
+  turn stores.
+
 - **Check on build 21 (0.7.4), not yet
   played:** tests use the calls build
   20 showed, not a live answer.
@@ -794,6 +823,12 @@ Only 1 applies there.
     set to 0 by mistake: the Items
     screen would show it. Then the
     field needs another shape.
+  - [x] Played 2 turns (2026-12-27):
+    eating a cake twice left none, as
+    it should; no "Refused" note; turn
+    1 agreed, turn 2 was revised by
+    the narrator. Waits 19 and 29
+    seconds.
   - [ ] "Typical wait" and "Typical
     review" over a few turns, before
     anything under "Faster turns".

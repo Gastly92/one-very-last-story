@@ -156,9 +156,6 @@
     "Continue": {
       "comment": "The plan notice: carries on to the first turn or new adventure."
     },
-    "Corrected by the narrator": {
-      "comment": "Count of turns."
-    },
     "Couldn’t finish that turn. It’s kept up to its last saved step, so try again.": {},
     "Couldn’t sign in with ChatGPT. Try again.": {
       "comment": "Settings: signing in with ChatGPT failed."
@@ -211,15 +208,6 @@
     "Judge couldn’t rule": {
       "comment": "Count of turns."
     },
-    "Judge couldn’t rule; narrator’s changes kept": {
-      "comment": "How a turn’s review came out: the judge’s answer or pick couldn’t be used."
-    },
-    "Judge kept the narrator’s changes": {
-      "comment": "How a turn’s review came out."
-    },
-    "Judge took the review’s changes": {
-      "comment": "How a turn’s review came out."
-    },
     "Lantern": {},
     "Latest": {
       "comment": "Button: scrolls down to the newest line of the story."
@@ -258,9 +246,6 @@
     "Narrator": {
       "comment": "Settings: the heading over the ChatGPT sign-in."
     },
-    "Narrator corrected it": {
-      "comment": "How a turn’s review came out: the narrator corrected the turn."
-    },
     "New story": {},
     "No rolls yet.": {},
     "No stories yet": {},
@@ -297,20 +282,11 @@
     "Review agreed": {
       "comment": "How a turn’s review came out: it read the same changes as the narrator."
     },
-    "Review agreed on a second look": {
-      "comment": "How a turn’s review came out: it disagreed, no correction was used, and read again it agreed."
-    },
     "Review couldn’t be read": {
       "comment": "Count of turns whose review gave no answer the app could use."
     },
-    "Review couldn’t be read; narrator’s changes kept": {
-      "comment": "How a turn’s review came out: its answer couldn’t be used, so the turn went on without one."
-    },
     "Review disagreed": {
       "comment": "Count: turns whose review read other changes than the narrator."
-    },
-    "Review disagreed; its second look couldn’t be read": {
-      "comment": "How a turn’s review came out: it disagreed, the narrator corrected the turn, and the review’s next answer couldn’t be used."
     },
     "Rolled %lld, needed %lld: failure": {},
     "Rolled %lld, needed %lld: success": {},
@@ -452,6 +428,42 @@
     },
     "your ChatGPT account": {
       "comment": "Settings: who’s signed in when ChatGPT gives no email address, after “Signed in as”."
+    },
+    "Narrator revised; review agreed": {
+      "comment": "Count of turns the review disagreed with, then agreed with once the narrator revised them."
+    },
+    "Review disagreed; narrator revised the turn; review agreed": {
+      "comment": "How a turn’s review came out: it disagreed, the narrator revised the turn, and it agreed with the revision."
+    },
+    "Review disagreed; agreed on a second look at the same turn": {
+      "comment": "How a turn’s review came out: it disagreed, no correction changed the turn, and read again it agreed."
+    },
+    "Review disagreed; judge kept the narrator’s changes": {
+      "comment": "How a turn’s review came out."
+    },
+    "Review disagreed; judge couldn’t rule; narrator’s changes kept": {
+      "comment": "How a turn’s review came out: the judge’s answer or pick couldn’t be used."
+    },
+    "Review disagreed; judge took the review’s changes": {
+      "comment": "How a turn’s review came out."
+    },
+    "Review couldn’t be read; narrator’s changes kept unreviewed": {
+      "comment": "How a turn’s review came out: its answer couldn’t be used, so the turn went on without one."
+    },
+    "Review disagreed; second review couldn’t be read; narrator’s turn kept": {
+      "comment": "How a turn’s review came out: it disagreed, the narrator had its try at correcting the turn, and the review’s next answer couldn’t be used."
+    },
+    "Narrator revised the changes": {
+      "comment": "What the narrator’s correction of a turn changed."
+    },
+    "Narrator revised the story text": {
+      "comment": "What the narrator’s correction of a turn changed."
+    },
+    "Narrator revised the changes and the story text": {
+      "comment": "What the narrator’s correction of a turn changed."
+    },
+    "Narrator revised only the summary, journal or where rolls show": {
+      "comment": "What the narrator’s correction of a turn changed."
     }
   },
   "version": "1.0"
