@@ -693,8 +693,9 @@ maintainer settles it.
    which abilities draw on, rest
    restores and the narrator makes
    larger when the story earns it.
-   Still open: growth that spans
-   stories.
+   Growth that spans stories: dropped
+   (the maintainer, 2026-12-27: not
+   needed). Each story keeps its own.
 7. **Turn markers** (in place of
    replaying playtest turns, decided
    2026-12-24; built in PR 5x,
