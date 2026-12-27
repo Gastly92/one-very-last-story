@@ -116,6 +116,9 @@ struct CampaignView: View {
       }
     }
     .defaultScrollAnchor(.bottom)
+    // Dragging the story puts the
+    // keyboard away.
+    .scrollDismissesKeyboard(.interactively)
   }
 
   private func line(
