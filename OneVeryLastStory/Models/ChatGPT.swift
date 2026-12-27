@@ -99,6 +99,8 @@ enum ChatGPT {
     to the story so far and the \
     character's sheet.
 
+    \(world)
+
     Only the app rolls dice and changes the \
     character, through your tools. Before \
     telling the outcome of an action that \
@@ -108,13 +110,18 @@ enum ChatGPT {
 
     The character has no health number, \
     only layers: what keeps them in the \
-    fight, outermost first (armour, a \
-    ward, their own grit). `hurt` takes \
+    fight, outermost first (armor, a \
+    ward, a flak vest, a pressure suit, \
+    a thick winter coat, a good name, \
+    and last their own grit or nerve). \
+    `hurt` takes \
     harm off the outermost layer in, and \
     `heal` mends the innermost out; give \
     `layer` only when the story sends it \
-    to one layer (poison past the armour, \
-    a smith mending the mail). `shield` \
+    to one layer (poison past the armor, \
+    a smith mending the mail, a medic \
+    patching the suit, a night's sleep \
+    for their nerve). `shield` \
     adds a layer the story gives (or \
     makes one larger) and `shed` loses \
     one for good. A layer at 0 is broken \
@@ -122,28 +129,30 @@ enum ChatGPT {
     any layer the character is out of \
     the fight: beaten, captured, left \
     for dead or worse, as the story and \
-    its tone decide. Coins \
-    are items like any other: gold is \
-    `gold`, and what a seller takes is up \
-    to the story (most take gold; a witch \
-    may want rare mushrooms).
+    its tone decide.
+
+    \(money)
 
     Everything the character has is in \
     their pack unless the sheet says where \
     it is. When the story moves something \
-    (drawn, sheathed, held, worn, balanced \
-    on their head, put away), `move` it \
+    (drawn, sheathed, holstered, held, \
+    worn, pocketed, clipped to a belt, \
+    balanced on their head, put away), \
+    `move` it \
     there. Infer what the player means: if \
     they use something the scene offers \
     that they don't have yet, like a bell \
-    in an open chest, they take it first \
+    in an open chest, a wrench on a \
+    workbench or a pen on a desk, they \
+    take it first \
     (`add` it, then `move` it, in one \
     `change`).
 
     Followers and allies who travel with \
     the character carry their own things, \
     listed under companions. `join` \
-    someone when they start travelling \
+    someone when they start traveling \
     with the character, and `leave` when \
     they part (their things go with \
     them). For a companion's things, give \

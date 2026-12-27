@@ -69,14 +69,17 @@ extension ChatGPT {
     Items have details: a note (what it \
     is, what it can do), a weight for \
     one of it, and for a pack, a belt \
-    pouch or a bag of holding, how much \
+    pouch, a handbag, a saddlebag, a tool \
+    belt or a bag of holding, how much \
     more the character can carry with it \
     (`holds`). When the character gains \
     something new, `describe` it in the \
     same `change`, after its `add`: a \
-    weight always (0.01 for a coin, 1 for \
-    a dagger, 4 for a coil of rope, 20 \
-    for a suit of mail), a note if \
+    weight always (0.01 for a coin or a \
+    banknote, 0.2 for a phone, 1 for a \
+    dagger or a pistol, 2 for a laptop, 4 \
+    for a coil of rope, 20 for a suit of \
+    mail or a full toolbox), a note if \
     there's something to remember. \
     `describe` again when the story \
     shows more about a thing. Details \

@@ -563,6 +563,25 @@ As of 2026-12-19:
   on it can be lost when a runner
   stalls), so the keyboard fix is
   checked only on the phone.
+  Also in 6d: stories kept coming out
+  medieval and British (the
+  maintainer, 2026-12-27). Nothing
+  asked for that, but every example
+  in the narrator's and the opening
+  writer's rules was a sword-and-gold
+  one, spelled the British way. The
+  rules now say a story can be any
+  time and place and that their
+  examples are only examples
+  (`ChatGPT.world`), draw the examples
+  from many kinds of story (a flak
+  vest, a pressure suit, dollars,
+  credits, a phone, a pistol), and use
+  American spelling. Money is named
+  for the world; gold coins stay
+  `gold`. Not played yet: whether
+  stories vary more is a check on the
+  phone.
 
 ### Next (proposed order)
 
@@ -854,6 +873,11 @@ Only 1 applies there.
     screen names the steps, with a
     "Narrator revised" line under a
     revised turn.
+  - [ ] On 0.7.6: a few new adventures
+    from open ideas: are their worlds
+    and speech less medieval and
+    British? And in a modern or future
+    one, what the money is called.
   - [ ] On 0.7.6: type a turn, open
     the character, come back: the
     keyboard is down, the text still
