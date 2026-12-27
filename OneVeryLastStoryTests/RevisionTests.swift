@@ -83,6 +83,54 @@ final class RevisionTests: XCTestCase {
     XCTAssertNil(unused.revised)
   }
 
+  /// A correction that leaves out a
+  /// move the turn keeps is staged anew
+  /// (under "correction") with the same
+  /// changes: not a revision.
+  func testSameChangesStagedAnew()
+    throws {
+    let place = Effect.move(
+      item: "lantern", place: "in hand"
+    )
+    var old = turn
+    old.stages.insert(
+      Stage(action: "hold", effects: [place]),
+      at: 0
+    )
+    var next = old
+    next.stages = try XCTUnwrap(
+      TurnRunner.stages(
+        old.stages, fixed: [.gainGold(1)]
+      )
+    )
+    XCTAssertNotEqual(
+      next.stages, old.stages
+    )
+    XCTAssertEqual(next.effects, old.effects)
+    next.revise(old, draft, used: true)
+    XCTAssertFalse(next.fixed)
+    XCTAssertNil(next.revised)
+  }
+
+  /// Rolls shown elsewhere in the same
+  /// text are a revision of the rest.
+  func testRollsMoved() {
+    var old = turn
+    old.rolls = [
+      Roll(
+        action: "eat",
+        label: "Eat",
+        target: 1,
+        result: 2,
+        after: 0
+      ),
+    ]
+    var next = old
+    next.rolls[0].after = 1
+    next.revise(old, draft, used: true)
+    XCTAssertEqual(next.revised, .rest)
+  }
+
   func testNotes() {
     XCTAssertEqual(
       Revision.changes.note,

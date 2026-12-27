@@ -56,19 +56,26 @@ extension Pending {
   /// Notes how the narrator's correction
   /// left the turn: whether it was used
   /// and isn't the turn as it was (`old`,
-  /// with the text of `draft`), and what
-  /// it changed.
+  /// drafted as `draft`), and what it
+  /// changed. Only what the turn says
+  /// counts (its changes, its draft and
+  /// where its rolls show): the same
+  /// changes staged anew aren't a
+  /// revision.
   mutating func revise(
     _ old: Pending,
     _ draft: Ending,
     used: Bool
   ) {
-    fixed = used && self != old
+    let changes = effects != old.effects
+    let rest = self.draft != draft
+      || rolls != old.rolls
+    fixed = used && (changes || rest)
     guard fixed else {
       return
     }
     revised = Revision(
-      changes: effects != old.effects,
+      changes: changes,
       text: self.draft?.text != draft.text
     )
   }
