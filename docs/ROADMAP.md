@@ -649,6 +649,7 @@ own eligibility rules.
    - [ ] Confirm the OSS plan-use route
      covers OVLS's internal TestFlight
      and public iOS distribution.
+
    The repo is public and MIT-licensed
    (verified 2026-12-26 PT). The preview
    supports open-source local apps, not
@@ -661,9 +662,11 @@ own eligibility rules.
    separate provider approval status.
    The provider's native sign-in docs
    do not settle OSS plan-use release
-   eligibility. Recheck the docs or
-   ask OpenAI about this specific route
-   before inviting outside testers.
+   eligibility. Recheck the docs and
+   follow the iOS forum question linked
+   in PLAN.md before an external pilot.
+   The interest form is for commercial
+   partners, not the OSS path.
    0.5.3 removed the switch: signed in,
    ChatGPT plays every turn.
    The intended live test path remains

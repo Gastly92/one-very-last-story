@@ -160,9 +160,13 @@ free, open-source iPhone distribution
 qualifies under the OSS preview, both
 internal TestFlight and public release.
 Recheck the official terms and docs
-before an external pilot or submission;
-ask OpenAI via its [interest form][siwc]
-if the exact eligibility stays unclear.
+before an external pilot or submission.
+Follow the [iOS forum thread][ios-forum]
+for the promised eligibility answer.
+No dedicated OSS approval channel was
+found. The [interest form][siwc] is
+for commercial partners, not the
+free local OSS path.
 TestFlight success does not establish
 distribution permission. No release
 or enrollment is authorized here.
