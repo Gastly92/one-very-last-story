@@ -71,7 +71,7 @@ StoryJumps.swift
   scrollTo(id, anchor: anchor)
   case let .idea(text):
   scrollTo(text, anchor: anchor)
-  jump(lines.bottom(end), .bottom)
+  jump(lines.bottom(end), .top)
 
 # Taps: a picker restyles the adventure
 # (UI test).
