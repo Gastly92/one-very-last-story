@@ -50,6 +50,27 @@ dice, hidden things.
   Blocks: how much the first needs
   change holds.
 
+- [ ] **G5. How the review says the
+  time.** The maintainer, 2026-12-28:
+  unsure about spans; the narrator
+  "just sets a difficulty, which is a
+  single number for a dice roll", and
+  the review could do as much.
+  Options: (a) one number, the minutes
+  the telling showed passing (0 for
+  none); (b) one number, in hours;
+  (c) a span from a list. Recommended:
+  (a). It is one number, as asked.
+  Hours would round a short turn to 0,
+  so a long crawl of short turns would
+  never add up to a meal missed;
+  minutes add up. The app keeps the
+  time since the character last ate
+  and last slept, adds the number to
+  both, and reads each need's stage
+  from it. Blocks: the review's report
+  and what a need stores.
+
 ## Decided
 
 - [x] **G1. What moves a need: the
@@ -108,24 +129,24 @@ The rest is proposed, to be confirmed:
 - **What the review reports.** With
   the changes it reports today: the
   time the telling showed passing
-  since its last reading, as one of a
-  few spans (none; an hour or so;
-  some hours; a day or a night; some
-  days; weeks or more), and whether
-  the telling showed the character
-  eat (a bite, a meal) or sleep (a
-  nap, a night).
+  since its last reading (how it's
+  said is G5), and whether the
+  telling showed the character eat (a
+  bite, a meal) or sleep (a nap, a
+  night).
 - **The formula** (the app's, like
-  the dice; no model decides it).
-  Each span takes a set share of a
-  need, scaled by how long the need
-  lasts for this character. One turn
-  takes a need down one stage at
-  most, so nothing falls from fine to
-  critical unseen. Some days or more:
-  the character ate and rested as
-  they went; weeks or more: every
-  need starts full.
+  the dice; no model decides it, and
+  no chance is in it). A need's stage
+  comes from the time since it was
+  last met, against how long it lasts
+  for this character. One turn takes
+  a need down one stage at most, so
+  nothing falls from fine to critical
+  unseen. Past some days in one turn
+  the character is taken to have
+  eaten and rested as they went;
+  weeks or more, every need starts
+  met.
 - **Restoring.** A meal the telling
   shows fills hunger, a bite part of
   it; food the character carries is
