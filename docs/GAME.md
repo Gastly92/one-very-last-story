@@ -8,7 +8,8 @@ maintainer's own words on each idea are
 in [Feedback](FEEDBACK.md) (build 25).
 
 Nothing here is built. A part is agreed
-only where it says so; an open decision
+only where it says so ("Decided"); an
+open decision
 is the maintainer's, and nothing that
 depends on one is started before it's
 answered.
@@ -19,56 +20,6 @@ dice, hidden things.
 
 ## Open decisions
 
-- [ ] **G1. What moves a need.** The
-  maintainer turned down the narrator
-  reporting time passed every turn
-  (see "Needs"). Options:
-  (a) nothing counts time; only when
-  hours go by in the telling (travel, a
-  night, a long wait) the narrator
-  says so in one step with a rough
-  span, and the app worsens hunger and
-  rest by a fixed amount for it; heat
-  and cold move only when the narrator
-  says the place does it;
-  (b) the narrator moves each need a
-  stage itself, with a reason, and the
-  review checks it;
-  (c) the app counts turns;
-  (d) the review says it (the
-  maintainer's idea, 2026-12-28: "the
-  same way the narrator is responsible
-  for deciding roll difficulty"). The
-  review already reads every turn as
-  told, on its own, and reports what
-  it changed (`Review.swift`); its
-  report gains how much time the
-  telling showed passing (none, hours,
-  half a day, a night or more), and
-  whether the place chilled or
-  overheated the character. The app
-  worsens the needs by a fixed amount
-  for that. The narrator reports
-  nothing and is only told each need's
-  stage on the next turn.
-  Recommended: (d). The narrator can't
-  forget it, as it could in (a) and
-  (b); it costs no extra request, as
-  the review runs anyway; and time
-  passes only if the player was told
-  it did, since the review sees the
-  text alone. Known limits: nothing
-  checks the review's reading, where
-  the narrator's changes are checked
-  by the review (coarse spans keep a
-  wrong one small); a turn whose
-  review fails is saved without one,
-  so no time passes on it; and the
-  narrator shows a need a turn late,
-  as it moves after the telling.
-  (c) is what the maintainer's point
-  rules out: fifty turns can be an
-  hour. Blocks: the needs design.
 - [ ] **G2. What the player sees of a
   need.** Options: numbers like a pool
   ("4 of 10"); a word for its stage
@@ -87,37 +38,107 @@ dice, hidden things.
   Blocks: the rules sent to the
   narrator.
 
+- [ ] **G4. Heat and cold in the first
+  version?** The maintainer's notes on
+  G1 speak of hunger and tiredness
+  only. Options: (a) hunger and rest
+  first, heat and cold later; (b) all
+  together. Recommended: (a). Heat and
+  cold follow the place and what's
+  worn, not time, so they need their
+  own rule; hunger and rest share one.
+  Blocks: how much the first needs
+  change holds.
+
+## Decided
+
+- [x] **G1. What moves a need: the
+  review** (the maintainer,
+  2026-12-28). The review says how
+  much time the telling showed
+  passing, "the same way the narrator
+  is responsible for deciding roll
+  difficulty", and the app works out
+  the drain by a formula, as it rolls
+  the dice. The narrator reports
+  nothing. Turned down: the narrator
+  reporting time every turn
+  ("Sometimes 50 turns could play out
+  in the span of an hour passing,
+  during which hunger may not change
+  much"), and counting turns. With it:
+  - Nothing checks the review's
+    reading of time: "it's not hyper
+    critical".
+  - A turn saved without a review
+    isn't lost time: the next review
+    reads where things stand since the
+    last one that worked. Exactness
+    isn't needed.
+  - The drain depends on the
+    character, and never goes "off the
+    cliff": levels come down
+    reasonably, whatever the span.
+  - When weeks pass in one turn, the
+    character is taken to have eaten
+    and rested, and starts refreshed.
+  - The narrator sees the levels. It
+    says more as one nears critical,
+    and otherwise nudges where the
+    story offers the chance: a little
+    hungry near a restaurant, late at
+    night already at the inn.
+
 ## Needs: hunger, rest, heat and cold
 
-Proposed, not agreed:
+Agreed parts are under "Decided" (G1).
+The rest is proposed, to be confirmed:
 
-- A need is a pool with a mark that it
-  is one. The story's opening names
+- **What a need is.** A pool marked as
+  a need. The story's opening names
   them for the character, as it names
-  pools: an android has a battery, an
-  elf may have no sleep, a lava
-  creature no heat. No fixed list.
-- Restoring goes through the ledger:
-  eating uses up food the character
-  carries, sleep needs somewhere safe,
-  shelter or the right clothes stop
-  the cold. The review checks it as it
-  checks other changes.
-- Neglect comes in stages (fine, low,
-  critical). The narrator is given the
-  stage each turn and shows it in the
-  telling (peckish, then weak). Only
-  neglect kept up kills.
-- Nothing new on the story screen.
-
-Decided:
-
-- No time report on every turn (the
-  maintainer, 2026-12-28): "Sometimes
-  50 turns could play out in the span
-  of an hour passing, during which
-  hunger may not change much." What
-  moves a need instead is G1.
+  pools, with how long each lasts: an
+  android has a battery, an elf may
+  have no sleep, a giant eats more
+  often. No fixed list.
+- **Stages.** Fine, low, critical, by
+  how full the need is. The narrator
+  is told each need's stage (not a
+  number) with the character.
+- **What the review reports.** With
+  the changes it reports today: the
+  time the telling showed passing
+  since its last reading, as one of a
+  few spans (none; an hour or so;
+  some hours; a day or a night; some
+  days; weeks or more), and whether
+  the telling showed the character
+  eat (a bite, a meal) or sleep (a
+  nap, a night).
+- **The formula** (the app's, like
+  the dice; no model decides it).
+  Each span takes a set share of a
+  need, scaled by how long the need
+  lasts for this character. One turn
+  takes a need down one stage at
+  most, so nothing falls from fine to
+  critical unseen. Some days or more:
+  the character ate and rested as
+  they went; weeks or more: every
+  need starts full.
+- **Restoring.** A meal the telling
+  shows fills hunger, a bite part of
+  it; food the character carries is
+  used up through the ledger, as the
+  review already reports an item
+  used. A night's sleep fills rest, a
+  nap part of it.
+- **Heat and cold.** See G4.
+- **Nothing new on the story screen.**
+  What the character screen shows is
+  G2.
+- **Saves.** A story begun before
+  needs has none, and plays as today.
 
 ## Layers
 
