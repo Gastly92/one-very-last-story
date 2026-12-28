@@ -1062,7 +1062,8 @@ Only 1 applies there.
   - [ ] On 0.7.9: up with no message
     before goes to the story's first
     line; down from the very bottom
-    moves nothing.
+    moves nothing; the story's rows
+    look as tall as before.
   - [ ] Seen in a build 25 screenshot,
     not asked for: the story shows a
     line's `**` as typed ("**You got

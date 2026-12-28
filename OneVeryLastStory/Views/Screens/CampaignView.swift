@@ -24,6 +24,8 @@ struct CampaignView: View {
   private var context
   @Environment(\.chatGPT)
   private var chatGPT
+  @Environment(\.defaultMinListRowHeight)
+  private var minRow
   @AppStorage private var count: Int
   /// Whether the plan notice was read (see
   /// `Narrators.needsNotice`).
@@ -140,6 +142,7 @@ struct CampaignView: View {
         kind == .narration
           ? .primary : .secondary
       )
+      .frame(minHeight: rowHeight)
   }
 
   /// The suggestions: a tap plays one;
@@ -157,6 +160,7 @@ struct CampaignView: View {
               draft = idea
             }
           }
+          .frame(minHeight: rowHeight)
       }
     }
     .disabled(busy)
@@ -351,6 +355,9 @@ private extension CampaignView {
       save.suggestions, count: count
     )
   }
+
+  /// A row's least height (`thinRows`).
+  var rowHeight: CGFloat { minRow - 30 }
 
   /// Whether to show the plan notice (see
   /// `Narrators`); reads `told` so the
