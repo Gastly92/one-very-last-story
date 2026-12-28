@@ -62,16 +62,11 @@ PitchView.swift
 StoryJumps.swift
   let line = lines.above(cursor)
   cursor = line
-  jump(
-  .line(line),
-  line == 0 ? .bottom : .top
+  jump(.line(line))
   cursor = nil
-  switch spot {
-  case let .line(id):
-  scrollTo(id, anchor: anchor)
-  case let .idea(text):
-  scrollTo(text, anchor: anchor)
-  jump(lines.bottom(end), .top)
+  jump(.end)
+  func show(_ spot: Spot) {
+  scrollTo(spot.row, anchor: .top)
 
 # Taps: a picker restyles the adventure
 # (UI test).
@@ -99,7 +94,7 @@ ScreenHost.swift
 # and a toolbar button opens its screen
 # with the keyboard put away (UI tests).
 CampaignView.swift
-  proxy.show($0, at: $1)
+  proxy.show($0)
   draft = idea
   ToolbarPageView(
   page: $0, save: save, in: campaign

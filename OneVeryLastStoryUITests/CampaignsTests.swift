@@ -153,7 +153,8 @@ final class CampaignsTests: XCTestCase {
     // Up to the first turn's message
     // moves the story (0.7.1 to 0.7.7 it
     // didn't). There's none before it,
-    // so up again goes to the very top.
+    // so up again goes to the story's
+    // first line.
     let opening = text(
       app, containing: "Rain drums"
     )

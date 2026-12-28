@@ -639,14 +639,26 @@ As of 2026-12-19:
   "working better now"), two things
   left. Up with no message of the
   player's before it now goes to the
-  very top (the button was off there).
-  Down stopped with the last
-  suggestion at the screen's edge,
-  short of the space under it, so from
-  the very bottom it scrolled back up;
-  it now goes as far as the story
-  scrolls. `CampaignsTests` checks
-  both. A check on the phone.
+  story's first line (the button was
+  off there). Down stopped with the
+  last suggestion at the screen's
+  edge, short of the space under it,
+  so from the very bottom it scrolled
+  back up; it now goes to a mark under
+  the suggestions and the footer
+  (`StoryEnd`), as far as the story
+  scrolls. A first try aimed the first
+  and last rows at the far edge of the
+  screen, which fails for a paragraph
+  taller than the screen (Dot's
+  review), hence the mark; the list
+  asks no height of its rows so the
+  mark takes no room (`thinRows`).
+  `CampaignsTests` checks both, and
+  `LongStoryTests` on a story whose
+  first and last paragraphs are taller
+  than the screen (`campaignLong`). A
+  check on the phone.
 
 ### Next (proposed order)
 
@@ -1048,9 +1060,10 @@ Only 1 applies there.
   - [x] On 0.7.8 (build 25): the arrows
     work; two things left, see PR 6g.
   - [ ] On 0.7.9: up with no message
-    before goes to the very top; down
-    from the very bottom moves
-    nothing.
+    before goes to the story's first
+    line; down from the very bottom
+    moves nothing; the story's rows
+    look as tall as before.
   - [ ] Seen in a build 25 screenshot,
     not asked for: the story shows a
     line's `**` as typed ("**You got

@@ -24,9 +24,11 @@ and leaving things behind.
    arrow ends up scrolling 'up' from
    that position." Status: PR 6g
    (0.7.9). Up with no message before
-   goes to the very top, and down goes
-   as far as the story scrolls. Not
-   played yet.
+   goes to the story's first line (the
+   "Story" label over it ends just off
+   the screen), and down goes to a
+   mark under everything, as far as
+   the story scrolls. Not played yet.
 2. **Inventory.** "The inventory
    management I think is a great
    component of this game. And it's

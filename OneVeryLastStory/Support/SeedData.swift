@@ -11,6 +11,9 @@ enum SeedData {
   enum Kind {
     case played, pending, telling
     case question, damaged, ended
+    /// Ended, its first and last
+    /// paragraphs taller than the screen.
+    case long
   }
 
   /// The reviewer's question. It stands for
@@ -194,6 +197,8 @@ enum SeedData {
       save.pending = drafted(save)
     case .ended:
       save.suggestions = []
+    case .long:
+      save = lengthy(save)
     case .played, .damaged:
       break
     }
@@ -207,6 +212,40 @@ enum SeedData {
       campaign.data = unreadable
     }
     context.insert(campaign)
+  }
+
+  /// The story ended after one more turn,
+  /// with a first and a last paragraph
+  /// each taller than the screen: what
+  /// the jump buttons must still get
+  /// right (a long telling, large text).
+  private static func lengthy(
+    _ save: Save
+  ) -> Save {
+    var save = save
+    save.intro = [long(0)]
+    save.log.append(
+      Entry(
+        id: "seed-long",
+        message: Sample.labels(1)[0],
+        rolls: [],
+        text: [long(1)],
+        effects: []
+      )
+    )
+    save.suggestions = []
+    return save
+  }
+
+  /// A scene's words, twenty times over.
+  private static func long(
+    _ scene: Int
+  ) -> String {
+    Array(
+      repeating: Sample.beat(scene).text,
+      count: 20
+    )
+    .joined(separator: " ")
   }
 
   /// Drawing the dagger on the stranger:

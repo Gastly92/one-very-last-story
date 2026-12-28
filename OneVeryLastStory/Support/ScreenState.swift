@@ -12,7 +12,7 @@ extension ScreenID {
       .campaignFailed, .campaignPending,
       .campaignTelling, .campaignQuestion,
       .campaignUnreadable, .campaignEnded,
-      .campaignSignedOut,
+      .campaignLong, .campaignSignedOut,
       .campaignSignedOutPending,
       .campaignPlanNotice, .character,
       .skills, .journal, .style, .turns:
@@ -36,6 +36,8 @@ extension ScreenID {
       .damaged
     case .campaignEnded:
       .ended
+    case .campaignLong:
+      .long
     default:
       .played
     }
