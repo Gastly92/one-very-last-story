@@ -34,12 +34,38 @@ dice, hidden things.
   (b) the narrator moves each need a
   stage itself, with a reason, and the
   review checks it;
-  (c) the app counts turns.
-  Recommended: (a). Most turns carry
-  nothing, hunger and rest stay even
-  (one statement moves both, by the
-  same rule every time), and exposure
-  follows the place, not the clock.
+  (c) the app counts turns;
+  (d) the review says it (the
+  maintainer's idea, 2026-12-28: "the
+  same way the narrator is responsible
+  for deciding roll difficulty"). The
+  review already reads every turn as
+  told, on its own, and reports what
+  it changed (`Review.swift`); its
+  report gains how much time the
+  telling showed passing (none, hours,
+  half a day, a night or more), and
+  whether the place chilled or
+  overheated the character. The app
+  worsens the needs by a fixed amount
+  for that. The narrator reports
+  nothing and is only told each need's
+  stage on the next turn.
+  Recommended: (d). The narrator can't
+  forget it, as it could in (a) and
+  (b); it costs no extra request, as
+  the review runs anyway; and time
+  passes only if the player was told
+  it did, since the review sees the
+  text alone. Known limits: nothing
+  checks the review's reading, where
+  the narrator's changes are checked
+  by the review (coarse spans keep a
+  wrong one small); a turn whose
+  review fails is saved without one,
+  so no time passes on it; and the
+  narrator shows a need a turn late,
+  as it moves after the telling.
   (c) is what the maintainer's point
   rules out: fifty turns can be an
   hour. Blocks: the needs design.
