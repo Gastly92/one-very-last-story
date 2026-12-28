@@ -9,10 +9,9 @@ in [Feedback](FEEDBACK.md) (build 25).
 
 Nothing here is built. A part is agreed
 only where it says so ("Decided"); an
-open decision
-is the maintainer's, and nothing that
-depends on one is started before it's
-answered.
+open decision is the maintainer's, and
+nothing that depends on one is started
+before it's answered.
 
 Order of the talk, each leaning on the
 one before: needs, layers, combat,
@@ -173,7 +172,20 @@ The rest is proposed, to be confirmed:
   weeks or more, every need starts
   met.
 - **Restoring.** The narrator stages
-  it as a change, with how much (G6);
+  it as a change, with how much (G6),
+  in the call it makes today: `change`
+  with a `restore` effect, which
+  already takes a pool's name and an
+  `amount`. The `use` of the food goes
+  in the same call. New work: the
+  review isn't told the pools and is
+  told not to report `restore`, so it
+  must be given the needs and report
+  `restore` for those (its `report`
+  already takes the same effects);
+  and the small line a change leaves
+  in the story shows no number for a
+  need, only its word (G2), if any.
   the review reads the telling for
   the same; a mismatch goes the way
   of any other (the narrator's
