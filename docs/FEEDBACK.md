@@ -7,6 +7,28 @@ what was decided and where it stands.
 The order of work is in
 [the roadmap](ROADMAP.md).
 
+## Build 24 (2026-12-27)
+
+Played on `v0.7.7`: "plays pretty well".
+
+1. **The arrows do nothing.** "The up
+   and down arrows above the input box
+   don't seem to do anything? I think
+   'up' is supposed to take you to
+   your last message. 'Down' is
+   supposed to take you below the last
+   next suggestion." They worked on
+   build 13; PR #59 (0.7.1), which sent
+   down to the last suggestion, passed
+   the row to scroll to as a wrapped
+   value, and the story's rows are
+   found by a number or a text of
+   their own. Status: PR 6f (0.7.8)
+   scrolls by the row's own kind, and
+   a UI test now checks that the story
+   moves (before, it only tapped).
+   Not played yet.
+
 ## Build 23 (2026-12-27)
 
 Played on `v0.7.6`.

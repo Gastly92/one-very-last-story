@@ -89,7 +89,7 @@ struct CampaignView: View {
             StoryJumps(
               lines: lines, end: ideas.last
             ) {
-              proxy.scrollTo($0, anchor: $1)
+              proxy.show($0, at: $1)
             }
             bar(save)
           }

@@ -1,6 +1,19 @@
 import Foundation
 
 /// One line of the story so far.
+/// A row of the story's screen to scroll
+/// to: one of the story's lines, by its
+/// number, or a suggestion, by its text.
+/// The story is scrolled by the row's own
+/// id, a number or a text: wrapped as
+/// `AnyHashable` (0.7.1 to 0.7.7), no row
+/// matched and the jump buttons did
+/// nothing.
+enum Spot: Equatable {
+  case line(Int)
+  case idea(String)
+}
+
 struct Line: Identifiable, Equatable {
   enum Kind {
     /// What happened.
@@ -33,9 +46,8 @@ extension [Line] {
   /// with none.
   func bottom(
     _ idea: String?
-  ) -> AnyHashable {
-    idea.map(AnyHashable.init)
-      ?? AnyHashable(count - 1)
+  ) -> Spot {
+    idea.map(Spot.idea) ?? .line(count - 1)
   }
 }
 
