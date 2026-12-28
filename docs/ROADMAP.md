@@ -934,10 +934,10 @@ maintainer's to decide.
   its mind (the journal is the
   player's to read).
 
-Suggested first step: needs as pools
-with a drain, since pools exist and it
-makes food and sleep matter without
-touching dice or combat. Not started.
+The plan for these, with its open
+decisions, is being written in
+[More game: the plan](GAME.md), one
+idea at a time; nothing is started.
 
 ### Faster turns (to try)
 
