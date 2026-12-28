@@ -43,21 +43,25 @@ dice, hidden things.
 - [ ] **G6. How much a meal or a
   sleep restores, as said by the
   narrator.** Options: (a) one number
-  from 1 to 10, how far it meets the
-  need (1 a scrap of bread or a doze,
-  10 a whole meal or a full night);
-  (b) a size from a list (a bite, a
-  meal); (c) the minutes it's good
-  for. Recommended: (a): one number
-  again, as for a roll's difficulty
-  and the review's minutes, and it
-  reads the same for any need (a
-  battery's quick charge is a 2). The
-  review's own reading is compared
-  with it by where each leaves the
+  from 1 to 20, how far it meets the
+  need (1 a crumb, 5 a scrap of bread
+  or a doze, 20 a whole meal or a full
+  night); (b) the same from 1 to 10;
+  (c) a size from a list (a bite, a
+  meal); (d) the minutes it's good
+  for. Recommended: (a), the
+  maintainer's suggestion
+  (2026-12-28, "for more
+  flexibility"): one number, on the
+  scale the narrator already uses for
+  a d20's difficulty, with room
+  between a snack and a light meal.
+  Each point is a twentieth of the
+  need. The finer scale can't cause
+  more disputes: the review's reading
+  is compared by where each leaves the
   need (the same stage is a match),
-  not number for number, as exactness
-  isn't the point. Blocks: the
+  not number for number. Blocks: the
   narrator's and the review's rules.
 
 ## Decided
