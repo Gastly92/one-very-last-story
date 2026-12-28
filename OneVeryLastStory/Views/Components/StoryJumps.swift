@@ -86,11 +86,10 @@ struct StoryEnd: View {
 extension View {
   /// On the story's list, so `StoryEnd`
   /// takes no room: the list asks no
-  /// height of a row. Each other row
-  /// then keeps the usual height by
-  /// asking it of its own text, less
-  /// the 11 points the row adds over and
-  /// under it (`CampaignView.rowHeight`).
+  /// height of a row. The story's own
+  /// rows are text with the list's
+  /// padding, taller than the usual
+  /// least height as they are.
   func thinRows() -> some View {
     environment(
       \.defaultMinListRowHeight, 1
