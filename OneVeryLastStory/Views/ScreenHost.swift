@@ -74,6 +74,7 @@ struct ScreenHost: View {
       .campaignPending, .campaignTelling,
       .campaignQuestion,
       .campaignUnreadable, .campaignEnded,
+      .campaignLong,
       .campaignSignedOut,
       .campaignSignedOutPending,
       .campaignPlanNotice:

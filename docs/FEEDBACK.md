@@ -7,6 +7,124 @@ what was decided and where it stands.
 The order of work is in
 [the roadmap](ROADMAP.md).
 
+## Build 25 (2026-12-27)
+
+Played on `v0.7.8`: 12 turns of one
+story, taking, eating, throwing away
+and leaving things behind.
+
+1. **The arrows.** "Arrows are working
+   better now!" Two things left. "The
+   up arrow, before the user has input
+   any turns, could just scroll all the
+   way to the top?" And down "scrolls
+   all the way to the last suggestion
+   correctly. But the whole area can
+   scroll past it. As a result, down
+   arrow ends up scrolling 'up' from
+   that position." Status: PR 6g
+   (0.7.9). Up with no message before
+   goes to the story's first line (the
+   "Story" label over it ends just off
+   the screen), and down goes to a
+   mark under everything, as far as
+   the story scrolls. Not played yet.
+2. **Inventory.** "The inventory
+   management I think is a great
+   component of this game. And it's
+   working well between narrator and
+   reviewer!" Things left behind "got
+   caught by the reviewer I think and
+   correctly removed from my
+   inventory." "A big part of the game
+   can be inventory and it's a selling
+   point with the narrator and reviewer
+   combo." The Turns screen: 3 of 12
+   turns disagreed, all three revised
+   by the narrator and then agreed; no
+   step refused, no question; typical
+   wait 19 seconds, typical review 4;
+   the revised turns waited 39, 59 and
+   62 seconds.
+3. **More game.** "The story though
+   needs more 'game', but it should be
+   subtle since the combat system
+   hasn't been designed yet. I don't
+   think this game should have turn
+   based combat with initiative and
+   spell slots like DnD." Inspired by
+   Skyrim's survival mode. Ideas, none
+   agreed or built; the open questions
+   are in [the roadmap](ROADMAP.md)
+   under "More game".
+   - **Hunger.** "Over time your
+     character gets hungry and needs to
+     eat." "Eating it didn't do much of
+     anything", only story. It adapts
+     to the story as layers do: an
+     android recharges a battery, a
+     cyborg has two meters. "The more
+     hungry you are should come at a
+     cost", which depends on the
+     character. "This also prevents my
+     character from just sitting in a
+     corner invisible forever."
+   - **Rest.** "Not sleeping could have
+     impact on how useful your skills
+     are. At some point they have to go
+     home and sleep. Or find an inn. Or
+     set up camp." Some characters,
+     like elves, may not need sleep.
+   - **Heat and cold.** Any climate,
+     "requiring the player to consider
+     proper attire": fire against cold,
+     "a fan that squirts water" against
+     heat. A character may be immune to
+     one or the other.
+   - **Subtle.** "A drain of the
+     resources equal to the amount of
+     time past. A gentle nudge from the
+     narrator, such as the character
+     feeling peckish or their stomach
+     grumbling. Or yawning."
+   - **No layers?** "It also makes me
+     think we don't need 'layers' in
+     this game and this could stay a
+     Novarena concept." A character
+     reckless about the three needs
+     "can 'die' and the 'story ends'.
+     Same with combat."
+   - **Combat without turns.** "Time
+     slows down, not literally. Instead
+     the player needs to start saying
+     how they want combat to unfold."
+     The narrator, the reviewer and if
+     need be the judge "assess the
+     'quality' of what the character is
+     doing" from the character's
+     abilities. Surrounded by a gang
+     and choosing to fight, "they're
+     probably going to die". "In real
+     life fights end pretty quickly."
+     Going invisible, sneaking up and
+     making sure they're clear, "the
+     kill can go through".
+   - **Creativity over dice?** "This
+     makes me wonder if we should move
+     away from dice rolls and instead
+     judge players for their
+     creativity. Not fully
+     deterministic, but a player being
+     creative is rewarded with
+     successful outcomes." Entering a
+     place, the narrator sets up what's
+     there (traps, a hidden hostile,
+     hidden items) and may hint at it
+     depending on the character's
+     abilities, or reveal nothing. "A
+     player that proceeds cautiously is
+     rewarded."
+
 ## Build 24 (2026-12-27)
 
 Played on `v0.7.7`: "plays pretty well".

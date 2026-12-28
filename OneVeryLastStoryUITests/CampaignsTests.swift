@@ -152,7 +152,9 @@ final class CampaignsTests: XCTestCase {
     let field = field(app)
     // Up to the first turn's message
     // moves the story (0.7.1 to 0.7.7 it
-    // didn't): there's none before it.
+    // didn't). There's none before it,
+    // so up again goes to the story's
+    // first line.
     let opening = text(
       app, containing: "Rain drums"
     )
@@ -165,22 +167,30 @@ final class CampaignsTests: XCTestCase {
     XCTAssertTrue(
       moved(opening, from: start)
     )
-    XCTAssertFalse(previous.isEnabled)
+    previous.tap()
+    XCTAssertTrue(opening.isHittable)
     // The story is long: down brings its
     // ideas out from under the text box.
-    app.button("Latest").tap()
+    let latest = app.button("Latest")
+    latest.tap()
     let dagger = app.button(
       "Draw your dagger"
     )
     XCTAssertLessThanOrEqual(
       dagger.frame.maxY, field.frame.minY
     )
+    // Down goes as far as the story
+    // scrolls: from the very bottom it
+    // moves nothing (0.7.8 scrolled back
+    // up).
+    app.swipeUp()
+    let end = dagger.frame.minY
+    latest.tap()
+    XCTAssertFalse(moved(dagger, from: end))
     dagger.tap()
     // The story ends, so the box goes.
     XCTAssertTrue(field.disappears())
-    // The new turn's message is one to
-    // go up to.
-    XCTAssertTrue(previous.isEnabled)
+    // Up to the new turn's message.
     previous.tap()
     app.button("Journal").tap()
     // The rolls are the journal's last

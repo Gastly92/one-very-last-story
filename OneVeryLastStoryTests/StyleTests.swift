@@ -142,14 +142,16 @@ final class StyleTests: XCTestCase {
     )
     XCTAssertEqual(lines.turn(before: 4), 1)
     XCTAssertNil(lines.turn(before: 1))
-    // Down goes to the last suggestion,
-    // or the latest line with none.
-    XCTAssertEqual(
-      lines.bottom("Wait"), .idea("Wait")
-    )
-    XCTAssertEqual(
-      lines.bottom(nil), .line(5)
-    )
+    // Up from the first message, or with
+    // none, goes to the story's first
+    // line, and stays there.
+    XCTAssertEqual(lines.above(nil), 4)
+    XCTAssertEqual(lines.above(1), 0)
+    XCTAssertEqual(lines.above(0), 0)
+    // A line's row is its number; the
+    // mark under the story has its own.
+    XCTAssertEqual(Spot.line(5).row, 5)
+    XCTAssertEqual(Spot.end.row, -1)
   }
 
   /// A journal entry says what they are

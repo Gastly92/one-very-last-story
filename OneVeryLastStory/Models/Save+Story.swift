@@ -2,16 +2,27 @@ import Foundation
 
 /// One line of the story so far.
 /// A row of the story's screen to scroll
-/// to: one of the story's lines, by its
-/// number, or a suggestion, by its text.
-/// The story is scrolled by the row's own
-/// id, a number or a text: wrapped as
-/// `AnyHashable` (0.7.1 to 0.7.7), no row
-/// matched and the jump buttons did
-/// nothing.
+/// to: one of the story's lines, or the
+/// mark under everything (`StoryEnd`).
+/// The story is scrolled by a row's own
+/// id, a number: wrapped as `AnyHashable`
+/// (0.7.1 to 0.7.7), no row matched and
+/// the jump buttons did nothing.
 enum Spot: Equatable {
   case line(Int)
-  case idea(String)
+  case end
+
+  /// The row's id in the story's list:
+  /// lines count from 0, the mark is -1.
+  var row: Int {
+    switch self {
+    case let .line(id):
+      id
+
+    case .end:
+      -1
+    }
+  }
 }
 
 struct Line: Identifiable, Equatable {
@@ -40,14 +51,12 @@ extension [Line] {
     }?.id
   }
 
-  /// The row at the very bottom of the
-  /// story's screen: `idea`, the last
-  /// suggestion shown, or the latest line
-  /// with none.
-  func bottom(
-    _ idea: String?
-  ) -> Spot {
-    idea.map(Spot.idea) ?? .line(count - 1)
+  /// Where the up button goes from the
+  /// line `id`: the player's line before
+  /// it, or the story's first line when
+  /// there's none.
+  func above(_ id: Int?) -> Int {
+    turn(before: id) ?? 0
   }
 }
 
