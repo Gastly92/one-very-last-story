@@ -20,15 +20,6 @@ dice, hidden things.
 
 ## Open decisions
 
-- [ ] **G2. What the player sees of a
-  need.** Options: numbers like a pool
-  ("4 of 10"); a word for its stage
-  ("Hungry"); nothing but the
-  narrator's hints. Recommended: a
-  word, on the character screen only:
-  subtle, as asked, yet the player can
-  check. Blocks: the character screen
-  and how coarse a need is stored.
 - [ ] **G3. What a low need costs
   before death.** Options: harder
   rolls; pools that refill less;
@@ -105,6 +96,15 @@ dice, hidden things.
   both, and reads each need's stage
   from it.
 
+- [x] **G2. The player sees a word**
+  (the maintainer, 2026-12-28: "a word
+  is best, because it depends on the
+  context of the story. Like inventory
+  item descriptions, it needs to be
+  dynamic"). On the character screen
+  only; no number. The word is the
+  story's, not a fixed "Hungry".
+
 ## Needs: hunger, rest, heat and cold
 
 Agreed parts are under "Decided" (G1).
@@ -150,9 +150,18 @@ The rest is proposed, to be confirmed:
   used. A night's sleep fills rest, a
   nap part of it.
 - **Heat and cold.** See G4.
+- **The word shown** (G2). Proposed
+  reading of "dynamic": the story
+  writes the words, as it writes an
+  item's note. Naming a need, it gives
+  a word for each stage that fits the
+  character (a battery: "Charged",
+  "Running low", "Nearly drained"),
+  and the narrator may reword them as
+  the story goes. The app picks the
+  word by stage, so what's shown
+  always matches the formula.
 - **Nothing new on the story screen.**
-  What the character screen shows is
-  G2.
 - **Saves.** A story begun before
   needs has none, and plays as today.
 
