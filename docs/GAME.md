@@ -41,6 +41,26 @@ dice, hidden things.
   Blocks: how much the first needs
   change holds.
 
+- [ ] **G6. How much a meal or a
+  sleep restores, as said by the
+  narrator.** Options: (a) one number
+  from 1 to 10, how far it meets the
+  need (1 a scrap of bread or a doze,
+  10 a whole meal or a full night);
+  (b) a size from a list (a bite, a
+  meal); (c) the minutes it's good
+  for. Recommended: (a): one number
+  again, as for a roll's difficulty
+  and the review's minutes, and it
+  reads the same for any need (a
+  battery's quick charge is a 2). The
+  review's own reading is compared
+  with it by where each leaves the
+  need (the same stage is a match),
+  not number for number, as exactness
+  isn't the point. Blocks: the
+  narrator's and the review's rules.
+
 ## Decided
 
 - [x] **G1. What moves a need: the
@@ -105,6 +125,18 @@ dice, hidden things.
   only; no number. The word is the
   story's, not a fixed "Hungry".
 
+- [x] **Restoring a need: the
+  narrator says it, the review checks
+  it** (the maintainer, 2026-12-28:
+  "the narrator would do it and the
+  reviewer would review"), as with
+  every other change to the character
+  today. How much depends on what was
+  eaten: "a scrap of bread ... might
+  have little impact. But eating a
+  whole meal could leave you full."
+  The form of "how much" is G6.
+
 ## Needs: hunger, rest, heat and cold
 
 Agreed parts are under "Decided" (G1).
@@ -125,10 +157,8 @@ The rest is proposed, to be confirmed:
   the changes it reports today: the
   time the telling showed passing
   since its last reading, in minutes
-  (G5), and whether the
-  telling showed the character eat (a
-  bite, a meal) or sleep (a nap, a
-  night).
+  (G5), and any eating or sleep it
+  read, to check the narrator's.
 - **The formula** (the app's, like
   the dice; no model decides it, and
   no chance is in it). A need's stage
@@ -142,13 +172,14 @@ The rest is proposed, to be confirmed:
   eaten and rested as they went;
   weeks or more, every need starts
   met.
-- **Restoring.** A meal the telling
-  shows fills hunger, a bite part of
-  it; food the character carries is
-  used up through the ledger, as the
-  review already reports an item
-  used. A night's sleep fills rest, a
-  nap part of it.
+- **Restoring.** The narrator stages
+  it as a change, with how much (G6);
+  the review reads the telling for
+  the same; a mismatch goes the way
+  of any other (the narrator's
+  correction, then the judge). Food
+  the character carries is used up
+  through the ledger as an item used.
 - **Heat and cold.** See G4.
 - **The word shown** (G2). Proposed
   reading of "dynamic": the story
