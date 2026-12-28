@@ -142,6 +142,12 @@ final class StyleTests: XCTestCase {
     )
     XCTAssertEqual(lines.turn(before: 4), 1)
     XCTAssertNil(lines.turn(before: 1))
+    // Up from the first message, or with
+    // none, goes to the story's first
+    // line, and stays there.
+    XCTAssertEqual(lines.above(nil), 4)
+    XCTAssertEqual(lines.above(1), 0)
+    XCTAssertEqual(lines.above(0), 0)
     // Down goes to the last suggestion,
     // or the latest line with none.
     XCTAssertEqual(

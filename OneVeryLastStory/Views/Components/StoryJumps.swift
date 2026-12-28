@@ -2,10 +2,17 @@ import SwiftUI
 
 /// Two buttons over the turn box: up to
 /// what the player wrote before (each tap
-/// one turn further back), and down to
-/// the very bottom: the last suggestion,
-/// or the story's latest line if none
-/// show.
+/// one turn further back, then the very
+/// top), and down to the very bottom:
+/// under the last suggestion, or the
+/// story's latest line if none show.
+/// The first and last rows are asked for
+/// at the far edge of the screen, which
+/// the list can't reach, so it stops at
+/// its own end: placed at the near edge,
+/// the last row stopped short of the
+/// space under it, and down from the
+/// very bottom scrolled back up.
 struct StoryJumps: View {
   typealias Jump = (Spot, UnitPoint) -> Void
 
@@ -36,19 +43,19 @@ struct StoryJumps: View {
         "Previous message",
         systemImage: "chevron.up"
       ) {
-        let turn = lines.turn(before: cursor)
-        cursor = turn
-        jump(.line(turn ?? 0), .top)
+        let line = lines.above(cursor)
+        cursor = line
+        jump(
+          .line(line),
+          line == 0 ? .bottom : .top
+        )
       }
-      .disabled(
-        lines.turn(before: cursor) == nil
-      )
       Button(
         "Latest",
         systemImage: "chevron.down"
       ) {
         cursor = nil
-        jump(lines.bottom(end), .bottom)
+        jump(lines.bottom(end), .top)
       }
     }
     .labelStyle(.iconOnly)

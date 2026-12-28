@@ -40,6 +40,14 @@ extension [Line] {
     }?.id
   }
 
+  /// Where the up button goes from the
+  /// line `id`: the player's line before
+  /// it, or the story's first line when
+  /// there's none.
+  func above(_ id: Int?) -> Int {
+    turn(before: id) ?? 0
+  }
+
   /// The row at the very bottom of the
   /// story's screen: `idea`, the last
   /// suggestion shown, or the latest line

@@ -60,9 +60,11 @@ PitchView.swift
 # Taps: the jump buttons scroll the story
 # (UI test).
 StoryJumps.swift
-  let turn = lines.turn(before: cursor)
-  cursor = turn
-  jump(.line(turn ?? 0), .top)
+  let line = lines.above(cursor)
+  cursor = line
+  jump(
+  .line(line),
+  line == 0 ? .bottom : .top
   cursor = nil
   switch spot {
   case let .line(id):

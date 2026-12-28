@@ -618,7 +618,8 @@ As of 2026-12-19:
   serve other languages' surprise
   stories.
 
-- PR 6f: 0.7.8. The story's two jump
+- PR 6f: #72, `v0.7.8-build25`. The
+  story's two jump
   buttons did nothing (the maintainer
   on build 24, 2026-12-27). Since PR
   #59 the row to scroll to went to the
@@ -632,6 +633,20 @@ As of 2026-12-19:
   the history (build 13's arrows
   worked), not reproduced before the
   fix; a check on the phone.
+
+- PR 6g: 0.7.9. The arrows on build
+  25 (the maintainer, 2026-12-27:
+  "working better now"), two things
+  left. Up with no message of the
+  player's before it now goes to the
+  very top (the button was off there).
+  Down stopped with the last
+  suggestion at the screen's edge,
+  short of the space under it, so from
+  the very bottom it scrolled back up;
+  it now goes as far as the story
+  scrolls. `CampaignsTests` checks
+  both. A check on the phone.
 
 ### Next (proposed order)
 
@@ -840,6 +855,78 @@ each finished turn over the same route
 (`Models/ChatGPTCorrection.swift`); the
 scripted sample keeps the turn.
 
+### More game (ideas, not agreed)
+
+The maintainer, playing build 25
+(2026-12-27, in their words in
+[Feedback](FEEDBACK.md)): inventory with
+the narrator and the review is the
+selling point and works; the story
+"needs more 'game'", subtle, and not
+turn-based combat with initiative and
+spell slots. Nothing here is designed,
+agreed or built; each is the
+maintainer's to decide.
+
+- [ ] **Needs: hunger, rest, heat and
+  cold.** Meters the story names for
+  the character, as it names pools (an
+  android's battery, a cyborg's two;
+  an elf may not sleep, a lava creature
+  ignores heat). They drain with the
+  time that passes, eating, sleeping
+  and shelter or clothing restore them,
+  and neglect costs something that
+  fits the character (skills less
+  useful, in the end death). The
+  narrator nudges (peckish, yawning).
+  To settle: whether these are pools
+  (`Sheet.swift`, which the narrator
+  already spends and restores) with a
+  drain rule, or their own kind; how
+  time passed is counted, as nothing
+  keeps a clock today; what the review
+  checks.
+- [ ] **Drop layers?** "We don't need
+  'layers' in this game and this could
+  stay a Novarena concept": the
+  narrator decides how a fight or
+  neglect ends, and the story can end
+  in death. To settle: what replaces
+  harm between unhurt and dead, and
+  what becomes of saves with layers
+  (pre-1.0, they may break).
+- [ ] **Combat without turns.** The
+  player says how the fight should go;
+  the narrator, the review and if need
+  be the judge weigh it against what
+  the character can do. Fights end
+  fast; picking a fight you can't win
+  kills.
+- [ ] **Creativity over dice?** A
+  wonder, not a decision: judge what
+  the player does (caution, a scan, a
+  plan) in place of rolls, "not fully
+  deterministic". To settle: whether
+  rolls go entirely, stay for what
+  can't be judged, or stay hidden; the
+  journal's Rolls and the turn engine's
+  roll-before-display are built on
+  them.
+- [ ] **Hidden things in a place.**
+  The narrator sets up traps, hidden
+  people and items on entering, and
+  hints by the character's abilities.
+  To settle: where what's hidden is
+  kept so the narrator can't change
+  its mind (the journal is the
+  player's to read).
+
+Suggested first step: needs as pools
+with a drain, since pools exist and it
+makes food and sleep matter without
+touching dice or combat. Not started.
+
 ### Faster turns (to try)
 
 From the phone on build 20
@@ -911,10 +998,12 @@ Only 1 applies there.
 - **Check on build 21 (0.7.4), not yet
   played:** tests use the calls build
   20 showed, not a live answer.
-  - [ ] A turn that uses or moves an
-    item: the Turns screen shows no
-    "Refused" note and the review
-    agrees or corrects.
+  - [x] A turn that uses or moves an
+    item: no "Refused" note in 12
+    turns on build 25 (2026-12-27),
+    taking, eating, dropping and
+    leaving things; the review agreed
+    or the narrator revised.
   - [ ] What ChatGPT puts in `zero`.
     It fills unused fields, sometimes
     with a likely value, not a blank.
@@ -930,11 +1019,14 @@ Only 1 applies there.
     1 agreed, turn 2 was revised by
     the narrator. Waits 19 and 29
     seconds.
-  - [ ] On 0.7.5 or later, a turn the
-    review disagrees with: the Turns
-    screen names the steps, with a
-    "Narrator revised" line under a
-    revised turn.
+  - [x] On 0.7.5 or later, a turn the
+    review disagrees with: on build 25
+    the Turns screen read "Review
+    disagreed; narrator revised the
+    turn; review agreed" with
+    "Narrator revised the changes and
+    the story text" under it, on 3 of
+    12 turns.
   - [x] Build 23 (0.7.6), 2026-12-27:
     the turn box is "good enough for
     now". The first surprise story was
@@ -953,13 +1045,26 @@ Only 1 applies there.
     keyboard is down, the text still
     in the box. Drag the story with
     the keyboard up: it goes away.
-  - [ ] On 0.7.8, in a long story: up
-    goes to your last message (again
-    for the one before), down to under
-    the last suggestion.
-  - [ ] "Typical wait" and "Typical
-    review" over a few turns, before
-    anything under "Faster turns".
+  - [x] On 0.7.8 (build 25): the arrows
+    work; two things left, see PR 6g.
+  - [ ] On 0.7.9: up with no message
+    before goes to the very top; down
+    from the very bottom moves
+    nothing.
+  - [ ] Seen in a build 25 screenshot,
+    not asked for: the story shows a
+    line's `**` as typed ("**You got
+    those empties…**"). Either the
+    narrator is told to write plain
+    text or the story draws the bold.
+  - [x] "Typical wait" and "Typical
+    review": 19 and 4 seconds over 12
+    turns on build 25 (2026-12-27). A
+    turn the narrator revised waited
+    39 to 62 seconds, an agreed one 13
+    to 26. The review is quick; the
+    wait is the narrator, and a
+    revision about triples it.
   - [ ] Which code a used-up five-hour
     window sends (shown under the
     message since 0.7.2; still not
@@ -967,9 +1072,14 @@ Only 1 applies there.
 - **Open decisions** (the maintainer's;
   nothing is built):
   - [ ] Which of "Faster turns (to
-    try)" to build first. Suggested:
-    lower reasoning effort on the
-    review, after the timings above.
+    try)" to build first. The timings
+    above change the suggestion: the
+    review takes 4 seconds, so there
+    is little to save there. Suggested
+    now: lower reasoning effort on the
+    narrator, and look at why 3 of 12
+    turns needed a revision, as each
+    one triples the wait.
   - [ ] Leaving while a story begins
     ([Feedback](FEEDBACK.md), build 13,
     item 6): ask iOS for background
