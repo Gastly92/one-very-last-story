@@ -50,27 +50,6 @@ dice, hidden things.
   Blocks: how much the first needs
   change holds.
 
-- [ ] **G5. How the review says the
-  time.** The maintainer, 2026-12-28:
-  unsure about spans; the narrator
-  "just sets a difficulty, which is a
-  single number for a dice roll", and
-  the review could do as much.
-  Options: (a) one number, the minutes
-  the telling showed passing (0 for
-  none); (b) one number, in hours;
-  (c) a span from a list. Recommended:
-  (a). It is one number, as asked.
-  Hours would round a short turn to 0,
-  so a long crawl of short turns would
-  never add up to a meal missed;
-  minutes add up. The app keeps the
-  time since the character last ate
-  and last slept, adds the number to
-  both, and reads each need's stage
-  from it. Blocks: the review's report
-  and what a need stores.
-
 ## Decided
 
 - [x] **G1. What moves a need: the
@@ -110,6 +89,22 @@ dice, hidden things.
     hungry near a restaurant, late at
     night already at the inn.
 
+- [x] **G5. The review says the time
+  as one number: minutes** (the
+  maintainer, 2026-12-28: "this one
+  number to show minutes per turn,
+  determined by the reviewer is
+  great"). The minutes the telling
+  showed passing, 0 for none, as the
+  narrator gives a roll one number
+  for its difficulty. Minutes, not
+  hours, so short turns add up; not a
+  span from a list. The app keeps the
+  time since the character last ate
+  and last slept, adds the number to
+  both, and reads each need's stage
+  from it.
+
 ## Needs: hunger, rest, heat and cold
 
 Agreed parts are under "Decided" (G1).
@@ -129,8 +124,8 @@ The rest is proposed, to be confirmed:
 - **What the review reports.** With
   the changes it reports today: the
   time the telling showed passing
-  since its last reading (how it's
-  said is G5), and whether the
+  since its last reading, in minutes
+  (G5), and whether the
   telling showed the character eat (a
   bite, a meal) or sleep (a nap, a
   night).
