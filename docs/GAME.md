@@ -28,41 +28,28 @@ dice, hidden things.
   Blocks: the rules sent to the
   narrator.
 
-- [ ] **G4. Heat and cold in the first
-  version?** The maintainer's notes on
-  G1 speak of hunger and tiredness
-  only. Options: (a) hunger and rest
-  first, heat and cold later; (b) all
-  together. Recommended: (a). Heat and
-  cold follow the place and what's
-  worn, not time, so they need their
-  own rule; hunger and rest share one.
-  Blocks: how much the first needs
-  change holds.
-
-- [ ] **G6. How much a meal or a
-  sleep restores, as said by the
-  narrator.** Options: (a) one number
-  from 1 to 20, how far it meets the
-  need (1 a crumb, 5 a scrap of bread
-  or a doze, 20 a whole meal or a full
-  night); (b) the same from 1 to 10;
-  (c) a size from a list (a bite, a
-  meal); (d) the minutes it's good
-  for. Recommended: (a), the
-  maintainer's suggestion
-  (2026-12-28, "for more
-  flexibility"): one number, on the
-  scale the narrator already uses for
-  a d20's difficulty, with room
-  between a snack and a light meal.
-  Each point is a twentieth of the
-  need. The finer scale can't cause
-  more disputes: the review's reading
-  is compared by where each leaves the
-  need (the same stage is a match),
-  not number for number. Blocks: the
-  narrator's and the review's rules.
+- [ ] **G4. Heat and cold now, by one
+  more number from the review?** The
+  maintainer asked why not now
+  (2026-12-28). Claude had recommended
+  later only because they follow the
+  place and what's worn, not time, so
+  they need a rule of their own.
+  Options: (a) now, by this rule: with
+  the minutes, the review gives how
+  harsh the place was for this
+  character as dressed, from -20
+  (deadly cold) through 0
+  (comfortable) to 20 (deadly heat);
+  (b) later. Recommended: (a). The
+  rule is small, and what's worn makes
+  the inventory matter. Known limit:
+  the review has to weigh clothes,
+  shelter and the character's nature
+  itself, and nothing checks it, as
+  with the minutes. Blocks: the
+  review's report and how much the
+  first needs change holds.
 
 ## Decided
 
@@ -140,6 +127,23 @@ dice, hidden things.
   whole meal could leave you full."
   The form of "how much" is G6.
 
+- [x] **G6. How much is restored: one
+  number from 1 to 20** (the
+  maintainer, 2026-12-28: "1 to 20 is
+  flavorful"). How far a meal or a
+  sleep meets the need: 1 a crumb, 5 a
+  scrap of bread or a doze, 20 a whole
+  meal or a full night. Each point is
+  a twentieth of the need. The scale
+  is the d20's, which the narrator
+  already uses for difficulty. Turned
+  down: 1 to 10, sizes from a list,
+  minutes. Proposed with it: the
+  review's reading is compared by
+  where each leaves the need (the same
+  stage is a match), not number for
+  number.
+
 ## Needs: hunger, rest, heat and cold
 
 Agreed parts are under "Decided" (G1).
@@ -196,7 +200,21 @@ The rest is proposed, to be confirmed:
   correction, then the judge). Food
   the character carries is used up
   through the ledger as an item used.
-- **Heat and cold.** See G4.
+- **Heat and cold** (if G4 is (a)).
+  One reading for both, with
+  comfortable in the middle. The app
+  moves it toward cold or heat by the
+  review's number and the minutes, so
+  a blizzard chills in minutes and a
+  brisk evening takes hours; at 0 it
+  eases back to comfortable with time.
+  So the narrator restores nothing:
+  a fire, a coat or a doorway shows in
+  the next number. One turn moves it
+  one stage at most, as with the other
+  needs. The opening says what the
+  character ignores (a lava creature,
+  heat).
 - **The word shown** (G2). Proposed
   reading of "dynamic": the story
   writes the words, as it writes an
