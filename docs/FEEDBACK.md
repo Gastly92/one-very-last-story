@@ -53,10 +53,9 @@ and leaving things behind.
    think this game should have turn
    based combat with initiative and
    spell slots like DnD." Inspired by
-   Skyrim's survival mode. Ideas, none
-   agreed or built; the open questions
-   are in [the roadmap](ROADMAP.md)
-   under "More game".
+   Skyrim's survival mode. Since
+   agreed, with changes, in [the
+   plan](GAME.md); not built.
    - **Hunger.** "Over time your
      character gets hungry and needs to
      eat." "Eating it didn't do much of

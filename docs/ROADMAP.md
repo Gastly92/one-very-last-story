@@ -867,7 +867,7 @@ each finished turn over the same route
 (`Models/ChatGPTCorrection.swift`); the
 scripted sample keeps the turn.
 
-### More game (ideas, not agreed)
+### More game (agreed, not built)
 
 The maintainer, playing build 25
 (2026-12-27, in their words in
@@ -876,68 +876,17 @@ the narrator and the review is the
 selling point and works; the story
 "needs more 'game'", subtle, and not
 turn-based combat with initiative and
-spell slots. Nothing here is designed,
-agreed or built; each is the
-maintainer's to decide.
-
-- [ ] **Needs: hunger, rest, heat and
-  cold.** Meters the story names for
-  the character, as it names pools (an
-  android's battery, a cyborg's two;
-  an elf may not sleep, a lava creature
-  ignores heat). They drain with the
-  time that passes, eating, sleeping
-  and shelter or clothing restore them,
-  and neglect costs something that
-  fits the character (skills less
-  useful, in the end death). The
-  narrator nudges (peckish, yawning).
-  To settle: whether these are pools
-  (`Sheet.swift`, which the narrator
-  already spends and restores) with a
-  drain rule, or their own kind; how
-  time passed is counted, as nothing
-  keeps a clock today; what the review
-  checks.
-- [ ] **Drop layers?** "We don't need
-  'layers' in this game and this could
-  stay a Novarena concept": the
-  narrator decides how a fight or
-  neglect ends, and the story can end
-  in death. To settle: what replaces
-  harm between unhurt and dead, and
-  what becomes of saves with layers
-  (pre-1.0, they may break).
-- [ ] **Combat without turns.** The
-  player says how the fight should go;
-  the narrator, the review and if need
-  be the judge weigh it against what
-  the character can do. Fights end
-  fast; picking a fight you can't win
-  kills.
-- [ ] **Creativity over dice?** A
-  wonder, not a decision: judge what
-  the player does (caution, a scan, a
-  plan) in place of rolls, "not fully
-  deterministic". To settle: whether
-  rolls go entirely, stay for what
-  can't be judged, or stay hidden; the
-  journal's Rolls and the turn engine's
-  roll-before-display are built on
-  them.
-- [ ] **Hidden things in a place.**
-  The narrator sets up traps, hidden
-  people and items on entering, and
-  hints by the character's abilities.
-  To settle: where what's hidden is
-  kept so the narrator can't change
-  its mind (the journal is the
-  player's to read).
-
-Suggested first step: needs as pools
-with a drain, since pools exist and it
-makes food and sleep matter without
-touching dice or combat. Not started.
+spell slots. Talked through 2026-12-28
+and 29: hunger and rest, damage and
+defense, fights in exchanges, hidden
+things, quests, and new roles beside
+the narrator (the Keeper, the Guardian,
+the Joker). The decisions, how each is
+meant to work and the order of pull
+requests are in
+[More game: the plan](GAME.md). First
+is strengths and rolls for several at
+once (0.8.0).
 
 ### Faster turns (to try)
 
