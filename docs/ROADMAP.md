@@ -918,7 +918,7 @@ maintainer's to decide.
   full sheets for foes, companions and
   places, and shows only what's found
   (2026-12-29, G13 and G19 in [the
-  plan](GAME.md)). Open: G17, G18.
+  plan](GAME.md)). Open: G26, G27.
   Not built.
 
 The plan for these, with its open

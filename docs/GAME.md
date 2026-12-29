@@ -89,34 +89,37 @@ dice, hidden things.
   through the layers. Recommended:
   (a). Blocks: fights.
 
-- [ ] **G17. When a place and who's in
-  it are made up.** Options: (a) one
-  request of its own for each new
-  place, sent once the turn that
-  brings the player there is told, so
-  it's written while they read and
-  type; (b) by the narrator within the
-  turn, with no request more but a
-  longer wait, as the narrator is the
-  slow part; (c) piece by piece, when
-  the player looks. Recommended: (a).
-  It's a request more per place, not
-  per turn. (c) isn't settled ahead,
-  which is the point. Blocks: how
-  places are built.
-- [ ] **G18. What the narrator knows of
-  hidden things.** Options: (a) a hint
-  and how each could be found, but not
-  what it is, until it's found, when
-  the app tells it; (b) everything,
-  with a rule not to give it away.
-  Recommended: (a): it can't let slip,
-  or bend, what it hasn't been told.
-  Where what it told sits oddly with
-  what's there, the review, which sees
-  everything, catches it (G21).
-  Blocks: the narrator's
-  rules and the search step.
+- [ ] **G26. When the world's maker
+  makes a place.** It can't be after
+  the turn that enters it, as first
+  proposed: the narrator would be
+  describing a place that doesn't
+  exist yet. Options: (a) ahead: each
+  place names its ways out, and on
+  arriving, one request in the
+  background makes what lies beyond
+  them, while the player reads; going
+  somewhere not made yet waits for it;
+  (b) at the door, always waiting.
+  Recommended: (a). Blocks: places.
+- [ ] **G27. Looking where nothing was
+  made.** The player searches a drawer
+  the place's sheet doesn't have.
+  Options: (a) nothing of note is
+  there, with no request; (b) the
+  world's maker is asked on the spot,
+  at one more request and a wait.
+  Recommended: (a): quick, and it
+  can't be talked into a find. Blocks:
+  the search step.
+- [ ] **G28. What to call it.** The
+  maintainer's "lore master (need a
+  better name)". Options: Keeper,
+  Worldbuilder, Architect. Recommended:
+  Keeper: one plain word beside
+  narrator, reviewer and judge, for
+  the one who keeps the world and its
+  secrets. Used below until decided.
 
 - [ ] **G20. Does a creative plan make
   the narrator's own rolls easier?**
@@ -375,6 +378,59 @@ dice, hidden things.
   sheet for everyone, for immersion,
   with a warning that it takes time.
   Not in the first version.
+
+- [x] **G17. A fourth role makes the
+  world** (the maintainer,
+  2026-12-29): its lore, its places,
+  and their inventories and layers,
+  hidden things included. The app
+  stores them. Turned down: the
+  narrator making them.
+- [x] **G18. The narrator doesn't know
+  what's hidden** (the maintainer,
+  2026-12-29). It turns what the
+  player says into movement in the
+  world, "but doesn't know what's
+  there either". Why: in the MCP
+  games the one narrator "was often
+  very forgiving": the guard checked
+  was the right one, the lockbox in
+  the middle of the room had the map.
+
+## Who does what
+
+Agreed (G17, G18), in the maintainer's
+terms:
+
+- **Narrator**: drives the story, sets
+  difficulties, and keeps things
+  moving; "sort of the angel/devil" on
+  the character's shoulder.
+- **Reviewer**: reads each turn, passes
+  time, and looks out for the player.
+- **Keeper** (G28): makes the world,
+  its places and who and what is in
+  them, hidden things included.
+- **Judge**: settles disputes between
+  the others.
+- **App**: stores everything, rolls,
+  and does the sums.
+
+Proposed for the Keeper:
+
+- **It works before the player acts**,
+  and isn't told what they're trying
+  to do or hoping to find, so it can't
+  be kind or cruel about it.
+- **It's told the story so far**, the
+  journal and the places made, so the
+  world holds together.
+- **Anything the story can't go on
+  without** can be reached at least
+  two ways, so one missed key never
+  ends it.
+- **It isn't asked every turn**: only
+  for new places and people (G26).
 
 ## Needs: hunger and rest
 
@@ -671,17 +727,26 @@ confirmed:
   held. A place's layers are what
   stands in the way (a door, a ward,
   ice over a lake).
-- **Each hidden thing** has where it
-  is, a hint, how it could be found
-  and how hard that is. A trap is a
-  hidden thing with a damage die.
-- **Finding it**: the player looks,
-  asks or uses something; the narrator
-  judges whether that reaches it, with
-  a roll if it could fail, and the app
-  then says what's there. The review
-  checks that what's told as found is
-  what was there.
+- **A place has spots** the player can
+  see (the hearth, a lockbox, the
+  guard by the door). A hidden thing
+  belongs to one, with what it takes
+  to find it. A trap is a hidden thing
+  with a damage die.
+- **The narrator gets what's in plain
+  sight**, as the Keeper wrote it,
+  small signs included (scratches by
+  the hearth). It isn't told what a
+  sign means, or which spots hide
+  something.
+- **Finding it**: the narrator names
+  the spot the player's words reach;
+  the app looks it up and answers with
+  what's there, what it takes (a roll,
+  a key, the right question), or
+  nothing. No request to a model. The
+  review sees the whole sheet and
+  checks the telling against it.
 - **Taking it** moves it from one
   sheet to another in the ledger, so
   nobody can take what isn't there, or
@@ -711,10 +776,11 @@ rules sent to the models. Version
    each in the story. First, as every
    later step rolls with it.
 2. **Damage and defense** (G4, G8 to
-   G12, G24). The turn ends on the blow, the
-   review gives the defense, the app
-   rolls. The character only. The
-   riskiest for how it plays, so early.
+   G12, G24). The turn ends on the
+   blow, the review gives the defense,
+   the app rolls. The character only.
+   The riskiest for how it plays, so
+   early.
 3. **Needs** (G1 to G3, G5, G6, G23).
    The review's minutes, hunger and
    rest, their words on the character
@@ -725,14 +791,16 @@ rules sent to the models. Version
 4. **Sheets for companions and foes**
    (G13, G14, G22, G25). Layers,
    strengths and things for each,
-   blows for anyone, fights in
-   exchanges, crowds on one sheet.
+   made by the Keeper (G17), blows
+   for anyone, fights in exchanges,
+   crowds on one sheet.
 5. **What people hide** (G19, G21).
    What's kept and not shown, stealing
    and searching settled by the ledger.
-6. **Places** (G17, G18). A place made
-   while the player reads, hidden
-   things, traps, finding them.
+6. **Places** (G17, G18, G26, G27).
+   Places made by the Keeper while the
+   player reads, hidden things, traps,
+   finding them.
 
 Each step carries its tests, its
 snapshots and the sample story's part.
