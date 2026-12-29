@@ -572,11 +572,23 @@ places):
 - **The turn never waits for the
   Joker**: if the player sends first,
   what it did counts from the turn
-  after. A place the player walks into
-  is the one thing waited for (G26).
+  after. Only the Keeper is waited
+  for: a place walked into, or one
+  searched before it's finished (G26).
 - **It lands between turns only**, so
   the world never changes halfway
   through one.
+- **The Scribe checks it on landing**,
+  against the story as it is by then:
+  the same story, not reopened or
+  taken back since, the same place,
+  and nothing the player has seen or
+  been told in the meantime, a spot
+  they found empty included. What
+  doesn't fit is dropped. So "once
+  seen, it's true" (G37) is kept by
+  the app and its tests, not left to
+  the models.
 - **Not after every turn**: a hidden
   roll by the Scribe says when the
   Joker stirs, more often when things
@@ -849,9 +861,14 @@ Player   App (Scribe)   Narrator   Keeper  Guardian
 - The dice are rolled once, when the
   turn is saved, whether or not the
   narrator had to correct it first.
-- If the Guardian's answer can't be
-  used, the damage is still rolled,
-  against a middling d6.
+- **If the Guardian's answer is missing
+  or can't be used**, no harm is saved
+  on that alone: a failed request must
+  not turn immunity into a wound, or
+  kill. The turn is kept, unsettled,
+  so it can be tried again. What
+  happens if it keeps failing is
+  decided in step 2.
 - A blow that leaves nothing in any
   layer asks the narrator once more,
   right away, to tell the end: rare,
@@ -933,13 +950,35 @@ to be confirmed:
   sign means, or which spots hide
   something.
 - **Finding it**: the narrator names
-  the spot the player's words reach;
-  the Scribe looks it up and answers
-  with what's there, what it takes (a
-  roll, a key, the right question), or
-  that nothing was made. No request to
-  a model. The Keeper checks the
-  telling against the whole sheet.
+  the spot the player's words reach
+  and how they go about it. The Scribe
+  looks it up, does any roll itself,
+  and answers only with what the
+  character may now know: the thing,
+  if what it takes has been met; what
+  anyone there would see (the box is
+  locked); or "nothing found". No
+  request to a model. The Keeper
+  checks the telling against the whole
+  sheet.
+- **The answer never gives a secret
+  away**: not that something is there,
+  nor what it would take. A failed
+  search and a spot with nothing made
+  both come back "nothing found", with
+  a roll for either, and are told as
+  not finding, not as proof it's
+  empty. Nor does the Journal, or a
+  correction the Keeper asks for, say
+  more.
+- **The test for it**: two guards, and
+  a clue that points to the second.
+  Search the first; save and open the
+  story again; search the second. The
+  key stays where it was made, and
+  neither what's sent to the narrator
+  nor the Journal has it before it's
+  found.
 - **Where nothing was made** (G27),
   the narrator fills it in with
   ordinary things: string in a drawer,
@@ -1052,6 +1091,17 @@ Agreed: G26. Proposed, to be confirmed:
   reads: what's hidden, what people
   carry. So nothing is spent on rooms
   nobody enters.
+- **Ready to enter isn't ready to
+  search.** Until the rest is in, the
+  place is marked unfinished. A turn
+  that searches, takes, or asks
+  someone there for what they know
+  waits for it, and isn't answered
+  "nothing found" (G27) meanwhile. The
+  Keeper isn't told what the player
+  tried. If its request fails, it's
+  asked again; the turn is kept, to
+  send again.
 - **Into the backrooms** goes a place
   the player has left behind without
   seeing it or being told of it.
@@ -1065,9 +1115,10 @@ Agreed: G26. Proposed, to be confirmed:
 - **Kept to a number** (say 20), the
   oldest dropped first, and only for
   the story they were made in.
-- **An exit not ready yet** is the one
-  thing a turn waits for; a backroom
-  that fits spares that too.
+- **What a turn waits for**: an exit
+  not ready yet, unless a backroom
+  fits, and an unfinished place being
+  searched. Nothing else.
 
 ## Building it (proposed)
 
@@ -1128,6 +1179,14 @@ Decided later, when its step comes:
 - Times of peace (G32): not designed.
 - A full sheet for everyone in a crowd
   (G22): maybe a setting.
+- What a turn does when the Guardian
+  can't be reached, or answers with
+  something unusable, again and again
+  (step 2): ask the player to try
+  later, drop the blow, or a stand-in
+  defense that can't kill or undo an
+  immunity. An open choice for the
+  maintainer.
 - The numbers (how long a need lasts,
   die sizes, how often the Joker
   stirs): starting values with each
