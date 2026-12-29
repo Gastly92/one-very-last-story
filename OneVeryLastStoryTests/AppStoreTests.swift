@@ -36,7 +36,10 @@ final class AppStoreTests: XCTestCase {
         Shot(
           name: "1-story",
           caption:
-            "Play a story, a turn at a time",
+            """
+            Play a story,
+            a turn at a time
+            """,
           view: story
         ),
         Shot(

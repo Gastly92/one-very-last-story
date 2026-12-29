@@ -455,8 +455,8 @@ live campaign state, or connector URLs.
   screen whose jump fails; only the store
   error, which needs a store that failed
   at launch, gets its own. A test of the
-  jump itself uses `App.jump`, which
-  fails if the app was launched instead
+  jump itself uses `app.jump(to:)`, which
+  fails instead of launching the app
   (`JumpTests`). Tests that need launch
   arguments, a kept store or to launch
   again (`app.launch()`) use `App.start`.
