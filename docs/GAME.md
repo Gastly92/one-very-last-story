@@ -28,27 +28,24 @@ dice, hidden things.
   Blocks: the rules sent to the
   narrator.
 
-- [ ] **G7. Clothes, shelter and the
-  character's nature in the heat
-  number.** The place alone isn't
-  enough: a fur cloak and a lava
-  creature both change what the same
-  blizzard does. Options: (a) the
-  review's number is what reaches the
-  character, after shelter and what's
-  worn, and the opening names the
-  range this character is comfortable
-  in (a person about 9 to 12, a lava
-  creature 15 to 20); (b) the number
-  is the place alone, and each piece
-  of clothing carries its own number
-  for the app to add. Recommended:
-  (a): it keeps to one number, and the
-  review already sees what the
-  character has and where it's worn.
-  (b) needs a warmth number kept true
-  on every item. Blocks: the review's
-  rules and what the opening writes.
+- [ ] **G8. What harm lands on, if
+  layers go.** Options: (a) one
+  condition for the character, shown
+  as a word the story writes (a needs-
+  like stage: "Unhurt", "Limping",
+  "Barely standing"), nothing named in
+  between; (b) keep layers as they
+  are; (c) nothing kept: the narrator
+  remembers wounds from the story.
+  Recommended: (a). It drops layers as
+  the maintainer leans to, works as
+  needs do, and the app still knows
+  how near the end is, which with (c)
+  only the narrator would. Armor and
+  wards stay as items and skills that
+  make the narrator's harm smaller.
+  Blocks: harm, G3 and what the
+  character screen shows.
 
 ## Decided
 
@@ -143,18 +140,23 @@ dice, hidden things.
   stage is a match), not number for
   number.
 
-- [x] **G4. Heat and cold now, by one
-  number from 0 to 20** (the
-  maintainer, 2026-12-28: "0 is like
-  absolute zero freezing, and 20 is
-  volcano lava"). The review gives it
-  with the minutes. Comfortable is
-  around the middle for a person.
-  Turned down: leaving heat and cold
-  for later, and a scale from -20 to
-  20 around comfortable.
+- [x] **G4. Heat and cold aren't
+  needs: they're harm, like anything
+  sudden** (the maintainer,
+  2026-12-29): "Hunger and rest occur
+  over time, while heat and cold can
+  be sudden", and so can "fall damage,
+  heavy hail, rock slide, all sorts of
+  events". "Let's keep it dynamic." So
+  no heat meter and no heat number
+  from the review. This replaces a
+  scale from 0 (absolute zero) to 20
+  (lava) agreed the day before, and
+  with it G7 (how clothes count in
+  that number), which was never
+  settled and is no longer needed.
 
-## Needs: hunger, rest, heat and cold
+## Needs: hunger and rest
 
 Agreed parts are under "Decided" (G1).
 The rest is proposed, to be confirmed:
@@ -210,23 +212,6 @@ The rest is proposed, to be confirmed:
   correction, then the judge). Food
   the character carries is used up
   through the ledger as an item used.
-- **Heat and cold.** One reading for
-  both, with comfortable in the
-  middle. The app moves it toward cold
-  or heat by how far the review's
-  number (G4) is outside the
-  character's comfortable range (G7)
-  and by the minutes, so a blizzard
-  chills in minutes and a brisk
-  evening takes hours; inside the
-  range it eases back with time. So
-  the narrator restores nothing: a
-  fire, a coat or a doorway shows in
-  the next number. One turn moves it
-  one stage at most, as with the other
-  needs, except where the telling
-  itself ends the character (a fall
-  into lava), which is the narrator's.
 - **The word shown** (G2). Proposed
   reading of "dynamic": the story
   writes the words, as it writes an
@@ -242,9 +227,34 @@ The rest is proposed, to be confirmed:
 - **Saves.** A story begun before
   needs has none, and plays as today.
 
+## Harm from the world
+
+Agreed: anything that happens to the
+character can hurt them, with no fixed
+list and no meter for any one cause
+(G4). Proposed, to be confirmed:
+
+- The narrator stages it as `hurt`, as
+  today, with how bad it is from 1 to
+  20 (1 a bruise, 20 what no one like
+  this character survives), the scale
+  used for rolls and meals. The review
+  reads the telling for the same, as
+  it does harm today.
+- The narrator weighs who the
+  character is and what they wear or
+  carry: a fur cloak in a blizzard, a
+  lava creature in a fire (no harm at
+  all), a helmet under a rock slide.
+- Lasting cold or heat is the narrator
+  hurting the character again as the
+  story goes on, with a warning first
+  ("your fingers go numb").
+- What the harm lands on is G8.
+
 ## Layers
 
-Not talked through yet.
+Being talked through: G8.
 
 ## Combat without turns
 
