@@ -220,24 +220,6 @@ struct Save: Codable, Equatable, Sendable {
   }
 }
 
-/// A d20 rolled for an action, saved before
-/// anyone sees it.
-struct Roll: Codable, Equatable, Sendable {
-  /// The action it settles, unique within
-  /// its turn.
-  let action: String
-  let label: String
-  let target: Int
-  let result: Int
-  /// How many paragraphs of the turn's
-  /// narration were told before it, so the
-  /// story keeps its place. `nil` before
-  /// 0.5.0: those rolls come first.
-  var after: Int?
-
-  var passed: Bool { result >= target }
-}
-
 /// A finished turn.
 struct Entry: Codable, Equatable, Sendable {
   let id: String

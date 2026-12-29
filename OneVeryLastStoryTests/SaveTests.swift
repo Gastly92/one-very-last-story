@@ -37,7 +37,8 @@ final class SaveTests: XCTestCase {
     )
     XCTAssertEqual(
       story[2].text,
-      "Pick the chest’s lock: rolled 14, "
+      "Pick the chest’s lock: rolled 14 + "
+        + "2 (Lockpicking) = 16, "
         + "needed 10: success"
     )
     XCTAssertEqual(
@@ -81,7 +82,8 @@ final class SaveTests: XCTestCase {
     )
     XCTAssertEqual(
       rows[1].detail,
-      "Rolled 14, needed 10: success"
+      "Rolled 14 + 2 (Lockpicking) = 16, "
+        + "needed 10: success"
     )
     XCTAssertEqual(
       save.rollSummary, "2 rolls"

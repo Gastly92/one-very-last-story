@@ -204,8 +204,8 @@ final class StreamingTests: XCTestCase {
       ),
       (
         .raw("roll", """
-          {"action":"a","label":"A",\
-          "target":5,"cost":\
+          {"action":"a","target":5,\
+          "tries":[{"label":"A"}],"cost":\
           [{"kind":"use","amount":1}]}
           """),
         .invalid("use")

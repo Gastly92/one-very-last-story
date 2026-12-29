@@ -239,10 +239,12 @@ extension ChatGPT {
     about theirs (no `who`, `join` or \
     `leave`). Pools and skills aren't \
     yours to report either (no `spend`, \
-    `restore`, `grow`, `learn` or \
-    `forget`), nor are items' details or \
+    `restore`, `grow`, `learn`, `forget` \
+    or `rate`), nor are items' details or \
     the carrying limit (no `describe` or \
-    `limit`). Don't judge the \
+    `limit`). A roll that starts with \
+    someone's name is theirs, not the \
+    character's. Don't judge the \
     story or the rules, and don't count \
     what the text only plans or imagines.
 

@@ -18,17 +18,6 @@ struct TurnContext: Sendable {
   var message: String { pending.message }
 }
 
-/// A roll the narrator asks for. `cost` is
-/// what the action takes whatever the roll
-/// (an arrow once it's fired): staged before
-/// rolling, and fixed once it's rolled.
-struct Request: Equatable, Sendable {
-  let action: String
-  let label: String
-  let target: Int
-  var cost: [Effect] = []
-}
-
 /// How a turn ends: the narration, the next
 /// suggestions, and where the sample is. A
 /// narrator that writes as it goes adds

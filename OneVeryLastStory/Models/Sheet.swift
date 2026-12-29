@@ -29,9 +29,11 @@ struct Pool: Codable, Equatable,
 }
 
 /// A skill, an ability or a passive the
-/// character has, with the narrator's note
-/// on it, and for one that draws on a
-/// pool, which and how much.
+/// character or a companion has, with the
+/// narrator's note on it, its number if it
+/// has one (`Trait.strength`), and for one
+/// that draws on a pool, which and how
+/// much.
 struct Trait: Codable, Equatable,
   Identifiable, Sendable {
   enum Kind: String, Codable, CaseIterable,
@@ -62,6 +64,9 @@ struct Trait: Codable, Equatable,
   var note: String
   var pool: String?
   var cost: Int?
+  /// What it adds to a roll that leans on
+  /// it (since 0.8.0), in `bounds`.
+  var bonus: Int?
 
   var id: String { name }
 
@@ -79,7 +84,9 @@ struct Trait: Codable, Equatable,
   /// The entry as kept: trimmed and cut
   /// to the lengths above, with a cost
   /// only if it's at least one and names a
-  /// pool. `nil` without a name.
+  /// pool, and a number held to `bounds`
+  /// (0 is none: a model fills it in).
+  /// `nil` without a name.
   var kept: Self? {
     let short = name.cut(to: Self.nameLength)
     guard !short.isEmpty else {
@@ -94,7 +101,9 @@ struct Trait: Codable, Equatable,
       kind: kind,
       note: note.cut(to: Self.noteLength),
       pool: priced ? well : nil,
-      cost: priced ? cost : nil
+      cost: priced ? cost : nil,
+      bonus: bonus == 0 ? nil
+        : bonus?.held(to: Self.bounds)
     )
   }
 }
@@ -128,13 +137,21 @@ extension [Trait] {
 /// skills: spending from a pool or
 /// restoring it, and growth (a pool made
 /// or made larger, a trait learned,
-/// changed or lost).
+/// changed or lost). `rate` sets a
+/// trait's number; the story's receipt
+/// says what it was `from`
+/// (`Save.spelling`).
 enum Power: Codable, Equatable, Sendable {
   case spend(pool: String, amount: Int)
   case restore(pool: String, amount: Int)
   case grow(pool: String, amount: Int)
   case learn(Trait)
   case forget(String)
+  case rate(
+    skill: String,
+    bonus: Int,
+    from: Int? = nil
+  )
 
   /// What the change did, e.g. "Mana −2".
   var receipt: String {
@@ -150,11 +167,24 @@ enum Power: Codable, Equatable, Sendable {
           """
       )
     case .learn(let trait):
-      String(
+      trait.strength.map {
+        String(localized: """
+          Learned: \(trait.name) \($0)
+          """)
+      } ?? String(
         localized: "Learned: \(trait.name)"
       )
     case .forget(let name):
       String(localized: "Lost: \(name)")
+    case let .rate(skill, bonus, from?):
+      String(localized: """
+        \(skill) \(from.signed) to \
+        \(bonus.signed)
+        """)
+    case let .rate(skill, bonus, nil):
+      String(localized: """
+        \(skill) to \(bonus.signed)
+        """)
     }
   }
 }
@@ -199,7 +229,9 @@ extension Save {
     case .learn(let trait):
       try learn(trait)
     case .forget(let name):
-      traits.remove(at: try knack(name))
+      try traits.forget(name)
+    case let .rate(name, bonus, _):
+      try traits.rate(name, bonus)
     }
   }
 
@@ -216,22 +248,6 @@ extension Save {
       .cut(to: Pool.nameLength)
       .lowercased()
     let slot = pools.firstIndex {
-      $0.name.lowercased() == key
-    }
-    guard let slot else {
-      throw LedgerError.missing(name)
-    }
-    return slot
-  }
-
-  /// Where the trait named `name` is.
-  private func knack(
-    _ name: String
-  ) throws -> Int {
-    let key = name
-      .cut(to: Trait.nameLength)
-      .lowercased()
-    let slot = traits.firstIndex {
       $0.name.lowercased() == key
     }
     guard let slot else {
@@ -285,13 +301,8 @@ extension Save {
     if let pool = entry.pool {
       entry.pool = pools[try well(pool)].name
     }
-    if let slot = try? knack(entry.name) {
-      traits[slot] = entry
-      return
-    }
-    guard traits.count < Trait.most else {
-      throw LedgerError.tooMany(entry.name)
-    }
-    traits.append(entry)
+    try traits.learn(
+      entry, most: Trait.most
+    )
   }
 }

@@ -1,14 +1,23 @@
 {
   "sourceLanguage": "en",
   "strings": {
+    "%@ %@ to %@": {
+      "comment": "A skill's number changed, e.g. Swordplay +7 to +3."
+    },
     "%@ (%@)": {
       "comment": "A change to what a companion carries, then their name, e.g. Rope +1 (Bram)."
+    },
+    "%@ + %lld (%@)": {
+      "comment": "A die with what's added to it and why, e.g. 9 + 4 (Nimble)."
     },
     "%@ +%lld": {
       "comment": "An item gained or a pool restored, e.g. Rope +1."
     },
     "%@ +%lld layer": {
       "comment": "A layer gained or grown, e.g. Ward +4 layer."
+    },
+    "%@ = %lld": {
+      "comment": "A die's sum, e.g. 9 + 4 (Nimble) = 13."
     },
     "%@ grows by %lld": {
       "comment": "A pool that now holds more, e.g. Mana grows by 2."
@@ -31,6 +40,15 @@
     "%@ put away": {
       "comment": "An item the story put back in the pack, e.g. Dagger put away."
     },
+    "%@ to %@": {
+      "comment": "A skill's new number, e.g. Swordplay to +3."
+    },
+    "%@ · %@": {
+      "comment": "Whose roll it is, then what they tried, e.g. Mira · Leap the gap."
+    },
+    "%@ − %lld (%@)": {
+      "comment": "A die with what's taken off it and why, e.g. 9 − 2 (Heavy)."
+    },
     "%@ −%lld": {
       "comment": "An item used or a pool spent, e.g. Arrow −1."
     },
@@ -40,11 +58,11 @@
     "%@: noted": {
       "comment": "An item’s details were noted (shown to the narrator only), e.g. Rope: noted."
     },
-    "%@: rolled %lld, needed %lld: failure": {
-      "comment": "A roll in the story: the action, the result and the target."
+    "%@: rolled %@, needed %lld: failure": {
+      "comment": "A roll in the story: the action (with whose it is), the die or its sum, and the target, e.g. Mira · Leap the gap: rolled 9 + 4 (Nimble) = 13, needed 12: success."
     },
-    "%@: rolled %lld, needed %lld: success": {
-      "comment": "A roll in the story: the action, the result and the target."
+    "%@: rolled %@, needed %lld: success": {
+      "comment": "A roll in the story: the action (with whose it is), the die or its sum, and the target, e.g. Mira · Leap the gap: rolled 9 + 4 (Nimble) = 13, needed 12: success."
     },
     "%lld %@": {
       "comment": "What one use of an ability takes: how much, of which pool, e.g. 2 Mana."
@@ -218,6 +236,9 @@
     "Learned: %@": {
       "comment": "A skill the character gained or changed, e.g. Learned: Spark."
     },
+    "Learned: %@ %@": {
+      "comment": "A skill the character gained, with its number, e.g. Learned: Swordplay +2."
+    },
     "Leave the tower": {},
     "Length": {
       "comment": "Picker: how long each reply is."
@@ -288,8 +309,12 @@
     "Review disagreed": {
       "comment": "Count: turns whose review read other changes than the narrator."
     },
-    "Rolled %lld, needed %lld: failure": {},
-    "Rolled %lld, needed %lld: success": {},
+    "Rolled %@, needed %lld: failure": {
+      "comment": "A roll in the journal: the die or its sum, and the target."
+    },
+    "Rolled %@, needed %lld: success": {
+      "comment": "A roll in the journal: the die or its sum, and the target."
+    },
     "Rolls": {},
     "Rope": {},
     "Search the hearth": {},
@@ -391,7 +416,7 @@
       "comment": "What all of an item weighs, e.g. Weighs 4."
     },
     "What do you do?": {},
-    "What your character can do is noted here as the story goes. Some abilities draw on a pool, which refills with rest and grows as the story earns it.": {},
+    "What your character can do is noted here as the story goes. Some abilities draw on a pool, which refills with rest and grows as the story earns it. A number is added to the die when a roll leans on that skill, and it rises and falls with the story.": {},
     "Writing the opening and your character": {},
     "Writing your story": {},
     "You can change these inside the story, under How it’s told.": {},
@@ -419,6 +444,9 @@
     "Your last turn didn’t finish. Finish it to carry on.": {},
     "Your last turn didn’t finish. Sign in with ChatGPT under Settings to finish it.": {
       "comment": "An adventure, signed out of ChatGPT, with an unfinished turn."
+    },
+    "your play": {
+      "comment": "Why a roll is better or worse: how the player played the turn, e.g. 9 + 2 (your play)."
     },
     "You’re signed in. Close this page to go back to One Very Last Story.": {
       "comment": "The web page the browser shows once ChatGPT’s sign-in is done."

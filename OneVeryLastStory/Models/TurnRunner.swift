@@ -280,7 +280,9 @@ struct TurnRunner {
         message: pending.message,
         rolls: pending.rolls,
         text: ending.text,
-        effects: pending.effects,
+        effects: try save.spelling(
+          pending.effects
+        ),
         gist: ending.gist?.brief,
         mark: pending.mark(outcome)
       )

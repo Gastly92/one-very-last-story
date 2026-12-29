@@ -64,7 +64,13 @@ final class SaveVersionTests: XCTestCase {
       Entry(
         id: "v1-0",
         message: $0.message,
-        rolls: $0.rolls,
+        // Skills had no numbers then.
+        rolls: $0.rolls.map {
+          var roll = $0
+          roll.strength = nil
+          roll.bonus = nil
+          return roll
+        },
         text: $0.text,
         effects: $0.effects
       )

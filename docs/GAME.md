@@ -7,7 +7,8 @@ maintainer on 2026-12-28 and 29. Their
 own words on each idea are in
 [Feedback](FEEDBACK.md) (build 25).
 
-Nothing here is built. "Decided" is
+Step 1 is built (0.8.0), not played yet;
+nothing else here is. "Decided" is
 agreed. What a section marks as proposed
 is Claude's way of doing it, open to
 change when its step is built or played.
@@ -520,6 +521,27 @@ asked.
   Turned down: the Keeper deciding by
   rules set at the story's start.
 
+- [x] **G45. An unusable Guardian answer
+  drops the blow** (the maintainer,
+  2026-12-29). It's asked twice, then
+  the blow is dropped and the turn
+  saved, with a note in "How turns
+  went" and to the narrator. With no
+  answer at all, the turn is still kept
+  to be tried again. For step 2.
+- [x] **G46. The dark bargain** (the
+  maintainer, 2026-12-29). The player
+  may take over a villain or any other
+  NPC (G43). Separately, the Joker may
+  sway the judge with a tempting offer:
+  the hero comes back at a dark price,
+  as a paladin who forsakes their oath
+  and swears one to an evil power. For
+  step 5, which settles how it fits
+  with the Keeper naming ways back and
+  the Joker not bringing anyone back
+  (G37).
+
 ## Who does what
 
 Agreed (G17, G18, G35, G39 to G41), in
@@ -739,29 +761,57 @@ Proposed, to be confirmed:
 
 ## Rolls for several at once
 
-Agreed: G15. Proposed, to be confirmed:
+Agreed: G15. Built in 0.8.0 as proposed,
+to be confirmed by playing:
 
-- `roll` takes a list where it takes one
-  today: who, what's attempted, and
-  which strength it leans on (G16),
-  against one difficulty for the thing
-  itself. The Scribe rolls a d20 for
-  each and adds the bonus.
-- The story shows a line for each:
-  "Mira: 9, +4 nimble: makes it".
+- `roll` takes a list (`tries`): who,
+  what's attempted, and which strength
+  it leans on (G16), against one
+  difficulty for the thing itself. The
+  Scribe rolls a d20 for each and adds
+  the bonus.
+- The story shows a line for each, with
+  its sum: "Mira · Leap the gap: rolled
+  9 + 4 (Nimble) = 13, needed 12:
+  success".
+- **The narrator's view of the play**
+  (G20) goes with the roll, from -5 to
+  5, and is added to every die of the
+  turn, companions' too. The turn's
+  first one holds, so it's always given
+  before a die is seen. The line shows
+  it ("+ 2 (your play)").
+- A strength that isn't on that
+  person's sheet is refused before any
+  die is rolled, and the narrator told,
+  so no one rolls without a bonus they
+  were due. A stranger or a foe rolls
+  with none until they have sheets
+  (step 4).
+- One person rolls once in a list; a
+  crowd rolls once, as one.
 - It's one step of the turn however
   many roll, so it adds no request.
-- Someone who fails may take harm: the
-  character, a companion or a foe, as
-  a blow at the turn's end (G9).
+
+Still to come (step 2): someone who
+fails may take harm, the character, a
+companion or a foe, as a blow at the
+turn's end (G9).
 
 ## Strengths
 
-Agreed: G16. Proposed, to be confirmed:
+Agreed: G16. Built in 0.8.0 as proposed,
+but for what years do (step 3), to be
+confirmed by playing:
 
 - **They are the skills the character
   has today**, with a number added.
-  Companions get the same short list.
+  Companions get the same short list,
+  up to six each, with no pools. The
+  Skills screen shows both.
+- **`rate` sets a number** and nothing
+  else does by accident: a skill
+  learned again without one keeps it.
 - **The number runs from -5 to +10**:
   +2 trained, +5 expert, +10 a legend,
   below 0 a weakness. With a ceiling,
@@ -770,9 +820,10 @@ Agreed: G16. Proposed, to be confirmed:
   it (practice, a teacher, a hard
   lesson), a point or two at a time.
 - **Down**: an injury, age, a curse, or
-  years without use. When the Keeper's
-  minutes say a season or more went by
-  in a turn, the Scribe asks the narrator,
+  years without use. Not built, for
+  step 3: when the Keeper's minutes say
+  a season or more went by in a turn,
+  the Scribe asks the narrator,
   with the next turn, to look at the
   strengths again: some fade, others
   grew with what filled those years.
@@ -1036,10 +1087,11 @@ Player   App (Scribe)   Narrator   Keeper  Guardian
   or can't be used**, no harm is saved
   on that alone: a failed request must
   not turn immunity into a wound, or
-  kill. The turn is kept, unsettled,
-  so it can be tried again. What
-  happens if it keeps failing is
-  decided in step 2.
+  kill. With no answer, the turn is
+  kept, unsettled, so it can be tried
+  again. One that can't be used is
+  asked for once more, then the blow is
+  dropped (G45).
 - A blow that leaves nothing in any
   layer asks the judge, then the
   narrator to tell how it ends ("Death
@@ -1300,7 +1352,12 @@ rules sent to the models. Version
 0.<step>.0 each; the first is 0.8.0.
 
 1. **Strengths and rolls for several**
-   (G15, G16, G20). Numbers on skills,
+   (G15, G16, G20). Built in 0.8.0, not
+   played yet. Left for later: harm
+   from a failed roll and the view of
+   the play on defense (step 2),
+   strengths that fade with years
+   (step 3). Numbers on skills,
    the same list for companions, a roll
    that takes several people, lines for
    each in the story. First, as every
@@ -1357,20 +1414,10 @@ Decided later, when its step comes:
 - Times of peace (G32): not designed.
 - A full sheet for everyone in a crowd
   (G22): maybe a setting.
-- What a turn does when the Guardian
-  can't be reached, or answers with
-  something unusable, again and again
-  (step 2): ask the player to try
-  later, drop the blow, or a stand-in
-  defense that can't kill or undo an
-  immunity. An open choice for the
-  maintainer. Recommended for unusable
-  answers: ask twice, as today's
-  review, then drop the blow, with a
-  note in "How turns went" and to the
-  narrator; with no answer at all, the
-  turn stops to be tried again, as the
-  narrator's does.
+- How the dark bargain (G46) fits with
+  the Keeper naming ways back and the
+  Joker not bringing anyone back
+  (step 5).
 - The numbers (how long a need lasts,
   die sizes, how often the Joker
   stirs): starting values with each

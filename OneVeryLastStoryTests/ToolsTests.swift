@@ -52,11 +52,12 @@ final class ToolsTests: XCTestCase {
   }
 
   /// What a call may leave out: a roll's
-  /// cost, and a finish's scene (it stays).
+  /// view of the play, its cost and whose
+  /// it is, and a finish's scene (it stays).
   func testLeftOut() throws {
     let roll = call("roll", """
-      {"action":"a","label":"A",\
-      "target":5}
+      {"action":"a","target":5,\
+      "tries":[{"label":"A"}]}
       """)
     XCTAssertEqual(
       try Tools.step(for: roll, scene: 0),

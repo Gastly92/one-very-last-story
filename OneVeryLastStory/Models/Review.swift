@@ -219,7 +219,8 @@ extension Effect {
   /// Whether it changes what the character
   /// has or how much harm they can still
   /// take (`move` only moves things,
-  /// companions' things are their own,
+  /// companions' things and skills are
+  /// their own,
   /// and a layer gained or lost is the
   /// narrator's alone).
   var counts: Bool {
@@ -229,7 +230,7 @@ extension Effect {
     case .layer(let cover):
       !cover.reshapes
     case .move, .join, .leave, .ally,
-      .power, .detail, .limit:
+      .power, .teach, .detail, .limit:
       false
     }
   }
@@ -256,7 +257,8 @@ extension Effect {
     case .layer(let cover):
       !cover.reshapes
     case .add, .use, .move, .join, .leave,
-      .ally, .power, .detail, .limit:
+      .ally, .power, .teach, .detail,
+      .limit:
       false
     }
   }

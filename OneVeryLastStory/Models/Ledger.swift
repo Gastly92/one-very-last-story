@@ -45,6 +45,9 @@ extension Save {
       try change(who, trade)
     case .power(let power):
       try apply(power)
+    case let .teach(who, power):
+      let slot = try seat(who)
+      try party[slot].apply(power)
     case .limit(let most):
       cap(most)
     case let .detail(item, detail):

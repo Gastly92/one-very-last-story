@@ -32,9 +32,12 @@ extension TurnRunner {
     }
   }
 
-  /// The turn with `request` rolled (its
-  /// cost, if any, staged with it), or `nil`
-  /// if it was already rolled. Its cost is
+  /// The turn with `request` rolled, a die
+  /// for each who tries (its cost, if any,
+  /// staged with it), or `nil` if it was
+  /// already rolled. The narrator's view of
+  /// the play is the turn's first, given
+  /// before any die. Its cost is
   /// always paid: changes staged for the
   /// same action don't stand in for it.
   private func rolling(
@@ -45,6 +48,11 @@ extension TurnRunner {
     let action = request.action
     guard pending.roll(for: action) == nil
     else { return nil }
+    let backed = try request.tries
+      .map(staged.backing)
+    let play = pending.rolls.first.map {
+      $0.play ?? 0
+    } ?? request.play
     var next = pending
     let cost = request.cost
     if !cost.isEmpty {
@@ -59,15 +67,23 @@ extension TurnRunner {
         )
       )
     }
-    next.rolls.append(
-      Roll(
-        action: action,
-        label: request.label,
-        target: request.target,
-        result: roll(),
-        after: next.told.count
+    for (attempt, backing) in zip(
+      request.tries, backed
+    ) {
+      next.rolls.append(
+        Roll(
+          action: action,
+          label: attempt.label,
+          target: request.target,
+          result: roll(),
+          after: next.told.count,
+          who: backing.who,
+          strength: backing.skill?.name,
+          bonus: backing.skill?.bonus,
+          play: play == 0 ? nil : play
+        )
       )
-    )
+    }
     return next
   }
 
