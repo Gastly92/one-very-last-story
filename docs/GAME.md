@@ -112,19 +112,6 @@ dice, hidden things.
   Recommended: (a): quick, and it
   can't be talked into a find. Blocks:
   the search step.
-- [ ] **G29. Is the app's role "the
-  Scribe"?** The maintainer's latest
-  idea (2026-12-29: "maybe the
-  scribe?"), after "the journal".
-  Recommended: yes, and the Journal is
-  the book it writes for the player:
-  what the character knows (the story,
-  people, quests, what's revealed).
-  The Scribe also keeps the Keeper's
-  secrets, rolls the dice and does the
-  sums, and never puts a secret in the
-  Journal. Blocks: names only.
-
 - [ ] **G20. Does a creative plan make
   the narrator's own rolls easier?**
   G11 has it earn a better defense.
@@ -438,6 +425,23 @@ dice, hidden things.
   to the player." Turned down: the
   narrator making them up as it goes.
 
+- [x] **G29. The app's role is the
+  Scribe** (the maintainer,
+  2026-12-29: "the scribe is in charge
+  of sums, including minutes passed").
+  It stores everything, rolls the dice
+  and adds up. The Journal is what it
+  writes for the player: what the
+  character knows, never a secret.
+- [x] **G33. A quest can find the
+  player** (the maintainer,
+  2026-12-29). They may end up in the
+  middle of one by chance, "without
+  anyone but the keeper knowing about
+  it": shopping at the market with
+  companions when bandits raid it.
+  Stay and help or run, "up to them".
+
 ## Who does what
 
 Agreed (G17, G18), in the maintainer's
@@ -454,8 +458,10 @@ terms:
   them, hidden things included.
 - **Judge**: settles disputes between
   the others.
-- **App**: stores everything, rolls,
-  and does the sums.
+- **Scribe** (the app itself, not a
+  model): stores everything, rolls,
+  and does the sums, the minutes
+  passed among them.
 
 Proposed for the Keeper:
 
@@ -804,7 +810,8 @@ confirmed:
 
 ## Quests
 
-Agreed: G30, G31. Proposed, to be confirmed:
+Agreed: G30, G31, G33. Proposed, to be
+confirmed:
 
 - **In the Journal screen**, above
   people, animals and things: active,
@@ -819,8 +826,22 @@ Agreed: G30, G31. Proposed, to be confirmed:
   ones**, as the player knows them,
   and that it may nudge toward them.
   With none it's told to let things be
-  calm, and not to bring trouble of
-  its own.
+  calm. It never makes up trouble of
+  its own: that comes from the Keeper.
+- **The Keeper's events have a time
+  and a place** (the market, noon,
+  day 3). When the clock gets there
+  and the player is there, the Scribe
+  tells the narrator, who learns of it
+  only then. No request to a model.
+  If the player is elsewhere it
+  happens without them.
+- **What they do is the answer**:
+  staying to help takes the quest up,
+  running leaves it to end by itself.
+  Signs come first where there'd be
+  any (stalls closing early), so
+  caution pays here too.
 - **The story has a clock**: the
   review's minutes, added up from the
   start. The Keeper gives a quest its
