@@ -20,20 +20,74 @@ dice, hidden things.
 ## Open decisions
 
 - [ ] **G3. What a low need costs
-  before death.** Options: (a) it
-  weighs on the dice: low takes 2 off
-  every roll of the character's,
-  critical takes 5, and a need left
-  critical starts dealing harm (a
-  damage die at a turn's end, G9),
-  which can kill; (b) harm only, once
-  critical; (c) the narrator decides
-  what it costs. Recommended: (a). It
-  uses what's now agreed (bonuses and
-  harm), adds no rule of its own, and
-  the app applies it, so hunger is
-  felt before it's deadly. Blocks: the
-  rules sent to the narrator.
+  before death.** The maintainer's
+  first notes (build 25): hunger cuts
+  total stamina in Skyrim's survival
+  mode, lack of sleep cuts total mana
+  and how useful skills are, and here
+  the cost is "character dependent".
+  Options: (a) the story, naming a
+  need, says what it weighs on: how
+  much a pool can hold (hunger on
+  stamina) or some strengths (no sleep
+  on spells), by a little when low and
+  a lot when critical; left critical,
+  it deals harm and can kill; (b) the
+  same for everyone: 2 off every roll
+  when low, 5 when critical, then
+  harm; (c) the narrator decides each
+  time. Recommended: (a), in place of
+  (b) as first proposed, which missed
+  that the cost depends on the
+  character. The app applies it.
+  Blocks: what the opening writes and
+  the rules sent to the narrator.
+- [ ] **G23. What rest gives back.** The
+  first notes have a short and a long
+  rest refill skills differently.
+  Today the narrator refills pools as
+  it likes and nothing checks it.
+  Options: (a) the number a sleep is
+  given (G6, 1 to 20) also refills the
+  pools, by the same share: a doze a
+  little, a full night all; (b) as
+  today. Recommended: (a): one number
+  does both, and the review checks it.
+  A pool the story refills otherwise
+  (a battery) keeps its own way.
+  Blocks: needs.
+- [ ] **G24. Harm that lasts.** Being
+  cold "would slowly drain your
+  health" until a fire or the right
+  clothes; poison, bleeding and
+  burning are alike. G4 settled that
+  these are harm and not meters, and
+  not how one goes on. Options: (a)
+  the app keeps a condition in the
+  story's words ("Freezing") with a
+  damage die and what would end it;
+  it's rolled as time passes, against
+  a defense, until the story ends it;
+  (b) the narrator remembers and calls
+  for damage again. Recommended: (a):
+  what the app holds isn't forgotten,
+  and any cause fits. Blocks: damage.
+- [ ] **G25. Can a fight end without
+  wearing down layers?** The first
+  notes: go invisible, sneak up, make
+  sure it's clear, and "the kill can
+  go through"; "in real life fights
+  end pretty quickly". Layers and dice
+  for foes (G13) would leave such a
+  target standing. Options: (a) yes,
+  when the plan has left them no
+  defense: the narrator says the blow
+  ends it and the review agrees, or
+  the judge settles it; it can happen
+  to the character too, after a
+  warning; (b) no: every fight goes
+  through the layers. Recommended:
+  (a). Blocks: fights.
 
 - [ ] **G17. When a place and who's in
   it are made up.** Options: (a) one
@@ -390,8 +444,6 @@ The rest is proposed, to be confirmed:
   word by stage, so what's shown
   always matches the formula.
 - **Nothing new on the story screen.**
-- **Saves.** A story begun before
-  needs has none, and plays as today.
 
 ## Rolls for several at once
 
@@ -490,10 +542,14 @@ Proposed, to be confirmed:
   each picks its die before any roll.
 - The review at the end of the turn no
   longer reports harm rolled this way.
-- Lasting cold or heat is the narrator
-  calling for damage again as the
-  story goes on, with a warning first
-  ("your fingers go numb").
+- **Death ends the story**: with
+  nothing left in any layer the
+  character is dead, or beaten or
+  captured where the story has a way
+  on, as today.
+- Lasting harm (cold, heat, poison) is
+  G24, with a warning first ("your
+  fingers go numb").
 
 ## How a turn runs
 
@@ -586,8 +642,9 @@ Proposed, to be confirmed:
 - **Numbers and odds** go into the
   dice: more foes, a larger die; a
   good position, a better defense.
-- **Fights end fast**: a foe may flee,
-  yield or fall in one exchange if the
+- **Fights end fast**: anyone may flee
+  or yield, the player too, and a foe
+  may fall in one exchange if the
   plan earns it, and a fight picked
   against the odds can kill.
 - **The judge** settles what the
@@ -654,19 +711,19 @@ rules sent to the models. Version
    each in the story. First, as every
    later step rolls with it.
 2. **Damage and defense** (G4, G8 to
-   G12). The turn ends on the blow, the
+   G12, G24). The turn ends on the blow, the
    review gives the defense, the app
    rolls. The character only. The
    riskiest for how it plays, so early.
-3. **Needs** (G1 to G3, G5, G6). The
-   review's minutes, hunger and rest,
-   their words on the character screen,
-   and strengths that fade with years.
+3. **Needs** (G1 to G3, G5, G6, G23).
+   The review's minutes, hunger and
+   rest, their words on the character
+   screen, and strengths that fade with years.
    After 1 and 2, as a low need weighs
    on rolls and can deal harm.
 4. **Sheets for companions and foes**
-   (G13, G14, G22). Layers, strengths
-   and things for each, blows for
+   (G13, G14, G22, G25). Layers,
+   strengths and things for each, blows for
    anyone, fights in exchanges, crowds
    on one sheet.
 5. **What people hide** (G19, G21).
@@ -678,14 +735,16 @@ rules sent to the models. Version
 
 Each step carries its tests, its
 snapshots and the sample story's part.
-Each may change how a story is saved:
-until 1.0.0 old ones may not open, so
-a step says so when it does. A step is
+Stories already begun needn't open
+after a step: nothing has to work with
+older saves until 1.0.0 (the
+maintainer, 2026-12-29). A step is
 started when the decisions it names are
 settled. Not placed yet: the setting
 for full crowds (G22).
 
-What to watch while playing: how long
+What to watch while playing (agreed by
+the maintainer, 2026-12-29): how long
 a turn takes (19 seconds typical on
 build 25, 39 to 62 when corrected), as
 each step gives both models more to
