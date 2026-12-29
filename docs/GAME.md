@@ -905,14 +905,23 @@ confirmed:
   the Scribe's hidden roll says so,
   asked beside the Guardian: a gust of
   wind, or nothing.
+- **A way back is the Keeper's to
+  name.** When a blow could be fatal,
+  its check of the turn, in the same
+  request, also says whether this
+  world has one that fits what's known:
+  what it takes, and how long there is.
+  Or none.
 - **The judge rules once**, on what the
   player did, what they were warned
   of, the plea and the gust, if any:
   - *Spared*: alive, barely, with harm
     that lasts (G24).
-  - *Dead, but not beyond reach*: the
-    Keeper's world has a way back, and
-    this is how long there is.
+  - *Dead, but not beyond reach*:
+    only if the Keeper named a way
+    back. The judge allows it or not;
+    it can't make one up or change its
+    terms.
   - *Final.*
 - **What it goes by**: death is rare,
   and earned. A reckless act with no
@@ -927,7 +936,7 @@ confirmed:
   screen offers what's open, and waits
   for the player:
   - *Find a way back*, if the judge
-    left one.
+    allowed one.
   - *Go on as* someone: companions
     first, then others the story knows
     well, the one who did it included.
@@ -937,9 +946,17 @@ confirmed:
   as a companion who gathers what it
   takes, or as the fallen, where the
   way leads through the underworld.
-  The Scribe keeps how long is left by
+  The Scribe saves its terms with the
+  death, and keeps how long is left by
   the clock. When it runs out, the
   death stands.
+- **The Scribe brings them back**, not
+  a telling of it: only once what it
+  takes is there and there's still
+  time, using those things up in the
+  same save, and only once, however
+  often the story is closed and opened
+  or the turn tried again.
 - **It costs something**: what's used
   up, and a mark the story words (a
   weaker strength, a layer that never
