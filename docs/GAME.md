@@ -58,10 +58,25 @@ dice, hidden things.
   with a rule not to give it away.
   Recommended: (a): it can't let slip,
   or bend, what it hasn't been told.
-  Known limit: it may describe
-  something that sits oddly with what
-  turns up. Blocks: the narrator's
+  Where what it told sits oddly with
+  what's there, the review, which sees
+  everything, catches it (G21).
+  Blocks: the narrator's
   rules and the search step.
+
+- [ ] **G20. Does a creative plan make
+  the narrator's own rolls easier?**
+  G11 has it earn a better defense.
+  Options: (a) yes: the narrator sets
+  the difficulty by the plan, lower
+  for a clever one, and none is rolled
+  when it can't reasonably fail; (b)
+  no: the difficulty is the task's,
+  and creativity counts in defense
+  only. Recommended: (a), judged as in
+  G11, by the idea and not its length:
+  the same play is rewarded outside a
+  fight. Blocks: the narrator's rules.
 
 ## Decided
 
@@ -292,6 +307,20 @@ dice, hidden things.
   uses a tool, solves a puzzle or asks
   the right question, "as determined
   by the narrator and reviewer".
+
+- [x] **G21. The review and the judge
+  catch contradictions about a place**
+  (the maintainer, 2026-12-29), as
+  they do for the character: the
+  review sees the whole sheet, hidden
+  things included, and a telling that
+  doesn't fit goes the usual way.
+- [x] **G22. Crowds share a sheet**
+  (the maintainer, 2026-12-29). Later,
+  maybe: a setting that makes a full
+  sheet for everyone, for immersion,
+  with a warning that it takes time.
+  Not in the first version.
 
 ## Needs: hunger and rest
 
@@ -568,7 +597,11 @@ Proposed, to be confirmed:
 
 ## Creativity over dice
 
-Not talked through yet.
+Agreed: the dice stay (G10, G15), and
+what the player thinks of moves them:
+a better defense for an idea that would
+work (G11). Open: G20, the same for the
+narrator's rolls.
 
 ## Hidden things in a place
 
@@ -605,3 +638,56 @@ confirmed:
 - **Only the place at hand** goes to
   the models; places left behind are
   kept as they were, up to a limit.
+
+## Building it (proposed)
+
+One pull request a step, each playable
+on its own and played on the phone
+before the next, as each changes the
+rules sent to the models. Version
+0.<step>.0 each; the first is 0.8.0.
+
+1. **Strengths and rolls for several**
+   (G15, G16, G20). Numbers on skills,
+   the same list for companions, a roll
+   that takes several people, lines for
+   each in the story. First, as every
+   later step rolls with it.
+2. **Damage and defense** (G4, G8 to
+   G12). The turn ends on the blow, the
+   review gives the defense, the app
+   rolls. The character only. The
+   riskiest for how it plays, so early.
+3. **Needs** (G1 to G3, G5, G6). The
+   review's minutes, hunger and rest,
+   their words on the character screen,
+   and strengths that fade with years.
+   After 1 and 2, as a low need weighs
+   on rolls and can deal harm.
+4. **Sheets for companions and foes**
+   (G13, G14, G22). Layers, strengths
+   and things for each, blows for
+   anyone, fights in exchanges, crowds
+   on one sheet.
+5. **What people hide** (G19, G21).
+   What's kept and not shown, stealing
+   and searching settled by the ledger.
+6. **Places** (G17, G18). A place made
+   while the player reads, hidden
+   things, traps, finding them.
+
+Each step carries its tests, its
+snapshots and the sample story's part.
+Each may change how a story is saved:
+until 1.0.0 old ones may not open, so
+a step says so when it does. A step is
+started when the decisions it names are
+settled. Not placed yet: the setting
+for full crowds (G22).
+
+What to watch while playing: how long
+a turn takes (19 seconds typical on
+build 25, 39 to 62 when corrected), as
+each step gives both models more to
+read; and how often a turn is
+corrected.

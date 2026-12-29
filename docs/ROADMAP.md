@@ -908,16 +908,11 @@ maintainer's to decide.
   exchanges, everyone at once
   (2026-12-29, G14 in [the
   plan](GAME.md)). Not built.
-- [ ] **Creativity over dice?** A
-  wonder, not a decision: judge what
-  the player does (caution, a scan, a
-  plan) in place of rolls, "not fully
-  deterministic". To settle: whether
-  rolls go entirely, stay for what
-  can't be judged, or stay hidden; the
-  journal's Rolls and the turn engine's
-  roll-before-display are built on
-  them.
+- [ ] **Creativity over dice?** Both:
+  the dice stay, and a creative idea
+  earns better ones (2026-12-29, G10
+  and G11 in [the plan](GAME.md)).
+  Open: G20. Not built.
 - [ ] **Hidden things in a place.**
   Agreed in outline: the app keeps
   full sheets for foes, companions and
@@ -927,9 +922,10 @@ maintainer's to decide.
   Not built.
 
 The plan for these, with its open
-decisions, is being written in
-[More game: the plan](GAME.md), one
-idea at a time; nothing is started.
+decisions and a proposed order of pull
+requests, is
+[More game: the plan](GAME.md);
+nothing is started.
 
 ### Faster turns (to try)
 
