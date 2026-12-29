@@ -1,40 +1,22 @@
 # More game: the plan
 
-A plan in the making for the ideas in
+The plan for the ideas in
 [Roadmap](ROADMAP.md) ("More game"),
 talked through one at a time with the
-maintainer from 2026-12-28. The
-maintainer's own words on each idea are
-in [Feedback](FEEDBACK.md) (build 25).
+maintainer on 2026-12-28 and 29. Their
+own words on each idea are in
+[Feedback](FEEDBACK.md) (build 25).
 
-Nothing here is built. A part is agreed
-only where it says so ("Decided"); an
-open decision is the maintainer's, and
-nothing that depends on one is started
-before it's answered.
-
-Order of the talk, each leaning on the
-one before: needs, layers, combat,
-dice, hidden things.
+Nothing here is built. "Decided" is
+agreed. What a section marks as proposed
+is Claude's way of doing it, open to
+change when its step is built or played.
+The order of building is at the end.
 
 ## Open decisions
 
-- [ ] **G25. Can a fight end without
-  wearing down layers?** The first
-  notes: go invisible, sneak up, make
-  sure it's clear, and "the kill can
-  go through"; "in real life fights
-  end pretty quickly". Layers and dice
-  for foes (G13) would leave such a
-  target standing. Options: (a) yes,
-  when the plan has left them no
-  defense: the narrator says the blow
-  ends it and the review agrees, or
-  the judge settles it; it can happen
-  to the character too, after a
-  warning; (b) no: every fight goes
-  through the layers. Recommended:
-  (a). Blocks: fights.
+None. A new one goes here before it's
+asked.
 
 ## Decided
 
@@ -489,6 +471,22 @@ dice, hidden things.
   on its signs, and it can't heal,
   hand over or kill.
 
+- [x] **G25. A good enough plan ends a
+  fight outright** (the maintainer,
+  2026-12-29): "this goes back to
+  rewarding creativity and imagination,
+  rather than the mechanics of a turn
+  based battle system, which this game
+  is moving away from". When the plan
+  has left a foe no defense (unseen,
+  unhurried, sure the room is clear),
+  the narrator ends it and the Keeper
+  agrees, or the judge settles it.
+  Layers needn't be worn down first.
+  It can happen to the character too,
+  after a warning. Turned down: every
+  fight going through the layers.
+
 ## Who does what
 
 Agreed (G17, G18, G35, G39 to G41), in
@@ -896,7 +894,7 @@ Proposed, to be confirmed:
 - **Fights end fast**: anyone may flee
   or yield, the player too, and a foe
   may fall in one exchange if the
-  plan earns it, and a fight picked
+  plan earns it (G25), and a fight picked
   against the odds can kill.
 - **The judge** settles what the
   narrator and the Keeper read
@@ -1086,12 +1084,13 @@ rules sent to the models. Version
    each in the story. First, as every
    later step rolls with it.
 2. **Damage and defense** (G4, G8 to
-   G12, G24). The turn ends on the
-   blow, the Guardian's first request
+   G12, G24, G38, G40, G41). The turn
+   ends on the blow. Today's review
+   becomes the Keeper's check, and the
+   Guardian is new: its first request
    gives the defense. The character
-   only.
-   The riskiest for how it plays, so
-   early.
+   only. The riskiest for how it plays,
+   so early.
 3. **Needs** (G1 to G3, G5, G6, G23).
    The minutes and the story's clock,
    hunger and rest, their words on the
@@ -1124,6 +1123,16 @@ rules sent to the models. Version
 9. **Times of peace** (G32), once
    designed.
 
+Decided later, when its step comes:
+
+- Times of peace (G32): not designed.
+- A full sheet for everyone in a crowd
+  (G22): maybe a setting.
+- The numbers (how long a need lasts,
+  die sizes, how often the Joker
+  stirs): starting values with each
+  step, tuned from play.
+
 Each step carries its tests, its
 snapshots and the sample story's part.
 Stories already begun needn't open
@@ -1131,8 +1140,7 @@ after a step: nothing has to work with
 older saves until 1.0.0 (the
 maintainer, 2026-12-29). A step is
 started when the decisions it names are
-settled. Not placed yet: the setting
-for full crowds (G22).
+settled.
 
 What to watch while playing (agreed by
 the maintainer, 2026-12-29): how long

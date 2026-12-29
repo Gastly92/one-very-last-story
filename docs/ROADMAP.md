@@ -867,7 +867,7 @@ each finished turn over the same route
 (`Models/ChatGPTCorrection.swift`); the
 scripted sample keeps the turn.
 
-### More game (ideas, not agreed)
+### More game (agreed, not built)
 
 The maintainer, playing build 25
 (2026-12-27, in their words in
@@ -876,56 +876,17 @@ the narrator and the review is the
 selling point and works; the story
 "needs more 'game'", subtle, and not
 turn-based combat with initiative and
-spell slots. Nothing here is designed,
-agreed or built; each is the
-maintainer's to decide.
-
-- [ ] **Needs: hunger, rest, heat and
-  cold.** Meters the story names for
-  the character, as it names pools (an
-  android's battery, a cyborg's two;
-  an elf may not sleep, a lava creature
-  ignores heat). They drain with the
-  time that passes, eating, sleeping
-  and shelter or clothing restore them,
-  and neglect costs something that
-  fits the character (skills less
-  useful, in the end death). The
-  narrator nudges (peckish, yawning).
-  To settle: whether these are pools
-  (`Sheet.swift`, which the narrator
-  already spends and restores) with a
-  drain rule, or their own kind; how
-  time passed is counted, as nothing
-  keeps a clock today; what the review
-  checks.
-- [x] **Drop layers?** No: they stay,
-  and say what they stop; damage and
-  defense are both rolled (2026-12-29,
-  G8 and G10 in [the plan](GAME.md)).
-- [ ] **Combat without turns.** Agreed
-  in outline: a fight goes in
-  exchanges, everyone at once
-  (2026-12-29, G14 in [the
-  plan](GAME.md)). Not built.
-- [ ] **Creativity over dice?** Both:
-  the dice stay, and a creative idea
-  earns better ones (2026-12-29, G10
-  and G11 in [the plan](GAME.md)).
-  Not built.
-- [ ] **Hidden things in a place.**
-  Agreed in outline: the app keeps
-  full sheets for foes, companions and
-  places, and shows only what's found
-  (2026-12-29, G13 and G19 in [the
-  plan](GAME.md)). Open: G27.
-  Not built.
-
-The plan for these, with its open
-decisions and a proposed order of pull
-requests, is
-[More game: the plan](GAME.md);
-nothing is started.
+spell slots. Talked through 2026-12-28
+and 29: hunger and rest, damage and
+defense, fights in exchanges, hidden
+things, quests, and new roles beside
+the narrator (the Keeper, the Guardian,
+the Joker). The decisions, how each is
+meant to work and the order of pull
+requests are in
+[More game: the plan](GAME.md). First
+is strengths and rolls for several at
+once (0.8.0).
 
 ### Faster turns (to try)
 
