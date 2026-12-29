@@ -44,26 +44,40 @@ dice, hidden things.
   Blocks: how a fight is built.
 
 - [ ] **G16. Where a person's bonus
-  comes from.** Options: (a) the app
-  keeps a few strengths and weaknesses
-  for the character and each
+  comes from.** The maintainer
+  (2026-12-29) laid out D&D's three
+  parts: six traits on a sheet (like
+  intelligence), professions and races
+  (wizard, elf), and levels (3 against
+  12). Options:
+  (a) strengths only: the app keeps a
+  few for the character and each
   companion, in the story's words with
-  a number ("Nimble +4", "Heavy
-  -2"), written by the story when they
-  appear and changed as they grow; the
-  narrator names which one a roll
-  uses and the app adds it; (b) the
-  narrator gives a bonus with each
-  roll, as it gives the difficulty,
-  and nothing is kept. Recommended:
-  (a): Bram is as nimble tomorrow as
-  today, and the player can see why a
-  roll went as it did. It isn't a
-  fixed list of stats. Costs: more to
-  store, on companions too, who have
-  only a name and items today.
-  Blocks: the roll tool and what the
-  opening writes.
+  a number ("Nimble +4", "Heavy -2").
+  Who someone is (an elf, a surgeon)
+  is why the story gives them these,
+  and how good they are is how big the
+  number is (+2 trained, +5 expert,
+  +10 a legend), which grows as the
+  story earns it;
+  (b) strengths and a level: one more
+  number for how seasoned someone is
+  overall, for weighing who outclasses
+  whom;
+  (c) D&D's way: the same six traits
+  for all, a class, a race, a level;
+  (d) nothing kept: the narrator gives
+  a bonus with each roll.
+  Recommended: (a). It holds all three
+  parts in one short list, a hacker or
+  a talking cat fits as well as a
+  wizard, and the narrator names the
+  one a roll uses while the app adds
+  it, so it can't drift. Costs: more
+  to store, on companions too, who
+  have only a name and items today.
+  Blocks: the roll tool, growth and
+  what the opening writes.
 
 ## Decided
 
