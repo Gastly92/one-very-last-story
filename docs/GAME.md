@@ -43,42 +43,6 @@ dice, hidden things.
   bookkeeping this is meant to avoid.
   Blocks: how a fight is built.
 
-- [ ] **G16. Where a person's bonus
-  comes from.** The maintainer
-  (2026-12-29) laid out D&D's three
-  parts: six traits on a sheet (like
-  intelligence), professions and races
-  (wizard, elf), and levels (3 against
-  12). Options:
-  (a) strengths only: the app keeps a
-  few for the character and each
-  companion, in the story's words with
-  a number ("Nimble +4", "Heavy -2").
-  Who someone is (an elf, a surgeon)
-  is why the story gives them these,
-  and how good they are is how big the
-  number is (+2 trained, +5 expert,
-  +10 a legend), which grows as the
-  story earns it;
-  (b) strengths and a level: one more
-  number for how seasoned someone is
-  overall, for weighing who outclasses
-  whom;
-  (c) D&D's way: the same six traits
-  for all, a class, a race, a level;
-  (d) nothing kept: the narrator gives
-  a bonus with each roll.
-  Recommended: (a). It holds all three
-  parts in one short list, a hacker or
-  a talking cat fits as well as a
-  wizard, and the narrator names the
-  one a roll uses while the app adds
-  it, so it can't drift. Costs: more
-  to store, on companions too, who
-  have only a name and items today.
-  Blocks: the roll tool, growth and
-  what the opening writes.
-
 ## Decided
 
 - [x] **G1. What moves a need: the
@@ -272,6 +236,23 @@ dice, hidden things.
   is whose was left to the narrator.
   In the app each die carries a name.
 
+- [x] **G16. Bonuses come from a few
+  strengths each, which rise and fall**
+  (the maintainer, 2026-12-29). The
+  app keeps a few for the character
+  and each companion, in the story's
+  words with a number ("Nimble +4",
+  "Heavy -2"); the narrator names the
+  one a roll uses and the app adds it.
+  Turned down: D&D's six traits,
+  classes and races, and levels, "very
+  limiting": they only ever rise, and
+  past level 12 "make your characters
+  have superhero powers". Here "a
+  character might be strong in a skill
+  at one point, but years later, have
+  lost the art": ebb and flow.
+
 ## Needs: hunger and rest
 
 Agreed parts are under "Decided" (G1).
@@ -349,7 +330,8 @@ Agreed: G15. Proposed, to be confirmed:
 
 - `roll` takes a list where it takes
   one today: who, what's attempted,
-  and their bonus (G16), against one
+  and which strength it leans on
+  (G16), against one
   difficulty for the thing itself. The
   app rolls a d20 for each and adds
   the bonus.
@@ -360,6 +342,35 @@ Agreed: G15. Proposed, to be confirmed:
 - Someone who fails may take harm: the
   character as the turn's blow (G9),
   a companion by their word (G13).
+
+## Strengths
+
+Agreed: G16. Proposed, to be confirmed:
+
+- **They are the skills the character
+  has today**, with a number added.
+  Companions get the same short list.
+- **The number runs from -5 to +10**:
+  +2 trained, +5 expert, +10 a legend,
+  below 0 a weakness. With a ceiling,
+  no one outgrows the dice.
+- **Up**: rarely, when the story earns
+  it (practice, a teacher, a hard
+  lesson), a point or two at a time.
+- **Down**: an injury, age, a curse, or
+  years without use. When the review's
+  minutes say a season or more went by
+  in a turn, the app asks the narrator,
+  with the next turn, to look at the
+  strengths again: some fade, others
+  grew with what filled those years.
+- **Back again**: a lost art returns
+  faster than it was first learned,
+  as the strength stays listed, low,
+  and its note says what it was.
+- **Every change shows** as a line in
+  the story ("Swordplay +7 to +3"),
+  so none is a surprise.
 
 ## Harm and layers
 
