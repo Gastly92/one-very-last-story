@@ -36,28 +36,6 @@ dice, hidden things.
   through the layers. Recommended:
   (a). Blocks: fights.
 
-- [ ] **G27. Looking where nothing was
-  made.** The player searches a drawer
-  the place's sheet doesn't have.
-  Options: (a) nothing of note is
-  there, with no request; (b) the
-  world's maker is asked on the spot,
-  at one more request and a wait.
-  Recommended: (a): quick, and it
-  can't be talked into a find. Blocks:
-  the search step.
-- [ ] **G37. What the Joker may not
-  do.** Bent freely, the world is the
-  forgiving narrator again (G18).
-  Proposed limits, kept by the Scribe:
-  it adds, and never changes what the
-  player has already seen or searched
-  (a lockbox opened and empty stays
-  empty); it brings a way or a sign
-  closer, and the player still has to
-  notice and act; it can't heal, hand
-  over or kill. Recommended: yes.
-  Blocks: the Joker.
 ## Decided
 
 - [x] **G1. What moves a need: the
@@ -495,15 +473,30 @@ dice, hidden things.
   something new again". Turned down:
   making a place at the door.
 
+- [x] **G27. The narrator fills in what
+  the Keeper didn't make** (the
+  maintainer, 2026-12-29): "they can
+  invent the in between, as they wrote
+  the story with the player". Turned
+  down: "nothing of note" every time.
+- [x] **G37. Once seen, it's true** (the
+  maintainer, 2026-12-29). "The joker
+  acts on the unknown, it doesn't
+  modify the known. Like a quantum
+  situation, once observed, truth
+  becomes immutable." Its other limits
+  stand: the player still has to act
+  on its signs, and it can't heal,
+  hand over or kill.
+
 ## Who does what
 
-Agreed (G17, G18, G35, G39, G41), in
-the maintainer's terms. Where a section
-below or an earlier decision says "the
-review", checking what changed is now
-the Keeper's, and so are the minutes
-(G40); defense and bargains are the
-Guardian's.
+Agreed (G17, G18, G35, G39 to G41), in
+the maintainer's terms. In a decision
+above, "the review" is who did the job
+then: checking what changed, and the
+minutes, are now the Keeper's; defense
+and bargains are the Guardian's.
 
 - **Narrator**: drives the story, sets
   difficulties, and keeps things
@@ -596,8 +589,8 @@ places):
 
 ## Needs: hunger and rest
 
-Agreed parts are under "Decided" (G1).
-The rest is proposed, to be confirmed:
+Agreed: G1 to G3, G5, G6, G40.
+Proposed, to be confirmed:
 
 - **What a need is.** A pool marked as
   a need. The story's opening names
@@ -610,13 +603,12 @@ The rest is proposed, to be confirmed:
   how full the need is. The narrator
   is told each need's stage (not a
   number) with the character.
-- **What the review reports.** With
-  the changes it reports today: the
-  time the telling showed passing
-  since its last reading, in minutes
-  (G5), and any eating or sleep it
-  read, to check the narrator's.
-- **The formula** (the app's, like
+- **What the Keeper reports**, with
+  the changes it checks: the minutes
+  the telling showed passing (G5),
+  and any eating or sleep it read, to
+  check the narrator's.
+- **The formula** (the Scribe's, like
   the dice; no model decides it, and
   no chance is in it). A need's stage
   comes from the time since it was
@@ -630,26 +622,21 @@ The rest is proposed, to be confirmed:
   weeks or more, every need starts
   met.
 - **Restoring.** The narrator stages
-  it as a change, with how much (G6),
-  in the call it makes today: `change`
-  with a `restore` effect, which
-  already takes a pool's name and an
-  `amount`. The `use` of the food goes
-  in the same call. New work: the
+  it with how much (G6), in the call
+  it makes today: `change` with a
+  `restore` effect, which already
+  takes a pool's name and an `amount`.
+  The `use` of the food goes in the
+  same call. A mismatch with the
+  Keeper's reading goes the way of any
+  other: the narrator's correction,
+  then the judge. New work: today's
   review isn't told the pools and is
-  told not to report `restore`, so it
-  must be given the needs and report
-  `restore` for those (its `report`
-  already takes the same effects);
-  and the small line a change leaves
-  in the story shows no number for a
-  need, only its word (G2), if any.
-  the review reads the telling for
-  the same; a mismatch goes the way
-  of any other (the narrator's
-  correction, then the judge). Food
-  the character carries is used up
-  through the ledger as an item used.
+  told not to report `restore`, and
+  the Keeper must be; and the small
+  line a change leaves in the story
+  shows a need's word (G2), never a
+  number.
 - **The word shown** (G2). Proposed
   reading of "dynamic": the story
   writes the words, as it writes an
@@ -658,7 +645,7 @@ The rest is proposed, to be confirmed:
   character (a battery: "Charged",
   "Running low", "Nearly drained"),
   and the narrator may reword them as
-  the story goes. The app picks the
+  the story goes. The Scribe picks the
   word by stage, so what's shown
   always matches the formula.
 - **Nothing new on the story screen.**
@@ -667,13 +654,12 @@ The rest is proposed, to be confirmed:
 
 Agreed: G15. Proposed, to be confirmed:
 
-- `roll` takes a list where it takes
-  one today: who, what's attempted,
-  and which strength it leans on
-  (G16), against one
-  difficulty for the thing itself. The
-  app rolls a d20 for each and adds
-  the bonus.
+- `roll` takes a list where it takes one
+  today: who, what's attempted, and
+  which strength it leans on (G16),
+  against one difficulty for the thing
+  itself. The Scribe rolls a d20 for
+  each and adds the bonus.
 - The story shows a line for each:
   "Mira: 9, +4 nimble: makes it".
 - It's one step of the turn however
@@ -697,9 +683,9 @@ Agreed: G16. Proposed, to be confirmed:
   it (practice, a teacher, a hard
   lesson), a point or two at a time.
 - **Down**: an injury, age, a curse, or
-  years without use. When the review's
+  years without use. When the Keeper's
   minutes say a season or more went by
-  in a turn, the app asks the narrator,
+  in a turn, the Scribe asks the narrator,
   with the next turn, to look at the
   strengths again: some fade, others
   grew with what filled those years.
@@ -731,14 +717,13 @@ Agreed: G23. Proposed, to be confirmed:
   what time the story starts at.
 - **At a place, or by doing
   something**: the narrator says so
-  when it happens and the review
-  checks it, as with a meal. The
-  Keeper puts such places in the
-  world.
+  when it happens and the Keeper
+  checks it, as with a meal. It puts
+  such places in the world too.
 - **Nothing else refills it**: the
   Scribe refuses a refill that isn't
   the pool's way, unless the story
-  gives a reason the review agrees
+  gives a reason the Keeper agrees
   with (a potion, a gift).
 
 ## Harm and layers
@@ -757,13 +742,13 @@ Proposed, to be confirmed:
   with what's coming in a few words
   ("an arrow from the dark") and a
   die, as it ends the turn (G9).
-- **The review answers** with the layer
-  that meets it and one of: a defense
-  die; nothing (it goes through, as
-  an arrow through a coat, to the next
-  layer in); or immune (no harm). It
-  goes by the layers' names and what's
-  worn or held.
+- **The Guardian answers** with the
+  layer that meets it and one of: a
+  defense die; nothing (it goes through,
+  as an arrow through a coat, to the
+  next layer in); or immune (no harm).
+  It goes by the layers' names and
+  what's worn or held.
 - **Danger shows before it lands**, a
   turn ahead where the character could
   see it coming (the guard draws a
@@ -785,17 +770,17 @@ Proposed, to be confirmed:
   length, fine words, saying it works,
   things the character doesn't have.
   The same trick again earns less.
-- **The review's defense die** goes by
+- **The Guardian's die** goes by
   layers and gear, not creativity.
-- **The app rolls both** and takes the
+- **The Scribe rolls both** and takes the
   defense from the damage. What's left
   comes off that layer, and past it to
   the next one in, as harm does today.
   Never below no harm.
 - **Neither can lean on the other**:
   each picks its die before any roll.
-- The review at the end of the turn no
-  longer reports harm rolled this way.
+- The Keeper doesn't report harm rolled
+  this way: it's settled already.
 - **Death ends the story**: with
   nothing left in any layer the
   character is dead, or beaten or
@@ -812,7 +797,7 @@ Proposed, to be confirmed:
   immune to it stops it from starting.
   A warning comes first ("your fingers
   go numb"). The narrator says when it
-  ends, and the review checks.
+  ends, and the Keeper checks.
 
 ## How a turn runs
 
@@ -842,31 +827,33 @@ Player     App            Narrator  Review
   |         | the judge settles it     |
 ```
 
-The minutes that passed (G5) come back
-with "changes it read", at no extra
-request.
-
-With G9, a turn with harm makes no
-request more than one without:
+Agreed (G9, G40, G41): a quiet turn
+makes the same requests, with the Keeper
+in the review's place, and the minutes
+come back with what it read. When the
+player is hurt or in trouble, the
+Guardian is asked at the same time as
+the Keeper:
 
 ```
-Player     App            Narrator  Review
-  |<--words-|<--words, finish-|        |
-  |         |   "an arrow", d8|        |
-  |         |--the told turn---------->|
-  |         |<--changes, minutes,      |
-  |         |   "grit, d4"-------------|
-  |         | rolls d8 and d4 |        |
-  |<--line--| grit -3, saved  |        |
-  |--turn-->|--turn, grit -3->|        |
+Player   App (Scribe)   Narrator   Keeper  Guardian
+  |<-words-|<-words, finish-|         |       |
+  |        |  "an arrow", d8|         |       |
+  |        |--the told turn---------->|       |
+  |        |--the blow, the layers----------->|
+  |        |<-changes, minutes--------|       |
+  |        |<-"grit, d4"----------------------|
+  |        | rolls both, saves        |       |
+  |<-line--| grit -3        |         |       |
+  |--turn->|--turn, grit -3>|         |       |
 ```
 
 - The dice are rolled once, when the
   turn is saved, whether or not the
   narrator had to correct it first.
-- A turn whose review can't be used
-  still rolls the damage, against a
-  middling d6 the app picks.
+- If the Guardian's answer can't be
+  used, the damage is still rolled,
+  against a middling d6.
 - A blow that leaves nothing in any
   layer asks the narrator once more,
   right away, to tell the end: rare,
@@ -885,7 +872,7 @@ Proposed, to be confirmed:
   fight. It runs until the player has
   something new to decide: a few
   seconds in a brawl, an hour in a
-  siege. The review's minutes cover
+  siege. The Keeper's minutes cover
   it.
 - **The player's plan covers the
   side**: what they do, and what they
@@ -895,12 +882,13 @@ Proposed, to be confirmed:
   attempt on a d20, as today, and at
   the turn's end a list of blows, one
   damage die for each person hurt,
-  foes included. The review gives a
-  defense for each in its one call. Others
-  roll beside the player, in the same
-  call, where each could fail for
-  themselves (G15); a crowd rolls
-  once, as one. The rest of what
+  foes included. The Guardian gives
+  a defense for each of the player's
+  side in its one call, and the Keeper
+  for each foe. Others roll beside the
+  player, in the same call, where each
+  could fail for themselves (G15); a
+  crowd rolls once, as one. The rest of what
   allies and foes do is told.
 - **Numbers and odds** go into the
   dice: more foes, a larger die; a
@@ -911,7 +899,7 @@ Proposed, to be confirmed:
   plan earns it, and a fight picked
   against the odds can kill.
 - **The judge** settles what the
-  narrator and the review read
+  narrator and the Keeper read
   differently, never the dice.
 - Everyone in it has a sheet (G13).
 
@@ -925,8 +913,8 @@ as the narrator alone judges.
 
 ## Hidden things in a place
 
-Agreed: G13 and G19. Proposed, to be
-confirmed:
+Agreed: G13, G19, G27, G37. Proposed,
+to be confirmed:
 
 - **One kind of sheet** for the
   character, companions, foes and
@@ -948,12 +936,26 @@ confirmed:
   something.
 - **Finding it**: the narrator names
   the spot the player's words reach;
-  the app looks it up and answers with
-  what's there, what it takes (a roll,
-  a key, the right question), or
-  nothing. No request to a model. The
-  review sees the whole sheet and
-  checks the telling against it.
+  the Scribe looks it up and answers
+  with what's there, what it takes (a
+  roll, a key, the right question), or
+  that nothing was made. No request to
+  a model. The Keeper checks the
+  telling against the whole sheet.
+- **Where nothing was made** (G27),
+  the narrator fills it in with
+  ordinary things: string in a drawer,
+  dust behind a tapestry. Not with
+  what would matter (a key, a cure, a
+  weapon, a clue, real money): that
+  only comes from the Keeper, whose
+  check at the turn's end catches it.
+- **Once told, it's true** (G37): what
+  the narrator filled in is written
+  into the place's sheet, and nobody,
+  the Keeper and the Joker included,
+  changes it afterward behind the
+  player's back.
 - **Taking it** moves it from one
   sheet to another in the ledger, so
   nobody can take what isn't there, or
@@ -1004,7 +1006,7 @@ confirmed:
   any (stalls closing early), so
   caution pays here too.
 - **The story has a clock**: the
-  review's minutes, added up from the
+  Keeper's minutes, added up from the
   start. The Keeper gives a quest its
   times by it (the goods are sold at
   midnight), and what happens if
@@ -1015,7 +1017,7 @@ confirmed:
   be told shorter than it is, and a
   horse or a ride matters.
 - **Left alone, a quest ends itself**:
-  at its time the app marks it so and
+  at its time the Scribe marks it so and
   tells the narrator what came of it,
   to reach the player as news, a
   rumor, or the people who did it.
@@ -1085,18 +1087,19 @@ rules sent to the models. Version
    later step rolls with it.
 2. **Damage and defense** (G4, G8 to
    G12, G24). The turn ends on the
-   blow, the review gives the defense,
-   the app rolls. The character only.
+   blow, the Guardian's first request
+   gives the defense. The character
+   only.
    The riskiest for how it plays, so
    early.
 3. **Needs** (G1 to G3, G5, G6, G23).
-   The review's minutes, hunger and
-   rest, their words on the character
-   screen, and strengths that fade
-   with years, skills that come back
-   their own way. After 1 and 2, as a low
-   need weighs on rolls and can deal
-   harm.
+   The minutes and the story's clock,
+   hunger and rest, their words on the
+   character screen, strengths that
+   fade with years, skills that come
+   back their own way. After 1 and 2,
+   as a low need weighs on rolls and
+   can deal harm.
 4. **Sheets for companions and foes**
    (G13, G14, G22, G25). Layers,
    strengths and things for each,
@@ -1110,14 +1113,14 @@ rules sent to the models. Version
    Places made by the Keeper while the
    player reads, hidden things, traps,
    finding them.
-7. **The Joker** (G35 to G39), once
-   there's a world to bend.
-8. **Quests** (G30, G31, G33). The
-   story's clock and distances; made by
-   the Keeper, taken by the player,
-   kept in the Journal; the narrator
-   told what to nudge toward, and to be
-   calm with none.
+7. **The Joker** (G35 to G37, G39),
+   once there's a world to bend.
+8. **Quests** (G30, G31, G33). Events
+   and distances; made by the Keeper,
+   taken by the player, kept in the
+   Journal; the narrator told what to
+   nudge toward, and to be calm with
+   none.
 9. **Times of peace** (G32), once
    designed.
 
@@ -1135,6 +1138,6 @@ What to watch while playing (agreed by
 the maintainer, 2026-12-29): how long
 a turn takes (19 seconds typical on
 build 25, 39 to 62 when corrected), as
-each step gives both models more to
+each step gives the models more to
 read; and how often a turn is
 corrected.
