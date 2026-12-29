@@ -19,22 +19,6 @@ dice, hidden things.
 
 ## Open decisions
 
-- [ ] **G24. Harm that lasts.** Being
-  cold "would slowly drain your
-  health" until a fire or the right
-  clothes; poison, bleeding and
-  burning are alike. G4 settled that
-  these are harm and not meters, and
-  not how one goes on. Options: (a)
-  the app keeps a condition in the
-  story's words ("Freezing") with a
-  damage die and what would end it;
-  it's rolled as time passes, against
-  a defense, until the story ends it;
-  (b) the narrator remembers and calls
-  for damage again. Recommended: (a):
-  what the app holds isn't forgotten,
-  and any cause fits. Blocks: damage.
 - [ ] **G25. Can a fight end without
   wearing down layers?** The first
   notes: go invisible, sneak up, make
@@ -75,6 +59,32 @@ dice, hidden things.
   Recommended: (a): quick, and it
   can't be talked into a find. Blocks:
   the search step.
+- [ ] **G36. When the Joker acts.**
+  Options: (a) by a hidden roll the
+  Scribe makes each turn, with odds
+  that rise while the character is
+  wasting away, short of time or
+  getting nowhere; when it comes up,
+  one request in the background, felt
+  on the next turn; (b) every turn;
+  (c) only when the character is in
+  trouble. Recommended: (a): chaos
+  stays a surprise, help comes likelier
+  when it's needed, and most turns
+  cost nothing. Blocks: the Joker.
+- [ ] **G37. What the Joker may not
+  do.** Bent freely, the world is the
+  forgiving narrator again (G18).
+  Proposed limits, kept by the Scribe:
+  it adds, and never changes what the
+  player has already seen or searched
+  (a lockbox opened and empty stays
+  empty); it brings a way or a sign
+  closer, and the player still has to
+  notice and act; it can't heal, hand
+  over or kill. Recommended: yes.
+  Blocks: the Joker.
+
 ## Decided
 
 - [x] **G1. What moves a need: the
@@ -430,6 +440,30 @@ dice, hidden things.
   "when the sun rises next". Turned
   down: sleep refilling every pool.
 
+- [x] **G24. Harm that lasts wears at
+  the inner layers** (the maintainer,
+  2026-12-29). Freezing "will whittle
+  away at your inner layers until you
+  get to shelter, warmth"; poison does
+  the same, "if you are not immune to
+  it, until you find a way to
+  recover". The app keeps it, in the
+  story's words.
+- [x] **G35. The last role: the Joker**
+  (the maintainer, 2026-12-29). "No
+  role currently balances against the
+  keeper." It "invites chaos into the
+  keepers world" and "wants the player
+  to have fun": "a mix between a
+  poltergeist" and something that
+  jumps into nearby minds and objects
+  to sway them. If the Keeper's answer
+  is "far away or unreasonable" (the
+  antidote in the alchemist's hut), it
+  can put one closer by: a statue that
+  falls as they walk in, a faint
+  flicker of light to the northwest.
+
 ## Who does what
 
 Agreed (G17, G18), in the maintainer's
@@ -444,6 +478,11 @@ terms:
 - **Keeper**: makes the world,
   its places and who and what is in
   them, hidden things included.
+- **Joker** (G35): bends the Keeper's
+  world so the player has fun: a sign,
+  a mishap, an odd idea in someone's
+  head. It sees the Keeper's sheets
+  and the player's trouble.
 - **Judge**: settles disputes between
   the others.
 - **Scribe** (the app itself, not a
@@ -674,9 +713,18 @@ Proposed, to be confirmed:
   character is dead, or beaten or
   captured where the story has a way
   on, as today.
-- Lasting harm (cold, heat, poison) is
-  G24, with a warning first ("your
-  fingers go numb").
+- **Harm that lasts** (G24) is a
+  condition: its name in the story's
+  words, a damage die, how often it's
+  rolled in minutes (a blizzard every
+  few, a slow poison every hour), and
+  what would end it. The Scribe rolls
+  it by the clock, past the outer
+  layers to the innermost. A layer
+  immune to it stops it from starting.
+  A warning comes first ("your fingers
+  go numb"). The narrator says when it
+  ends, and the review checks.
 
 ## How a turn runs
 
@@ -938,13 +986,15 @@ rules sent to the models. Version
    Places made by the Keeper while the
    player reads, hidden things, traps,
    finding them.
-7. **Quests** (G30, G31). The story's
-   clock and distances; made by the
-   Keeper, taken by the player, kept in
-   the Journal; the narrator told what
-   to nudge toward, and to be calm with
-   none.
-8. **Times of peace** (G32), once
+7. **The Joker** (G35 to G37), once
+   there's a world to bend.
+8. **Quests** (G30, G31, G33). The
+   story's clock and distances; made by
+   the Keeper, taken by the player,
+   kept in the Journal; the narrator
+   told what to nudge toward, and to be
+   calm with none.
+9. **Times of peace** (G32), once
    designed.
 
 Each step carries its tests, its
