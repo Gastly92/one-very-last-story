@@ -278,9 +278,9 @@ The rest is proposed, to be confirmed:
 Agreed: anything that happens to the
 character can hurt them, with no fixed
 list and no meter for any one cause
-(G4); layers stay (G8), with no note (G12);
-damage and defense are both rolled
-(G10); a creative defense earns more
+(G4); layers stay (G8), with no note
+(G12); damage and defense are both
+rolled (G10); a creative defense earns more
 (G11).
 
 Proposed, to be confirmed:
@@ -297,6 +297,13 @@ Proposed, to be confirmed:
   goes by the layers' names, what's
   worn or held, and what the player
   did.
+- **Danger shows before it lands**, a
+  turn ahead where the character could
+  see it coming (the guard draws a
+  sword), so the player's next words
+  are the defense. A true surprise
+  lands at once, against what they
+  were doing: caution pays.
 - **What earns a better defense.** An
   idea that would work here: using the
   place, something carried, a skill or
