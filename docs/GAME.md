@@ -28,24 +28,29 @@ dice, hidden things.
   Blocks: the rules sent to the
   narrator.
 
-- [ ] **G8. What harm lands on, if
-  layers go.** Options: (a) one
-  condition for the character, shown
-  as a word the story writes (a needs-
-  like stage: "Unhurt", "Limping",
-  "Barely standing"), nothing named in
-  between; (b) keep layers as they
-  are; (c) nothing kept: the narrator
-  remembers wounds from the story.
-  Recommended: (a). It drops layers as
-  the maintainer leans to, works as
-  needs do, and the app still knows
-  how near the end is, which with (c)
-  only the narrator would. Armor and
-  wards stay as items and skills that
-  make the narrator's harm smaller.
-  Blocks: harm, G3 and what the
-  character screen shows.
+- [ ] **G9. When the review rolls the
+  defense.** Today the review reads a
+  turn only once it's all told, so a
+  defense rolled then would change
+  harm the player has already read
+  about. Options: (a) in the middle
+  of the turn: the narrator calls for
+  damage, the app asks the review
+  right then how the character
+  defends, rolls both, and gives the
+  narrator the result to tell; (b)
+  after the telling, as the review
+  works now, so the story and the
+  layers may disagree; (c) after the
+  telling, with the narrator leaving
+  the harm open until the next turn.
+  Recommended: (a): the story tells
+  what the dice said, as with rolls
+  today. It costs one more short
+  request for each blow, so a turn
+  with harm in it takes longer
+  (not measured). Blocks: how harm is
+  built.
 
 ## Decided
 
@@ -156,6 +161,31 @@ dice, hidden things.
   that number), which was never
   settled and is no longer needed.
 
+- [x] **G8. Layers stay, and say what
+  they stop** (the maintainer,
+  2026-12-29; reverses the leaning to
+  drop them). Each layer meets some
+  harm and not other: a rock creature
+  immune to lava, a rubber suit to
+  shock, heavy armor resisting a
+  slash, clothes that keep you warm
+  but do little against an arrow.
+  Novarena keeps this in tables of
+  damage types and resistances; "here
+  it's dynamic", so no tables.
+- [x] **G10. Damage and defense are
+  rolled** (the maintainer,
+  2026-12-29). The narrator picks the
+  size of the damage die (d4, d6, d10
+  and so on), as it sets a roll's
+  difficulty, and nothing checks it.
+  The review decides how the character
+  defends, with its own die. The app
+  rolls both. "That sets up an
+  interesting dynamic between them."
+  Replaces the narrator giving harm as
+  a number from 1 to 20.
+
 ## Needs: hunger and rest
 
 Agreed parts are under "Decided" (G1).
@@ -227,34 +257,48 @@ The rest is proposed, to be confirmed:
 - **Saves.** A story begun before
   needs has none, and plays as today.
 
-## Harm from the world
+## Harm and layers
 
 Agreed: anything that happens to the
 character can hurt them, with no fixed
 list and no meter for any one cause
-(G4). Proposed, to be confirmed:
+(G4); layers stay (G8); damage and
+defense are both rolled (G10).
 
-- The narrator stages it as `hurt`, as
-  today, with how bad it is from 1 to
-  20 (1 a bruise, 20 what no one like
-  this character survives), the scale
-  used for rolls and meals. The review
-  reads the telling for the same, as
-  it does harm today.
-- The narrator weighs who the
-  character is and what they wear or
-  carry: a fur cloak in a blizzard, a
-  lava creature in a fire (no harm at
-  all), a helmet under a rock slide.
+Proposed, to be confirmed:
+
+- **A layer has a note**, as an item
+  does: what it is and what it stops,
+  in the story's words ("thick
+  rubber; shock can't pass it"). It
+  has only a name and a size today.
+  The narrator writes and rewords it.
+- **The narrator calls for damage**
+  with what's coming in a few words
+  ("an arrow from the dark") and a
+  die. It says so before knowing the
+  defense.
+- **The review answers** with the layer
+  that meets it and one of: a defense
+  die; nothing (it goes through, as
+  an arrow through a coat, to the next
+  layer in); or immune (no harm). It
+  goes by the layers' notes, what's
+  worn or held, and what the player
+  said they were doing.
+- **The app rolls both** and takes the
+  defense from the damage. What's left
+  comes off that layer, and past it to
+  the next one in, as harm does today.
+  Never below no harm.
+- **Neither can lean on the other**:
+  each picks its die before any roll.
+- The review at the end of the turn no
+  longer reports harm rolled this way.
 - Lasting cold or heat is the narrator
-  hurting the character again as the
+  calling for damage again as the
   story goes on, with a warning first
   ("your fingers go numb").
-- What the harm lands on is G8.
-
-## Layers
-
-Being talked through: G8.
 
 ## Combat without turns
 

@@ -899,15 +899,10 @@ maintainer's to decide.
   time passed is counted, as nothing
   keeps a clock today; what the review
   checks.
-- [ ] **Drop layers?** "We don't need
-  'layers' in this game and this could
-  stay a Novarena concept": the
-  narrator decides how a fight or
-  neglect ends, and the story can end
-  in death. To settle: what replaces
-  harm between unhurt and dead, and
-  what becomes of saves with layers
-  (pre-1.0, they may break).
+- [x] **Drop layers?** No: they stay,
+  and say what they stop; damage and
+  defense are both rolled (2026-12-29,
+  G8 and G10 in [the plan](GAME.md)).
 - [ ] **Combat without turns.** The
   player says how the fight should go;
   the narrator, the review and if need
