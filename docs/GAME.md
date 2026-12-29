@@ -29,28 +29,29 @@ dice, hidden things.
   narrator.
 
 - [ ] **G9. When the review rolls the
-  defense.** Today the review reads a
-  turn only once it's all told, so a
-  defense rolled then would change
-  harm the player has already read
-  about. Options: (a) in the middle
-  of the turn: the narrator calls for
-  damage, the app asks the review
-  right then how the character
-  defends, rolls both, and gives the
-  narrator the result to tell; (b)
-  after the telling, as the review
-  works now, so the story and the
-  layers may disagree; (c) after the
-  telling, with the narrator leaving
-  the harm open until the next turn.
-  Recommended: (a): the story tells
-  what the dice said, as with rolls
-  today. It costs one more short
-  request for each blow, so a turn
-  with harm in it takes longer
-  (not measured). Blocks: how harm is
-  built.
+  defense.** Turned down (the
+  maintainer, 2026-12-29): asking the
+  review in the middle of the turn, as
+  "an extra call for every bit of harm
+  is too much". Options left: (a) the
+  turn ends on the blow: the narrator
+  tells it up to the moment it lands,
+  and gives the damage die with
+  `finish`; the review gives the
+  defense in the one call it makes
+  anyway, beside the minutes; the app
+  rolls both, shows the result as a
+  line under the story, and the next
+  turn tells how it went; (b) the
+  narrator tells the whole blow and
+  the dice settle after, so the story
+  and the layers may disagree.
+  Recommended: (a): no extra request,
+  and the player sees the dice, then
+  answers them. Known limits: all of a
+  turn's harm is one blow at its end;
+  how it felt waits for the next turn.
+  Blocks: how harm is built.
 
 ## Decided
 
@@ -287,8 +288,7 @@ Proposed, to be confirmed:
 - **The narrator calls for damage**
   with what's coming in a few words
   ("an arrow from the dark") and a
-  die. It says so before knowing the
-  defense.
+  die, as it ends the turn (G9).
 - **The review answers** with the layer
   that meets it and one of: a defense
   die; nothing (it goes through, as
@@ -352,21 +352,32 @@ The minutes that passed (G5) come back
 with "changes it read", at no extra
 request.
 
-With G9 (a), a blow adds one request to
-the review, between two the narrator
-makes anyway (its damage call takes the
-place of `change` with `hurt`):
+With G9 (a), a turn with harm makes no
+request more than one without:
 
 ```
 Player     App            Narrator  Review
-  |<--words-|<--words, damage-|        |
-  |         |   "an arrow", d8|        |
-  |         |--arrow, layers, turn---->|
-  |         |<--grit, d4---------------|
-  |         | rolls d8 and d4 |        |
-  |         |--grit -3------->|        |
   |<--words-|<--words, finish-|        |
+  |         |   "an arrow", d8|        |
+  |         |--the told turn---------->|
+  |         |<--changes, minutes,      |
+  |         |   "grit, d4"-------------|
+  |         | rolls d8 and d4 |        |
+  |<--line--| grit -3, saved  |        |
+  |--turn-->|--turn, grit -3->|        |
 ```
+
+- The dice are rolled once, when the
+  turn is saved, whether or not the
+  narrator had to correct it first.
+- A turn whose review can't be used
+  still rolls the damage, against a
+  middling d6 the app picks.
+- A blow that leaves nothing in any
+  layer asks the narrator once more,
+  right away, to tell the end: rare,
+  and the one place a blow adds a
+  request.
 
 ## Combat without turns
 
