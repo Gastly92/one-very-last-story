@@ -28,28 +28,27 @@ dice, hidden things.
   Blocks: the rules sent to the
   narrator.
 
-- [ ] **G4. Heat and cold now, by one
-  more number from the review?** The
-  maintainer asked why not now
-  (2026-12-28). Claude had recommended
-  later only because they follow the
-  place and what's worn, not time, so
-  they need a rule of their own.
-  Options: (a) now, by this rule: with
-  the minutes, the review gives how
-  harsh the place was for this
-  character as dressed, from -20
-  (deadly cold) through 0
-  (comfortable) to 20 (deadly heat);
-  (b) later. Recommended: (a). The
-  rule is small, and what's worn makes
-  the inventory matter. Known limit:
-  the review has to weigh clothes,
-  shelter and the character's nature
-  itself, and nothing checks it, as
-  with the minutes. Blocks: the
-  review's report and how much the
-  first needs change holds.
+- [ ] **G7. Clothes, shelter and the
+  character's nature in the heat
+  number.** The place alone isn't
+  enough: a fur cloak and a lava
+  creature both change what the same
+  blizzard does. Options: (a) the
+  review's number is what reaches the
+  character, after shelter and what's
+  worn, and the opening names the
+  range this character is comfortable
+  in (a person about 9 to 12, a lava
+  creature 15 to 20); (b) the number
+  is the place alone, and each piece
+  of clothing carries its own number
+  for the app to add. Recommended:
+  (a): it keeps to one number, and the
+  review already sees what the
+  character has and where it's worn.
+  (b) needs a warmth number kept true
+  on every item. Blocks: the review's
+  rules and what the opening writes.
 
 ## Decided
 
@@ -144,6 +143,17 @@ dice, hidden things.
   stage is a match), not number for
   number.
 
+- [x] **G4. Heat and cold now, by one
+  number from 0 to 20** (the
+  maintainer, 2026-12-28: "0 is like
+  absolute zero freezing, and 20 is
+  volcano lava"). The review gives it
+  with the minutes. Comfortable is
+  around the middle for a person.
+  Turned down: leaving heat and cold
+  for later, and a scale from -20 to
+  20 around comfortable.
+
 ## Needs: hunger, rest, heat and cold
 
 Agreed parts are under "Decided" (G1).
@@ -200,21 +210,23 @@ The rest is proposed, to be confirmed:
   correction, then the judge). Food
   the character carries is used up
   through the ledger as an item used.
-- **Heat and cold** (if G4 is (a)).
-  One reading for both, with
-  comfortable in the middle. The app
-  moves it toward cold or heat by the
-  review's number and the minutes, so
-  a blizzard chills in minutes and a
-  brisk evening takes hours; at 0 it
-  eases back to comfortable with time.
-  So the narrator restores nothing:
-  a fire, a coat or a doorway shows in
+- **Heat and cold.** One reading for
+  both, with comfortable in the
+  middle. The app moves it toward cold
+  or heat by how far the review's
+  number (G4) is outside the
+  character's comfortable range (G7)
+  and by the minutes, so a blizzard
+  chills in minutes and a brisk
+  evening takes hours; inside the
+  range it eases back with time. So
+  the narrator restores nothing: a
+  fire, a coat or a doorway shows in
   the next number. One turn moves it
   one stage at most, as with the other
-  needs. The opening says what the
-  character ignores (a lava creature,
-  heat).
+  needs, except where the telling
+  itself ends the character (a fall
+  into lava), which is the narrator's.
 - **The word shown** (G2). Proposed
   reading of "dynamic": the story
   writes the words, as it writes an
