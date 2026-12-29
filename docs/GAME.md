@@ -20,13 +20,20 @@ dice, hidden things.
 ## Open decisions
 
 - [ ] **G3. What a low need costs
-  before death.** Options: harder
-  rolls; pools that refill less;
-  skills the narrator may refuse; harm.
-  A rough preference is enough until
-  dice (below) are talked through.
-  Blocks: the rules sent to the
-  narrator.
+  before death.** Options: (a) it
+  weighs on the dice: low takes 2 off
+  every roll of the character's,
+  critical takes 5, and a need left
+  critical starts dealing harm (a
+  damage die at a turn's end, G9),
+  which can kill; (b) harm only, once
+  critical; (c) the narrator decides
+  what it costs. Recommended: (a). It
+  uses what's now agreed (bonuses and
+  harm), adds no rule of its own, and
+  the app applies it, so hunger is
+  felt before it's deadly. Blocks: the
+  rules sent to the narrator.
 
 - [ ] **G13. What the app keeps of
   foes and companions in a fight.**
