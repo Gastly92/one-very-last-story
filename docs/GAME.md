@@ -186,6 +186,21 @@ dice, hidden things.
   Replaces the narrator giving harm as
   a number from 1 to 20.
 
+- [x] **G11. What the player does
+  counts, by its creativity and not
+  its length** (the maintainer,
+  2026-12-29: "that's the creativity
+  being rewarded I was wanting. But
+  not just the verbosity, actual
+  creativity"). It shows in the
+  defense the review gives.
+- [x] **G12. Layers get no note** (the
+  maintainer, 2026-12-29: "I don't
+  think layers need more description.
+  Let the reviewer assess that"). The
+  review judges what a layer stops
+  from its name and the story.
+
 ## Needs: hunger and rest
 
 Agreed parts are under "Decided" (G1).
@@ -262,17 +277,13 @@ The rest is proposed, to be confirmed:
 Agreed: anything that happens to the
 character can hurt them, with no fixed
 list and no meter for any one cause
-(G4); layers stay (G8); damage and
-defense are both rolled (G10).
+(G4); layers stay (G8), with no note (G12);
+damage and defense are both rolled
+(G10); a creative defense earns more
+(G11).
 
 Proposed, to be confirmed:
 
-- **A layer has a note**, as an item
-  does: what it is and what it stops,
-  in the story's words ("thick
-  rubber; shock can't pass it"). It
-  has only a name and a size today.
-  The narrator writes and rewords it.
 - **The narrator calls for damage**
   with what's coming in a few words
   ("an arrow from the dark") and a
@@ -283,9 +294,18 @@ Proposed, to be confirmed:
   die; nothing (it goes through, as
   an arrow through a coat, to the next
   layer in); or immune (no harm). It
-  goes by the layers' notes, what's
+  goes by the layers' names, what's
   worn or held, and what the player
-  said they were doing.
+  did.
+- **What earns a better defense.** An
+  idea that would work here: using the
+  place, something carried, a skill or
+  the attacker's weakness in a way
+  that fits. One short sentence can
+  earn the best die. Earns nothing:
+  length, fine words, saying it works,
+  things the character doesn't have.
+  The same trick again earns less.
 - **The app rolls both** and takes the
   defense from the damage. What's left
   comes off that layer, and past it to
