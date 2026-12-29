@@ -112,14 +112,37 @@ dice, hidden things.
   Recommended: (a): quick, and it
   can't be talked into a find. Blocks:
   the search step.
-- [ ] **G28. What to call it.** The
-  maintainer's "lore master (need a
-  better name)". Options: Keeper,
-  Worldbuilder, Architect. Recommended:
-  Keeper: one plain word beside
-  narrator, reviewer and judge, for
-  the one who keeps the world and its
-  secrets. Used below until decided.
+- [ ] **G29. Is the app's role "the
+  Journal"?** The maintainer's idea
+  (2026-12-29: "maybe"); ledger,
+  tracker and log are "too bland".
+  Options: (a) yes, for all the
+  player's character knows: the story,
+  people, quests, and what's revealed.
+  What's still hidden is the Keeper's,
+  though the phone stores both, and
+  the dice are just "the dice"; (b)
+  one name for all the app does, dice
+  and secrets included. Recommended:
+  (a): the player can open the
+  Journal, so nothing in it may be a
+  secret. Blocks: names only.
+- [ ] **G31. Where quests come from and
+  how they end.** Options: (a) the
+  Keeper makes them, with what's
+  really going on, what finishes them
+  and what they earn; the narrator
+  offers them in the story; the player
+  takes one by saying so; the narrator
+  says when it's done and the review
+  agrees; (b) the narrator makes them
+  up as it goes. Recommended: (a): a
+  quest has a real answer before
+  anyone looks, as a room does. The
+  player can also set their own goal
+  ("I want to find my sister"), which
+  the Keeper then fills in. Blocks:
+  quests.
 
 - [ ] **G20. Does a creative plan make
   the narrator's own rolls easier?**
@@ -397,6 +420,27 @@ dice, hidden things.
   was the right one, the lockbox in
   the middle of the room had the map.
 
+- [x] **G28. The fourth role is the
+  Keeper** (the maintainer,
+  2026-12-29).
+- [x] **G30. Quests the player chooses
+  to take on, kept in the journal**
+  (the maintainer, 2026-12-29): "much
+  like inventory, keeping a quest log
+  could be fun. It gives the game some
+  direction." With one or more active,
+  the narrator nudges toward them.
+  With none, it's peace: resting,
+  time with companions. Why: each turn
+  the narrator nudges toward "some
+  event", "but I don't think it knows
+  what that is". It doesn't: its rules
+  say nothing of a goal.
+- [x] **G32. Word games with companions
+  in times of peace** (the maintainer,
+  2026-12-29: "we could add"). An
+  idea to design later, after quests.
+
 ## Who does what
 
 Agreed (G17, G18), in the maintainer's
@@ -408,7 +452,7 @@ terms:
   the character's shoulder.
 - **Reviewer**: reads each turn, passes
   time, and looks out for the player.
-- **Keeper** (G28): makes the world,
+- **Keeper**: makes the world,
   its places and who and what is in
   them, hidden things included.
 - **Judge**: settles disputes between
@@ -761,6 +805,42 @@ confirmed:
   the models; places left behind are
   kept as they were, up to a limit.
 
+## Quests
+
+Agreed: G30. Proposed, to be confirmed:
+
+- **In the Journal screen**, above
+  people, animals and things: active,
+  done, and let go. A quest shows its
+  name, who asked, and what the
+  character knows of it so far.
+- **Taking one is the player's**: an
+  offer in the story isn't a quest
+  until they accept, and they may drop
+  it. A few active at most.
+- **The narrator is told the active
+  ones**, as the player knows them,
+  and that it may nudge toward them.
+  With none it's told to let things be
+  calm, and not to bring trouble of
+  its own.
+- **The world doesn't wait for good**:
+  a quest may have a time it runs out,
+  counted by the review's minutes, if
+  the story said so.
+- **Steps are found, not listed**: a
+  new line appears as the character
+  learns something.
+
+## Times of peace
+
+G32, not designed. Riddles, a story
+told a line each, guessing games: a
+companion plays as who they are, and
+time passes. To settle then: whether a
+game can earn anything (a stronger
+bond, rest), and who judges it.
+
 ## Building it (proposed)
 
 One pull request a step, each playable
@@ -801,6 +881,13 @@ rules sent to the models. Version
    Places made by the Keeper while the
    player reads, hidden things, traps,
    finding them.
+7. **Quests** (G30, G31). Made by the
+   Keeper, taken by the player, kept in
+   the Journal; the narrator told what
+   to nudge toward, and to be calm with
+   none.
+8. **Times of peace** (G32), once
+   designed.
 
 Each step carries its tests, its
 snapshots and the sample story's part.
