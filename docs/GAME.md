@@ -59,19 +59,16 @@ dice, hidden things.
   Recommended: (a): quick, and it
   can't be talked into a find. Blocks:
   the search step.
-- [ ] **G36. When the Joker acts.**
-  Options: (a) by a hidden roll the
-  Scribe makes each turn, with odds
-  that rise while the character is
-  wasting away, short of time or
-  getting nowhere; when it comes up,
-  one request in the background, felt
-  on the next turn; (b) every turn;
-  (c) only when the character is in
-  trouble. Recommended: (a): chaos
-  stays a surprise, help comes likelier
-  when it's needed, and most turns
-  cost nothing. Blocks: the Joker.
+- [ ] **G36. Does the Joker also act
+  unasked?** The review bargains with
+  it (G39). Options: (a) yes, now and
+  then: a hidden roll by the Scribe
+  each turn, rarely coming up; (b) no:
+  only when asked. Recommended: (a):
+  chaos that comes only when called is
+  a helper. Either way it's one
+  request in the background, felt on
+  the next turn. Blocks: the Joker.
 - [ ] **G37. What the Joker may not
   do.** Bent freely, the world is the
   forgiving narrator again (G18).
@@ -84,6 +81,14 @@ dice, hidden things.
   notice and act; it can't heal, hand
   over or kill. Recommended: yes.
   Blocks: the Joker.
+- [ ] **G38. The reviewer's new name:
+  the Guardian?** The maintainer's
+  idea (2026-12-29: "maybe the
+  guardian"). Recommended: yes: it
+  says what the role cares about,
+  beside Keeper and Joker. This plan
+  says "review" until decided. Blocks:
+  names only.
 
 ## Decided
 
@@ -464,6 +469,14 @@ dice, hidden things.
   falls as they walk in, a faint
   flicker of light to the northwest.
 
+- [x] **G39. The reviewer bargains with
+  the Joker, as the narrator consults
+  the Keeper** (the maintainer,
+  2026-12-29). Two pairs: the narrator
+  asks what's in the world; the
+  reviewer, who looks out for the
+  player, asks the Joker to bend it.
+
 ## Who does what
 
 Agreed (G17, G18), in the maintainer's
@@ -505,6 +518,27 @@ Proposed for the Keeper:
   ends it.
 - **It isn't asked every turn**: only
   for new places and people (G26).
+
+Proposed for the bargain:
+
+- **The review asks** in the one call
+  it makes each turn, when the player
+  is wasting away, short of time or
+  getting nowhere: what's wrong, and
+  what would be fair.
+- **The Joker answers once**, with the
+  help and its price: the light in the
+  storm is real, and it's a wolf
+  hunter's camp. It may refuse. No
+  haggling back and forth, as each
+  round would be a request.
+- **The Scribe writes it into the
+  world**, within the limits (G37),
+  and tells the narrator only what the
+  character would notice.
+- **It runs behind the turn**, while
+  the player reads, and is felt on the
+  next one.
 
 ## Needs: hunger and rest
 
@@ -986,7 +1020,7 @@ rules sent to the models. Version
    Places made by the Keeper while the
    player reads, hidden things, traps,
    finding them.
-7. **The Joker** (G35 to G37), once
+7. **The Joker** (G35 to G39), once
    there's a world to bend.
 8. **Quests** (G30, G31, G33). The
    story's clock and distances; made by
