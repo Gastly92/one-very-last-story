@@ -15,21 +15,8 @@ The order of building is at the end.
 
 ## Open decisions
 
-- [ ] **G44. Who says a death can't be
-  undone?** Options: (a) the Keeper,
-  who sets how death works in this
-  world when the story starts (what
-  can bring someone back, how soon it
-  must be done, what never can) and
-  rules by it when it happens; (b) the
-  narrator, as it tells the death; (c)
-  the player always picks. Recommended:
-  (a): set before anyone dies, it's
-  neither kind nor cruel, and the
-  narrator can't be too forgiving.
-  Either way the player chooses what
-  to do next (G42, G43). Blocks: step
-  5.
+None. A new one goes here before it's
+asked.
 
 ## Decided
 
@@ -518,6 +505,21 @@ The order of building is at the end.
   point; "or just have their story
   end". "These cases would be rare".
 
+- [x] **G44. The judge decides whether a
+  death is final** (the maintainer,
+  2026-12-29): "like the grim reaper",
+  and death is "a rare occurrence".
+  "The guardian can plead their case,
+  but the judge makes the final
+  decision." No pleading saves a jump
+  from 20 stories for no reason,
+  though the Joker "could perhaps
+  bring in a gust of wind", or not. A
+  lethal blow is different: there the
+  Guardian can plead for their life.
+  Turned down: the Keeper deciding by
+  rules set at the story's start.
+
 ## Who does what
 
 Agreed (G17, G18, G35, G39 to G41), in
@@ -547,11 +549,55 @@ and bargains are the Guardian's.
   head. It sees the Keeper's sheets
   and the player's trouble.
 - **Judge**: settles disputes between
-  the others.
+  the others, and decides whether a
+  death is final (G44).
 - **Scribe** (the app itself, not a
   model): stores everything, rolls,
   and does the sums, the minutes
   passed among them.
+
+What each wants, as the maintainer put
+it (2026-12-29): the narrator, the story
+to keep going; the Guardian, the player
+alive; the Joker, fun; the Keeper,
+things tidy and accounted for. The
+Scribe just writes it all down, and the
+player plays the game.
+
+Who is asked, and when (proposed, from
+G36 and G40). Dot's concern, passed on
+by the maintainer on 2026-12-29, is
+waiting and too much meddling: so the
+narrator and the Keeper are the everyday
+pair, and the others come only when
+their part matters.
+
+```
+Turn              Asked, in order
+quiet             narrator, Keeper
+hurt, in trouble  narrator, Keeper with
+                  Guardian beside it
+disputed          and the narrator to
+                  correct, the Keeper
+                  again, then the judge
+may be fatal      and the judge, then
+                  the narrator to tell it
+behind the turn   Joker (rarely), Keeper
+                  (new places)
+```
+
+- **Side by side costs the longer wait**,
+  not both. Only a dispute or a death
+  adds waits one after another.
+- **The Joker isn't a rescuer.** It
+  makes the world more interesting,
+  and doesn't quietly undo bad
+  choices: help is rare, has a price
+  and can be missed.
+- **Each role's wait is kept** with the
+  turn, as the narrator's and the
+  review's are today, so a slow one
+  shows.
 
 Proposed for the Keeper:
 
@@ -823,11 +869,10 @@ Proposed, to be confirmed:
 - The Keeper doesn't report harm rolled
   this way: it's settled already.
 - **At nothing left in any layer** the
-  character is dead, or beaten or
-  captured where the story has a way
-  on, as today. A death ends the story
-  until step 5, then goes as "Death
-  and after" says.
+  judge rules on the character's life
+  ("Death and after"). Beaten or
+  captured, where the story has a way
+  on, is as today.
 - **Harm that lasts** (G24) is a
   condition: its name in the story's
   words, a damage die, how often it's
@@ -843,15 +888,46 @@ Proposed, to be confirmed:
 
 ## Death and after
 
-Agreed: G42, G43. Proposed, to be
+Agreed: G42 to G44. Proposed, to be
 confirmed:
 
-- **The death is told first**, in the
-  request that tells the end today.
-  Then the story screen offers what's
-  open, and waits for the player:
-  - *Find a way back*, if this world
-    has one and there's time.
+- **What comes before the judge**: a
+  blow that leaves nothing in any
+  layer, or something no die fits,
+  which the narrator calls deadly (a
+  jump from 20 stories). Dice don't
+  let anyone walk away from that.
+- **The Guardian's plea comes with the
+  defense**, in the same request, in
+  case the blow is fatal: why they
+  should live. No request of its own.
+- **The Joker** may be there too, when
+  the Scribe's hidden roll says so,
+  asked beside the Guardian: a gust of
+  wind, or nothing.
+- **The judge rules once**, on what the
+  player did, what they were warned
+  of, the plea and the gust, if any:
+  - *Spared*: alive, barely, with harm
+    that lasts (G24).
+  - *Dead, but not beyond reach*: the
+    Keeper's world has a way back, and
+    this is how long there is.
+  - *Final.*
+- **What it goes by**: death is rare,
+  and earned. A reckless act with no
+  reason weighs against, pleading or
+  not; bad luck in a brave fight
+  weighs for. It never changes a roll.
+- **No ruling, no death**: if its
+  answer is missing or can't be used,
+  the turn is kept to try again.
+- **Then the narrator tells it**, and
+  if the character is dead the story
+  screen offers what's open, and waits
+  for the player:
+  - *Find a way back*, if the judge
+    left one.
   - *Go on as* someone: companions
     first, then others the story knows
     well, the one who did it included.
@@ -881,7 +957,9 @@ confirmed:
   their things where they fell.
 - **The Joker can't bring anyone back**
   (G37), though it can put the way
-  closer.
+  closer. Its gust comes before the
+  ruling, while how it ends isn't
+  known yet.
 - It adds no request to a turn where
   nobody dies.
 
@@ -946,10 +1024,10 @@ Player   App (Scribe)   Narrator   Keeper  Guardian
   happens if it keeps failing is
   decided in step 2.
 - A blow that leaves nothing in any
-  layer asks the narrator once more,
-  right away, to tell the end: rare,
-  and the one place a blow adds a
-  request.
+  layer asks the judge, then the
+  narrator to tell how it ends ("Death
+  and after"): rare, and the one place
+  a blow adds requests.
 
 ## Combat without turns
 
@@ -1211,13 +1289,16 @@ rules sent to the models. Version
    each in the story. First, as every
    later step rolls with it.
 2. **Damage and defense** (G4, G8 to
-   G12, G24, G38, G40, G41). The turn
-   ends on the blow. Today's review
-   becomes the Keeper's check, and the
-   Guardian is new: its first request
-   gives the defense. The character
-   only. The riskiest for how it plays,
-   so early.
+   G12, G24, G38, G40, G41, G44). The
+   turn ends on the blow. Today's
+   review becomes the Keeper's check,
+   and the Guardian is new: its first
+   request gives the defense. The
+   judge rules on a fatal blow, spared
+   or final; final ends the story
+   until step 5. The character only.
+   The riskiest for how it plays, so
+   early.
 3. **Needs** (G1 to G3, G5, G6, G23).
    The minutes and the story's clock,
    hunger and rest, their words on the
@@ -1232,7 +1313,7 @@ rules sent to the models. Version
    made by the Keeper (G17), blows
    for anyone, fights in exchanges,
    crowds on one sheet.
-5. **Death and after** (G42 to G44).
+5. **Death and after** (G42, G43).
    Ways back, and going on as someone
    else, once others have sheets to
    take over.
