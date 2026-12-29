@@ -28,30 +28,20 @@ dice, hidden things.
   Blocks: the rules sent to the
   narrator.
 
-- [ ] **G9. When the review rolls the
-  defense.** Turned down (the
-  maintainer, 2026-12-29): asking the
-  review in the middle of the turn, as
-  "an extra call for every bit of harm
-  is too much". Options left: (a) the
-  turn ends on the blow: the narrator
-  tells it up to the moment it lands,
-  and gives the damage die with
-  `finish`; the review gives the
-  defense in the one call it makes
-  anyway, beside the minutes; the app
-  rolls both, shows the result as a
-  line under the story, and the next
-  turn tells how it went; (b) the
-  narrator tells the whole blow and
-  the dice settle after, so the story
-  and the layers may disagree.
-  Recommended: (a): no extra request,
-  and the player sees the dice, then
-  answers them. Known limits: all of a
-  turn's harm is one blow at its end;
-  how it felt waits for the next turn.
-  Blocks: how harm is built.
+- [ ] **G13. What the app keeps of
+  foes and companions in a fight.**
+  Options: (a) one word each for how
+  they're doing (fresh, hurt, nearly
+  down, out), set by the narrator and
+  checked by the review in the call it
+  makes anyway; (b) layers and dice
+  for each, as the character has; (c)
+  nothing: the narrator remembers.
+  Recommended: (a). With (c) a foe
+  nearly beaten can be fresh again a
+  turn later; (b) brings back the
+  bookkeeping this is meant to avoid.
+  Blocks: how a fight is built.
 
 ## Decided
 
@@ -201,6 +191,34 @@ dice, hidden things.
   Let the reviewer assess that"). The
   review judges what a layer stops
   from its name and the story.
+
+- [x] **G9. A turn with harm ends on
+  the blow** (the maintainer,
+  2026-12-29: "that might actually
+  work"). The narrator tells it up to
+  the moment it lands and gives the
+  damage die with `finish`; the review
+  gives the defense in the one call it
+  makes anyway, beside the minutes;
+  the app rolls both. Turned down:
+  asking the review mid-turn ("an
+  extra call for every bit of harm is
+  too much").
+- [x] **G14. A fight goes in exchanges,
+  not turns** (the maintainer,
+  2026-12-29). Everyone acts at once
+  in small steps, "your companions and
+  foes all making decisions for
+  themselves in the moment". One
+  exchange stands for a whole round,
+  isn't held to six seconds, and still
+  rewards creativity. The narrator and
+  the review each read it for
+  themselves, the app rolls, and the
+  judge has the last word when they
+  can't agree. Why: going one by one
+  through a larger battle "would be
+  exhausting to narrate".
 
 ## Needs: hunger and rest
 
@@ -359,7 +377,7 @@ The minutes that passed (G5) come back
 with "changes it read", at no extra
 request.
 
-With G9 (a), a turn with harm makes no
+With G9, a turn with harm makes no
 request more than one without:
 
 ```
@@ -388,7 +406,40 @@ Player     App            Narrator  Review
 
 ## Combat without turns
 
-Not talked through yet.
+Agreed: exchanges (G14), each ending on
+the blow, if there is one (G9).
+Proposed, to be confirmed:
+
+- **An exchange is one turn of the
+  story**, played with the calls any
+  turn makes, however many are in the
+  fight. It runs until the player has
+  something new to decide: a few
+  seconds in a brawl, an hour in a
+  siege. The review's minutes cover
+  it.
+- **The player's plan covers the
+  side**: what they do, and what they
+  ask of companions, who may do
+  otherwise, by who they are.
+- **What's rolled**: the player's own
+  attempt on a d20, as today, and one
+  damage die for all that comes at
+  them, against one defense. Nobody
+  else rolls; what allies and foes do
+  to each other is told, led by how
+  the player's roll went.
+- **Numbers and odds** go into the
+  dice: more foes, a larger die; a
+  good position, a better defense.
+- **Fights end fast**: a foe may flee,
+  yield or fall in one exchange if the
+  plan earns it, and a fight picked
+  against the odds can kill.
+- **The judge** settles what the
+  narrator and the review read
+  differently, never the dice.
+- What's kept of the others is G13.
 
 ## Creativity over dice
 

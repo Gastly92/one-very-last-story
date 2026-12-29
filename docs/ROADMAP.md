@@ -903,13 +903,12 @@ maintainer's to decide.
   and say what they stop; damage and
   defense are both rolled (2026-12-29,
   G8 and G10 in [the plan](GAME.md)).
-- [ ] **Combat without turns.** The
-  player says how the fight should go;
-  the narrator, the review and if need
-  be the judge weigh it against what
-  the character can do. Fights end
-  fast; picking a fight you can't win
-  kills.
+- [ ] **Combat without turns.** Agreed
+  in outline: a fight goes in
+  exchanges, everyone at once
+  (2026-12-29, G14 in [the
+  plan](GAME.md)). Open: G13. Not
+  built.
 - [ ] **Creativity over dice?** A
   wonder, not a decision: judge what
   the player does (caution, a scan, a
