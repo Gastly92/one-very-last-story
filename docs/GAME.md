@@ -320,6 +320,54 @@ Proposed, to be confirmed:
   story goes on, with a warning first
   ("your fingers go numb").
 
+## How a turn runs
+
+Today (`TurnRunner`, `ModelNarrator`).
+Each arrow to a model is one request;
+every tool call the narrator makes ends
+its answer, so it's asked again with the
+result:
+
+```
+Player     App            Narrator  Review
+  |--turn-->|                 |        |
+  |         |--turn, sheet--->|        |
+  |<--words-|<--words, roll---|        |
+  |         | rolls the d20   |        |
+  |         |--the result---->|        |
+  |<--words-|<--words, change-|        |
+  |         | stages it       |        |
+  |         |--staged-------->|        |
+  |<--words-|<--words, finish-|        |
+  |         |--the told turn---------->|
+  |         |<--changes it read--------|
+  |         | same: saved     |        |
+  |         | not: the narrator        |
+  |         | corrects once, it's      |
+  |         | reviewed again, then     |
+  |         | the judge settles it     |
+```
+
+The minutes that passed (G5) come back
+with "changes it read", at no extra
+request.
+
+With G9 (a), a blow adds one request to
+the review, between two the narrator
+makes anyway (its damage call takes the
+place of `change` with `hurt`):
+
+```
+Player     App            Narrator  Review
+  |<--words-|<--words, damage-|        |
+  |         |   "an arrow", d8|        |
+  |         |--arrow, layers, turn---->|
+  |         |<--grit, d4---------------|
+  |         | rolls d8 and d4 |        |
+  |         |--grit -3------->|        |
+  |<--words-|<--words, finish-|        |
+```
+
 ## Combat without turns
 
 Not talked through yet.
