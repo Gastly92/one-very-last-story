@@ -19,35 +19,6 @@ dice, hidden things.
 
 ## Open decisions
 
-- [ ] **G3. What a low need costs
-  before death.** The maintainer's
-  first notes (build 25): hunger cuts
-  total stamina in Skyrim's survival
-  mode, lack of sleep cuts total mana
-  and how useful skills are, and here
-  the cost is "character dependent".
-  Options: (a) the story, naming a
-  need, says what it weighs on: how
-  much a pool can hold (hunger on
-  stamina) or some strengths (no sleep
-  on spells), by a little when low and
-  a lot when critical; left critical,
-  it deals harm and can kill; (b) the
-  same for everyone: 2 off every roll
-  when low, 5 when critical, then
-  harm; (c) the narrator decides each
-  time. Recommended: (a), in place of
-  (b) as first proposed, which missed
-  that the cost depends on the
-  character. The app applies it.
-  Blocks: what the opening writes and
-  the rules sent to the narrator.
-  Proposed amounts for (a): low, a
-  pool holds a quarter less or a
-  strength loses 2; critical, half
-  less or 5; back at once when the
-  need is met.
-
 - [ ] **G23. What rest gives back.** The
   first notes have a short and a long
   rest refill skills differently.
@@ -118,28 +89,6 @@ dice, hidden things.
   Recommended: (a): quick, and it
   can't be talked into a find. Blocks:
   the search step.
-- [ ] **G34. When the narrator and the
-  review differ on a creative plan
-  already rolled.** Both judge it
-  (G20), but the narrator before the
-  roll and the review once the turn is
-  told, in its one call. Options: (a)
-  only a difference that would turn
-  the roll from failed to passed, or
-  back, is a dispute: the judge
-  settles it, and if the review was
-  right the narrator tells it again;
-  the die itself is never rolled
-  again; (b) the roll stands, and the
-  review's view counts in defense
-  only. Recommended: (a), as most
-  differences change nothing and cost
-  nothing. Known limit: a turn told
-  again is slow (39 to 62 seconds on
-  build 25), and the player may have
-  read the first telling. Blocks: the
-  review's rules.
-
 ## Decided
 
 - [x] **G1. What moves a need: the
@@ -280,8 +229,8 @@ dice, hidden things.
   2026-12-29: "that's the creativity
   being rewarded I was wanting. But
   not just the verbosity, actual
-  creativity"). It shows in the
-  defense the review gives.
+  creativity"). Judged by the narrator
+  (G20).
 - [x] **G12. Layers get no note** (the
   maintainer, 2026-12-29: "I don't
   think layers need more description.
@@ -456,19 +405,35 @@ dice, hidden things.
   companions when bandits raid it.
   Stay and help or run, "up to them".
 
-- [x] **G20. A creative plan makes any
-  roll easier, and both the narrator
-  and the review judge how creative it
-  is** (the maintainer, 2026-12-29),
-  "with the judge settling any
-  dispute". By the idea, not its
-  length (G11). Proposed form: a
-  number from 0 to 5 beside the
-  difficulty, added to the roll like a
-  strength, so the Scribe can tell
-  when a difference matters. In
-  defense both give it before the dice
-  are rolled.
+- [x] **G20. The narrator alone judges
+  how a player plays, and it moves
+  every roll** (the maintainer,
+  2026-12-29). It "should like players
+  that move creatively and
+  professionally, rather than boring
+  or clumsy or careless". By the idea,
+  not its length (G11). This replaces
+  both the narrator and the review
+  judging it, agreed a moment before:
+  the review sees a turn only once
+  it's told, so a dispute over a roll
+  would mean telling it again (G34,
+  dropped with it).
+- [x] **G3. What a low need costs
+  depends on the character** (the
+  maintainer, 2026-12-29). The story,
+  naming a need, says what it weighs
+  on: how much a pool can hold (hunger
+  on a knight's stamina) or some
+  strengths (no sleep on a thief's
+  steady hands). Left critical, it
+  deals harm and can kill. Turned
+  down: the same cost for everyone,
+  and the narrator deciding each time.
+  Proposed amounts: low, a pool holds
+  a quarter less or a strength loses
+  2; critical, half less or 5; back at
+  once when the need is met.
 
 ## Who does what
 
@@ -631,8 +596,8 @@ character can hurt them, with no fixed
 list and no meter for any one cause
 (G4); layers stay (G8), with no note
 (G12); damage and defense are both
-rolled (G10); a creative defense earns more
-(G11).
+rolled (G10); a creative defense earns
+more (G11).
 
 Proposed, to be confirmed:
 
@@ -655,15 +620,22 @@ Proposed, to be confirmed:
   are the defense. A true surprise
   lands at once, against what they
   were doing: caution pays.
-- **What earns a better defense.** An
-  idea that would work here: using the
-  place, something carried, a skill or
-  the attacker's weakness in a way
-  that fits. One short sentence can
-  earn the best die. Earns nothing:
+- **The narrator's view of the play**
+  is one number, from -5 to 5, given
+  before any die is rolled and added
+  to the turn's rolls and to the
+  character's defense. 0 is a plain
+  "I dodge"; above it, an idea that
+  would work here: using the place,
+  something carried, a skill or a
+  weakness in a way that fits. One
+  short sentence can earn 5. Below 0:
+  careless or clumsy. Earns nothing:
   length, fine words, saying it works,
   things the character doesn't have.
   The same trick again earns less.
+- **The review's defense die** goes by
+  layers and gear, not creativity.
 - **The app rolls both** and takes the
   defense from the damage. What's left
   comes off that layer, and past it to
@@ -788,8 +760,8 @@ Proposed, to be confirmed:
 Agreed: the dice stay (G10, G15), and
 what the player thinks of moves them:
 a better defense for an idea that would
-work (G11) and any roll easier (G20).
-Open: G34.
+work (G11) and any roll easier (G20),
+as the narrator alone judges.
 
 ## Hidden things in a place
 

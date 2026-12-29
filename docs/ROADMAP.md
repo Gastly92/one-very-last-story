@@ -912,7 +912,7 @@ maintainer's to decide.
   the dice stay, and a creative idea
   earns better ones (2026-12-29, G10
   and G11 in [the plan](GAME.md)).
-  Open: G34. Not built.
+  Not built.
 - [ ] **Hidden things in a place.**
   Agreed in outline: the app keeps
   full sheets for foes, companions and
