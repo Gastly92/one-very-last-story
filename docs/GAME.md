@@ -81,14 +81,28 @@ dice, hidden things.
   notice and act; it can't heal, hand
   over or kill. Recommended: yes.
   Blocks: the Joker.
-- [ ] **G38. The reviewer's new name:
-  the Guardian?** The maintainer's
-  idea (2026-12-29: "maybe the
-  guardian"). Recommended: yes: it
-  says what the role cares about,
-  beside Keeper and Joker. This plan
-  says "review" until decided. Blocks:
-  names only.
+- [ ] **G40. Which calls end a turn.**
+  With the Keeper checking what
+  changed (G41) and the Guardian apart,
+  that's two readers where there's one
+  today. Options: (a) both, every turn,
+  side by side: no longer to wait than
+  the slower one, but a request more
+  each turn, of the player's ChatGPT
+  allowance; (b) the Keeper every
+  turn, as the review today, and it
+  gives the minutes too; the Guardian
+  only when the player is hurt or in
+  trouble, which the Scribe can tell
+  (a blow, a condition, a critical
+  need, a time running out, many turns
+  with nothing found), side by side
+  with the Keeper. Recommended: (b): a
+  quiet turn costs what it does today.
+  It moves the minutes (G1) from the
+  Guardian to the Keeper, who accounts
+  for the rest. Blocks: every step
+  after strengths.
 
 ## Decided
 
@@ -477,20 +491,47 @@ dice, hidden things.
   reviewer, who looks out for the
   player, asks the Joker to bend it.
 
+- [x] **G38. The reviewer is now the
+  Guardian** (the maintainer,
+  2026-12-29).
+- [x] **G41. The Keeper checks what
+  changed, not the Guardian** (the
+  maintainer, 2026-12-29). The review
+  of the inventory is between the
+  narrator and the Keeper, who
+  "doesn't care about the player" and
+  "just cares that every person and
+  thing is accounted for and in the
+  right spot". So the Guardian is free
+  to take the player's side. The judge
+  settles the narrator against the
+  Keeper. It follows (proposed) that
+  the Keeper also checks meals, sleep,
+  refills, finds and quests done.
+
 ## Who does what
 
-Agreed (G17, G18), in the maintainer's
-terms:
+Agreed (G17, G18, G35, G39, G41), in
+the maintainer's terms. Where a section
+below or an earlier decision says "the
+review", checking what changed is now
+the Keeper's, defense and bargains the
+Guardian's, and the minutes wait on
+G40.
 
 - **Narrator**: drives the story, sets
   difficulties, and keeps things
   moving; "sort of the angel/devil" on
   the character's shoulder.
-- **Reviewer**: reads each turn, passes
-  time, and looks out for the player.
+- **Guardian** (the reviewer until
+  G38): looks out for the player:
+  gives their defense, and bargains
+  with the Joker.
 - **Keeper**: makes the world,
   its places and who and what is in
-  them, hidden things included.
+  them, hidden things included, and
+  checks that each turn accounts for
+  every one of them (G41).
 - **Joker** (G35): bends the Keeper's
   world so the player has fun: a sign,
   a mishap, an odd idea in someone's
@@ -505,10 +546,11 @@ terms:
 
 Proposed for the Keeper:
 
-- **It works before the player acts**,
-  and isn't told what they're trying
-  to do or hoping to find, so it can't
-  be kind or cruel about it.
+- **It makes the world before the
+  player acts**, and isn't told then
+  what they're trying to do or hoping
+  to find, so it can't be kind or
+  cruel about it.
 - **It's told the story so far**, the
   journal and the places made, so the
   world holds together.
@@ -516,13 +558,16 @@ Proposed for the Keeper:
   without** can be reached at least
   two ways, so one missed key never
   ends it.
-- **It isn't asked every turn**: only
-  for new places and people (G26).
+- **Making and checking are two
+  requests**: it makes only when a new
+  place or person is needed (G26), and
+  checks each turn (G40), so what the
+  player just tried doesn't shape what
+  it makes.
 
 Proposed for the bargain:
 
-- **The review asks** in the one call
-  it makes each turn, when the player
+- **The Guardian asks** when the player
   is wasting away, short of time or
   getting nowhere: what's wrong, and
   what would be fair.
