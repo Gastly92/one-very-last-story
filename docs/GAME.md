@@ -42,6 +42,12 @@ dice, hidden things.
   character. The app applies it.
   Blocks: what the opening writes and
   the rules sent to the narrator.
+  Proposed amounts for (a): low, a
+  pool holds a quarter less or a
+  strength loses 2; critical, half
+  less or 5; back at once when the
+  need is met.
+
 - [ ] **G23. What rest gives back.** The
   first notes have a short and a long
   rest refill skills differently.
@@ -112,19 +118,27 @@ dice, hidden things.
   Recommended: (a): quick, and it
   can't be talked into a find. Blocks:
   the search step.
-- [ ] **G20. Does a creative plan make
-  the narrator's own rolls easier?**
-  G11 has it earn a better defense.
-  Options: (a) yes: the narrator sets
-  the difficulty by the plan, lower
-  for a clever one, and none is rolled
-  when it can't reasonably fail; (b)
-  no: the difficulty is the task's,
-  and creativity counts in defense
-  only. Recommended: (a), judged as in
-  G11, by the idea and not its length:
-  the same play is rewarded outside a
-  fight. Blocks: the narrator's rules.
+- [ ] **G34. When the narrator and the
+  review differ on a creative plan
+  already rolled.** Both judge it
+  (G20), but the narrator before the
+  roll and the review once the turn is
+  told, in its one call. Options: (a)
+  only a difference that would turn
+  the roll from failed to passed, or
+  back, is a dispute: the judge
+  settles it, and if the review was
+  right the narrator tells it again;
+  the die itself is never rolled
+  again; (b) the roll stands, and the
+  review's view counts in defense
+  only. Recommended: (a), as most
+  differences change nothing and cost
+  nothing. Known limit: a turn told
+  again is slow (39 to 62 seconds on
+  build 25), and the player may have
+  read the first telling. Blocks: the
+  review's rules.
 
 ## Decided
 
@@ -441,6 +455,20 @@ dice, hidden things.
   it": shopping at the market with
   companions when bandits raid it.
   Stay and help or run, "up to them".
+
+- [x] **G20. A creative plan makes any
+  roll easier, and both the narrator
+  and the review judge how creative it
+  is** (the maintainer, 2026-12-29),
+  "with the judge settling any
+  dispute". By the idea, not its
+  length (G11). Proposed form: a
+  number from 0 to 5 beside the
+  difficulty, added to the roll like a
+  strength, so the Scribe can tell
+  when a difference matters. In
+  defense both give it before the dice
+  are rolled.
 
 ## Who does what
 
@@ -760,8 +788,8 @@ Proposed, to be confirmed:
 Agreed: the dice stay (G10, G15), and
 what the player thinks of moves them:
 a better defense for an idea that would
-work (G11). Open: G20, the same for the
-narrator's rolls.
+work (G11) and any roll easier (G20).
+Open: G34.
 
 ## Hidden things in a place
 
