@@ -59,16 +59,6 @@ dice, hidden things.
   Recommended: (a): quick, and it
   can't be talked into a find. Blocks:
   the search step.
-- [ ] **G36. Does the Joker also act
-  unasked?** The review bargains with
-  it (G39). Options: (a) yes, now and
-  then: a hidden roll by the Scribe
-  each turn, rarely coming up; (b) no:
-  only when asked. Recommended: (a):
-  chaos that comes only when called is
-  a helper. Either way it's one
-  request in the background, felt on
-  the next turn. Blocks: the Joker.
 - [ ] **G37. What the Joker may not
   do.** Bent freely, the world is the
   forgiving narrator again (G18).
@@ -81,29 +71,6 @@ dice, hidden things.
   notice and act; it can't heal, hand
   over or kill. Recommended: yes.
   Blocks: the Joker.
-- [ ] **G40. Which calls end a turn.**
-  With the Keeper checking what
-  changed (G41) and the Guardian apart,
-  that's two readers where there's one
-  today. Options: (a) both, every turn,
-  side by side: no longer to wait than
-  the slower one, but a request more
-  each turn, of the player's ChatGPT
-  allowance; (b) the Keeper every
-  turn, as the review today, and it
-  gives the minutes too; the Guardian
-  only when the player is hurt or in
-  trouble, which the Scribe can tell
-  (a blow, a condition, a critical
-  need, a time running out, many turns
-  with nothing found), side by side
-  with the Keeper. Recommended: (b): a
-  quiet turn costs what it does today.
-  It moves the minutes (G1) from the
-  Guardian to the Keeper, who accounts
-  for the rest. Blocks: every step
-  after strengths.
-
 ## Decided
 
 - [x] **G1. What moves a need: the
@@ -509,15 +476,36 @@ dice, hidden things.
   the Keeper also checks meals, sleep,
   refills, finds and quests done.
 
+- [x] **G40. The Keeper ends every
+  turn and keeps the time; the
+  Guardian is asked when it matters**
+  (the maintainer, 2026-12-29: "the
+  keeper keeping time makes more
+  sense"). The Keeper checks what
+  changed and gives the minutes, in
+  the one request a turn ends with
+  today. The Guardian is asked beside
+  it only when the player is hurt or
+  in trouble, which the Scribe tells:
+  a blow, a condition, a critical
+  need, a time running out, many turns
+  with nothing found. This moves the
+  minutes from the review (G1, G5).
+- [x] **G36. The Joker gets up to
+  things while the player types** (the
+  maintainer, 2026-12-29), in the
+  background and unasked, besides its
+  bargains.
+
 ## Who does what
 
 Agreed (G17, G18, G35, G39, G41), in
 the maintainer's terms. Where a section
 below or an earlier decision says "the
 review", checking what changed is now
-the Keeper's, defense and bargains the
-Guardian's, and the minutes wait on
-G40.
+the Keeper's, and so are the minutes
+(G40); defense and bargains are the
+Guardian's.
 
 - **Narrator**: drives the story, sets
   difficulties, and keeps things
@@ -531,7 +519,8 @@ G40.
   its places and who and what is in
   them, hidden things included, and
   checks that each turn accounts for
-  every one of them (G41).
+  every one of them (G41), the time
+  passed included (G40).
 - **Joker** (G35): bends the Keeper's
   world so the player has fun: a sign,
   a mishap, an odd idea in someone's
@@ -584,6 +573,28 @@ Proposed for the bargain:
 - **It runs behind the turn**, while
   the player reads, and is felt on the
   next one.
+
+Proposed for work in the background
+(the Joker's, and the Keeper's new
+places):
+
+- **It starts when a turn is saved**,
+  while the player reads and types.
+- **The turn never waits for the
+  Joker**: if the player sends first,
+  what it did counts from the turn
+  after. A place the player walks into
+  is the one thing waited for (G26).
+- **It lands between turns only**, so
+  the world never changes halfway
+  through one.
+- **Not after every turn**: a hidden
+  roll by the Scribe says when the
+  Joker stirs, more often when things
+  are quiet or stuck. It costs no
+  wait, but each time is a request of
+  the player's ChatGPT allowance.
+- Only while the app is open.
 
 ## Needs: hunger and rest
 
