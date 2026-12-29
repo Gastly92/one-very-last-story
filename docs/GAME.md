@@ -718,14 +718,15 @@ rules sent to the models. Version
 3. **Needs** (G1 to G3, G5, G6, G23).
    The review's minutes, hunger and
    rest, their words on the character
-   screen, and strengths that fade with years.
-   After 1 and 2, as a low need weighs
-   on rolls and can deal harm.
+   screen, and strengths that fade
+   with years. After 1 and 2, as a low
+   need weighs on rolls and can deal
+   harm.
 4. **Sheets for companions and foes**
    (G13, G14, G22, G25). Layers,
-   strengths and things for each, blows for
-   anyone, fights in exchanges, crowds
-   on one sheet.
+   strengths and things for each,
+   blows for anyone, fights in
+   exchanges, crowds on one sheet.
 5. **What people hide** (G19, G21).
    What's kept and not shown, stealing
    and searching settled by the ledger.
