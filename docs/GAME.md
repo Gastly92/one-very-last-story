@@ -43,6 +43,28 @@ dice, hidden things.
   bookkeeping this is meant to avoid.
   Blocks: how a fight is built.
 
+- [ ] **G16. Where a person's bonus
+  comes from.** Options: (a) the app
+  keeps a few strengths and weaknesses
+  for the character and each
+  companion, in the story's words with
+  a number ("Nimble +4", "Heavy
+  -2"), written by the story when they
+  appear and changed as they grow; the
+  narrator names which one a roll
+  uses and the app adds it; (b) the
+  narrator gives a bonus with each
+  roll, as it gives the difficulty,
+  and nothing is kept. Recommended:
+  (a): Bram is as nimble tomorrow as
+  today, and the player can see why a
+  roll went as it did. It isn't a
+  fixed list of stats. Costs: more to
+  store, on companions too, who have
+  only a name and items today.
+  Blocks: the roll tool and what the
+  opening writes.
+
 ## Decided
 
 - [x] **G1. What moves a need: the
@@ -220,6 +242,22 @@ dice, hidden things.
   through a larger battle "would be
   exhausting to narrate".
 
+- [x] **G15. One roll call can settle
+  several people at once, each with
+  their own bonus** (the maintainer,
+  2026-12-29). Four people jump a
+  crevasse: four dice, each compared
+  for itself, so one can trip while
+  the rest land. "Some units should be
+  able to easily make a jump, while
+  others struggle." The MCP server's
+  `roll` is the model (`src/dice.ts`):
+  several dice in one call, each
+  result listed, with a modifier; it
+  takes one label a call, so whose die
+  is whose was left to the narrator.
+  In the app each die carries a name.
+
 ## Needs: hunger and rest
 
 Agreed parts are under "Decided" (G1).
@@ -290,6 +328,24 @@ The rest is proposed, to be confirmed:
 - **Nothing new on the story screen.**
 - **Saves.** A story begun before
   needs has none, and plays as today.
+
+## Rolls for several at once
+
+Agreed: G15. Proposed, to be confirmed:
+
+- `roll` takes a list where it takes
+  one today: who, what's attempted,
+  and their bonus (G16), against one
+  difficulty for the thing itself. The
+  app rolls a d20 for each and adds
+  the bonus.
+- The story shows a line for each:
+  "Mira: 9, +4 nimble: makes it".
+- It's one step of the turn however
+  many roll, so it adds no request.
+- Someone who fails may take harm: the
+  character as the turn's blow (G9),
+  a companion by their word (G13).
 
 ## Harm and layers
 
@@ -425,10 +481,12 @@ Proposed, to be confirmed:
 - **What's rolled**: the player's own
   attempt on a d20, as today, and one
   damage die for all that comes at
-  them, against one defense. Nobody
-  else rolls; what allies and foes do
-  to each other is told, led by how
-  the player's roll went.
+  them, against one defense. Others
+  roll beside the player, in the same
+  call, where each could fail for
+  themselves (G15); a crowd rolls
+  once, as one. The rest of what
+  allies and foes do is told.
 - **Numbers and odds** go into the
   dice: more foes, a larger die; a
   good position, a better defense.
