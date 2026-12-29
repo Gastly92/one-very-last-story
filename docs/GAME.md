@@ -19,20 +19,6 @@ dice, hidden things.
 
 ## Open decisions
 
-- [ ] **G23. What rest gives back.** The
-  first notes have a short and a long
-  rest refill skills differently.
-  Today the narrator refills pools as
-  it likes and nothing checks it.
-  Options: (a) the number a sleep is
-  given (G6, 1 to 20) also refills the
-  pools, by the same share: a doze a
-  little, a full night all; (b) as
-  today. Recommended: (a): one number
-  does both, and the review checks it.
-  A pool the story refills otherwise
-  (a battery) keeps its own way.
-  Blocks: needs.
 - [ ] **G24. Harm that lasts.** Being
   cold "would slowly drain your
   health" until a fire or the right
@@ -435,6 +421,15 @@ dice, hidden things.
   2; critical, half less or 5; back at
   once when the need is met.
 
+- [x] **G23. Each skill comes back in
+  its own way** (the maintainer,
+  2026-12-29). Sleep is "character
+  dependent, and so should skills
+  replenishing": some need a stop at a
+  place, some a night's rest, others
+  "when the sun rises next". Turned
+  down: sleep refilling every pool.
+
 ## Who does what
 
 Agreed (G17, G18), in the maintainer's
@@ -589,6 +584,36 @@ Agreed: G16. Proposed, to be confirmed:
   the story ("Swordplay +7 to +3"),
   so none is a surprise.
 
+## How skills come back
+
+Agreed: G23. Proposed, to be confirmed:
+
+- **Each pool says how it refills**,
+  in the story's words, written with
+  the pool ("at a shrine to the Moon",
+  "with sleep", "at sunrise"), and the
+  Skills screen shows it. A skill used
+  once a day draws on a pool of one.
+- **With rest**: by the share the
+  sleep met (G6, 1 to 20), so a doze
+  gives a little. A character who
+  doesn't sleep has another way.
+- **By the clock**: the Scribe refills
+  it when the time comes (sunrise, the
+  full moon, a week). The opening says
+  what time the story starts at.
+- **At a place, or by doing
+  something**: the narrator says so
+  when it happens and the review
+  checks it, as with a meal. The
+  Keeper puts such places in the
+  world.
+- **Nothing else refills it**: the
+  Scribe refuses a refill that isn't
+  the pool's way, unless the story
+  gives a reason the review agrees
+  with (a potion, a gift).
+
 ## Harm and layers
 
 Agreed: anything that happens to the
@@ -610,9 +635,8 @@ Proposed, to be confirmed:
   die; nothing (it goes through, as
   an arrow through a coat, to the next
   layer in); or immune (no harm). It
-  goes by the layers' names, what's
-  worn or held, and what the player
-  did.
+  goes by the layers' names and what's
+  worn or held.
 - **Danger shows before it lands**, a
   turn ahead where the character could
   see it coming (the guard draws a
@@ -897,7 +921,8 @@ rules sent to the models. Version
    The review's minutes, hunger and
    rest, their words on the character
    screen, and strengths that fade
-   with years. After 1 and 2, as a low
+   with years, skills that come back
+   their own way. After 1 and 2, as a low
    need weighs on rolls and can deal
    harm.
 4. **Sheets for companions and foes**
