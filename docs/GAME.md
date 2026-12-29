@@ -15,8 +15,21 @@ The order of building is at the end.
 
 ## Open decisions
 
-None. A new one goes here before it's
-asked.
+- [ ] **G44. Who says a death can't be
+  undone?** Options: (a) the Keeper,
+  who sets how death works in this
+  world when the story starts (what
+  can bring someone back, how soon it
+  must be done, what never can) and
+  rules by it when it happens; (b) the
+  narrator, as it tells the death; (c)
+  the player always picks. Recommended:
+  (a): set before anyone dies, it's
+  neither kind nor cruel, and the
+  narrator can't be too forgiving.
+  Either way the player chooses what
+  to do next (G42, G43). Blocks: step
+  5.
 
 ## Decided
 
@@ -487,6 +500,24 @@ asked.
   after a warning. Turned down: every
   fight going through the layers.
 
+- [x] **G42. A death can be undone, if
+  the story has a way** (the
+  maintainer, 2026-12-29). For a recent
+  one, "if certain components are
+  gathered or certain story dependent
+  requirements are met": a spell, "a
+  journey to the underworld", "a
+  repair shop for an android".
+- [x] **G43. After a death that can't be
+  undone, the player may go on as
+  someone else** (the maintainer,
+  2026-12-29), "rather than game over":
+  as an ally, who can finish the last
+  fight and honor the fallen; or as "a
+  villain in their story", from that
+  point; "or just have their story
+  end". "These cases would be rare".
+
 ## Who does what
 
 Agreed (G17, G18, G35, G39 to G41), in
@@ -791,11 +822,12 @@ Proposed, to be confirmed:
   each picks its die before any roll.
 - The Keeper doesn't report harm rolled
   this way: it's settled already.
-- **Death ends the story**: with
-  nothing left in any layer the
+- **At nothing left in any layer** the
   character is dead, or beaten or
   captured where the story has a way
-  on, as today.
+  on, as today. A death ends the story
+  until step 5, then goes as "Death
+  and after" says.
 - **Harm that lasts** (G24) is a
   condition: its name in the story's
   words, a damage die, how often it's
@@ -808,6 +840,50 @@ Proposed, to be confirmed:
   A warning comes first ("your fingers
   go numb"). The narrator says when it
   ends, and the Keeper checks.
+
+## Death and after
+
+Agreed: G42, G43. Proposed, to be
+confirmed:
+
+- **The death is told first**, in the
+  request that tells the end today.
+  Then the story screen offers what's
+  open, and waits for the player:
+  - *Find a way back*, if this world
+    has one and there's time.
+  - *Go on as* someone: companions
+    first, then others the story knows
+    well, the one who did it included.
+  - *End the story here*.
+- **A way back is played, not
+  given.** Either the player goes on
+  as a companion who gathers what it
+  takes, or as the fallen, where the
+  way leads through the underworld.
+  The Scribe keeps how long is left by
+  the clock. When it runs out, the
+  death stands.
+- **It costs something**: what's used
+  up, and a mark the story words (a
+  weaker strength, a layer that never
+  quite heals).
+- **Going on as someone** hands the
+  player that sheet, with its own
+  layers, strengths, things and bonds
+  (G13). Nothing is made up for it.
+  What that person knew becomes the
+  player's to know, and nothing else
+  hidden is shown (G18). The story and
+  its Journal carry on.
+- **The fallen stay in the story**: in
+  the Journal, with how they died, and
+  their things where they fell.
+- **The Joker can't bring anyone back**
+  (G37), though it can put the way
+  closer.
+- It adds no request to a turn where
+  nobody dies.
 
 ## How a turn runs
 
@@ -1156,22 +1232,26 @@ rules sent to the models. Version
    made by the Keeper (G17), blows
    for anyone, fights in exchanges,
    crowds on one sheet.
-5. **What people hide** (G19, G21).
+5. **Death and after** (G42 to G44).
+   Ways back, and going on as someone
+   else, once others have sheets to
+   take over.
+6. **What people hide** (G19, G21).
    What's kept and not shown, stealing
    and searching settled by the ledger.
-6. **Places** (G17, G18, G26, G27).
+7. **Places** (G17, G18, G26, G27).
    Places made by the Keeper while the
    player reads, hidden things, traps,
    finding them.
-7. **The Joker** (G35 to G37, G39),
+8. **The Joker** (G35 to G37, G39),
    once there's a world to bend.
-8. **Quests** (G30, G31, G33). Events
+9. **Quests** (G30, G31, G33). Events
    and distances; made by the Keeper,
    taken by the player, kept in the
    Journal; the narrator told what to
    nudge toward, and to be calm with
    none.
-9. **Times of peace** (G32), once
+10. **Times of peace** (G32), once
    designed.
 
 Decided later, when its step comes:
@@ -1186,7 +1266,13 @@ Decided later, when its step comes:
   later, drop the blow, or a stand-in
   defense that can't kill or undo an
   immunity. An open choice for the
-  maintainer.
+  maintainer. Recommended for unusable
+  answers: ask twice, as today's
+  review, then drop the blow, with a
+  note in "How turns went" and to the
+  narrator; with no answer at all, the
+  turn stops to be tried again, as the
+  narrator's does.
 - The numbers (how long a need lasts,
   die sizes, how often the Joker
   stirs): starting values with each
