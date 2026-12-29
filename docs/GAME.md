@@ -36,19 +36,6 @@ dice, hidden things.
   through the layers. Recommended:
   (a). Blocks: fights.
 
-- [ ] **G26. When the world's maker
-  makes a place.** It can't be after
-  the turn that enters it, as first
-  proposed: the narrator would be
-  describing a place that doesn't
-  exist yet. Options: (a) ahead: each
-  place names its ways out, and on
-  arriving, one request in the
-  background makes what lies beyond
-  them, while the player reads; going
-  somewhere not made yet waits for it;
-  (b) at the door, always waiting.
-  Recommended: (a). Blocks: places.
 - [ ] **G27. Looking where nothing was
   made.** The player searches a drawer
   the place's sheet doesn't have.
@@ -496,6 +483,17 @@ dice, hidden things.
   maintainer, 2026-12-29), in the
   background and unasked, besides its
   bargains.
+
+- [x] **G26. Every place has exits, and
+  the Keeper lays foundations beyond
+  them in the background** (the
+  maintainer, 2026-12-29). Places
+  never used are kept in the
+  "backrooms": when the game needs a
+  place, the Keeper can bring one out
+  "instead of being asked to generate
+  something new again". Turned down:
+  making a place at the door.
 
 ## Who does what
 
@@ -967,8 +965,9 @@ confirmed:
   guards"), with what only one of
   them has marked as theirs.
 - **Only the place at hand** goes to
-  the models; places left behind are
-  kept as they were, up to a limit.
+  the models; places the player has
+  been in are kept as they were, up to
+  a limit.
 
 ## Quests
 
@@ -1034,6 +1033,41 @@ companion plays as who they are, and
 time passes. To settle then: whether a
 game can earn anything (a stronger
 bond, rest), and who judges it.
+
+## Exits and backrooms
+
+Agreed: G26. Proposed, to be confirmed:
+
+- **An exit** has what the player can
+  tell of it from this side (a damp
+  stair, music behind the door) and
+  how far it goes.
+- **A foundation** is enough to walk
+  in on: the place's name and look,
+  its spots, who's in plain sight, its
+  own exits. One request lays them for
+  all of a place's new exits.
+- **The rest is filled in on arrival**,
+  in the background while the player
+  reads: what's hidden, what people
+  carry. So nothing is spent on rooms
+  nobody enters.
+- **Into the backrooms** goes a place
+  the player has left behind without
+  seeing it or being told of it.
+  Anything they saw, heard of or were
+  promised stays where it is.
+- **Out of them**: the Keeper is given
+  the backrooms' names and picks one
+  that fits what the exit promised,
+  changing small things to suit. If
+  none fits, it makes a new one.
+- **Kept to a number** (say 20), the
+  oldest dropped first, and only for
+  the story they were made in.
+- **An exit not ready yet** is the one
+  thing a turn waits for; a backroom
+  that fits spares that too.
 
 ## Building it (proposed)
 
