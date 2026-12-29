@@ -113,36 +113,17 @@ dice, hidden things.
   can't be talked into a find. Blocks:
   the search step.
 - [ ] **G29. Is the app's role "the
-  Journal"?** The maintainer's idea
-  (2026-12-29: "maybe"); ledger,
-  tracker and log are "too bland".
-  Options: (a) yes, for all the
-  player's character knows: the story,
-  people, quests, and what's revealed.
-  What's still hidden is the Keeper's,
-  though the phone stores both, and
-  the dice are just "the dice"; (b)
-  one name for all the app does, dice
-  and secrets included. Recommended:
-  (a): the player can open the
-  Journal, so nothing in it may be a
-  secret. Blocks: names only.
-- [ ] **G31. Where quests come from and
-  how they end.** Options: (a) the
-  Keeper makes them, with what's
-  really going on, what finishes them
-  and what they earn; the narrator
-  offers them in the story; the player
-  takes one by saying so; the narrator
-  says when it's done and the review
-  agrees; (b) the narrator makes them
-  up as it goes. Recommended: (a): a
-  quest has a real answer before
-  anyone looks, as a room does. The
-  player can also set their own goal
-  ("I want to find my sister"), which
-  the Keeper then fills in. Blocks:
-  quests.
+  Scribe"?** The maintainer's latest
+  idea (2026-12-29: "maybe the
+  scribe?"), after "the journal".
+  Recommended: yes, and the Journal is
+  the book it writes for the player:
+  what the character knows (the story,
+  people, quests, what's revealed).
+  The Scribe also keeps the Keeper's
+  secrets, rolls the dice and does the
+  sums, and never puts a secret in the
+  Journal. Blocks: names only.
 
 - [ ] **G20. Does a creative plan make
   the narrator's own rolls easier?**
@@ -440,6 +421,22 @@ dice, hidden things.
   in times of peace** (the maintainer,
   2026-12-29: "we could add"). An
   idea to design later, after quests.
+
+- [x] **G31. The Keeper makes the
+  quests, and every one is optional**
+  (the maintainer, 2026-12-29). No
+  main quest. A rumor at the tavern
+  leads to a bandit lair, where stolen
+  goods will be sold at some time; if
+  it's tonight, "you can't just walk
+  there". The world goes on without
+  the player: against a great evil
+  they "can let some other heroes deal
+  with it and hear about it later,
+  maybe even meet those heroes", or
+  "take care of things themselves. Up
+  to the player." Turned down: the
+  narrator making them up as it goes.
 
 ## Who does what
 
@@ -807,7 +804,7 @@ confirmed:
 
 ## Quests
 
-Agreed: G30. Proposed, to be confirmed:
+Agreed: G30, G31. Proposed, to be confirmed:
 
 - **In the Journal screen**, above
   people, animals and things: active,
@@ -824,10 +821,24 @@ Agreed: G30. Proposed, to be confirmed:
   With none it's told to let things be
   calm, and not to bring trouble of
   its own.
-- **The world doesn't wait for good**:
-  a quest may have a time it runs out,
-  counted by the review's minutes, if
-  the story said so.
+- **The story has a clock**: the
+  review's minutes, added up from the
+  start. The Keeper gives a quest its
+  times by it (the goods are sold at
+  midnight), and what happens if
+  nobody comes.
+- **Getting there takes what it
+  takes**: the Keeper says how far a
+  place is, on foot, so a walk can't
+  be told shorter than it is, and a
+  horse or a ride matters.
+- **Left alone, a quest ends itself**:
+  at its time the app marks it so and
+  tells the narrator what came of it,
+  to reach the player as news, a
+  rumor, or the people who did it.
+- **The Journal shows a time** only if
+  the character knows it.
 - **Steps are found, not listed**: a
   new line appears as the character
   learns something.
@@ -881,7 +892,8 @@ rules sent to the models. Version
    Places made by the Keeper while the
    player reads, hidden things, traps,
    finding them.
-7. **Quests** (G30, G31). Made by the
+7. **Quests** (G30, G31). The story's
+   clock and distances; made by the
    Keeper, taken by the player, kept in
    the Journal; the narrator told what
    to nudge toward, and to be calm with
