@@ -35,20 +35,33 @@ dice, hidden things.
   felt before it's deadly. Blocks: the
   rules sent to the narrator.
 
-- [ ] **G13. What the app keeps of
-  foes and companions in a fight.**
-  Options: (a) one word each for how
-  they're doing (fresh, hurt, nearly
-  down, out), set by the narrator and
-  checked by the review in the call it
-  makes anyway; (b) layers and dice
-  for each, as the character has; (c)
-  nothing: the narrator remembers.
-  Recommended: (a). With (c) a foe
-  nearly beaten can be fresh again a
-  turn later; (b) brings back the
-  bookkeeping this is meant to avoid.
-  Blocks: how a fight is built.
+- [ ] **G17. When a place and who's in
+  it are made up.** Options: (a) one
+  request of its own for each new
+  place, sent once the turn that
+  brings the player there is told, so
+  it's written while they read and
+  type; (b) by the narrator within the
+  turn, with no request more but a
+  longer wait, as the narrator is the
+  slow part; (c) piece by piece, when
+  the player looks. Recommended: (a).
+  It's a request more per place, not
+  per turn. (c) isn't settled ahead,
+  which is the point. Blocks: how
+  places are built.
+- [ ] **G18. What the narrator knows of
+  hidden things.** Options: (a) a hint
+  and how each could be found, but not
+  what it is, until it's found, when
+  the app tells it; (b) everything,
+  with a rule not to give it away.
+  Recommended: (a): it can't let slip,
+  or bend, what it hasn't been told.
+  Known limit: it may describe
+  something that sits oddly with what
+  turns up. Blocks: the narrator's
+  rules and the search step.
 
 ## Decided
 
@@ -260,6 +273,26 @@ dice, hidden things.
   at one point, but years later, have
   lost the art": ebb and flow.
 
+- [x] **G13. Companions and foes have
+  full sheets** (the maintainer,
+  2026-12-29: not "much extra to
+  track"). Layers, dice, strengths and
+  a full inventory each, kept by the
+  app. So a pickpocket's try or a
+  search of a body has a settled
+  answer.
+- [x] **G19. The app keeps what the
+  player hasn't found** (the
+  maintainer, 2026-12-29). It's stored
+  and not shown: one guard in the room
+  has the key, and the player may try
+  the wrong one. A place has its own
+  things and layers too, most hidden
+  until the player pokes around, asks,
+  uses a tool, solves a puzzle or asks
+  the right question, "as determined
+  by the narrator and reviewer".
+
 ## Needs: hunger and rest
 
 Agreed parts are under "Decided" (G1).
@@ -347,8 +380,8 @@ Agreed: G15. Proposed, to be confirmed:
 - It's one step of the turn however
   many roll, so it adds no request.
 - Someone who fails may take harm: the
-  character as the turn's blow (G9),
-  a companion by their word (G13).
+  character, a companion or a foe, as
+  a blow at the turn's end (G9).
 
 ## Strengths
 
@@ -511,9 +544,11 @@ Proposed, to be confirmed:
   ask of companions, who may do
   otherwise, by who they are.
 - **What's rolled**: the player's own
-  attempt on a d20, as today, and one
-  damage die for all that comes at
-  them, against one defense. Others
+  attempt on a d20, as today, and at
+  the turn's end a list of blows, one
+  damage die for each person hurt,
+  foes included. The review gives a
+  defense for each in its one call. Others
   roll beside the player, in the same
   call, where each could fail for
   themselves (G15); a crowd rolls
@@ -529,7 +564,7 @@ Proposed, to be confirmed:
 - **The judge** settles what the
   narrator and the review read
   differently, never the dice.
-- What's kept of the others is G13.
+- Everyone in it has a sheet (G13).
 
 ## Creativity over dice
 
@@ -537,4 +572,36 @@ Not talked through yet.
 
 ## Hidden things in a place
 
-Not talked through yet.
+Agreed: G13 and G19. Proposed, to be
+confirmed:
+
+- **One kind of sheet** for the
+  character, companions, foes and
+  places: layers, strengths and things
+  held. A place's layers are what
+  stands in the way (a door, a ward,
+  ice over a lake).
+- **Each hidden thing** has where it
+  is, a hint, how it could be found
+  and how hard that is. A trap is a
+  hidden thing with a damage die.
+- **Finding it**: the player looks,
+  asks or uses something; the narrator
+  judges whether that reaches it, with
+  a roll if it could fail, and the app
+  then says what's there. The review
+  checks that what's told as found is
+  what was there.
+- **Taking it** moves it from one
+  sheet to another in the ledger, so
+  nobody can take what isn't there, or
+  the same thing twice.
+- **Caution pays**: hints reach the
+  characters who'd notice (strengths,
+  a scan, asking first).
+- **Crowds** share one sheet ("six
+  guards"), with what only one of
+  them has marked as theirs.
+- **Only the place at hand** goes to
+  the models; places left behind are
+  kept as they were, up to a limit.

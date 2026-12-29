@@ -907,8 +907,7 @@ maintainer's to decide.
   in outline: a fight goes in
   exchanges, everyone at once
   (2026-12-29, G14 in [the
-  plan](GAME.md)). Open: G13. Not
-  built.
+  plan](GAME.md)). Not built.
 - [ ] **Creativity over dice?** A
   wonder, not a decision: judge what
   the player does (caution, a scan, a
@@ -920,13 +919,12 @@ maintainer's to decide.
   roll-before-display are built on
   them.
 - [ ] **Hidden things in a place.**
-  The narrator sets up traps, hidden
-  people and items on entering, and
-  hints by the character's abilities.
-  To settle: where what's hidden is
-  kept so the narrator can't change
-  its mind (the journal is the
-  player's to read).
+  Agreed in outline: the app keeps
+  full sheets for foes, companions and
+  places, and shows only what's found
+  (2026-12-29, G13 and G19 in [the
+  plan](GAME.md)). Open: G17, G18.
+  Not built.
 
 The plan for these, with its open
 decisions, is being written in
