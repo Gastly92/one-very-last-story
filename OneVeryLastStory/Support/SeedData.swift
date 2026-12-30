@@ -158,11 +158,28 @@ enum SeedData {
     save.traits = traits
     save.upkeep.needs = needs
     save = (try? save.applying(kit)) ?? save
+    save.items = detailedFirst(save.items)
     campaign.keep(save)
     if kind == .damaged {
       campaign.data = unreadable
     }
     context.insert(campaign)
+  }
+
+  /// What there's more to say of comes
+  /// first: a list draws only the rows
+  /// near the screen, and the check of
+  /// what screens draw needs every kind of
+  /// detail on it.
+  private static func detailedFirst(
+    _ items: [Stack]
+  ) -> [Stack] {
+    let plain = items.filter {
+      $0.place == nil && $0.heft == nil
+    }
+    return items.filter {
+      !plain.contains($0)
+    } + plain
   }
 
   /// The story ended on a fall: the dagger
