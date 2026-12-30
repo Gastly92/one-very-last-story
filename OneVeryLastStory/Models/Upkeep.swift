@@ -170,7 +170,9 @@ extension Save {
         .compactMap(\.restored)
         .filter { way.comes(with: $0.name) }
         .reduce(0) {
-          min($0 + $1.amount, Need.whole)
+          $0 + $1.amount.held(
+            to: 0...Need.whole
+          )
         }
       let eased = old.needs.contains {
         way.comes(with: $0.name)
@@ -180,9 +182,9 @@ extension Save {
         after: old.upkeep.clock,
         by: upkeep.clock
       )
-      if eased || due {
-        points = Need.whole
-      }
+      points = eased || due
+        ? Need.whole
+        : min(points, Need.whole)
       let gain = (
         pool.full * points + Need.whole - 1
       ) / Need.whole

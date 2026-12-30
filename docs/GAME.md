@@ -911,7 +911,10 @@ confirmed by playing:
   any other mismatch: the narrator's
   correction, then the judge. They
   match on whether a pool came back,
-  not by how much.
+  not by how much. A potion on top of
+  a night's sleep counts only if the
+  Keeper read it too, or the judge
+  keeps it.
 - **With rest** means with any need: a
   pool can come back with an android's
   charge as with sleep. Each refill the

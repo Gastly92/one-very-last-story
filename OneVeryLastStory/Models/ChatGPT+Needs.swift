@@ -136,10 +136,13 @@ extension ChatGPT {
     night. If something refilled one of \
     the pools listed (a potion, a shrine, \
     a breather), report `restore` with \
-    its name and about how much, but not \
-    one that comes back by itself: the app \
-    sees to those. Never report a need or \
-    a pool that isn't listed.
+    its name and about how much. One that \
+    comes back by itself, the app refills: \
+    report that only if something else in \
+    the turn refilled it too, like a \
+    potion before bed, never for the \
+    sleep or the sunrise. Never report a \
+    need or a pool that isn't listed.
     """
 
   /// A need's schema (`Want`).

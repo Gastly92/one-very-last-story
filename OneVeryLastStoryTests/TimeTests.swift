@@ -110,7 +110,8 @@ final class TimeTests: XCTestCase {
   /// leave a need, and by whether a pool
   /// came back.
   func testAgrees() {
-    let low = kit.save(hungry: 1400)
+    var low = kit.save(hungry: 1400)
+    low.pools[3].now = 8
     let meal = Effect.restores("Hunger", 20)
     let agreed: [([Effect], [Effect])] = [
       ([meal], [.restores("hunger", 15)]),
@@ -119,8 +120,11 @@ final class TimeTests: XCTestCase {
         [.restores("Favor", 2)],
         [.restores("favor", 6)]
       ),
-      // The app refills it with the sleep.
-      ([nap, .restores("Mana", 4)], [nap]),
+      // A potion as well as the sleep.
+      (
+        [nap, .restores("Mana", 4)],
+        [.restores("mana", 2), nap]
+      ),
     ]
     for (told, read) in agreed {
       XCTAssertTrue(
@@ -132,6 +136,18 @@ final class TimeTests: XCTestCase {
       ([meal], [.restores("Hunger", 3)]),
       ([.restores("Favor", 2)], []),
       ([.restores("Mana", 2)], []),
+      // The app sees to the sleep's share.
+      ([nap, .restores("Mana", 4)], [nap]),
+      // Full before, but drawn on first.
+      (
+        [
+          .power(
+            .spend(pool: "Nerve", amount: 1)
+          ),
+          .restores("Nerve", 1),
+        ],
+        []
+      ),
     ]
     for (told, read) in apart {
       XCTAssertFalse(

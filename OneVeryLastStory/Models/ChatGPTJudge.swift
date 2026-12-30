@@ -92,15 +92,18 @@ extension ChatGPT {
     question), needs met and pools \
     refilled (`restore`: a need by how \
     far, 1 to \(Need.whole), a pool by \
-    whether it was), including what a roll \
-    cost. Where things are doesn't \
-    matter, nor do companions' own things \
-    (changes with `who`, `join`, `leave`) \
-    or skills and what pools pay \
-    (`spend`, `grow`, `learn`, \
-    `forget`, `rate`), items' details, \
-    the carrying limit or new needs \
-    (`describe`, `limit`, `need`). \
+    whether it was; the app refills those \
+    that come back by themselves, so a \
+    `restore` of one is right only if \
+    something else refilled it too), \
+    including what a roll cost. Where \
+    things are doesn't matter, nor do \
+    companions' own things (changes with \
+    `who`, `join`, `leave`) or skills and \
+    what pools pay (`spend`, `grow`, \
+    `learn`, `forget`, `rate`), items' \
+    details, the carrying limit or new \
+    needs (`describe`, `limit`, `need`). \
     Keep "story" for the narrator's \
     changes, or "check" for the check's. \
     If both fit, keep "story". Call `rule` \

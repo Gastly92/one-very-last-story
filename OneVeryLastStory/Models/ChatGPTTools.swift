@@ -79,10 +79,12 @@ extension ChatGPT {
     pool has: tell that they're too \
     spent for it instead. The app \
     refills what comes back by itself \
-    (with sleep, at sunrise). `restore` \
+    (with sleep, at sunrise): never \
+    `restore` it for that. `restore` \
     any other pool when the story does \
-    what's noted beside it, or gives a \
-    good reason (a potion, a gift). \
+    what's noted beside it, or any at all \
+    for a good reason of its own (a \
+    potion, a gift). \
     Growth is yours to award, rarely and \
     only when the story earns it: `grow` \
     a pool to raise what it holds (a new \

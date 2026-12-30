@@ -219,9 +219,11 @@ extension Save {
   /// whether what was there before the turn
   /// is over, a need by the stage it's left
   /// at, and a pool by whether it came
-  /// back, not by how much (one that comes
-  /// back with a need that was met is the
-  /// app's to refill). Changes the ledger
+  /// back, not by how much. What the app
+  /// refills by itself is in neither, so a
+  /// refill told on top of that counts, and
+  /// so does one of a pool drawn on this
+  /// turn (`drained`). Changes the ledger
   /// refuses never agree.
   func agrees(
     _ reviewed: [Effect],
@@ -229,7 +231,8 @@ extension Save {
   ) -> Bool {
     let made = proposed.filter(\.reshapes)
     let read = reviewed.filter(\.counts)
-    let ours = try? tallying(
+    let start = drained(by: proposed)
+    let ours = try? start.tallying(
       proposed.filter {
         ($0.counts || $0.reshapes)
           && !isBrief($0)
@@ -248,7 +251,7 @@ extension Save {
       (before: [], after: made),
     ]
     return frames.contains { ends in
-      let theirs = try? tallying(
+      let theirs = try? start.tallying(
         ends.before + read + ends.after
       )
       return theirs?.matches(ours) == true
@@ -269,6 +272,22 @@ extension Save {
     return conditions.slot(of: name) == nil
   }
 
+  /// The save with what `effects` spend
+  /// gone from its pools, so a pool that
+  /// was full before still shows a refill.
+  private func drained(
+    by effects: [Effect]
+  ) -> Self {
+    var save = self
+    for effect in effects {
+      if case .power(.spend) = effect {
+        save = (try? save.applying([effect]))
+          ?? save
+      }
+    }
+    return save
+  }
+
   /// Plays `effects` one by one: how
   /// much harm and mending really moved
   /// what's left in the layers, and the
@@ -279,7 +298,6 @@ extension Save {
     var save = self
     var swing = 0
     var refilled: Set<String> = []
-    let met = effects.compactMap(\.restored)
     for effect in effects {
       let before = save.health
       let next = try save.applying([effect])
@@ -289,11 +307,6 @@ extension Save {
             $0.name == pool.name
               && $0.now < pool.now
           }
-            && !met.contains {
-              pool.refill?.comes(
-                with: $0.name
-              ) == true
-            }
         }
         .map(\.name)
       )

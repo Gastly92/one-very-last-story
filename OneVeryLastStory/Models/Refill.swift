@@ -41,9 +41,12 @@ struct Refill: Codable, Equatable,
   }
 
   /// Whether the need named `name` refills
-  /// it.
+  /// it. Names match as the ledger's do:
+  /// trimmed, in any case.
   func comes(with name: String) -> Bool {
-    need?.lowercased() == name.lowercased()
+    need?.lowercased()
+      == name.cut(to: Need.length)
+      .lowercased()
   }
 
   /// Whether the clock brings it round
