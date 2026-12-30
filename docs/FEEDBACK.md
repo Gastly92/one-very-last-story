@@ -55,9 +55,10 @@ and leaving things behind.
    spell slots like DnD." Inspired by
    Skyrim's survival mode. Since
    agreed, with changes, in [the
-   plan](GAME.md). Its first step
-   (strengths, rolls for several) is
-   built in 0.8.0, not played yet.
+   plan](GAME.md). Its first steps
+   (strengths and rolls for several,
+   0.8.0; damage and defense, 0.9.0) are
+   built, not played yet.
    - **Hunger.** "Over time your
      character gets hungry and needs to
      eat." "Eating it didn't do much of
