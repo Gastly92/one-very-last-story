@@ -11,7 +11,8 @@ final class SampleTests: XCTestCase {
   private func play(
     _ message: String,
     on save: Save = .start(),
-    die: [Int] = []
+    die: [Int] = [],
+    harm: [Int] = []
   ) async throws -> Save {
     let game = Campaign.sample(at: .now)
     game.keep(save)
@@ -21,6 +22,7 @@ final class SampleTests: XCTestCase {
       ),
       reviewer: SampleReviewer(),
       store: store,
+      cast: FakeDie(harm).cast,
       roll: FakeDie(die).roll
     )
     try await runner.play(message, in: game)
@@ -99,9 +101,10 @@ final class SampleTests: XCTestCase {
     let hurt = try await play(
       "draw my dagger",
       on: atStranger(),
-      die: [11]
+      die: [11],
+      harm: [4, 1]
     )
-    XCTAssertEqual(hurt.health, 8)
+    XCTAssertEqual(hurt.health, 7)
     let safe = try await play(
       "attack", on: atStranger(), die: [12]
     )

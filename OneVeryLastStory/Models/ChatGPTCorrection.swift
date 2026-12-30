@@ -55,9 +55,7 @@ extension ChatGPTModel {
     guard let fix else {
       throw ToolError.invalid(call.name)
     }
-    let effects = try fix.effects.map {
-      try $0.effect()
-    }
+    let effects = try fix.effects.read()
     let kept = Correction(
       effects: effects,
       text: Correction.keeping(context).text,
@@ -176,8 +174,11 @@ extension ChatGPT {
     The rolls, their results and their \
     costs are settled: keep them and what \
     they decided, and don't invent new \
-    events to justify a change. Name items \
-    as the character's items do.
+    events to justify a change. So is the \
+    blow the turn ends on, if it has one: \
+    keep the text ending on it, and don't \
+    say how much it hurts. Name items as \
+    the character's items do.
 
     The turn's text comes in parts split \
     at its rolls, and each roll shows \
@@ -234,12 +235,7 @@ extension ChatGPT {
       \(story(save))
 
       The character before the turn: \
-      layers \(layers(save.layers)), \
-      items: \
-      \(items(save.items)).
-      Companions: \(party(save.party))
-      \(skills(save))
-      \(load(save))
+      \(sheet(save))
 
       The player: \(pending.message)
       The player's answers to the \
@@ -247,6 +243,9 @@ extension ChatGPT {
 
       Rolls: \(rolls.joined(separator: "; "))
       Roll costs (settled): \(costs)
+
+      The blow it ends on (settled): \
+      \(pending.draft?.blow?.what ?? "none")
 
       Your changes: \(own)
       Your summary of the turn: \

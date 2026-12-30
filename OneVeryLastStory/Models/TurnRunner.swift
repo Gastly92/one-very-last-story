@@ -13,7 +13,8 @@ enum TurnError: Error, Equatable {
   /// The save changed since the turn began,
   /// or while the narrator answered.
   case stale
-  /// A roll is saved, so it can't be undone.
+  /// A roll is saved, or a blow told, so it
+  /// can't be undone.
   case rolled
   /// The narrator took too many steps.
   case endless
@@ -67,6 +68,10 @@ struct TurnRunner {
   /// them, for the screen, until they're
   /// saved with their step.
   var telling = Telling()
+  /// Rolls a die of so many sides, for
+  /// harm and defense.
+  var cast: @MainActor (Int) -> Int
+    = Dice.cast
   /// The clock the wait is timed by: one
   /// that only runs forward, whatever the
   /// phone's date is set to.
@@ -123,7 +128,10 @@ struct TurnRunner {
   /// or until the reviewer asks the player
   /// something. The narrator gets one try
   /// to correct a draft the reviewer reads
-  /// differently.
+  /// differently. A draft that may have
+  /// killed the character waits on the
+  /// judge, then goes back to the narrator
+  /// to tell how it ends.
   func resume(
     _ campaign: Campaign
   ) async throws {
@@ -141,7 +149,7 @@ struct TurnRunner {
         return
       }
       if let draft = pending.draft {
-        let settled = try await settle(
+        let settled = try await end(
           draft,
           of: pending,
           save,
@@ -183,7 +191,8 @@ struct TurnRunner {
       pending: pending,
       staged: staged,
       telling: telling,
-      last: patience > 0
+      last: pending.toll != nil
+        || patience > 0
         && pending.refused.count >= patience
     )
     let began = now()
@@ -200,7 +209,10 @@ struct TurnRunner {
     turn.told += telling.take()
     do {
       let taken = try take(
-        answer.get(), turn, staged: staged
+        answer.get(),
+        turn,
+        save,
+        staged: staged
       )
       // A step taken already changes
       // nothing, but its wait counts.
@@ -246,13 +258,14 @@ struct TurnRunner {
   }
 
   /// Drops the unfinished turn, if no roll
-  /// was saved for it.
+  /// was saved for it and no blow told
+  /// (`Pending.canDrop`).
   func discard(_ campaign: Campaign) throws {
     var save = try read(campaign)
     guard let pending = save.pending else {
       throw TurnError.noTurn
     }
-    guard pending.rolls.isEmpty else {
+    guard pending.canDrop else {
       throw TurnError.rolled
     }
     save.pending = nil
@@ -284,12 +297,14 @@ struct TurnRunner {
           pending.effects
         ),
         gist: ending.gist?.brief,
-        mark: pending.mark(outcome)
+        mark: pending.mark(outcome),
+        hits: pending.toll?.struck
       )
     )
     next.journal = next.journal.noting(
       ending.met ?? []
     )
+    next.wind(pending.toll?.worn ?? [:])
     next.suggestions = ending.suggestions
     next.scene = ending.scene
     next.pending = nil

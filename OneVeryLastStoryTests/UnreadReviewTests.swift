@@ -9,9 +9,9 @@ final class UnreadReviewTests: XCTestCase {
   private let spend = Effect.spendGold(2)
   private let paid = "You pay the guard."
   private let silent =
-    Refused.silent.note
+    Refused.silent("the review").note
   private let crowded =
-    Refused.crowded.note
+    Refused.crowded("the review").note
 
   private var end: Step {
     .finish(
@@ -43,7 +43,7 @@ final class UnreadReviewTests: XCTestCase {
   func testAsksAgain() async throws {
     let game = kit.campaign()
     let reviewer = Fitful([
-      .failure(Refused.silent),
+      .failure(Refused.silent("the review")),
       .success(agrees),
     ])
     try await kit
@@ -66,8 +66,10 @@ final class UnreadReviewTests: XCTestCase {
   func testGoesOnWithout() async throws {
     let game = kit.campaign()
     let reviewer = Fitful([
-      .failure(Refused.silent),
-      .failure(Refused.crowded),
+      .failure(Refused.silent("the review")),
+      .failure(
+        Refused.crowded("the review")
+      ),
     ])
     try await kit
       .runner(narrator, reviewer: reviewer)
@@ -106,8 +108,8 @@ final class UnreadReviewTests: XCTestCase {
     )
     let reviewer = Fitful([
       .success(agrees),
-      .failure(Refused.silent),
-      .failure(Refused.silent),
+      .failure(Refused.silent("the review")),
+      .failure(Refused.silent("the review")),
     ])
     try await kit
       .runner(fixer, reviewer: reviewer)
@@ -125,7 +127,7 @@ final class UnreadReviewTests: XCTestCase {
     XCTAssertEqual(tally[5], "1")
     XCTAssertEqual(
       save.turnRows.first?.notes.first,
-      "Review disagreed; second review "
+      "Keeper disagreed; its second look "
         + "couldn’t be read; narrator’s "
         + "turn kept"
     )
@@ -138,7 +140,7 @@ final class UnreadReviewTests: XCTestCase {
   func testKeepsNotes() async throws {
     let game = kit.campaign()
     let reviewer = Fitful([
-      .failure(Refused.silent),
+      .failure(Refused.silent("the review")),
       .failure(ReviewDown()),
       .success(agrees),
     ])
@@ -273,7 +275,7 @@ final class UnreadReviewTests: XCTestCase {
     XCTAssertEqual(tally[5], "1")
     XCTAssertEqual(
       save.turnRows.first?.notes.first,
-      "Review couldn’t be read; narrator’s "
+      "Keeper couldn’t be read; narrator’s "
         + "changes kept unreviewed"
     )
   }

@@ -34,6 +34,9 @@ struct Ending: Codable, Equatable,
   /// Who and what the turn introduced or
   /// changed, for the journal.
   var met: [Figure]?
+  /// The harm the turn ends on, if any
+  /// (since 0.9.0).
+  var blow: Blow?
 }
 
 /// One step of a turn. The engine takes each

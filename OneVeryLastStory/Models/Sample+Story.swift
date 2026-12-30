@@ -184,7 +184,12 @@ extension Sample {
             and fall hard. When you get up, \
             the stranger is gone.
             """),
-          effects: [.hurt(2)],
+          blow: Blow(
+            what: String(
+              localized: "the top step"
+            ),
+            die: Dice.sizes[0]
+          ),
           next: 2
         )
       )

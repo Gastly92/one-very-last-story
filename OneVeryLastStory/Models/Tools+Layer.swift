@@ -48,17 +48,6 @@ extension ToolEffect {
     return layer
   }
 
-  /// `amount` of harm: to the layer named,
-  /// or through them all.
-  func harm(_ amount: Int) -> Effect {
-    guard let layer else {
-      return .hurt(amount)
-    }
-    return .layer(
-      .hurt(layer: layer, amount: amount)
-    )
-  }
-
   /// `amount` mended: in the layer named,
   /// or through them all.
   func mending(_ amount: Int) -> Effect {

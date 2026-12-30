@@ -2,7 +2,8 @@ import SwiftUI
 
 /// Under the story when the last turn
 /// didn't finish: finish it, or drop it
-/// if nothing was rolled (`canDiscard`).
+/// if nothing was rolled and no blow told
+/// (`canDiscard`).
 struct UnfinishedTurn: View {
   let canDiscard: Bool
   let resume: () -> Void

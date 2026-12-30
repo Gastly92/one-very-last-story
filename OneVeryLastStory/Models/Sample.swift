@@ -54,11 +54,13 @@ struct Check {
 }
 
 /// What an option leads to: the text, the
-/// changes to the character, and the next
-/// scene.
+/// changes to the character, the harm it
+/// ends on, and the next scene.
 struct Outcome {
   let text: String
   var effects: [Effect] = []
+  /// The harm it ends on, if any.
+  var blow: Blow?
   let next: Int
 }
 
@@ -188,7 +190,8 @@ enum Sample {
     return Ending(
       text: [outcome.text, beat(next).text],
       suggestions: labels(next),
-      scene: next
+      scene: next,
+      blow: outcome.blow
     )
   }
 

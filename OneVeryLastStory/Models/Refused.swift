@@ -33,6 +33,12 @@ extension Refused {
       note = """
         `\(name)`: there's no such tool
         """
+    case .invalid(ToolEffect.harm):
+      note = """
+        `\(name)`: harm isn't a change: end \
+        the turn on a `blow`, or `afflict` \
+        what lasts
+        """
     case .invalid(name):
       note = """
         `\(name)`: its arguments don't \
@@ -46,21 +52,26 @@ extension Refused {
     }
   }
 
-  /// A review that called none of its
-  /// tools.
-  static let silent = Self(
-    note: "the review called no tool",
-    cause: ReviewError.noCall
-  )
+  /// An answer of `who`'s that called none
+  /// of their tools.
+  static func silent(_ who: String) -> Self {
+    Self(
+      note: "\(who) called no tool",
+      cause: ReviewError.noCall
+    )
+  }
 
-  /// A review that called more than one.
-  static let crowded = Self(
-    note: """
-      the review called more than one \
-      tool
-      """,
-    cause: ChatGPTError.manyCalls
-  )
+  /// One that called more than one.
+  static func crowded(
+    _ who: String
+  ) -> Self {
+    Self(
+      note: """
+        \(who) called more than one tool
+        """,
+      cause: ChatGPTError.manyCalls
+    )
+  }
 
   /// `step`, asked for in the narrator's
   /// last answer, which can only end the

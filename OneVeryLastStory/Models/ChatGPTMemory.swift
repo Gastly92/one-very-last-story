@@ -48,6 +48,9 @@ extension ChatGPT {
     }
     parts += tail(save, count).story
       .map(\.text)
+    if save.log.last?.mark?.lapse != nil {
+      parts.append(unharmed)
+    }
     return parts.joined(separator: "\n\n")
   }
 
@@ -82,6 +85,13 @@ extension ChatGPT {
     tail.log = Array(save.log.suffix(count))
     return tail
   }
+
+  /// Ends the story when its last turn's
+  /// harm was dropped.
+  static let unharmed = """
+    (The app let go of the harm in that \
+    turn: it did none.)
+    """
 
   /// Heads the older turns' summaries.
   private static let earlier = """

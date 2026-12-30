@@ -10,7 +10,10 @@ import Foundation
 /// reports the changes (`report`) or asks
 /// the player a question (`ask`). It also
 /// judges a turn the narrator's correction
-/// didn't settle (`judge`). A review
+/// didn't settle (`judge`), gives the
+/// character's defense (`guarding`) and
+/// rules on their life (`sentence`), each
+/// a request of its own. A review
 /// that can't be used (no call, two, or
 /// one that doesn't fit) fails as `Refused`,
 /// quoting what was sent.
@@ -24,7 +27,7 @@ struct ChatGPTReviewer: Reviewer {
   let transport: any Transport
   /// The picked model's slug, if any.
   let preferred: String?
-  private let choice: ModelChoice
+  let choice: ModelChoice
 
   init(
     access: any ChatGPTAccess,
@@ -40,27 +43,56 @@ struct ChatGPTReviewer: Reviewer {
   func review(
     _ request: ReviewRequest
   ) async throws -> Review {
+    let call = try await consult(
+      "the review"
+    ) { model, token in
+      try ChatGPT.review(
+        request, model: model, token: token
+      )
+    }
+    return try Self.answer(
+      call, with: Self.review
+    )
+  }
+
+  /// The one call that answers `request`,
+  /// made with the model and a token;
+  /// fails as `Refused`, naming `who`, if
+  /// there was none, or more than one.
+  func consult(
+    _ who: String,
+    _ request: (String, String) throws
+      -> URLRequest
+  ) async throws -> ToolCall {
     let token = try await access.token()
     let call: ToolCall?
     do {
       call = try await ChatGPT.send(
-        try ChatGPT.review(
-          request,
-          model: try await model(token),
-          token: token
+        try request(
+          try await model(token), token
         ),
         over: transport
       ) { _ in
-        // Its words aren't the review.
+        // Its words aren't the answer.
       }
     } catch ChatGPTError.manyCalls {
-      throw Refused.crowded
+      throw Refused.crowded(who)
     }
     guard let call else {
-      throw Refused.silent
+      throw Refused.silent(who)
     }
+    return call
+  }
+
+  /// What `read` makes of `call`; fails as
+  /// `Refused`, quoting it, if it doesn't
+  /// fit.
+  static func answer<Answer>(
+    _ call: ToolCall,
+    with read: (ToolCall) throws -> Answer
+  ) throws -> Answer {
     do {
-      return try Self.review(call)
+      return try read(call)
     } catch let error as ToolError {
       throw Refused(error, call: call)
     }
@@ -119,10 +151,9 @@ struct ChatGPTReviewer: Reviewer {
           Report.self, from: json
         )
         return .changes(
-          try report.effects.map {
-            try $0.effect()
-          },
-          evidence: report.evidence
+          try report.effects.read(),
+          evidence: report.evidence,
+          minutes: report.minutes ?? 0
         )
       case .ask:
         let ask = try decoder.decode(
@@ -148,6 +179,7 @@ enum ReviewError: Error, Equatable {
 private struct Report: Decodable {
   let effects: [ToolEffect]
   let evidence: String
+  var minutes: Int?
 }
 
 private extension [String: Any] {
@@ -215,14 +247,21 @@ extension ChatGPT {
     character: items gained, used or lost \
     (money is items, named as the \
     character's items name it, whatever a \
-    seller took), harm taken \
-    or mended. The character has no \
+    seller took), what mended, and \
+    lasting harm that's over. The \
+    character has no \
     health number, only the layers \
     listed (what keeps them in the \
-    fight): report harm as `hurt` and \
-    mending as `heal`, by how much, \
-    whichever layer it lands on; a layer \
+    fight): report mending as `heal`, by \
+    how much, whichever layer it lands \
+    on; a layer \
     gained or lost isn't yours to report. \
+    Harm isn't either: dice settle it, \
+    the blow named below included. If the \
+    story ended any of the lasting harm \
+    listed, report `relieve` with its \
+    name, but none that begins \
+    (`afflict`). \
     Include what an action took \
     whatever its roll, like an arrow or a \
     bullet that missed, and what the \
@@ -249,13 +288,17 @@ extension ChatGPT {
     what the text only plans or imagines.
 
     Call `report` with the changes (none \
-    if nothing changed) and the words that \
-    show them. Only if the text leaves \
-    unclear a fact no roll settled, such as \
-    which of two items was used, call `ask` \
-    instead, with one short question for \
-    the player in their language. Once the \
-    player's answers settle it, report. \
+    if nothing changed), the words that \
+    show them, and `minutes`: how long the \
+    turn took in the story, by what it \
+    tells (0 for a few words or a moment, \
+    480 for a night's sleep). Only if the \
+    text leaves unclear a fact no roll \
+    settled, such as which of two items \
+    was used, call `ask` instead, with one \
+    short question for the player in their \
+    language. Once the player's answers \
+    settle it, report. \
     Call exactly one tool, once.
     """
 
@@ -272,6 +315,8 @@ extension ChatGPT {
       layers \(layers(turn.layers)), \
       items: \
       \(items(turn.items)).
+      Lasting harm: \
+      \(lasting(turn.conditions))
       Companions' own things: \
       \(party(turn.party))
 
@@ -281,6 +326,9 @@ extension ChatGPT {
 
       The turn as told:
       \(turn.text.joined(separator: "\n\n"))
+
+      The blow it ends on (settled): \
+      \(turn.blow ?? "none")
 
       The player's answers to your \
       questions: \
@@ -309,8 +357,13 @@ extension ChatGPT {
     "items": \(change)},
     "evidence": {"type": "string",
     "description": "the words that show \
-    the changes."}},
-    "required": ["effects", "evidence"]}},
+    the changes."},
+    "minutes": {"type": "integer",
+    "minimum": 0,
+    "description": "how long the turn \
+    took in the story."}},
+    "required": ["effects", "evidence",
+    "minutes"]}},
     {"type": "function", "name": "ask",
     "description": "ask the player one \
     short question about a fact the text \

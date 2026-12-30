@@ -20,7 +20,7 @@ struct SignInNotice: View {
           Settings to finish it.
           """)
           .wrapsText()
-        if pending.rolls.isEmpty {
+        if pending.canDrop {
           Button(
             "Discard turn",
             role: .destructive,

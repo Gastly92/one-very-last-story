@@ -47,10 +47,10 @@ final class FilledFieldsTests: XCTestCase {
       ),
       (
         """
-        "amount":2,\(filler),"kind":"hurt",\
+        "amount":2,\(filler),"kind":"heal",\
         "place":"","item":""
         """,
-        .hurt(2)
+        .heal(2)
       ),
     ]
     for (fields, expected) in cases {
@@ -193,7 +193,7 @@ final class FilledFieldsTests: XCTestCase {
     )
     let refused = [
       """
-      "kind":"hurt","amount":1,"item":"x"
+      "kind":"heal","amount":1,"item":"x"
       """,
       """
       "kind":"join","who":" "

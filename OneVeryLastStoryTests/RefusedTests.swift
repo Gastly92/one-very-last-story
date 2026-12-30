@@ -172,8 +172,9 @@ final class RefusedTests: XCTestCase {
         "`fly`: there's no such tool",
         "`roll`: its arguments don't fit: "
           + #"{"a":1}"#,
-        "`change`: its `hurt` doesn't fit: "
-          + #"{"a":1}"#,
+        "`change`: harm isn't a change: end "
+          + "the turn on a `blow`, or "
+          + "`afflict` what lasts",
         "`change` (Harm 0, Mended 2): "
           + "an amount must be 1 or more",
         "`change` (): the sheet has no "

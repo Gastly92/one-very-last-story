@@ -82,6 +82,12 @@ extension Effect {
       String(localized: "Mended \(amount)")
     case .layer(let cover):
       cover.receipt
+    case .afflict(let condition):
+      String(localized: """
+        \(condition.name) sets in
+        """)
+    case .relieve(let name):
+      String(localized: "\(name) is over")
     case let .move(item, place?):
       String(
         localized: """
@@ -153,28 +159,38 @@ extension Save {
     for text in intro {
       add(text, .narration)
     }
-    // Each roll before the paragraph told
-    // after it; any rolled after the last
-    // one, at the end.
+    // Each roll, and any harm rolled, before
+    // the paragraph told after it; any
+    // rolled after the last one, at the end.
     func tell(
       _ rolls: [Roll],
+      _ hits: [Hit],
       _ text: [String]
     ) {
+      let dice = rolls.map {
+        (place: $0.place, line: $0.summary)
+      } + hits.map {
+        (place: $0.after, line: $0.summary)
+      }
       for place in text.indices {
-        for roll in rolls
-        where roll.place == place {
-          add(roll.summary, .detail)
+        for die in dice
+        where die.place == place {
+          add(die.line, .detail)
         }
         add(text[place], .narration)
       }
-      for roll in rolls
-      where roll.place >= text.count {
-        add(roll.summary, .detail)
+      for die in dice
+      where die.place >= text.count {
+        add(die.line, .detail)
       }
     }
     for entry in log {
       add(entry.message, .player)
-      tell(entry.rolls, entry.text)
+      tell(
+        entry.rolls,
+        entry.hits ?? [],
+        entry.text
+      )
       for effect in entry.effects
       where !effect.isNote {
         add(effect.receipt, .detail)
@@ -184,6 +200,7 @@ extension Save {
       add(pending.message, .player)
       tell(
         pending.rolls,
+        pending.toll?.hits ?? [],
         pending.draft?.text ?? pending.told
       )
     }

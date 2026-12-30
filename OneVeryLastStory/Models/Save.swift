@@ -11,7 +11,7 @@ struct Save: Codable, Equatable, Sendable {
     case intro, log, scene, suggestions
     case revision, pending, journal
     case party, pools, traits, limit
-    case style, flagged
+    case style, flagged, conditions
   }
 
   /// Keys only older saves have: 0.2.0's
@@ -64,6 +64,8 @@ struct Save: Codable, Equatable, Sendable {
   /// flagged as ones the story got wrong
   /// (since 0.7.0).
   var flagged: [String] = []
+  /// The harm that lasts (since 0.9.0).
+  var conditions: [Condition] = []
 
   init(
     layers: [Layer],
@@ -115,12 +117,11 @@ struct Save: Codable, Equatable, Sendable {
     pools = try Self.list(keys, .pools)
     traits = try Self.list(keys, .traits)
     flagged = try Self.list(keys, .flagged)
-    limit = try keys.decodeIfPresent(
-      Double.self, forKey: .limit
+    conditions = try Self.list(
+      keys, .conditions
     )
-    style = try keys.decodeIfPresent(
-      Style.self, forKey: .style
-    )
+    limit = try keys.maybe(.limit)
+    style = try keys.maybe(.style)
     guard keys.contains(.log) else {
       let turns = try decoder
         .container(keyedBy: Legacy.self)
@@ -220,6 +221,18 @@ struct Save: Codable, Equatable, Sendable {
   }
 }
 
+extension KeyedDecodingContainer {
+  /// What's saved under `key`, or `nil` in a
+  /// save from before it was kept.
+  func maybe<Kept: Decodable>(
+    _ key: Key
+  ) throws -> Kept? {
+    try decodeIfPresent(
+      Kept.self, forKey: key
+    )
+  }
+}
+
 /// A finished turn.
 struct Entry: Codable, Equatable, Sendable {
   let id: String
@@ -229,7 +242,7 @@ struct Entry: Codable, Equatable, Sendable {
   /// The narration, a paragraph each.
   let text: [String]
   /// What changed, as committed.
-  let effects: [Effect]
+  var effects: [Effect]
   /// The narrator's short summary of the
   /// turn (since 0.5.11): what the story
   /// must remember of it once the turn is
@@ -238,6 +251,9 @@ struct Entry: Codable, Equatable, Sendable {
   /// How the turn's review went (since
   /// 0.7.0); `nil` on turns from before.
   var mark: Mark?
+  /// The harm rolled at its end (since
+  /// 0.9.0; `nil` with none).
+  var hits: [Hit]?
 
   /// The longest summary kept, in
   /// characters.
@@ -255,7 +271,7 @@ struct Pending: Codable, Equatable,
     case id, start, message, rolls, stages
     case told, draft, question, answers
     case corrected, refused, waited, fixed
-    case revised
+    case revised, minutes, guarded, toll
   }
 
   let id: String
@@ -294,10 +310,31 @@ struct Pending: Codable, Equatable,
   /// What that correction changed (since
   /// 0.7.5; `nil` when none was used).
   var revised: Revision?
+  /// How long the turn took in the story,
+  /// as the Keeper last read it (since
+  /// 0.9.0).
+  var minutes = 0
+  /// The Guardian's answer, once it came
+  /// (since 0.9.0).
+  var guarded: Guarding?
+  /// The turn's harm, once it's rolled and
+  /// the judge must rule on it (since
+  /// 0.9.0).
+  var toll: Toll?
 
-  /// Every staged change, in order.
+  /// Every staged change, in order, then
+  /// the harm rolled.
   var effects: [Effect] {
     stages.flatMap(\.effects)
+      + (toll?.effects ?? [])
+  }
+
+  /// Whether the turn can be dropped: not
+  /// once a die is saved, or a blow is
+  /// told.
+  var canDrop: Bool {
+    rolls.isEmpty && toll == nil
+      && draft?.blow == nil
   }
 
   /// The roll that settled `action`, if any.

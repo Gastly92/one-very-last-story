@@ -74,7 +74,7 @@ struct Roll: Codable, Equatable, Sendable {
 
   /// `sum` with `amount` for `cause` after
   /// it, if there's any.
-  private static func adding(
+  static func adding(
     _ amount: Int,
     _ cause: String,
     to sum: String

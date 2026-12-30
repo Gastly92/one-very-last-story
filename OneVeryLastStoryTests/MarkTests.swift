@@ -73,10 +73,13 @@ final class MarkTests: XCTestCase {
 
   private func waited(
     _ telling: Double,
-    _ reviewing: Double
+    _ reviewing: Double,
+    judge: Double? = nil
   ) -> Wait {
     Wait(
-      telling: telling, reviewing: reviewing
+      telling: telling,
+      reviewing: reviewing,
+      judging: judge
     )
   }
 
@@ -125,7 +128,9 @@ final class MarkTests: XCTestCase {
     )
     XCTAssertEqual(mark.outcome, .narrator)
     XCTAssertNil(mark.revised)
-    XCTAssertEqual(mark.waited, waited(1, 4))
+    XCTAssertEqual(
+      mark.waited, waited(1, 4, judge: 1)
+    )
   }
 
   /// A ruling that can't be used (no
@@ -230,7 +235,9 @@ final class MarkTests: XCTestCase {
       )
     )
     XCTAssertEqual(mark.outcome, .review)
-    XCTAssertEqual(mark.waited, waited(1, 4))
+    XCTAssertEqual(
+      mark.waited, waited(1, 4, judge: 1)
+    )
   }
 
   /// A refused step and a question are

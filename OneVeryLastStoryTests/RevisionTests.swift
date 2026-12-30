@@ -170,8 +170,8 @@ final class RevisionTests: XCTestCase {
     XCTAssertEqual(
       entry.notes,
       [
-        "Review disagreed; narrator revised "
-          + "the turn; review agreed",
+        "Keeper disagreed; narrator revised "
+          + "the turn; Keeper agreed",
         "Narrator revised the story text",
         "Waited 0 seconds",
       ]

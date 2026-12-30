@@ -11,14 +11,15 @@ extension TurnRunner {
   /// can't be used, the narrator's stand.
   /// If no answer came (offline, usage),
   /// nothing is saved, so trying again asks
-  /// again.
+  /// again. `false` if the turn goes on
+  /// (`close`).
   func rule(
     _ dispute: Dispute,
     _ draft: Ending,
     of pending: Pending,
     _ save: Save,
     in campaign: Campaign
-  ) async throws {
+  ) async throws -> Bool {
     let began = now()
     let ruling: Ruling?
     do {
@@ -32,12 +33,12 @@ extension TurnRunner {
       throw TurnError.stale
     }
     var turn = pending
-    turn.waited.reviewing += since(began)
+    turn.waited.judge(since(began))
     let kept = ruling == .review
       ? Self.staging(
         dispute.read, of: turn, save
       ) : nil
-    try commit(
+    return try close(
       draft,
       of: kept ?? turn,
       save,
@@ -113,6 +114,7 @@ extension TurnRunner {
       .flatMap(\.effects)
     let moves = flow.filter {
       !$0.counts && !$0.reshapes
+        || save.isBrief($0)
     }
     guard
       let core = settling(

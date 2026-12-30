@@ -37,6 +37,10 @@ extension Save {
       mend(try Self.positive(amount))
     case .layer(let cover):
       try apply(cover)
+    case .afflict(let condition):
+      try afflict(condition)
+    case .relieve(let name):
+      try relieve(name)
     case .join(let who):
       _ = try joining(who)
     case .leave(let who):
