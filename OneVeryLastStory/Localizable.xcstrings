@@ -193,6 +193,9 @@
       "comment": "How other characters take the player’s ideas."
     },
     "Edit": {},
+    "Ended by: %@": {
+      "comment": "What would end a lasting harm, in the story's words, e.g. a fire and dry clothes."
+    },
     "Finish turn": {},
     "Flag a turn the story got wrong anyway, such as a thing you used and still have.": {},
     "Flag as wrong": {

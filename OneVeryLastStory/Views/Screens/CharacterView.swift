@@ -60,9 +60,11 @@ struct CharacterView: View {
       ForEach(save.conditions) { harm in
         VStack(alignment: .leading) {
           Text(harm.name)
-          Text(harm.ends)
-            .font(.footnote)
-            .foregroundStyle(.secondary)
+          if !harm.ends.isEmpty {
+            Text("Ended by: \(harm.ends)")
+              .font(.footnote)
+              .foregroundStyle(.secondary)
+          }
         }
       }
     } header: {
