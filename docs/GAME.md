@@ -12,7 +12,8 @@ built, not played yet; nothing else here
 is. "Decided" is agreed. What a section
 marks as proposed is Claude's way of
 doing it, open to change when its step is
-built or played. The order of building is at the end.
+built or played. The order of building is
+at the end.
 
 ## Open decisions
 
