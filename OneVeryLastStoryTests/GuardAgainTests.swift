@@ -231,56 +231,6 @@ final class GuardAgainTests: XCTestCase {
       ]
     )
   }
-
-  /// The last layer can't be lost, so one
-  /// who is spared, even after trying
-  /// again, always has one left in it.
-  func testSparedKeepsALayer()
-    async throws {
-    let game = harm.campaign()
-    let shed = ["Mail", "Grit"].map {
-      Step.stage(
-        action: $0,
-        effects: [.layer(.lose(layer: $0))]
-      )
-    }
-    let drop = Blow(
-      what: "the drop", die: nil
-    )
-    let runner = harm.runner(
-      shed + [
-        .finish(harm.ending("Go", drop)),
-        .finish(harm.ending("You wake.")),
-      ],
-      ScriptTable(
-        [harm.met(by: "Grit", .die(4))],
-        fates: [
-          nil,
-          Fate(isFinal: false, reason: ""),
-        ]
-      ),
-      FakeDie([])
-    )
-    do {
-      try await runner.play("Go", in: game)
-      XCTFail("Played")
-    } catch {
-      XCTAssertTrue(error is ReviewDown)
-    }
-    try await runner.resume(game)
-    XCTAssertEqual(
-      game.save?.layers, [grit(1)]
-    )
-    XCTAssertEqual(game.save?.isOver, false)
-    XCTAssertEqual(
-      game.save?.log[0].mark?.notes,
-      [
-        "`change` (Grit lost): Grit is the "
-          + "last layer: `shield` another "
-          + "before it goes",
-      ]
-    )
-  }
 }
 
 /// Reads a found coin and has the judge

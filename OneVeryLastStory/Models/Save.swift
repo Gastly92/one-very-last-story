@@ -153,7 +153,9 @@ struct Save: Codable, Equatable, Sendable {
   }
 
   /// The layers, or the one a save from
-  /// before 0.6.0 kept as health.
+  /// before 0.6.0 kept as health. One from
+  /// before 0.9.0 could lose its last: it
+  /// gets a broken one, for harm to meet.
   private static func layers(
     _ keys: KeyedDecodingContainer<
       CodingKeys
@@ -161,9 +163,12 @@ struct Save: Codable, Equatable, Sendable {
     from decoder: any Decoder
   ) throws -> [Layer] {
     if keys.contains(.layers) {
-      return try keys.decode(
+      let kept = try keys.decode(
         [Layer].self, forKey: .layers
       )
+      var bare = start().layers
+      bare[0].now = 0
+      return kept.isEmpty ? bare : kept
     }
     let old = try decoder.container(
       keyedBy: Legacy.self
