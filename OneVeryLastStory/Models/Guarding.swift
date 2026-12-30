@@ -11,6 +11,14 @@ struct Peril: Equatable, Sendable {
     let layers: [Layer]
     let items: [Stack]
     let conditions: [Condition]
+
+    /// Whether the character of `peril`
+    /// has the same.
+    func fits(_ peril: Peril) -> Bool {
+      layers == peril.layers
+        && items == peril.items
+        && conditions == peril.conditions
+    }
   }
 
   let message: String

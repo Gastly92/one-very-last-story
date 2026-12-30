@@ -92,9 +92,11 @@ extension Pending {
     _ ending: Ending,
     on save: Save
   ) -> Peril? {
-    let peril = peril(ending, on: save)
+    guard let peril = peril(
+      ending, on: save
+    ) else { return nil }
     let answered = guarded != nil
-      && peril?.sight == sighted
+      && sighted?.fits(peril) == true
     return answered ? nil : peril
   }
 
