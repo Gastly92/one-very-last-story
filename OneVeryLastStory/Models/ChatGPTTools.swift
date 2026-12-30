@@ -149,7 +149,13 @@ extension ChatGPT {
     "description": "people, animals and \
     important things this turn introduced \
     or changed, for the journal.",
-    "items": \(figure)}},
+    "items": \(figure)},
+    "blow": \(blow),
+    "play": {"type": "integer",
+    "minimum": -5, "maximum": 5,
+    "description": "with a blow, if \
+    nothing was rolled this turn: your \
+    view of how the player plays it."}},
     "required": ["suggestions",
     "summary"]}}]
     """
@@ -160,7 +166,8 @@ extension ChatGPT {
   static let change = """
     {"type": "object", "properties": {
     "kind": {"type": "string", "enum": [
-    "add", "use", "hurt", "heal",
+    "add", "use", "heal",
+    "afflict", "relieve",
     "shield", "shed",
     "move", "join", "leave", "spend",
     "restore", "grow", "learn",
@@ -168,15 +175,14 @@ extension ChatGPT {
     "limit"]},
     "amount": {"type": "integer",
     "minimum": 1, "description": "for \
-    add, use, hurt, heal, shield, spend, \
+    add, use, heal, shield, spend, \
     restore and grow."},
     "layer": {"type": "string",
     "description": "for shield and shed: \
-    the layer's name. On hurt or heal: \
-    the one layer it goes to; leave out \
-    for harm to come off the outermost \
-    layer in, and mending to fill the \
-    innermost out."},
+    the layer's name. On heal: the one \
+    layer it goes to; leave out for it to \
+    fill the innermost out."},
+    "condition": \(condition),
     "item": {"type": "string",
     "description": "for add, use, move \
     and describe. Money is items, named \

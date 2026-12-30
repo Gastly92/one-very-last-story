@@ -42,6 +42,14 @@ struct Mark: Codable, Equatable, Sendable {
     case lapsed
   }
 
+  /// Someone besides the reviewer whose
+  /// answer couldn't be used.
+  enum Lapse: String, Codable, Sendable {
+    /// The Guardian: nothing hurt the
+    /// character.
+    case guardian
+  }
+
   var outcome: Outcome
   /// How many questions the review asked
   /// the player.
@@ -59,6 +67,13 @@ struct Mark: Codable, Equatable, Sendable {
   /// changed, if it was used and changed
   /// the turn (since 0.7.5).
   var revised: Revision?
+  /// Who else couldn't be read (since
+  /// 0.9.0; `nil`: no one).
+  var lapse: Lapse?
+  /// The judge's ruling, if the turn left
+  /// the character with nothing (since
+  /// 0.9.0).
+  var fate: Fate?
 }
 
 /// A reading of the clock waits are timed
@@ -69,14 +84,26 @@ typealias Moment = ContinuousClock.Instant
 /// waiting: for the narrator's steps, and
 /// for its review (the reviewer's
 /// reading, the narrator's correction and
-/// the judge's ruling). A step that
+/// the judge's rulings). The Guardian's
+/// share, asked beside the reviewer, and
+/// the judge's are kept apart too, so a
+/// slow one shows (since 0.9.0; `nil`: not
+/// asked). A step that
 /// stopped before it was saved isn't
 /// counted.
 struct Wait: Codable, Equatable, Sendable {
   var telling = 0.0
   var reviewing = 0.0
+  var guarding: Double?
+  var judging: Double?
 
   var total: Double { telling + reviewing }
+
+  /// Adds a wait for the judge.
+  mutating func judge(_ time: Double) {
+    reviewing += time
+    judging = (judging ?? 0) + time
+  }
 }
 
 extension Pending {
@@ -111,7 +138,10 @@ extension Pending {
       refused: refused.count,
       waited: waited,
       notes: refused.isEmpty ? nil : refused,
-      revised: revised
+      revised: revised,
+      lapse: guarded?.dropped == true
+        ? .guardian : nil,
+      fate: toll?.fate
     )
   }
 }
@@ -154,6 +184,34 @@ struct TurnRow: Identifiable, Equatable {
   }
 }
 
+private extension Mark {
+  /// The Turns screen's line for harm that
+  /// was dropped.
+  var shelter: String? {
+    lapse == .guardian
+      ? String(localized: """
+        Guardian couldn’t be read; nothing \
+        hurt you
+        """) : nil
+  }
+}
+
+private extension Fate {
+  /// The Turns screen's line for the
+  /// judge's ruling, with its reason, which
+  /// isn't translated.
+  var title: String {
+    isFinal
+      ? String(localized: """
+        Judge ruled the death final: \
+        \(reason)
+        """)
+      : String(localized: """
+        Judge spared you: \(reason)
+        """)
+  }
+}
+
 extension Entry {
   /// The Turns screen's lines for the
   /// turn.
@@ -172,6 +230,8 @@ extension Entry {
     let lines = [
       mark.outcome.title,
       revised,
+      mark.shelter,
+      mark.fate?.title,
       String(
         localized: "Waited \(whole) seconds"
       ),
@@ -269,101 +329,5 @@ extension Save {
         canFlag: pending == nil
       )
     }
-  }
-
-  /// How the marked turns' reviews came
-  /// out (each disputed turn under one
-  /// of the four ways it ended), what
-  /// they asked and refused,
-  /// the turns flagged as wrong, and the
-  /// typical wait.
-  var tally: [Fact] {
-    let marks = log.compactMap(\.mark)
-    let all = marks.count
-    let outcomes = marks.map(\.outcome)
-    func count(
-      _ wanted: Mark.Outcome...
-    ) -> Int {
-      outcomes.filter {
-        wanted.contains($0)
-      }.count
-    }
-    // A turn no review read is neither
-    // agreed nor disputed.
-    let read = all - count(.unread)
-    let disputed = read - count(.agreed)
-    let asked = marks.map(\.questions)
-      .reduce(0, +)
-    let refused = marks.map(\.refused)
-      .reduce(0, +)
-    let wrong = log.filter {
-      flagged.contains($0.id)
-    }.count
-    return [
-      Fact(
-        String(
-          localized: "Review disagreed"
-        ),
-        String(
-          localized: "\(disputed) of \(read)"
-        )
-      ),
-      Fact(
-        String(localized: """
-          Narrator revised; review agreed
-          """),
-        count(.corrected).formatted()
-      ),
-      Fact(
-        String(
-          localized: "Settled by the judge"
-        ),
-        count(.narrator, .review).formatted()
-      ),
-      Fact(
-        String(
-          localized: "Judge couldn’t rule"
-        ),
-        count(.fallback).formatted()
-      ),
-      Fact(
-        String(localized: """
-          Agreed on a second look
-          """),
-        count(.reread).formatted()
-      ),
-      Fact(
-        String(localized: """
-          Review couldn’t be read
-          """),
-        count(.unread, .lapsed).formatted()
-      ),
-      Fact(
-        String(localized: "Questions asked"),
-        asked.formatted()
-      ),
-      Fact(
-        String(localized: "Steps refused"),
-        refused.formatted()
-      ),
-      Fact(
-        String(
-          localized: "Flagged as wrong"
-        ),
-        wrong.formatted()
-      ),
-      Fact(
-        String(localized: "Typical wait"),
-        Wait.typical(
-          marks.map(\.waited.total)
-        )
-      ),
-      Fact(
-        String(localized: "Typical review"),
-        Wait.typical(
-          marks.map(\.waited.reviewing)
-        )
-      ),
-    ]
   }
 }

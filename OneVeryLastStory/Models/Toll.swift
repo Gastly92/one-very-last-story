@@ -1,0 +1,334 @@
+/// The judge's ruling on a character with
+/// nothing left in any layer (since 0.9.0).
+struct Fate: Codable, Equatable, Sendable {
+  /// Whether the story ends here; otherwise
+  /// they live, barely.
+  let isFinal: Bool
+  let reason: String
+  /// The harm that lasts, if they live.
+  var condition: Condition?
+}
+
+/// What the judge sees of a turn that may
+/// have killed the character: the story,
+/// how the turn was told, the harm, and
+/// the Guardian's plea.
+struct Trial: Sendable {
+  let save: Save
+  let message: String
+  let text: [String]
+  let hits: [Hit]
+  let plea: String
+}
+
+/// A turn's harm once it's rolled. Kept
+/// with an unfinished turn only while the
+/// judge must rule on it, so its dice are
+/// never rolled twice.
+struct Toll: Codable, Equatable, Sendable {
+  /// How the turn's review came out.
+  let outcome: Mark.Outcome
+  var hits: [Hit] = []
+  /// What the layers lost, and what the
+  /// ruling left.
+  var effects: [Effect] = []
+  /// Each condition's minutes since it was
+  /// last rolled.
+  var worn: [String: Int] = [:]
+  /// The turn's end as told up to the harm.
+  var draft: Ending?
+  var fate: Fate?
+}
+
+extension Toll {
+  /// The harm rolled, if any was.
+  var struck: [Hit]? {
+    hits.isEmpty ? nil : hits
+  }
+}
+
+extension Pending {
+  /// The blow `asked` for with `finish`, if
+  /// the turn can still take one, with the
+  /// narrator's view of the play: the
+  /// turn's first roll's, if it rolled.
+  func judged(_ asked: Blow?) -> Blow? {
+    guard toll == nil, var blow = asked
+    else { return nil }
+    if let first = rolls.first {
+      blow.play = first.play ?? 0
+    }
+    return blow
+  }
+
+  /// What the Guardian is asked, if the
+  /// turn ends on a blow, starts a lasting
+  /// harm or had one that isn't over.
+  func peril(
+    _ ending: Ending,
+    on save: Save
+  ) -> Peril? {
+    let sheet = try? save.applying(effects)
+    let lasting = sheet?.conditions ?? []
+    guard ending.blow != nil
+      || !lasting.isEmpty
+    else { return nil }
+    return Peril(
+      message: message,
+      text: ending.text,
+      layers: sheet?.layers ?? [],
+      items: sheet?.items ?? [],
+      blow: ending.blow?.what,
+      conditions: lasting
+    )
+  }
+
+  /// What the Guardian must still answer:
+  /// `peril`, unless it has, and what the
+  /// character has against it is the same
+  /// (a correction or the judge may change
+  /// it).
+  func unguarded(
+    _ ending: Ending,
+    on save: Save
+  ) -> Peril? {
+    guard let peril = peril(
+      ending, on: save
+    ) else { return nil }
+    let answered = guarded != nil
+      && sighted?.fits(peril) == true
+    return answered ? nil : peril
+  }
+
+  /// The lasting harm this turn starts:
+  /// staged, and not there before.
+  func begun(on save: Save) -> [Condition] {
+    stages.flatMap(\.effects).compactMap {
+      guard case .afflict(let entry) = $0,
+        save.conditions
+          .slot(of: entry.name) == nil
+      else { return nil }
+      return entry
+    }
+  }
+
+  /// The turn with its harm rolled
+  /// (`toll`), if anything could hurt the
+  /// character, and whether that leaves
+  /// them with nothing in any layer: what
+  /// lasted through the turn wears at the
+  /// innermost layers, by the Keeper's
+  /// minutes, then the blow lands. Harm a
+  /// layer keeps off never starts, and with
+  /// no usable answer from the Guardian
+  /// nothing hurts at all.
+  func weighing(
+    _ ending: Ending,
+    on save: Save,
+    as outcome: Mark.Outcome,
+    cast: (Int) -> Int
+  ) throws -> (turn: Self, fatal: Bool) {
+    guard let guarded else {
+      return (turn: self, fatal: false)
+    }
+    var turn = self
+    var toll = Toll(outcome: outcome)
+    let staged = try save.applying(effects)
+    toll.hits = turn.holdOff(
+      guarded, on: save, staged.layers
+    )
+    guard !guarded.dropped else {
+      return (turn: turn, fatal: false)
+    }
+    var sheet = try save.applying(
+      turn.effects
+    )
+    for old in save.conditions {
+      guard let slot = sheet.conditions
+        .slot(of: old.name)
+      else { continue }
+      toll.wear(
+        sheet.conditions[slot],
+        for: minutes,
+        stop: guarded.stop(of: old.name),
+        on: &sheet,
+        cast: cast
+      )
+    }
+    if let blow = ending.blow,
+      let defense = guarded.defense {
+      toll.land(
+        blow,
+        against: defense,
+        on: &sheet,
+        cast: cast
+      )
+    }
+    for slot in toll.hits.indices {
+      toll.hits[slot].after = ending.text
+        .count
+    }
+    turn.toll = toll
+    return (
+      turn: turn,
+      fatal: toll.isFatal(on: sheet)
+    )
+  }
+
+  /// Takes the lasting harm this turn
+  /// starts out of its changes where
+  /// `guarding` keeps it off, or couldn't be
+  /// read, and gives a line for each that a
+  /// layer stopped.
+  private mutating func holdOff(
+    _ guarding: Guarding,
+    on save: Save,
+    _ layers: [Layer]
+  ) -> [Hit] {
+    var hits: [Hit] = []
+    for entry in begun(on: save) {
+      let layer = guarding.stop(
+        of: entry.name
+      )
+      guard guarding.dropped || layer != nil
+      else { continue }
+      drop(entry.name)
+      if let layer {
+        hits.append(
+          Hit(
+            what: entry.name,
+            layer: layers.proper(layer),
+            stopped: true
+          )
+        )
+      }
+    }
+    return hits
+  }
+
+  /// Takes the lasting harm named `name`
+  /// out of the staged changes, its end
+  /// too.
+  private mutating func drop(
+    _ name: String
+  ) {
+    let key = name.lowercased()
+    stages = stages.map { stage in
+      Stage(
+        action: stage.action,
+        effects: stage.effects.filter {
+          $0.lasting?.lowercased() != key
+        },
+        isCost: stage.isCost
+      )
+    }
+  }
+}
+
+private extension Effect {
+  /// The lasting harm it starts or ends.
+  var lasting: String? {
+    switch self {
+    case .afflict(let condition):
+      condition.name
+    case .relieve(let name):
+      name
+    default:
+      nil
+    }
+  }
+}
+
+private extension Toll {
+  /// Whether the harm leaves `sheet` with
+  /// nothing, or no die fit it.
+  func isFatal(on sheet: Save) -> Bool {
+    hits.contains(where: \.isDeadly)
+      || sheet.health == 0
+      && hits.contains { $0.harm > 0 }
+  }
+
+  /// Rolls `condition` as often as
+  /// `minutes` bring round, off the
+  /// innermost layer first, unless a layer
+  /// keeps it off (`stop`).
+  mutating func wear(
+    _ condition: Condition,
+    for minutes: Int,
+    stop: String?,
+    on sheet: inout Save,
+    cast: (Int) -> Int
+  ) {
+    let due = condition.due(after: minutes)
+    worn[condition.name] = due.worn
+    guard due.rolls > 0 else {
+      return
+    }
+    var hit = Hit(what: condition.name)
+    if let stop {
+      hit.layer = sheet.layers.proper(stop)
+      hit.stopped = true
+    } else {
+      hit.dice = (0..<due.rolls).map { _ in
+        cast(condition.die)
+      }
+    }
+    hits.append(hit)
+    effects += sheet.lose(
+      hit.harm,
+      over: sheet.layers.indices.reversed()
+    )
+  }
+
+  /// Rolls `blow` against `defense`: what's
+  /// left comes off the layer that met it,
+  /// then the ones under it. One no die
+  /// fits takes everything.
+  mutating func land(
+    _ blow: Blow,
+    against defense: Defense,
+    on sheet: inout Save,
+    cast: (Int) -> Int
+  ) {
+    let layers = sheet.layers
+    var slot = layers.slot(
+      of: defense.layer
+    ) ?? 0
+    var hit = Hit(what: blow.what)
+    if defense.answer == .immune {
+      hit.layer = layers.proper(
+        defense.layer
+      )
+      hit.stopped = true
+      hits.append(hit)
+      return
+    }
+    guard let die = blow.die else {
+      hits.append(hit)
+      effects += sheet.lose(
+        sheet.health,
+        over: Array(layers.indices)
+      )
+      return
+    }
+    hit.dice = [cast(die)]
+    hit.play = blow.play == 0
+      ? nil : blow.play
+    if case .die(let sides)
+      = defense.answer {
+      hit.layer = layers.proper(
+        defense.layer
+      )
+      hit.defense = cast(sides)
+    } else {
+      slot = layers.indices.first {
+        $0 > slot && layers[$0].now > 0
+      } ?? slot
+    }
+    hits.append(hit)
+    effects += sheet.lose(
+      hit.harm,
+      over: Array(layers.indices[slot...])
+    )
+  }
+}

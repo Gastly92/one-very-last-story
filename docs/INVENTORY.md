@@ -24,15 +24,25 @@ left without reading the whole chat.
   the story names their layers
   (`Save.layers`), such as grit, a mail
   coat or a ward, each with how much is
-  left. Harm comes off the outermost
-  first and mending fills the innermost
-  first, unless the narrator names one.
+  left. Harm is rolled by the app: a
+  blow comes off the layer the Guardian
+  says meets it, then the ones under it,
+  and harm that lasts
+  (`Save.conditions`) off the innermost
+  first. The narrator can't take harm
+  off itself. Mending fills the
+  innermost first, unless the narrator
+  names one.
   The narrator can add or grow a layer
-  (`shield`) or take one away (`shed`),
-  up to six. With nothing left in any,
-  the character is out of the fight.
-  The review counts harm and mending
-  across all layers, not which one.
+  (`shield`) or take one away (`shed`,
+  never the last), up to six. With
+  nothing left in any, the judge says
+  whether the character lives (see [More
+  game](GAME.md)). The review (called
+  the Keeper in the app) counts mending
+  across all layers, not which one, and
+  what ended a lasting harm. It doesn't
+  report harm: the dice settle it.
 - Followers and allies carry their own
   things (`Save.party`), under the same
   ledger rules: the narrator names whose

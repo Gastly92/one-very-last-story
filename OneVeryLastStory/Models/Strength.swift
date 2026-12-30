@@ -160,8 +160,9 @@ extension Save {
   /// `effects` as the story shows them
   /// once they're applied: a skill whose
   /// number changed says from what to
-  /// what, and one rated as it was says
-  /// nothing.
+  /// what, one rated as it was says
+  /// nothing, and a lasting harm that's
+  /// over has the name it had.
   func spelling(
     _ effects: [Effect]
   ) throws -> [Effect] {
@@ -229,6 +230,14 @@ private extension Effect {
     from old: Save,
     to new: Save
   ) -> [Effect] {
+    if case .relieve(let name) = self,
+      let slot = old.conditions.slot(
+        of: name
+      ) {
+      return [
+        .relieve(old.conditions[slot].name),
+      ]
+    }
     guard let (who, name) = skilled,
       let was = old.skills(of: who)
         .named(name),

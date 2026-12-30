@@ -17,6 +17,8 @@
 /// through the character's layers
 /// (`Save.harm`, `Save.mend`), and `layer`
 /// changes one by name (`Cover`).
+/// `afflict` starts harm that lasts
+/// (`Condition`), and `relieve` ends it.
 enum Effect: Codable, Equatable, Sendable {
   case add(item: String, count: Int)
   case use(item: String, count: Int)
@@ -31,6 +33,8 @@ enum Effect: Codable, Equatable, Sendable {
   case detail(item: String, Detail)
   case limit(Double)
   case layer(Cover)
+  case afflict(Condition)
+  case relieve(String)
 
   init(from decoder: any Decoder) throws {
     self = try Stored(from: decoder).effect
@@ -62,6 +66,8 @@ private enum Stored: Codable {
   case detail(item: String, detail: Detail)
   case limit(Double)
   case layer(Cover)
+  case afflict(Condition)
+  case relieve(String)
 
   init(_ effect: Effect) {
     switch effect {
@@ -93,6 +99,10 @@ private enum Stored: Codable {
       self = .limit(most)
     case .layer(let cover):
       self = .layer(cover)
+    case .afflict(let condition):
+      self = .afflict(condition)
+    case .relieve(let name):
+      self = .relieve(name)
     }
   }
 
@@ -129,6 +139,10 @@ private enum Stored: Codable {
       .limit(most)
     case .layer(let cover):
       .layer(cover)
+    case .afflict(let condition):
+      .afflict(condition)
+    case .relieve(let name):
+      .relieve(name)
     }
   }
 }

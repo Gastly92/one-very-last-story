@@ -3,7 +3,8 @@ import Foundation
 /// The narrator's last answer of a turn
 /// (`TurnContext.last`): it can only end
 /// the turn, so a turn whose steps the
-/// app keeps refusing still finishes.
+/// app keeps refusing still finishes, and
+/// so does one the judge ruled on.
 extension ChatGPT {
   /// The tools the narrator may call in
   /// `context`: all of them, or only
@@ -24,13 +25,21 @@ extension ChatGPT {
   /// What the narrator is asked in
   /// `context`: the game as it stands,
   /// and for its last answer, to end the
-  /// turn.
+  /// turn, or tell what the judge ruled.
   static func asked(
     _ context: TurnContext
   ) -> String {
     let game = prompt(context)
     guard context.last else {
       return game
+    }
+    if let toll = context.pending.toll,
+      let fate = toll.fate {
+      return """
+        \(game)
+
+        \(aftermath(toll, fate))
+        """
     }
     return """
       \(game)

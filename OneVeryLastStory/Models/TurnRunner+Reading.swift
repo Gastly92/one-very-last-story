@@ -37,17 +37,19 @@ extension TurnRunner {
     return reading
   }
 
-  /// Asks for the review of `draft`
-  /// (`asked`): `pending` with the wait
-  /// and a note of each answer that
-  /// couldn't be used, and the review. If
-  /// none could be used, commits the turn
-  /// as the narrator told it and gives no
-  /// review. If no answer came, saves the
-  /// notes, if any, and fails with why.
+  /// Asks for the review of `asked`, and
+  /// beside it, if the character may be
+  /// hurt (`peril`), for the Guardian's
+  /// answer: `pending` with the waits, that
+  /// answer, and a note of each answer that
+  /// couldn't be used, and the review
+  /// (`nil` if none could be used). If one
+  /// of them gave no answer at all, saves
+  /// what the turn learned, if anything,
+  /// and fails with why.
   func consult(
     _ asked: ReviewRequest,
-    on draft: Ending,
+    _ peril: Peril?,
     of pending: Pending,
     _ save: Save,
     in campaign: Campaign
@@ -55,13 +57,21 @@ extension TurnRunner {
     turn: Pending, review: Review?
   ) {
     let began = now()
+    async let shield = shielded(peril)
     let reading = await reviewed(asked)
+    let shelter = await shield
     var turn = pending
     turn.waited.reviewing += since(began)
     turn.refused += reading.notes
+    turn.add(shelter)
+    let failure = reading.failure
+      ?? shelter.failure
     let fresh = campaign.save == save
-    if let failure = reading.failure {
-      if fresh, !reading.notes.isEmpty {
+    if let failure {
+      let learned = !reading.notes.isEmpty
+        || !shelter.notes.isEmpty
+        || shelter.guarding != nil
+      if fresh, learned {
         var noted = save
         noted.pending = turn
         try keep(noted, in: campaign)
@@ -70,15 +80,6 @@ extension TurnRunner {
     }
     guard fresh else {
       throw TurnError.stale
-    }
-    if reading.review == nil {
-      try commit(
-        draft,
-        of: turn,
-        save,
-        in: campaign,
-        as: turn.unreadable
-      )
     }
     return (turn, reading.review)
   }

@@ -672,6 +672,19 @@ As of 2026-12-19:
   gets a line in the story with its
   sum. Not uploaded: 0.7.9's arrows
   aren't checked on the phone either.
+- PR 7b: 0.9.0. Step 2 of
+  [More game](GAME.md): damage and
+  defense (G4, G8 to G12, G24, G38, G40,
+  G41, G44, G45). The narrator ends a
+  turn on a blow, the Guardian (new)
+  picks what meets it, and the app rolls
+  both. Lasting harm (a chill, a poison)
+  is rolled by the story's clock and
+  shown on the character screen. When
+  nothing's left, the judge rules:
+  spared, or the story ends. The review
+  is now called the Keeper. Not
+  uploaded.
 
 ### Next (proposed order)
 
@@ -880,7 +893,7 @@ each finished turn over the same route
 (`Models/ChatGPTCorrection.swift`); the
 scripted sample keeps the turn.
 
-### More game (agreed; step 1 built)
+### More game (agreed; steps 1, 2 built)
 
 The maintainer, playing build 25
 (2026-12-27, in their words in
@@ -899,9 +912,10 @@ meant to work and the order of pull
 requests are in
 [More game: the plan](GAME.md). Step 1,
 strengths and rolls for several at once
-(0.8.0), is built and not played yet;
-step 2 (damage and defense) waits for
-that and the maintainer's go-ahead.
+(0.8.0), and step 2, damage and defense
+(0.9.0), are built and not played yet;
+step 3 (needs) waits for the
+maintainer's go-ahead.
 
 ### Faster turns (to try)
 
@@ -1038,6 +1052,16 @@ Only 1 applies there.
     a plain one, however short; and a
     turn takes no longer than before
     (19 seconds typical on build 25).
+  - [ ] On 0.9.0: danger shows a turn
+    before it lands; a blow's line adds
+    up and names a layer that makes
+    sense; a clever defense helps; a
+    chill or a poison shows on the
+    character screen, wears with time
+    and ends as it says; death is rare
+    and feels earned; and "How turns
+    went" shows what the Guardian and
+    the judge add to the wait.
   - [ ] Seen in a build 25 screenshot,
     not asked for: the story shows a
     line's `**` as typed ("**You got

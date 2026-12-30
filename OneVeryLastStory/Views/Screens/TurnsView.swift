@@ -24,10 +24,11 @@ struct TurnsView: View {
         }
       } footer: {
         Text("""
-          Each turn’s changes are checked \
-          against its story. Counted from \
-          the turns played since version \
-          0.7.0.
+          The Keeper checks each turn’s \
+          changes against its story, and \
+          the Guardian says what you have \
+          against harm. Counted from the \
+          turns played since version 0.7.0.
           """)
       }
       Section {

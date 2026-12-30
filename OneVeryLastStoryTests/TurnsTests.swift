@@ -71,7 +71,7 @@ final class TurnsTests: XCTestCase {
       played().tally.map(\.value),
       [
         "2 of 3", "1", "1", "0", "0", "0",
-        "1", "2", "1", "20 seconds",
+        "0", "1", "2", "1", "20 seconds",
         "10 seconds",
       ]
     )
@@ -89,12 +89,12 @@ final class TurnsTests: XCTestCase {
       more.turnRows.prefix(2).map(\.notes),
       [
         [
-          "Review disagreed; agreed on a "
+          "Keeper disagreed; agreed on a "
             + "second look at the same turn",
           "Waited 0 seconds",
         ],
         [
-          "Review disagreed; judge "
+          "Keeper disagreed; judge "
             + "couldn’t rule; narrator’s "
             + "changes kept",
           "Waited 0 seconds",
@@ -126,13 +126,13 @@ final class TurnsTests: XCTestCase {
     XCTAssertEqual(
       rows[0].title, "Turn 5: Go"
     )
-    let kept = "Review disagreed; judge "
+    let kept = "Keeper disagreed; judge "
       + "kept the narrator’s changes"
-    let took = "Review disagreed; judge "
-      + "took the review’s changes"
-    let revised = "Review disagreed; "
+    let took = "Keeper disagreed; judge "
+      + "took the Keeper’s changes"
+    let revised = "Keeper disagreed; "
       + "narrator revised the turn; "
-      + "review agreed"
+      + "Keeper agreed"
     XCTAssertEqual(
       rows.map(\.notes),
       [
@@ -141,7 +141,7 @@ final class TurnsTests: XCTestCase {
         [kept, "Waited 20 seconds"],
         [revised, "Waited 30 seconds"],
         [
-          "Review agreed",
+          "Keeper agreed",
           "Waited 10 seconds",
         ],
       ]
@@ -201,7 +201,7 @@ final class TurnsTests: XCTestCase {
     XCTAssertEqual(
       done.notes,
       [
-        "Review agreed",
+        "Keeper agreed",
         "Waited 0 seconds",
         "Refused: `fly`: no such tool",
       ]

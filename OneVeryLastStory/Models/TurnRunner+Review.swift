@@ -39,8 +39,11 @@ extension TurnRunner {
     try await resume(campaign)
   }
 
-  /// Has the reviewer read `draft`. If its
-  /// answer can't be used, even asked
+  /// Has the reviewer read `draft`, and
+  /// the Guardian answer what could hurt
+  /// the character, if it hasn't yet for
+  /// what they have (`unguarded`). If the
+  /// review can't be used, even asked
   /// again, commits the turn as the
   /// narrator told it, so a turn never
   /// sticks on its review. If no answer
@@ -57,7 +60,9 @@ extension TurnRunner {
   /// correct the turn once (`false`: review
   /// it again); after that, or if the
   /// correction can't be used, the judge
-  /// settles it (`rule`).
+  /// settles it (`rule`). It's also `false`
+  /// when the judge must rule on the
+  /// character's life (`close`).
   func settle(
     _ draft: Ending,
     of pending: Pending,
@@ -67,15 +72,21 @@ extension TurnRunner {
     let asked = request(draft, save, pending)
     let read = try await consult(
       asked,
-      on: draft,
+      pending.unguarded(draft, on: save),
       of: pending,
       save,
       in: campaign
     )
-    guard let review = read.review else {
-      return true
-    }
     var turn = read.turn
+    guard let review = read.review else {
+      return try await close(
+        draft,
+        of: turn,
+        save,
+        in: campaign,
+        as: turn.unreadable
+      )
+    }
     switch review {
     case .unclear(let question):
       guard asked.canAsk else {
@@ -86,11 +97,16 @@ extension TurnRunner {
       next.pending = turn
       try keep(next, in: campaign)
       return true
-    case let .changes(effects, evidence):
+    case let .changes(
+      effects, evidence, minutes
+    ):
+      turn.minutes = minutes
       let dispute = Dispute(
         turn: asked,
         told: turn.effects,
-        read: effects,
+        read: effects.filter {
+          !save.isBrief($0)
+        },
         evidence: evidence
       )
       return try await resolve(
@@ -119,24 +135,22 @@ extension TurnRunner {
     if save.agrees(
       dispute.read, with: pending.effects
     ) {
-      try commit(
+      return try await close(
         draft,
         of: pending,
         save,
         in: campaign,
         as: pending.agreement
       )
-      return true
     }
     guard !pending.corrected else {
-      try await rule(
+      return try await rule(
         dispute,
         draft,
         of: pending,
         save,
         in: campaign
       )
-      return true
     }
     return try await correct(
       dispute,
@@ -207,14 +221,13 @@ extension TurnRunner {
     guard !usable else {
       return false
     }
-    try await rule(
+    return try await rule(
       dispute,
       draft,
       of: spent,
       saved,
       in: campaign
     )
-    return true
   }
 
   /// `turn` with `correction`'s changes,
@@ -243,7 +256,8 @@ extension TurnRunner {
       suggestions: draft.suggestions,
       scene: draft.scene,
       gist: correction.gist ?? draft.gist,
-      met: correction.met ?? draft.met
+      met: correction.met ?? draft.met,
+      blow: draft.blow
     )
     return true
   }
@@ -334,7 +348,9 @@ extension TurnRunner {
       rolls: pending.rolls,
       text: draft.text,
       answers: pending.answers,
-      party: save.party
+      party: save.party,
+      conditions: save.conditions,
+      blow: draft.blow?.what
     )
   }
 }

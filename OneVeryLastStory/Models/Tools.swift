@@ -38,16 +38,23 @@ enum ToolError: Error, Equatable {
 /// - `change`: an action's changes to the
 ///   character, `{action, effects}`.
 /// - `finish`: ends the turn, `{suggestions,
-///   scene?, summary?, met?}` (the scripted
+///   scene?, summary?, met?, blow?,
+///   play?}` (the scripted
 ///   sample's scene; others keep the
 ///   current one). The summary and who the
 ///   turn met are the story's memory
-///   (`Entry.gist`, `Save.journal`).
+///   (`Entry.gist`, `Save.journal`). The
+///   blow is the harm the turn ends on,
+///   `{what, die, deadly?}`, and `play` the
+///   view of the play, if nothing rolled.
 ///
 /// A change is `{kind, amount?, item?,
-/// place?, who?}`: `hurt` or `heal` by
-/// `amount` (through the layers, or the
-/// one `layer` named), `shield` adds a
+/// place?, who?}`: `heal` by `amount`
+/// (through the layers, or the one `layer`
+/// named; `hurt` is refused, as harm is
+/// rolled), `afflict` starts a lasting harm,
+/// a `condition`, and `relieve` ends it,
+/// `shield` adds a
 /// `layer` of `amount` (or makes it
 /// larger) and `shed` loses one, `add`
 /// or `use` `amount` of
@@ -128,7 +135,9 @@ enum Tools {
           suggestions: finish.suggestions,
           scene: finish.scene ?? scene,
           gist: finish.summary,
-          met: finish.met?.map(\.figure)
+          met: finish.met?.map(\.figure),
+          blow: try finish.blow?
+            .blow(finish.play)
         )
       )
     }
@@ -163,7 +172,11 @@ enum Tools {
           summary: ending.gist,
           met: ending.met?.map(
             ToolFigure.init
-          )
+          ),
+          blow: ending.blow.map(
+            ToolBlow.init
+          ),
+          play: ending.blow?.play
         )
       )
     }
@@ -197,6 +210,7 @@ struct ToolEffect: Codable {
   var weight: Double?
   var holds: Double?
   var layer: String?
+  var condition: ToolCondition?
   /// On `describe`: which of `weight` and
   /// `holds` are meant as zero (`Zero`).
   var zero: String?
@@ -250,12 +264,7 @@ struct ToolEffect: Codable {
       pool = power.draw?.pool
       skill = power.trait
     case let .detail(item, detail):
-      kind = "describe"
-      self.item = item
-      note = detail.note
-      weight = detail.weight
-      holds = detail.holds
-      zero = Zero(detail)?.rawValue
+      self = Self(item, detail)
     case .limit(let most):
       kind = "limit"
       weight = most
@@ -263,6 +272,10 @@ struct ToolEffect: Codable {
       kind = cover.kind
       amount = cover.amount
       layer = cover.name
+    case .afflict(let condition):
+      self = Self(starting: condition)
+    case .relieve(let name):
+      self = Self(ending: name)
     }
   }
 
@@ -323,8 +336,6 @@ struct ToolEffect: Codable {
       .add(item: item, count: count)
     case let ("use", item?, count?):
       .use(item: item, count: count)
-    case let ("hurt", nil, amount?):
-      harm(amount)
     case let ("heal", nil, amount?):
       mending(amount)
     case let ("shield", nil, amount?):
@@ -340,6 +351,10 @@ struct ToolEffect: Codable {
       .move(item: item, place: place)
     case let ("describe", item?, nil):
       try described(item)
+    case ("afflict", nil, nil):
+      try afflicted()
+    case ("relieve", nil, nil):
+      try relieved()
     case ("limit", nil, nil):
       try capped()
     default:
@@ -360,4 +375,6 @@ private struct FinishCall: Codable {
   var scene: Int?
   var summary: String?
   var met: [ToolFigure]?
+  var blow: ToolBlow?
+  var play: Int?
 }

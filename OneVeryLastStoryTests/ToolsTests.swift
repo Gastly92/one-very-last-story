@@ -24,7 +24,6 @@ final class ToolsTests: XCTestCase {
       .spendGold(1),
       .add(item: "rope", count: 1),
       .use(item: "arrow", count: 2),
-      .hurt(3),
       .heal(1),
     ]
     let steps: [Step] = [

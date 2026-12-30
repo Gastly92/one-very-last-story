@@ -330,7 +330,7 @@ private extension CampaignView {
     } else if let pending = save.pending,
       pending.question == nil {
       UnfinishedTurn(
-        canDiscard: pending.rolls.isEmpty,
+        canDiscard: pending.canDrop,
         resume: resume,
         discard: discard
       )

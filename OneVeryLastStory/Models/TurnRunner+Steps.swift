@@ -5,6 +5,7 @@ extension TurnRunner {
   func take(
     _ step: Step,
     _ turn: Pending,
+    _ save: Save,
     staged: Save
   ) throws -> Pending? {
     switch step {
@@ -21,12 +22,16 @@ extension TurnRunner {
       )
     case .finish(let ending):
       var drafted = turn
-      drafted.draft = Ending(
-        text: turn.told + ending.text,
-        suggestions: ending.suggestions,
-        scene: ending.scene,
-        gist: ending.gist,
-        met: ending.met
+      drafted.draft = try turn.concluding(
+        Ending(
+          text: turn.told + ending.text,
+          suggestions: ending.suggestions,
+          scene: ending.scene,
+          gist: ending.gist,
+          met: ending.met,
+          blow: turn.judged(ending.blow)
+        ),
+        on: save
       )
       return drafted
     }

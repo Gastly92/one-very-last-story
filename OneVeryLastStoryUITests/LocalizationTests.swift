@@ -32,10 +32,10 @@ final class LocalizationTests: XCTestCase {
       // do the journal's entries and what
       // each is to the character, the
       // companions' names, the pools and
-      // skills, and an item's name and
-      // note,
-      // the signed-in account's email
-      // address, and its models' names.
+      // skills, a lasting harm, and an
+      // item's name and note, the
+      // signed-in account's email address,
+      // and its models' names.
       userText: [
         "Which pouch holds the coins?",
         "A stolen queen bee",
@@ -46,6 +46,8 @@ final class LocalizationTests: XCTestCase {
         "The stranger",
         "Came in from the rain.",
         "wary",
+        "Chill",
+        "a fire and dry clothes",
         "Mana",
         "Stamina",
         "Spark",

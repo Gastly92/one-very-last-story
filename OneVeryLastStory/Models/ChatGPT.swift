@@ -106,32 +106,11 @@ enum ChatGPT {
     telling the outcome of an action that \
     could fail, call `roll`. Call `change` \
     for anything the character gains, \
-    spends, uses, loses or suffers.
+    spends, uses or loses.
 
     \(rolling)
 
-    The character has no health number, \
-    only layers: what keeps them in the \
-    fight, outermost first (armor, a \
-    ward, a flak vest, a pressure suit, \
-    a thick winter coat, a good name, \
-    and last their own grit or nerve). \
-    `hurt` takes \
-    harm off the outermost layer in, and \
-    `heal` mends the innermost out; give \
-    `layer` only when the story sends it \
-    to one layer (poison past the armor, \
-    a smith mending the mail, a medic \
-    patching the suit, a night's sleep \
-    for their nerve). `shield` \
-    adds a layer the story gives (or \
-    makes one larger) and `shed` loses \
-    one for good. A layer at 0 is broken \
-    until mended. With nothing left in \
-    any layer the character is out of \
-    the fight: beaten, captured, left \
-    for dead or worse, as the story and \
-    its tone decide.
+    \(harm)
 
     \(money)
 
@@ -173,7 +152,8 @@ enum ChatGPT {
     Call `finish` once the turn is told, \
     with up to four short things the \
     player could do next (none if the \
-    story has ended). \
+    story has ended), and the `blow` it \
+    ends on, if one does. \
     The app keeps the story's memory from \
     what you give `finish`: older turns \
     come back to you only as their \
@@ -215,7 +195,6 @@ enum ChatGPT {
   static func prompt(
     _ context: TurnContext
   ) -> String {
-    let sheet = context.staged
     let pending = context.pending
     let rolls = pending.rolls.map(\.summary)
     let changes = pending.effects
@@ -228,12 +207,8 @@ enum ChatGPT {
       The story so far:
       \(story(context.save))
 
-      The character: layers \
-      \(layers(sheet.layers)), items: \
-      \(items(sheet.items)).
-      Companions: \(party(sheet.party))
-      \(skills(sheet))
-      \(load(sheet))
+      The character: \
+      \(sheet(context.staged))
 
       The journal: \
       \(journal(context.save.journal))
@@ -254,6 +229,21 @@ enum ChatGPT {
 }
 
 extension ChatGPT {
+  /// The character: layers, items and
+  /// lasting harm, who's with them, what
+  /// they can do and how much they carry.
+  static func sheet(_ save: Save) -> String {
+    """
+    layers \(layers(save.layers)), items: \
+    \(items(save.items)).
+    Lasting harm: \
+    \(lasting(save.conditions))
+    Companions: \(party(save.party))
+    \(skills(save))
+    \(load(save))
+    """
+  }
+
   /// `layers`, outermost first, each with
   /// what's left of what it holds.
   static func layers(

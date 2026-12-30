@@ -87,40 +87,40 @@ extension Mark.Outcome {
   var title: String {
     switch self {
     case .agreed:
-      String(localized: "Review agreed")
+      String(localized: "Keeper agreed")
     case .corrected:
       String(localized: """
-        Review disagreed; narrator revised \
-        the turn; review agreed
+        Keeper disagreed; narrator revised \
+        the turn; Keeper agreed
         """)
     case .reread:
       String(localized: """
-        Review disagreed; agreed on a \
+        Keeper disagreed; agreed on a \
         second look at the same turn
         """)
     case .narrator:
       String(localized: """
-        Review disagreed; judge kept the \
+        Keeper disagreed; judge kept the \
         narrator’s changes
         """)
     case .fallback:
       String(localized: """
-        Review disagreed; judge couldn’t \
+        Keeper disagreed; judge couldn’t \
         rule; narrator’s changes kept
         """)
     case .review:
       String(localized: """
-        Review disagreed; judge took the \
-        review’s changes
+        Keeper disagreed; judge took the \
+        Keeper’s changes
         """)
     case .unread:
       String(localized: """
-        Review couldn’t be read; \
+        Keeper couldn’t be read; \
         narrator’s changes kept unreviewed
         """)
     case .lapsed:
       String(localized: """
-        Review disagreed; second review \
+        Keeper disagreed; its second look \
         couldn’t be read; narrator’s turn \
         kept
         """)

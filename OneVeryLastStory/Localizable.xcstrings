@@ -188,11 +188,14 @@
     },
     "Discard turn": {},
     "Draw your dagger": {},
-    "Each turn’s changes are checked against its story. Counted from the turns played since version 0.7.0.": {},
+    "The Keeper checks each turn’s changes against its story, and the Guardian says what you have against harm. Counted from the turns played since version 0.7.0.": {},
     "Easygoing": {
       "comment": "How other characters take the player’s ideas."
     },
     "Edit": {},
+    "Ended by: %@": {
+      "comment": "What would end a lasting harm, in the story's words, e.g. a fire and dry clothes."
+    },
     "Finish turn": {},
     "Flag a turn the story got wrong anyway, such as a thing you used and still have.": {},
     "Flag as wrong": {
@@ -211,7 +214,7 @@
     "Harm %lld": {
       "comment": "Harm taken, off the character’s layers, e.g. Harm 2."
     },
-    "Harm comes off the top layer first. With nothing left in any, you’re out of the fight.": {},
+    "Harm comes off the layer that meets it, then the ones under it. With nothing left in any, a judge decides whether you live.": {},
     "Health": {},
     "How it’s told": {},
     "How turns went": {
@@ -300,13 +303,13 @@
     "Remove flag": {
       "comment": "Button: takes the flag off a turn."
     },
-    "Review agreed": {
+    "Keeper agreed": {
       "comment": "How a turn’s review came out: it read the same changes as the narrator."
     },
-    "Review couldn’t be read": {
+    "Keeper couldn’t be read": {
       "comment": "Count of turns whose review gave no answer the app could use."
     },
-    "Review disagreed": {
+    "Keeper disagreed": {
       "comment": "Count: turns whose review read other changes than the narrator."
     },
     "Rolled %@, needed %lld: failure": {
@@ -378,7 +381,7 @@
     },
     "Turns": {},
     "Type your turn": {},
-    "Typical review": {
+    "Typical check": {
       "comment": "The middle wait for a turn’s review."
     },
     "Typical wait": {
@@ -457,29 +460,29 @@
     "your ChatGPT account": {
       "comment": "Settings: who’s signed in when ChatGPT gives no email address, after “Signed in as”."
     },
-    "Narrator revised; review agreed": {
-      "comment": "Count of turns the review disagreed with, then agreed with once the narrator revised them."
+    "Narrator revised; Keeper agreed": {
+      "comment": "Count of turns the Keeper disagreed with, then agreed with once the narrator revised them."
     },
-    "Review disagreed; narrator revised the turn; review agreed": {
+    "Keeper disagreed; narrator revised the turn; Keeper agreed": {
       "comment": "How a turn’s review came out: it disagreed, the narrator revised the turn, and it agreed with the revision."
     },
-    "Review disagreed; agreed on a second look at the same turn": {
+    "Keeper disagreed; agreed on a second look at the same turn": {
       "comment": "How a turn’s review came out: it disagreed, no correction changed the turn, and read again it agreed."
     },
-    "Review disagreed; judge kept the narrator’s changes": {
+    "Keeper disagreed; judge kept the narrator’s changes": {
       "comment": "How a turn’s review came out."
     },
-    "Review disagreed; judge couldn’t rule; narrator’s changes kept": {
+    "Keeper disagreed; judge couldn’t rule; narrator’s changes kept": {
       "comment": "How a turn’s review came out: the judge’s answer or pick couldn’t be used."
     },
-    "Review disagreed; judge took the review’s changes": {
+    "Keeper disagreed; judge took the Keeper’s changes": {
       "comment": "How a turn’s review came out."
     },
-    "Review couldn’t be read; narrator’s changes kept unreviewed": {
+    "Keeper couldn’t be read; narrator’s changes kept unreviewed": {
       "comment": "How a turn’s review came out: its answer couldn’t be used, so the turn went on without one."
     },
-    "Review disagreed; second review couldn’t be read; narrator’s turn kept": {
-      "comment": "How a turn’s review came out: it disagreed, the narrator had its try at correcting the turn, and the review’s next answer couldn’t be used."
+    "Keeper disagreed; its second look couldn’t be read; narrator’s turn kept": {
+      "comment": "How a turn’s review came out: it disagreed, the narrator had its try at correcting the turn, and the Keeper’s next answer couldn’t be used."
     },
     "Narrator revised the changes": {
       "comment": "What the narrator’s correction of a turn changed."
@@ -492,6 +495,54 @@
     },
     "Narrator revised only the summary, journal or where rolls show": {
       "comment": "What the narrator’s correction of a turn changed."
+    },
+    "%@: %@ stops it": {
+      "comment": "A layer that is immune to harm, e.g. Freezing: Heated suit stops it."
+    },
+    "%@: deadly": {
+      "comment": "Harm no die fits, e.g. The drop to the street: deadly."
+    },
+    "%@: harm %@": {
+      "comment": "The harm rolled, e.g. An arrow from the dark: harm 6."
+    },
+    "%@: harm %@ = %lld": {
+      "comment": "The harm rolled, less what met it, e.g. An arrow from the dark: harm 6 − 3 (Mail) = 3."
+    },
+    "%@: harm %@, so none": {
+      "comment": "Harm that was all stopped, e.g. An arrow from the dark: harm 2 − 3 (Mail), so none."
+    },
+    "%@ sets in": {
+      "comment": "Harm that lasts begins, e.g. Frostbite sets in."
+    },
+    "%@ is over": {
+      "comment": "Harm that lasts has ended, e.g. Frostbite is over."
+    },
+    "Lasting harm": {
+      "comment": "Character screen heading: harm that goes on, such as a poison."
+    },
+    "It wears at you as time passes, until the story ends it.": {
+      "comment": "Character screen, under the lasting harm."
+    },
+    "the top step": {
+      "comment": "The sample story: what the character falls on, as it hurts them."
+    },
+    "Guardian couldn’t be read": {
+      "comment": "Turns screen: how many turns dropped their harm."
+    },
+    "Guardian couldn’t be read; nothing hurt you": {
+      "comment": "Turns screen: a turn whose harm was dropped."
+    },
+    "Judge ruled the death final: %@": {
+      "comment": "Turns screen: the judge’s ruling, then its reason."
+    },
+    "Judge spared you: %@": {
+      "comment": "Turns screen: the judge’s ruling, then its reason."
+    },
+    "Typical wait for the Guardian": {
+      "comment": "Turns screen: how long the Guardian usually takes."
+    },
+    "Typical wait for the judge": {
+      "comment": "Turns screen: how long the judge usually takes."
     }
   },
   "version": "1.0"

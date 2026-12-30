@@ -32,7 +32,9 @@ extension ChatGPT {
     `play` is your view of how the player \
     plays this turn, from -5 to 5, and \
     the app adds it to every die of the \
-    turn (as "your play"). Settle it \
+    turn, and to the character's defense \
+    against a blow (as "your play"). \
+    Settle it \
     before any die is rolled; the turn's \
     first one holds. Judge the idea, not \
     its length. 0 is a plain "I dodge" or \

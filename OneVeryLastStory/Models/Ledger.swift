@@ -10,6 +10,9 @@ enum LedgerError: Error, Equatable {
   /// counted, or one companion, pool or
   /// skill too many.
   case tooMany(String)
+  /// The character's last layer: there's
+  /// always one for harm to meet.
+  case lastLayer(String)
 }
 
 extension Save {
@@ -37,6 +40,10 @@ extension Save {
       mend(try Self.positive(amount))
     case .layer(let cover):
       try apply(cover)
+    case .afflict(let condition):
+      try afflict(condition)
+    case .relieve(let name):
+      try relieve(name)
     case .join(let who):
       _ = try joining(who)
     case .leave(let who):

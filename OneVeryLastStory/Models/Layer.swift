@@ -2,11 +2,12 @@ import Foundation
 
 /// A layer of what keeps the character in
 /// the fight (since 0.6.0, in place of
-/// health): armour, a ward, their own
+/// health): armor, a ward, their own
 /// grit, whatever the story names. Harm
-/// comes off the outermost first; with
-/// nothing left in any, the character is
-/// out of the fight.
+/// comes off the one that meets it, then
+/// the ones under it; with nothing left in
+/// any, the judge rules on the character's
+/// life (`Fate`).
 struct Layer: Codable, Equatable, Sendable,
   Identifiable {
   /// The longest name kept, in characters.
@@ -85,6 +86,26 @@ enum Cover: Codable, Equatable, Sendable {
   }
 }
 
+extension [Layer] {
+  /// The name of the one a model called
+  /// `name`, or that, if there's none.
+  func proper(_ name: String) -> String {
+    slot(of: name).map { self[$0].name }
+      ?? name.cut(to: Layer.nameLength)
+  }
+
+  /// Where the one named `name` is, in any
+  /// case.
+  func slot(of name: String) -> Int? {
+    let key = name
+      .cut(to: Layer.nameLength)
+      .lowercased()
+    return firstIndex {
+      $0.name.lowercased() == key
+    }
+  }
+}
+
 extension Save {
   /// What's left in every layer: how much
   /// more harm the character can take.
@@ -96,12 +117,38 @@ extension Save {
   /// outermost layer in; what's past the
   /// last layer is lost.
   mutating func harm(_ amount: Int) {
+    _ = lose(
+      amount, over: Array(layers.indices)
+    )
+  }
+
+  /// Takes `amount` off the layers at
+  /// `slots`, one after another, and gives
+  /// what each lost as changes; what's past
+  /// the last of them is lost.
+  mutating func lose(
+    _ amount: Int,
+    over slots: [Int]
+  ) -> [Effect] {
     var left = amount
-    for slot in layers.indices {
+    var lost: [Effect] = []
+    for slot in slots {
       let loss = min(left, layers[slot].now)
+      guard loss > 0 else {
+        continue
+      }
       layers[slot].now -= loss
       left -= loss
+      lost.append(
+        .layer(
+          .hurt(
+            layer: layers[slot].name,
+            amount: loss
+          )
+        )
+      )
     }
+    return lost
   }
 
   /// Mends `amount`, from the innermost
@@ -125,7 +172,11 @@ extension Save {
     case let .gain(name, amount):
       try layer(name, Self.positive(amount))
     case .lose(let name):
-      layers.remove(at: try shell(name))
+      let slot = try shell(name)
+      guard layers.count > 1 else {
+        throw LedgerError.lastLayer(name)
+      }
+      layers.remove(at: slot)
     case let .hurt(name, amount):
       let slot = try shell(name)
       let loss = try Self.positive(amount)
@@ -146,13 +197,8 @@ extension Save {
   private func shell(
     _ name: String
   ) throws -> Int {
-    let key = name
-      .cut(to: Layer.nameLength)
-      .lowercased()
-    let slot = layers.firstIndex {
-      $0.name.lowercased() == key
-    }
-    guard let slot else {
+    guard let slot = layers.slot(of: name)
+    else {
       throw LedgerError.missing(name)
     }
     return slot

@@ -82,11 +82,13 @@ extension ChatGPT {
     correction didn't settle it. Read the \
     turn as told and decide which list of \
     changes it shows better: items gained, \
-    used or lost (money is items), harm \
-    taken or mended (`hurt` and `heal`, \
-    off the layers listed, which stand \
-    in for health; a layer gained or \
-    lost is the narrator's and isn't in \
+    used or lost (money is items), what \
+    mended (`heal`, of the layers listed, \
+    which stand in for health; a layer \
+    gained or lost is the narrator's and \
+    isn't in question), and lasting harm \
+    that's over (`relieve`; what begins \
+    and what harm is done aren't in \
     question), including what a roll \
     cost. Where things are doesn't \
     matter, nor do companions' own things \
@@ -117,6 +119,8 @@ extension ChatGPT {
       layers \(layers(turn.layers)), \
       items: \
       \(items(turn.items)).
+      Lasting harm: \
+      \(lasting(turn.conditions))
 
       The player: \(turn.message)
       The player's answers to the \

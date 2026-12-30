@@ -199,8 +199,13 @@ final class CampaignsTests: XCTestCase {
     let count = app.text("2 rolls")
     XCTAssertTrue(count.appears())
     // Under the rolls, how the turns went:
-    // the newest turn takes a flag.
+    // the newest turn, below the counts,
+    // takes a flag.
     app.button("How turns went").tap()
+    XCTAssertTrue(
+      app.bar("Turns").appears()
+    )
+    app.swipeUp()
     app.button("Flag as wrong")
       .firstMatch.tap()
     let flagged = app.button("Remove flag")

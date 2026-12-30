@@ -3,7 +3,7 @@ import Foundation
 extension ToolEffect {
   /// The kinds that take an amount.
   private static let counted: Set = [
-    "add", "use", "hurt", "heal", "shield",
+    "add", "use", "heal", "shield",
     "spend", "restore", "grow",
   ]
 

@@ -7,12 +7,13 @@ maintainer on 2026-12-28 and 29. Their
 own words on each idea are in
 [Feedback](FEEDBACK.md) (build 25).
 
-Step 1 is built (0.8.0), not played yet;
-nothing else here is. "Decided" is
-agreed. What a section marks as proposed
-is Claude's way of doing it, open to
-change when its step is built or played.
-The order of building is at the end.
+Steps 1 (0.8.0) and 2 (0.9.0) are
+built, not played yet; nothing else here
+is. "Decided" is agreed. What a section
+marks as proposed is Claude's way of
+doing it, open to change when its step is
+built or played. The order of building is
+at the end.
 
 ## Open decisions
 
@@ -528,7 +529,8 @@ asked.
   saved, with a note in "How turns
   went" and to the narrator. With no
   answer at all, the turn is still kept
-  to be tried again. For step 2.
+  to be tried again. Built in step 2
+  (0.9.0).
 - [x] **G46. The dark bargain** (the
   maintainer, 2026-12-29). The player
   may take over a villain or any other
@@ -793,10 +795,10 @@ to be confirmed by playing:
 - It's one step of the turn however
   many roll, so it adds no request.
 
-Still to come (step 2): someone who
-fails may take harm, the character, a
-companion or a foe, as a blow at the
-turn's end (G9).
+Since 0.9.0 a failed roll may end the
+turn on a blow (G9), for the character
+only. A companion's or a foe's waits for
+their sheets (step 4).
 
 ## Strengths
 
@@ -874,7 +876,9 @@ list and no meter for any one cause
 rolled (G10); a creative defense earns
 more (G11).
 
-Proposed, to be confirmed:
+Built in 0.9.0 as proposed, to be
+confirmed by playing (what was chosen
+while building is at the end):
 
 - **The narrator calls for damage**
   with what's coming in a few words
@@ -937,9 +941,68 @@ Proposed, to be confirmed:
   go numb"). The narrator says when it
   ends, and the Keeper checks.
 
+Chosen while building, open to change:
+
+- **Harm is no one's change any more.**
+  The narrator can't take it off the
+  sheet (`hurt` is refused): it ends the
+  turn on a `blow`, or starts something
+  that lasts (`afflict`). It still
+  mends, and the Keeper still checks
+  that.
+- **The dice** are d4, d6, d8, d10, d12
+  and d20; any other size is brought to
+  the nearest one below.
+- **The Guardian isn't told the damage
+  die**, so its own can't lean on it.
+- **A blow that goes through** meets
+  the next layer in with no defense
+  die, but the narrator's view of the
+  play still counts. A broken layer
+  can't meet anything.
+- **Lasting harm wears before the blow
+  lands**, the innermost layer first
+  and then outward. It's rolled at most
+  three times a turn, however long the
+  turn took, so nobody wastes away in a
+  night the player only heard about.
+  One that starts this turn isn't
+  rolled until the next. Six at most.
+- **A Guardian that can't be read**
+  (G45) drops all of the turn's harm,
+  what lasts included, and nothing new
+  that lasts starts. An answer that
+  names a layer that's missing or
+  broken, or lasting harm that isn't
+  there, can't be read.
+- **The Guardian's answer holds only
+  for what the character has.** If the
+  narrator's correction or the judge
+  changes their layers, things or
+  lasting harm, it's asked again before
+  any die is rolled.
+- **The last layer can't be lost**, only
+  broken, so harm always has something
+  to meet and someone spared always has
+  one left.
+- **A blow that's told can't be thrown
+  away**: like a turn with dice in it,
+  it can be tried again, not dropped.
+- **The dice are rolled once.** They're
+  saved before the judge is asked, so
+  closing the app changes nothing.
+
 ## Death and after
 
-Agreed: G42 to G44. Proposed, to be
+Agreed: G42 to G44. Built in 0.9.0: the
+blow, the plea, the judge's ruling
+(spared or final) and "no ruling, no
+death". Spared leaves one in the
+innermost layer and harm that lasts,
+rolled no more than once an hour. Final
+ends the story there. The rest (the
+Joker, ways back, going on as someone
+else) is for later steps. Proposed, to be
 confirmed:
 
 - **What comes before the judge**: a
@@ -1353,9 +1416,7 @@ rules sent to the models. Version
 
 1. **Strengths and rolls for several**
    (G15, G16, G20). Built in 0.8.0, not
-   played yet. Left for later: harm
-   from a failed roll and the view of
-   the play on defense (step 2),
+   played yet. Left for later:
    strengths that fade with years
    (step 3). Numbers on skills,
    the same list for companions, a roll
@@ -1363,7 +1424,8 @@ rules sent to the models. Version
    each in the story. First, as every
    later step rolls with it.
 2. **Damage and defense** (G4, G8 to
-   G12, G24, G38, G40, G41, G44). The
+   G12, G24, G38, G40, G41, G44, G45).
+   Built in 0.9.0, not played yet. The
    turn ends on the blow. Today's
    review becomes the Keeper's check,
    and the Guardian is new: its first

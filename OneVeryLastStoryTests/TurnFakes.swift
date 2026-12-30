@@ -20,23 +20,6 @@ final class FakeStore {
 
 extension FakeStore: Saving {}
 
-/// Dice with set results, counting rolls.
-@MainActor
-final class FakeDie {
-  private var results: [Int]
-  private(set) var rolls = 0
-
-  init(_ results: [Int]) {
-    self.results = results
-  }
-
-  func roll() -> Int {
-    rolls += 1
-    return results.isEmpty
-      ? 1 : results.removeFirst()
-  }
-}
-
 /// Sneak behind a wall, then shoot: the shot
 /// costs an arrow, staged before its roll,
 /// and is never tried if sneaking fails.

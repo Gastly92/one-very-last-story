@@ -54,6 +54,27 @@ extension SeedData {
     ),
   ]
 
+  /// Harm that lasts. Its name and its end
+  /// stand for what an AI wrote.
+  static let chill = Condition(
+    name: "Chill",
+    die: Dice.sizes[0],
+    every: Condition.slow,
+    ends: "a fire and dry clothes"
+  )
+
+  /// The harm of a fall, met by the
+  /// character's grit.
+  static let fall = Hit(
+    what: String(
+      localized: "the top step"
+    ),
+    dice: [4],
+    layer: Save.start().layers[0].name,
+    defense: 1,
+    after: 2
+  )
+
   /// Bram's roll beside the character's,
   /// as they draw the dagger.
   static let beside = Roll(

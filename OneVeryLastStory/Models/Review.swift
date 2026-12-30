@@ -1,6 +1,7 @@
 import Foundation
 
-/// What the reviewer sees of a turn: what
+/// What the reviewer (the Keeper: see
+/// docs/GAME.md) sees of a turn: what
 /// the player did, the character before it,
 /// the saved rolls by label, the draft text
 /// and the player's answers. Never the
@@ -18,6 +19,11 @@ struct ReviewRequest: Equatable, Sendable {
   /// The character's companions and what
   /// they carry, before the turn.
   var party: [Companion] = []
+  /// The harm that lasts, before the turn.
+  var conditions: [Condition] = []
+  /// The blow the turn ends on, if any,
+  /// which the app settles by itself.
+  var blow: String?
 }
 
 extension ReviewRequest {
@@ -38,7 +44,13 @@ enum Review: Equatable, Sendable {
   /// What was spent, used, gained or lost
   /// (none if nothing changed), and the
   /// text that shows it.
-  case changes([Effect], evidence: String)
+  /// `minutes`: how long the turn took in
+  /// the story.
+  case changes(
+    [Effect],
+    evidence: String,
+    minutes: Int = 0
+  )
   /// A question for the player, about a
   /// fact no roll settled.
   case unclear(String)
@@ -47,6 +59,10 @@ enum Review: Equatable, Sendable {
 /// Reads a finished turn's text for what it
 /// changed, before the turn is saved. It
 /// has no tools and can't write the save.
+/// It also stands in for the others who
+/// have a say once a turn is told, each
+/// asked apart and never shown another's
+/// answer: the judge, and the Guardian.
 protocol Reviewer: Sendable {
   /// Fails as `Refused` if its answer
   /// can't be used: the turn asks once
@@ -62,6 +78,22 @@ protocol Reviewer: Sendable {
   func judge(
     _ dispute: Dispute
   ) async throws -> Ruling
+
+  /// The Guardian's answer to what could
+  /// hurt the character. Fails as
+  /// `Refused` if it can't be used: the
+  /// turn asks once more, then nothing
+  /// hurts them.
+  func guarding(
+    _ peril: Peril
+  ) async throws -> Guarding
+
+  /// The judge's ruling on a character with
+  /// nothing left. Fails as `Refused` if it
+  /// can't be used: nobody dies of that.
+  func sentence(
+    _ trial: Trial
+  ) async throws -> Fate
 }
 
 extension Reviewer {
@@ -70,6 +102,19 @@ extension Reviewer {
   /// doesn't judge.
   func judge(_: Dispute) -> Ruling {
     .narrator
+  }
+
+  /// Meets a blow plainly: the sample's.
+  func guarding(
+    _ peril: Peril
+  ) -> Guarding {
+    peril.plain
+  }
+
+  /// Ends the story, with no reason: the
+  /// sample's, which never comes to it.
+  func sentence(_: Trial) -> Fate {
+    Fate(isFinal: true, reason: "")
   }
 }
 
@@ -123,6 +168,21 @@ struct Correction: Equatable, Sendable {
   }
 }
 
+/// What a turn's changes come to: how much
+/// was mended less what was lost, and the
+/// items and lasting harm there after.
+private struct Tally {
+  let swing: Int
+  let stock: [String: Int]
+  let lasting: [String]
+
+  func matches(_ other: Self) -> Bool {
+    swing == other.swing
+      && stock == other.stock
+      && lasting == other.lasting
+  }
+}
+
 extension Save {
   /// Whether `reviewed` leaves the
   /// character as `proposed` does, by the
@@ -142,7 +202,9 @@ extension Save {
   /// (`framing`). Where things are
   /// doesn't count: the story places
   /// them, and either reading's `move` is
-  /// left out. Changes the ledger refuses
+  /// left out. Lasting harm counts by
+  /// whether what was there before the turn
+  /// is over. Changes the ledger refuses
   /// never agree.
   func agrees(
     _ reviewed: [Effect],
@@ -152,7 +214,8 @@ extension Save {
     let read = reviewed.filter(\.counts)
     let ours = try? tallying(
       proposed.filter {
-        $0.counts || $0.reshapes
+        ($0.counts || $0.reshapes)
+          && !isBrief($0)
       }
     )
     guard let ours else {
@@ -171,18 +234,26 @@ extension Save {
       let theirs = try? tallying(
         ends.before + read + ends.after
       )
-      return theirs.map { $0 == ours }
-        ?? false
+      return theirs?.matches(ours) == true
     }
+  }
+
+  /// Whether `effect` ends a lasting harm
+  /// that wasn't there before the turn: the
+  /// narrator's alone, like its start.
+  func isBrief(_ effect: Effect) -> Bool {
+    guard case .relieve(let name) = effect
+    else { return false }
+    return conditions.slot(of: name) == nil
   }
 
   /// Plays `effects` one by one: how
   /// much harm and mending really moved
   /// what's left in the layers, and the
-  /// items held after.
+  /// items and lasting harm there after.
   private func tallying(
     _ effects: [Effect]
-  ) throws -> (Int, [String: Int]) {
+  ) throws -> Tally {
     var save = self
     var swing = 0
     for effect in effects {
@@ -192,7 +263,11 @@ extension Save {
         swing += save.health - before
       }
     }
-    return (swing, save.stock)
+    return Tally(
+      swing: swing,
+      stock: save.stock,
+      lasting: save.conditions.map(\.name)
+    )
   }
 
   /// How many of each item, by name.
@@ -220,17 +295,19 @@ extension Effect {
   /// has or how much harm they can still
   /// take (`move` only moves things,
   /// companions' things and skills are
-  /// their own,
-  /// and a layer gained or lost is the
+  /// their own, and a layer gained or lost
+  /// or a lasting harm begun is the
   /// narrator's alone).
   var counts: Bool {
     switch self {
-    case .add, .use, .hurt, .heal:
+    case .add, .use, .hurt, .heal,
+      .relieve:
       true
     case .layer(let cover):
       !cover.reshapes
     case .move, .join, .leave, .ally,
-      .power, .teach, .detail, .limit:
+      .power, .teach, .detail, .limit,
+      .afflict:
       false
     }
   }
@@ -258,7 +335,7 @@ extension Effect {
       !cover.reshapes
     case .add, .use, .move, .join, .leave,
       .ally, .power, .teach, .detail,
-      .limit:
+      .limit, .afflict, .relieve:
       false
     }
   }

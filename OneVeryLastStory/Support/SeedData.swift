@@ -54,6 +54,7 @@ enum SeedData {
   /// and the note stand for what an AI
   /// wrote.
   static let kit: [Effect] = [
+    .afflict(chill),
     .limit(30),
     .add(item: "satchel", count: 1),
     .detail(
@@ -145,7 +146,7 @@ enum SeedData {
     case .question:
       save.pending = drafted(save)
     case .ended:
-      save.suggestions = []
+      save = fallen(save)
     case .long:
       save = lengthy(save)
     case .played, .damaged:
@@ -161,6 +162,28 @@ enum SeedData {
       campaign.data = unreadable
     }
     context.insert(campaign)
+  }
+
+  /// The story ended on a fall: the dagger
+  /// drawn, and the harm rolled.
+  private static func fallen(
+    _ save: Save
+  ) -> Save {
+    let turn = Turn(
+      scene: 1, choice: 1, roll: 3
+    )
+    guard var entry = Sample.entry(
+      for: turn, id: "seed-fall"
+    ) else { return save }
+    entry.hits = [fall]
+    var next = save
+    entry.effects = next.lose(
+      fall.harm,
+      over: Array(next.layers.indices)
+    )
+    next.log.append(entry)
+    next.suggestions = []
+    return next
   }
 
   /// The story ended after one more turn,

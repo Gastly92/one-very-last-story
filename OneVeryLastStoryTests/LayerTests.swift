@@ -152,19 +152,22 @@ final class LayerTests: XCTestCase {
   }
 
   private let covers: [Cover] = [
+    .hurt(layer: "Grit", amount: 2),
     .gain(layer: "Ward", amount: 4),
     .lose(layer: "Mail"),
-    .hurt(layer: "Grit", amount: 2),
     .heal(layer: "Grit", amount: 1),
   ]
 
   /// Each reads back from the tools and
   /// from a save as it was written.
   func testRoundTrips() throws {
-    let effects = covers.map(Effect.layer)
-      + [.hurt(1), .heal(1)]
+    let effects = [.hurt(1)]
+      + covers.map(Effect.layer)
+      + [.heal(1)]
+    // Harm is rolled, not asked for.
     let step = Step.stage(
-      action: "a", effects: effects
+      action: "a",
+      effects: Array(effects.dropFirst(2))
     )
     XCTAssertEqual(
       try Tools.step(
@@ -181,8 +184,8 @@ final class LayerTests: XCTestCase {
       covers.map(Effect.layer)
         .map(\.receipt),
       [
-        "Ward +4 layer", "Mail lost",
-        "Grit −2", "Grit +1",
+        "Grit −2", "Ward +4 layer",
+        "Mail lost", "Grit +1",
       ]
     )
   }
@@ -207,45 +210,6 @@ final class LayerTests: XCTestCase {
         try Tools.step(for: call, scene: 0)
       )
     }
-  }
-
-  /// Harm and mending count for the
-  /// review; a layer gained or lost is
-  /// the narrator's.
-  func testCounts() {
-    let effects = covers.map(Effect.layer)
-    XCTAssertEqual(
-      effects.map(\.counts),
-      [false, false, true, true]
-    )
-    XCTAssertEqual(
-      effects.map(\.reshapes),
-      [true, true, false, false]
-    )
-    XCTAssertEqual(
-      effects.map(\.isGain),
-      [true, false, false, false]
-    )
-    XCTAssertEqual(
-      effects.map(\.wounds),
-      [false, false, true, true]
-    )
-    let plain: [Effect] = [
-      .hurt(1), .heal(1),
-      .add(item: "gold", count: 1),
-    ]
-    XCTAssertEqual(
-      plain.map(\.wounds),
-      [true, true, false]
-    )
-    XCTAssertEqual(
-      plain.map(\.reshapes),
-      [false, false, false]
-    )
-    XCTAssertEqual(
-      plain.map(\.isGain),
-      [false, false, false]
-    )
   }
 
   /// The narrator sees each layer, or that
