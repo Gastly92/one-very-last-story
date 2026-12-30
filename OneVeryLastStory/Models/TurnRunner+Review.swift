@@ -98,11 +98,9 @@ extension TurnRunner {
       try keep(next, in: campaign)
       return true
     case let .changes(
-      effects, evidence, minutes
+      effects, evidence, minutes, wards
     ):
-      turn.minutes = minutes.held(
-        to: Upkeep.spans
-      )
+      turn.hear(minutes, wards)
       let dispute = Dispute(
         turn: asked,
         told: turn.effects,
@@ -259,7 +257,8 @@ extension TurnRunner {
       scene: draft.scene,
       gist: correction.gist ?? draft.gist,
       met: correction.met ?? draft.met,
-      blow: draft.blow
+      blow: draft.blow,
+      strikes: draft.strikes
     )
     return true
   }
@@ -355,8 +354,26 @@ extension TurnRunner {
       blow: draft.blow?.what,
       upkeep: save.upkeep,
       pools: save.pools,
-      untimed: save.untimed
+      untimed: save.untimed,
+      foes: draft.targets(
+        on: (try? save.applying(
+          pending.effects
+        )) ?? save,
+        allied: false
+      )
     )
+  }
+}
+
+private extension Pending {
+  /// Notes the Keeper's minutes, and its
+  /// defenses for those hurt.
+  mutating func hear(
+    _ time: Int,
+    _ defenses: [Ward]
+  ) {
+    minutes = time.held(to: Upkeep.spans)
+    wards = defenses
   }
 }
 

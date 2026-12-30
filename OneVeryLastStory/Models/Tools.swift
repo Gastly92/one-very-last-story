@@ -38,15 +38,17 @@ enum ToolError: Error, Equatable {
 /// - `change`: an action's changes to the
 ///   character, `{action, effects}`.
 /// - `finish`: ends the turn, `{suggestions,
-///   scene?, summary?, met?, blow?,
+///   scene?, summary?, met?, blows?,
 ///   play?}` (the scripted
 ///   sample's scene; others keep the
 ///   current one). The summary and who the
 ///   turn met are the story's memory
 ///   (`Entry.gist`, `Save.journal`). The
-///   blow is the harm the turn ends on,
-///   `{what, die, deadly?}`, and `play` the
-///   view of the play, if nothing rolled.
+///   blows are the harm the turn ends on,
+///   one each at most, `{who?, what, die,
+///   deadly?}` (no `who`: the character's),
+///   and `play` the view of the play, if
+///   nothing rolled.
 ///
 /// A change is `{kind, amount?, item?,
 /// place?, who?}`: `heal` by `amount`
@@ -62,12 +64,17 @@ enum ToolError: Error, Equatable {
 /// `gold`), or `move` `item` to the
 /// `place` the story puts it (back in the
 /// pack with none). With `who`, an `add`,
-/// `use` or `move` is of that companion's
-/// things; `join` and `leave` bring `who`
-/// into the party or out of it. `spend`,
-/// `restore` and `grow` take a `pool` and
-/// an `amount`; `learn`, `forget` and
-/// `rate` take a `skill` (see `Power`),
+/// `use` or `move` is of that person's
+/// things, and a `heal`, `shield` or
+/// `shed` of their layers; `join` and
+/// `leave` bring `who` into the party or
+/// out of it, and `enter` brings in
+/// someone else, with `amount` how many
+/// and `note` who they are (`Newcomer`).
+/// `spend`, `restore` and `grow` take a
+/// `pool` and an `amount`; `learn`,
+/// `forget` and `rate` take a `skill` (see
+/// `Power`),
 /// with `who` that companion's. `restore`
 /// also meets a need, by 1 to 20, and
 /// `need` adds or changes one (`Want`);
@@ -140,8 +147,8 @@ enum Tools {
           scene: finish.scene ?? scene,
           gist: finish.summary,
           met: finish.met?.map(\.figure),
-          blow: try finish.blow?
-            .blow(finish.play)
+          blow: try finish.landed().own,
+          strikes: try finish.landed().others
         )
       )
     }
@@ -177,10 +184,10 @@ enum Tools {
           met: ending.met?.map(
             ToolFigure.init
           ),
-          blow: ending.blow.map(
+          blows: ending.blows.map(
             ToolBlow.init
           ),
-          play: ending.blow?.play
+          play: ending.blows.first?.play
         )
       )
     }
@@ -269,8 +276,7 @@ struct ToolEffect: Codable {
     case let .detail(item, detail):
       self = Self(item, detail)
     case .limit(let most):
-      kind = "limit"
-      weight = most
+      self = Self(limit: most)
     case .layer(let cover):
       kind = cover.kind
       amount = cover.amount
@@ -280,8 +286,11 @@ struct ToolEffect: Codable {
     case .relieve(let name):
       self = Self(ending: name)
     case .need(let want):
-      kind = "need"
-      need = want
+      self = Self(needing: want)
+    case .enter(let newcomer):
+      self = Self(entering: newcomer)
+    case .sheet(let made):
+      self = Self(making: made)
     }
   }
 
@@ -326,6 +335,8 @@ struct ToolEffect: Codable {
       return .join(name)
     case "leave":
       return .leave(name)
+    case "enter":
+      return entering(name)
     default:
       guard let trade = Trade(try own())
       else {
@@ -375,14 +386,4 @@ struct ToolEffect: Codable {
 private struct ChangeCall: Codable {
   let action: String
   let effects: [ToolEffect]
-}
-
-/// `finish`'s arguments.
-private struct FinishCall: Codable {
-  let suggestions: [String]
-  var scene: Int?
-  var summary: String?
-  var met: [ToolFigure]?
-  var blow: ToolBlow?
-  var play: Int?
 }

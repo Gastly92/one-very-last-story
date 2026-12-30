@@ -45,6 +45,8 @@ extension ChatGPTReviewer {
       defense: try peril.blow.map { _ in
         try found.defense()
       },
+      others: found.others?
+        .compactMap(\.ward),
       stops: found.stops ?? [],
       plea: found.plea ?? ""
     )
@@ -58,21 +60,13 @@ private struct Shield: Decodable {
   var die: Int?
   var stops: [Guarding.Stop]?
   var plea: String?
+  var others: [ToolWard]?
 
   /// How the blow is met.
   func defense() throws -> Defense {
-    let how: Defense.Answer? =
-      switch answer {
-      case "die":
-        Dice.size(die).map { .die($0) }
-      case "through":
-        .through
-      case "immune":
-        .immune
-      default:
-        nil
-      }
-    guard let layer, let how else {
+    guard let layer,
+      let how = Defense.Answer(answer, die)
+    else {
       throw ToolError.invalid(
         ChatGPT.defend
       )
@@ -119,6 +113,13 @@ extension ChatGPT {
     a scandal to the good name. A layer at \
     0 is broken and meets nothing.
 
+    You look out for those who travel with \
+    the character too. For each of them a \
+    blow is coming at, listed under The \
+    others, give the same in `others`, by \
+    their name and one of their own \
+    layers.
+
     Under `stops`, list any of the lasting \
     harm that a layer keeps off \
     completely, by both names (freezing, \
@@ -160,6 +161,9 @@ extension ChatGPT {
 
       The blow: \
       \(peril.blow ?? "none this turn")
+
+      The others: \
+      \(targets(peril.others))
       """
   }
 
@@ -191,6 +195,7 @@ extension ChatGPT {
     "description": "the lasting harm."},
     "layer": {"type": "string"}},
     "required": ["name", "layer"]}},
+    "others": \(wards),
     "plea": {"type": "string",
     "description": "why they should live, \
     in case this kills them."}},

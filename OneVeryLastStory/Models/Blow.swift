@@ -1,11 +1,13 @@
 import Foundation
 
-/// The harm a turn ends on (since 0.9.0),
-/// as the narrator gives it with `finish`:
+/// Harm a turn ends on (since 0.9.0), as
+/// the narrator gives it with `finish`:
 /// what's coming, in a few words, and the
 /// size of its damage die. The app rolls
-/// it against the Guardian's defense once
-/// the turn is settled (`Pending.weighing`).
+/// it against a defense once the turn is
+/// settled (`Pending.weighing`): the
+/// Guardian's for the character and those
+/// with them, the Keeper's for anyone else.
 struct Blow: Codable, Equatable, Sendable {
   /// The longest words kept, in
   /// characters.
@@ -15,17 +17,36 @@ struct Blow: Codable, Equatable, Sendable {
   let what: String
   /// The die's sides; `nil`: something no
   /// die fits, that nobody survives by
-  /// luck (a fall of 20 stories).
-  let die: Int?
+  /// luck (a fall of 20 stories). For a
+  /// foe: the player's plan left them no
+  /// defense, so it ends them outright.
+  var die: Int?
   /// The narrator's view of the play
-  /// (`Roll.plays`), added to the
-  /// character's defense.
+  /// (`Roll.plays`), added to the defense;
+  /// turned round for a foe, whom a good
+  /// play hurts more.
   var play = 0
+  /// Whom it's for (since 0.11.0); `nil`:
+  /// the character.
+  var who: String?
+  /// The die it rolls after all, if the
+  /// judge finds the plan wasn't enough to
+  /// end them outright.
+  var spare: Int?
+
+  /// The blow with its spare die.
+  var spared: Self {
+    var plain = self
+    plain.die = spare ?? Dice.heavy
+    return plain
+  }
 }
 
 extension Dice {
   /// The dice harm and defense roll.
   static let sizes = [4, 6, 8, 10, 12, 20]
+  /// What could kill an ordinary person.
+  static let heavy = 12
 
   /// The real die nearest to one of
   /// `sides` a model asked for; `nil` for
@@ -66,6 +87,9 @@ struct Hit: Codable, Equatable, Sendable {
   /// How many of the turn's paragraphs
   /// were told before it.
   var after = 0
+  /// Whom it hit (since 0.11.0); `nil`: the
+  /// character.
+  var who: String?
 
   /// Whether no die fit it, and nothing
   /// stopped it.
@@ -79,10 +103,15 @@ struct Hit: Codable, Equatable, Sendable {
     max(0, total)
   }
 
-  /// What it was, as a line starts.
+  /// What it was, as a line starts, after
+  /// whom it hit if it wasn't the
+  /// character.
   private var title: String {
-    what.prefix(1).uppercased()
+    let blow = what.prefix(1).uppercased()
       + what.dropFirst()
+    return who.map {
+      String(localized: "\($0) · \(blow)")
+    } ?? blow
   }
 
   private var total: Int {

@@ -213,9 +213,7 @@ extension Save {
     _ attempt: Request.Try
   ) throws -> (who: String?, skill: Trait?) {
     let who = attempt.who.map { name in
-      member(name).map {
-        party[$0].name
-      } ?? name
+      person(name)?.name ?? name
     }
     guard let name = attempt.strength else {
       return (who: who, skill: nil)

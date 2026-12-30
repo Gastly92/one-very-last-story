@@ -89,8 +89,9 @@ extension ChatGPT {
   /// Ends the story when its last turn's
   /// harm was dropped.
   static let unharmed = """
-    (The app let go of the harm in that \
-    turn: it did none.)
+    (The app let go of the harm to the \
+    character's side in that turn: it did \
+    none.)
     """
 
   /// Heads the older turns' summaries.

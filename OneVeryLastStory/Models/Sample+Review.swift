@@ -3,6 +3,7 @@ extension Sample {
   /// changes of the outcome whose text the
   /// draft opens with, or none (a nudge, or
   /// a turn the character couldn't afford).
+  /// Anyone it hurts meets it plainly.
   static func review(
     _ request: ReviewRequest
   ) -> Review {
@@ -18,7 +19,8 @@ extension Sample {
     }
     return .changes(
       found?.effects ?? [],
-      evidence: first
+      evidence: first,
+      wards: request.foes.map(\.plain)
     )
   }
 }

@@ -112,6 +112,8 @@ enum ChatGPT {
 
     \(harm)
 
+    \(fighting)
+
     \(money)
 
     Everything the character has is in \
@@ -136,12 +138,13 @@ enum ChatGPT {
     someone when they start traveling \
     with the character, and `leave` when \
     they part (their things go with \
-    them). For a companion's things, give \
-    `who` on `add`, `use` and `move`; \
-    leave `who` out for the character's \
-    own. To hand something over, `use` it \
-    from one and `add` it to the other in \
-    one `change`.
+    them). For the things of anyone with a \
+    sheet, give `who` on `add`, `use` and \
+    `move`; leave `who` out for the \
+    character's own. To hand something \
+    over, take it from someone or loot \
+    it, `use` it from one and `add` it to \
+    the other in one `change`.
 
     \(growth)
 
@@ -154,8 +157,8 @@ enum ChatGPT {
     Call `finish` once the turn is told, \
     with up to four short things the \
     player could do next (none if the \
-    story has ended), and the `blow` it \
-    ends on, if one does. \
+    story has ended), and the `blows` it \
+    ends on, if any do. \
     The app keeps the story's memory from \
     what you give `finish`: older turns \
     come back to you only as their \
@@ -234,8 +237,9 @@ enum ChatGPT {
 extension ChatGPT {
   /// The character: layers, items and
   /// lasting harm, needs and the clock,
-  /// who's with them, what they can do and
-  /// how much they carry.
+  /// who's with them and who else is there,
+  /// what they can do and how much they
+  /// carry.
   static func sheet(_ save: Save) -> String {
     """
     layers \(layers(save.layers)), items: \
@@ -244,6 +248,9 @@ extension ChatGPT {
     \(lasting(save.conditions))
     \(upkeep(save.upkeep))
     Companions: \(party(save.party))
+    Others here: \(party(save.here))
+    Met before, not here now: \
+    \(gone(save.others))
     \(skills(save))
     \(load(save))
     """

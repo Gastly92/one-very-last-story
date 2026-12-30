@@ -101,16 +101,23 @@ extension TurnRunner {
   /// character has since the Guardian
   /// answered, it's asked again first; with
   /// no answer, nothing is saved, so trying
-  /// again asks again.
+  /// again asks again. A blow meant to end a
+  /// foe outright that the Keeper read
+  /// otherwise goes to the judge before any
+  /// die (`contested`).
   func close(
-    _ draft: Ending,
+    _ told: Ending,
     of pending: Pending,
     _ save: Save,
     in campaign: Campaign,
     as outcome: Mark.Outcome
   ) async throws -> Bool {
+    var ready = pending
+    let draft = try await contested(
+      told, of: &ready, save
+    )
     let shelter = await shielded(
-      pending.unguarded(draft, on: save)
+      ready.unguarded(draft, on: save)
     )
     if let failure = shelter.failure {
       throw failure
@@ -118,7 +125,6 @@ extension TurnRunner {
     guard campaign.save == save else {
       throw TurnError.stale
     }
-    var ready = pending
     ready.add(shelter)
     let weighed = try ready.weighing(
       draft,

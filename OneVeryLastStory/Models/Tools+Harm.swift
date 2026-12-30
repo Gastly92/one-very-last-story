@@ -4,14 +4,21 @@ struct ToolBlow: Codable {
   /// What `deadly` says for one no die
   /// fits.
   private static let yes = "yes"
+  /// Whom a model may name the character by.
+  private static let selves: Set = [
+    "character", "the character", "player",
+    "the player", "you", "me",
+  ]
 
+  var who: String?
   let what: String
   var die: Int?
   var deadly: String?
 
   init(_ blow: Blow) {
+    who = blow.who
     what = blow.what
-    die = blow.die
+    die = blow.die ?? blow.spare
     deadly = blow.die == nil ? Self.yes : nil
   }
 
@@ -19,23 +26,30 @@ struct ToolBlow: Codable {
   /// the `play`; `nil` if it's blank (a
   /// model fills it in). One that says
   /// something needs a die, or to be
-  /// `deadly`.
+  /// `deadly`; then its die is spare.
   func blow(_ play: Int?) throws -> Blow? {
     let words = what.cut(to: Blow.length)
     guard !words.isEmpty else {
       return nil
     }
     let fatal = deadly == Self.yes
-    let size = fatal
-      ? nil : Dice.size(die)
+    let size = Dice.size(die)
     guard fatal || size != nil
     else {
-      throw ToolError.invalid("blow")
+      throw ToolError.invalid("blows")
     }
+    let name = (who ?? "")
+      .cut(to: Companion.nameLength)
+    let own = name.isEmpty
+      || Self.selves.contains(
+        name.lowercased()
+      )
     return Blow(
       what: words,
-      die: size,
-      play: (play ?? 0).held(to: Roll.plays)
+      die: fatal ? nil : size,
+      play: (play ?? 0).held(to: Roll.plays),
+      who: own ? nil : name,
+      spare: fatal && !own ? size : nil
     )
   }
 }

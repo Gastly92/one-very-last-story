@@ -62,7 +62,8 @@ extension Pending {
   }
 
   /// What the Guardian is asked, if the
-  /// turn ends on a blow, starts a lasting
+  /// turn ends on a blow for the character
+  /// or anyone with them, starts a lasting
   /// harm or had one that isn't over, or a
   /// need is critical.
   func peril(
@@ -72,8 +73,12 @@ extension Pending {
     let sheet = try? save.applying(effects)
     let lasting = (sheet?.conditions ?? [])
       + (sheet?.wasting ?? [])
+    let others = ending.targets(
+      on: sheet ?? save, allied: true
+    )
     guard ending.blow != nil
       || !lasting.isEmpty
+      || !others.isEmpty
     else { return nil }
     return Peril(
       message: message,
@@ -81,7 +86,8 @@ extension Pending {
       layers: sheet?.layers ?? [],
       items: sheet?.items ?? [],
       blow: ending.blow?.what,
-      conditions: lasting
+      conditions: lasting,
+      others: others
     )
   }
 
@@ -115,56 +121,60 @@ extension Pending {
   }
 
   /// The turn with its harm rolled
-  /// (`toll`), if anything could hurt the
-  /// character, and whether that leaves
-  /// them with nothing in any layer: what
-  /// lasted through the turn, a critical
-  /// need included, wears at the
+  /// (`toll`), if anything could hurt
+  /// anyone, and whether that leaves the
+  /// character with nothing in any layer:
+  /// what lasted through the turn, a
+  /// critical need included, wears at the
   /// innermost layers, by the Keeper's
-  /// minutes, then the blow lands. Harm a
-  /// layer keeps off never starts, and with
-  /// no usable answer from the Guardian
-  /// nothing hurts at all.
+  /// minutes, then the blows land, all at
+  /// once. Harm a layer keeps off never
+  /// starts, and with no usable answer from
+  /// the Guardian nothing hurts the
+  /// character or those with them.
   func weighing(
     _ ending: Ending,
     on save: Save,
     as outcome: Mark.Outcome,
     cast: (Int) -> Int
   ) throws -> (turn: Self, fatal: Bool) {
-    guard let guarded else {
-      return (turn: self, fatal: false)
-    }
     var turn = self
     var toll = Toll(outcome: outcome)
     let staged = try save.applying(effects)
-    toll.hits = turn.holdOff(
-      guarded, on: save, staged.layers
-    )
-    guard !guarded.dropped else {
-      return (turn: turn, fatal: false)
+    if let guarded {
+      toll.hits = turn.holdOff(
+        guarded, on: save, staged.layers
+      )
     }
     var sheet = try save.applying(
       turn.effects
     )
-    for harm in sheet.lasting(
+    let usable = guarded?.dropped == false
+    let lasting = usable ? sheet.lasting(
       from: save, over: minutes
-    ) {
+    ) : []
+    for harm in lasting {
       toll.wear(
         harm,
         for: minutes,
-        stop: guarded.stop(of: harm.name),
+        stop: guarded?.stop(of: harm.name),
         on: &sheet,
         cast: cast
       )
     }
-    if let blow = ending.blow,
-      let defense = guarded.defense {
+    for blow in ending.blows {
+      guard let defense = turn.defense(
+        for: blow, on: sheet
+      ) else { continue }
       toll.land(
         blow,
         against: defense,
         on: &sheet,
         cast: cast
       )
+    }
+    guard usable || !toll.hits.isEmpty else {
+      return (turn: turn, fatal: false)
     }
     for slot in toll.hits.indices {
       toll.hits[slot].after = ending.text
@@ -270,12 +280,15 @@ private extension Effect {
 }
 
 private extension Toll {
-  /// Whether the harm leaves `sheet` with
-  /// nothing, or no die fit it.
+  /// Whether the harm leaves the character
+  /// of `sheet` with nothing, or no die fit
+  /// it. Anyone else out of the fight is the
+  /// narrator's to tell.
   func isFatal(on sheet: Save) -> Bool {
-    hits.contains(where: \.isDeadly)
+    let own = hits.filter { $0.who == nil }
+    return own.contains(where: \.isDeadly)
       || sheet.health == 0
-      && hits.contains { $0.harm > 0 }
+      && own.contains { $0.harm > 0 }
   }
 
   /// Rolls `condition` as often as
@@ -320,11 +333,15 @@ private extension Toll {
     on sheet: inout Save,
     cast: (Int) -> Int
   ) {
-    let layers = sheet.layers
+    let layers = sheet.layers(of: blow.who)
+    guard !layers.isEmpty else {
+      return
+    }
     var slot = layers.slot(
       of: defense.layer
     ) ?? 0
     var hit = Hit(what: blow.what)
+    hit.who = blow.who
     if defense.answer == .immune {
       hit.layer = layers.proper(
         defense.layer
@@ -335,8 +352,9 @@ private extension Toll {
     }
     guard let die = blow.die else {
       hits.append(hit)
-      effects += sheet.lose(
-        sheet.health,
+      effects += sheet.strike(
+        blow.who,
+        layers.left,
         over: Array(layers.indices)
       )
       return
@@ -356,7 +374,8 @@ private extension Toll {
       } ?? slot
     }
     hits.append(hit)
-    effects += sheet.lose(
+    effects += sheet.strike(
+      blow.who,
       hit.harm,
       over: Array(layers.indices[slot...])
     )

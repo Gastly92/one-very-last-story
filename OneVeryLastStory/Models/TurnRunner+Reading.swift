@@ -24,8 +24,19 @@ extension TurnRunner {
     while reading.notes.count
       < Self.readings {
       do {
-        reading.review = try await reviewer
+        let review = try await reviewer
           .review(asked)
+        if let why = asked.problem(
+          with: review
+        ) {
+          reading.notes.append(why)
+          // Read twice, it's good for the
+          // rest: they're met plainly.
+          guard reading.notes.count
+            >= Self.readings
+          else { continue }
+        }
+        reading.review = review
         return reading
       } catch let refused as Refused {
         reading.notes.append(refused.note)

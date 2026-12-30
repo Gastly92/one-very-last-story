@@ -21,7 +21,10 @@ extension TurnRunner {
         staged: staged
       )
     case .finish(let ending):
-      var drafted = turn
+      let aimed = turn.aiming(
+        ending.strikes ?? [], on: staged
+      )
+      var drafted = aimed.turn
       drafted.draft = try turn.concluding(
         Ending(
           text: turn.told + ending.text,
@@ -29,7 +32,8 @@ extension TurnRunner {
           scene: ending.scene,
           gist: ending.gist,
           met: ending.met,
-          blow: turn.judged(ending.blow)
+          blow: turn.judged(ending.blow),
+          strikes: aimed.strikes
         ),
         on: save
       )

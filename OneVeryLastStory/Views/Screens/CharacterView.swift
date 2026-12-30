@@ -6,8 +6,8 @@ import SwiftUI
 /// they carry against what they can,
 /// everything they have in one list (each
 /// thing's place under its name, if the
-/// story gave it one), and what each
-/// companion carries.
+/// story gave it one), and each companion's
+/// layers and what they carry.
 struct CharacterView: View {
   let save: Save
 
@@ -29,7 +29,8 @@ struct CharacterView: View {
         }
       }
       ForEach(save.party) { companion in
-        Section(companion.name) {
+        Section(companion.title) {
+          shells(companion.layers)
           carried(companion.items)
         }
       }
@@ -39,11 +40,7 @@ struct CharacterView: View {
 
   private var layers: some View {
     Section {
-      ForEach(save.layers) {
-        LabeledContent(
-          $0.name, value: $0.label
-        )
-      }
+      shells(save.layers)
     } header: {
       Text("Layers")
     } footer: {
@@ -53,6 +50,18 @@ struct CharacterView: View {
         With nothing left in any, a judge \
         decides whether you live.
         """)
+    }
+  }
+
+  /// The character's layers, or a
+  /// companion's, each with what's left.
+  private func shells(
+    _ layers: [Layer]
+  ) -> some View {
+    ForEach(layers) {
+      LabeledContent(
+        $0.name, value: $0.label
+      )
     }
   }
 

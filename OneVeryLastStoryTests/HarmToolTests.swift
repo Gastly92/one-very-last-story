@@ -62,7 +62,7 @@ final class HarmToolTests: XCTestCase {
           arguments: Data(
             """
             {"suggestions":[],"play":9,\
-            "blow":\(blow)}
+            "blows":[\(blow)]}
             """.utf8
           )
         ),
@@ -84,7 +84,7 @@ final class HarmToolTests: XCTestCase {
       try finish(#"{"what":"x","die":0}"#)
     ) {
       XCTAssertEqual(
-        $0 as? ToolError, .invalid("blow")
+        $0 as? ToolError, .invalid("blows")
       )
     }
   }

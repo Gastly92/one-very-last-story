@@ -183,7 +183,8 @@ enum SeedData {
   }
 
   /// The story ended on a fall: the dagger
-  /// drawn, and the harm rolled.
+  /// drawn, and the harm rolled, for the
+  /// character and a companion.
   private static func fallen(
     _ save: Save
   ) -> Save {
@@ -193,12 +194,22 @@ enum SeedData {
     guard var entry = Sample.entry(
       for: turn, id: "seed-fall"
     ) else { return save }
-    entry.hits = [fall]
+    entry.hits = [fall, tumble]
     var next = save
     entry.effects = next.lose(
       fall.harm,
       over: Array(next.layers.indices)
-    )
+    ) + [
+      .ally(
+        party[0].name,
+        .layer(
+          .hurt(
+            layer: party[0].layers[1].name,
+            amount: tumble.harm
+          )
+        )
+      ),
+    ]
     next.log.append(entry)
     next.suggestions = []
     return next

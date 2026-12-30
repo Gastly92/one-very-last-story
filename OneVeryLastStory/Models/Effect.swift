@@ -21,6 +21,11 @@
 /// (`Condition`), and `relieve` ends it.
 /// `need` adds or changes something the
 /// character must see to (`Need`).
+/// `enter` brings in someone who isn't with
+/// the character (`Newcomer`), whom `leave`
+/// sends off again, and `sheet` puts what
+/// the Keeper made on someone's sheet: the
+/// app's own, never a model's to ask for.
 enum Effect: Codable, Equatable, Sendable {
   case add(item: String, count: Int)
   case use(item: String, count: Int)
@@ -38,6 +43,8 @@ enum Effect: Codable, Equatable, Sendable {
   case afflict(Condition)
   case relieve(String)
   case need(Want)
+  case enter(Newcomer)
+  case sheet(Companion)
 
   init(from decoder: any Decoder) throws {
     self = try Stored(from: decoder).effect
@@ -72,6 +79,8 @@ private enum Stored: Codable {
   case afflict(Condition)
   case relieve(String)
   case need(Want)
+  case enter(Newcomer)
+  case sheet(Companion)
 
   init(_ effect: Effect) {
     switch effect {
@@ -109,6 +118,10 @@ private enum Stored: Codable {
       self = .relieve(name)
     case .need(let want):
       self = .need(want)
+    case .enter(let newcomer):
+      self = .enter(newcomer)
+    case .sheet(let made):
+      self = .sheet(made)
     }
   }
 
@@ -151,6 +164,10 @@ private enum Stored: Codable {
       .relieve(name)
     case .need(let want):
       .need(want)
+    case .enter(let newcomer):
+      .enter(newcomer)
+    case .sheet(let made):
+      .sheet(made)
     }
   }
 }

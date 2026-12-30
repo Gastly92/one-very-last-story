@@ -1,18 +1,8 @@
 /// The narrator's tools and a change's
 /// schema, as the Responses API takes
-/// them, and the party, pools and skills
-/// as prompts list them.
+/// them, and the pools and skills as
+/// prompts list them.
 extension ChatGPT {
-  /// `companions` and what each carries.
-  static func party(
-    _ companions: [Companion]
-  ) -> String {
-    let lines = companions.map {
-      "\($0.name): " + items($0.items)
-    }
-    return lines.joined(separator: "; ")
-  }
-
   /// The most characters of skills sent
   /// with a request (about a thousand
   /// tokens): the newest that fit.
@@ -156,10 +146,14 @@ extension ChatGPT {
     important things this turn introduced \
     or changed, for the journal.",
     "items": \(figure)},
-    "blow": \(blow),
+    "blows": {"type": "array",
+    "description": "the harm the turn \
+    ends on, one for each person hurt. \
+    Leave out if none.",
+    "items": \(blow)},
     "play": {"type": "integer",
     "minimum": -5, "maximum": 5,
-    "description": "with a blow, if \
+    "description": "with blows, if \
     nothing was rolled this turn: your \
     view of how the player plays it."}},
     "required": ["suggestions",
@@ -175,7 +169,8 @@ extension ChatGPT {
     "add", "use", "heal",
     "afflict", "relieve",
     "shield", "shed",
-    "move", "join", "leave", "spend",
+    "move", "join", "leave", "enter",
+    "spend",
     "restore", "grow", "learn",
     "forget", "rate", "describe",
     "limit", "need"]},
@@ -183,7 +178,8 @@ extension ChatGPT {
     "minimum": 1, "description": "for \
     add, use, heal, shield, spend, \
     restore and grow. To restore a need: \
-    1 to \(Need.whole), how far it's met."},
+    1 to \(Need.whole), how far it's met. \
+    For enter: how many they are."},
     "layer": {"type": "string",
     "description": "for shield and shed: \
     the layer's name. On heal: the one \
@@ -198,7 +194,8 @@ extension ChatGPT {
     "note": {"type": "string",
     "description": "for describe: what \
     the item is and can do, in a \
-    sentence."},
+    sentence. For enter: who they are, \
+    in a few words."},
     "weight": {"type": "number",
     "minimum": 0, "description": "for \
     describe: what one of the item \
@@ -222,11 +219,13 @@ extension ChatGPT {
     head. Leave out when it goes back in \
     the pack."},
     "who": {"type": "string",
-    "description": "a companion's name: \
-    for join and leave, on add, use, move \
-    or describe when the thing is theirs, \
-    and on learn, forget or rate when the \
-    skill is. Leave out for the \
+    "description": "someone's name, as \
+    their sheet has it: for join, leave \
+    and enter, on add, use, move or \
+    describe when the thing is theirs, on \
+    learn, forget or rate when the skill \
+    is, and on heal, shield or shed when \
+    the layer is. Leave out for the \
     character's own, and on spend, \
     restore and grow."},
     "pool": {"type": "string",
