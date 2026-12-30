@@ -171,10 +171,16 @@ struct Correction: Equatable, Sendable {
 /// What a turn's changes come to: how much
 /// was mended less what was lost, and the
 /// items and lasting harm there after.
-private struct Tally: Equatable {
+private struct Tally {
   let swing: Int
   let stock: [String: Int]
   let lasting: [String]
+
+  func matches(_ other: Self) -> Bool {
+    swing == other.swing
+      && stock == other.stock
+      && lasting == other.lasting
+  }
 }
 
 extension Save {
@@ -228,8 +234,7 @@ extension Save {
       let theirs = try? tallying(
         ends.before + read + ends.after
       )
-      return theirs.map { $0 == ours }
-        ?? false
+      return theirs?.matches(ours) == true
     }
   }
 
