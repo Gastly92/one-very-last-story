@@ -9,7 +9,8 @@
 /// party (taking their things), and
 /// `ally` changes what one carries.
 /// `power` changes the character's pools
-/// and skills (`Power`). `detail` notes
+/// and skills (`Power`), and `teach` a
+/// companion's skills. `detail` notes
 /// what's known about an item they have
 /// (`Detail`), and `limit` sets how much
 /// they can carry. `hurt` and `heal` go
@@ -26,6 +27,7 @@ enum Effect: Codable, Equatable, Sendable {
   case leave(String)
   case ally(String, Trade)
   case power(Power)
+  case teach(String, Power)
   case detail(item: String, Detail)
   case limit(Double)
   case layer(Cover)
@@ -56,6 +58,7 @@ private enum Stored: Codable {
   case leave(String)
   case ally(who: String, trade: Trade)
   case power(Power)
+  case teach(who: String, power: Power)
   case detail(item: String, detail: Detail)
   case limit(Double)
   case layer(Cover)
@@ -80,6 +83,8 @@ private enum Stored: Codable {
       self = .ally(who: who, trade: trade)
     case .power(let power):
       self = .power(power)
+    case let .teach(who, power):
+      self = .teach(who: who, power: power)
     case let .detail(item, detail):
       self = .detail(
         item: item, detail: detail
@@ -116,6 +121,8 @@ private enum Stored: Codable {
       .ally(who, trade)
     case .power(let power):
       .power(power)
+    case let .teach(who, power):
+      .teach(who, power)
     case let .detail(item, detail):
       .detail(item: item, detail)
     case .limit(let most):

@@ -37,7 +37,8 @@ final class SaveTests: XCTestCase {
     )
     XCTAssertEqual(
       story[2].text,
-      "Pick the chest’s lock: rolled 14, "
+      "Pick the chest’s lock: rolled 14 + "
+        + "2 (Lockpicking) = 16, "
         + "needed 10: success"
     )
     XCTAssertEqual(
@@ -70,7 +71,10 @@ final class SaveTests: XCTestCase {
     )
     let rows = save.rolls
     XCTAssertEqual(rows.map(\.turn), [2, 1])
-    XCTAssertEqual(rows[0].id, "2-dagger")
+    XCTAssertEqual(
+      rows[0].id,
+      ["2", "dagger", nil]
+    )
     XCTAssertEqual(
       rows[0].title,
       "Turn 2: Draw your dagger"
@@ -81,7 +85,8 @@ final class SaveTests: XCTestCase {
     )
     XCTAssertEqual(
       rows[1].detail,
-      "Rolled 14, needed 10: success"
+      "Rolled 14 + 2 (Lockpicking) = 16, "
+        + "needed 10: success"
     )
     XCTAssertEqual(
       save.rollSummary, "2 rolls"

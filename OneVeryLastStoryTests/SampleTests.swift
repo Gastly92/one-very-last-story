@@ -158,4 +158,19 @@ final class SampleTests: XCTestCase {
       Sample.entry(for: turn, id: "x")
     )
   }
+
+  /// The sample leans on the skill its
+  /// check names, if the character has it.
+  func testLeansOnASkill() async throws {
+    var save = Save.start()
+    save.traits = [SeedData.picks]
+    let after = try await play(
+      "Pick the lock", on: save, die: [8]
+    )
+    XCTAssertEqual(after.gold, 10)
+    XCTAssertEqual(
+      after.log.last?.rolls.first?.sum,
+      "8 + 2 (Lockpicking) = 10"
+    )
+  }
 }

@@ -660,6 +660,19 @@ As of 2026-12-19:
   than the screen (`campaignLong`). A
   check on the phone.
 
+- PR 7a: 0.8.0. Step 1 of
+  [More game](GAME.md): strengths, and
+  rolls for several at once (G15, G16,
+  G20). Skills carry a number from -5
+  to 10, companions have a short list
+  of their own, one `roll` takes a die
+  for each who tries, and the
+  narrator's view of the play is added
+  to every die of the turn. Each die
+  gets a line in the story with its
+  sum. Not uploaded: 0.7.9's arrows
+  aren't checked on the phone either.
+
 ### Next (proposed order)
 
 The maintainer's feedback on build 10
@@ -867,7 +880,7 @@ each finished turn over the same route
 (`Models/ChatGPTCorrection.swift`); the
 scripted sample keeps the turn.
 
-### More game (agreed, not built)
+### More game (agreed; step 1 built)
 
 The maintainer, playing build 25
 (2026-12-27, in their words in
@@ -884,9 +897,11 @@ the narrator (the Keeper, the Guardian,
 the Joker). The decisions, how each is
 meant to work and the order of pull
 requests are in
-[More game: the plan](GAME.md). First
-is strengths and rolls for several at
-once (0.8.0).
+[More game: the plan](GAME.md). Step 1,
+strengths and rolls for several at once
+(0.8.0), is built and not played yet;
+step 2 (damage and defense) waits for
+that and the maintainer's go-ahead.
 
 ### Faster turns (to try)
 
@@ -1013,6 +1028,16 @@ Only 1 applies there.
     line; down from the very bottom
     moves nothing; the story's rows
     look as tall as before.
+  - [ ] On 0.8.0: a new adventure's
+    skills have numbers that fit; a
+    roll's line adds up and names the
+    right skill; a companion who joins
+    gets a few skills; something
+    several people try gives each a
+    line; a clever idea earns more than
+    a plain one, however short; and a
+    turn takes no longer than before
+    (19 seconds typical on build 25).
   - [ ] Seen in a build 25 screenshot,
     not asked for: the story shows a
     line's `**` as typed ("**You got

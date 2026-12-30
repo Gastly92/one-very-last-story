@@ -4,7 +4,9 @@ import SwiftUI
 /// their abilities draw on, with how much
 /// is left of each, then their abilities,
 /// skills and passives, each with the
-/// narrator's note and what a use takes.
+/// narrator's note, its number and what a
+/// use takes; then each companion's
+/// skills.
 struct SkillsView: View {
   let save: Save
 
@@ -14,16 +16,7 @@ struct SkillsView: View {
 
   var body: some View {
     List {
-      Section {
-        Text("""
-          What your character can do is \
-          noted here as the story goes. \
-          Some abilities draw on a pool, \
-          which refills with rest and \
-          grows as the story earns it.
-          """)
-          .foregroundStyle(.secondary)
-      }
+      intro
       if !save.pools.isEmpty {
         Section("Pools") {
           ForEach(save.pools) { pool in
@@ -40,13 +33,42 @@ struct SkillsView: View {
           )
         }
       }
+      companions
     }
     .navigationTitle("Skills")
   }
 
+  private var intro: some View {
+    Section {
+      Text("""
+        What your character can do is \
+        noted here as the story goes. \
+        Some abilities draw on a pool, \
+        which refills with rest and \
+        grows as the story earns it. A \
+        number is added to the die when \
+        a roll leans on that skill, and \
+        it rises and falls with the \
+        story.
+        """)
+        .foregroundStyle(.secondary)
+    }
+  }
+
+  /// What each companion can do.
+  private var companions: some View {
+    ForEach(save.skilled) { companion in
+      Section(companion.name) {
+        ForEach(
+          companion.traits, content: row
+        )
+      }
+    }
+  }
+
   /// A skill: its name, what a use takes
-  /// if it draws on a pool, and its note
-  /// if it has one.
+  /// if it draws on a pool, its number and
+  /// its note, if it has them.
   private func row(
     _ trait: Trait
   ) -> some View {
@@ -57,6 +79,10 @@ struct SkillsView: View {
         if let price = trait.price {
           Text(price)
             .foregroundStyle(.secondary)
+        }
+        if let strength = trait.strength {
+          Text(strength)
+            .monospacedDigit()
         }
       }
       if !trait.note.isEmpty {

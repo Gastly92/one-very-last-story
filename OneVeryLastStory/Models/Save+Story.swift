@@ -60,57 +60,6 @@ extension [Line] {
   }
 }
 
-/// A roll for the dice history.
-struct RollRow: Identifiable, Equatable {
-  let turn: Int
-  let roll: Roll
-
-  var id: String { "\(turn)-\(roll.action)" }
-
-  /// E.g. "Turn 1: Pick the lock".
-  var title: String {
-    let label = roll.label
-    return String(
-      localized: "Turn \(turn): \(label)"
-    )
-  }
-
-  /// E.g. "Rolled 14, needed 10: success".
-  var detail: String {
-    let result = roll.result
-    let target = roll.target
-    return roll.passed
-      ? String(localized: """
-        Rolled \(result), needed \(target): \
-        success
-        """)
-      : String(localized: """
-        Rolled \(result), needed \(target): \
-        failure
-        """)
-  }
-}
-
-extension Roll {
-  /// Where it goes in its turn's story:
-  /// before paragraph `place`.
-  var place: Int { after ?? 0 }
-
-  /// E.g. "Pick the lock: rolled 14, needed
-  /// 10: success".
-  var summary: String {
-    passed
-      ? String(localized: """
-        \(label): rolled \(result), needed \
-        \(target): success
-        """)
-      : String(localized: """
-        \(label): rolled \(result), needed \
-        \(target): failure
-        """)
-  }
-}
-
 extension Effect {
   /// What the change did, e.g. "Rope +1".
   var receipt: String {
@@ -153,6 +102,8 @@ extension Effect {
       Self.receipt(trade.own.receipt, who)
     case .power(let power):
       power.receipt
+    case let .teach(who, power):
+      Self.receipt(power.receipt, who)
     case .detail(let item, _):
       String(
         localized: """

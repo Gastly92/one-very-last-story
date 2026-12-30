@@ -2,8 +2,14 @@
 /// character, and what they carry: their
 /// own things, under the same ledger rules
 /// as the character's (`Save.applying`).
+/// And what they can do (since 0.8.0): a
+/// short list of skills, with no pools.
 struct Companion: Codable, Equatable,
   Identifiable, Sendable {
+  enum CodingKeys: String, CodingKey {
+    case name, items, traits
+  }
+
   /// The most companions at once, and the
   /// longest name kept, in characters: a
   /// model names them, so they're bounded.
@@ -12,12 +18,32 @@ struct Companion: Codable, Equatable,
 
   let name: String
   var items: [Stack]
+  var traits: [Trait] = []
 
   var id: String { name }
 
   /// What companions match by: the name,
   /// whatever its case.
   var key: String { name.lowercased() }
+}
+
+extension Companion {
+  /// Reads one saved before 0.8.0 too,
+  /// with no skills.
+  init(from decoder: any Decoder) throws {
+    let keys = try decoder.container(
+      keyedBy: CodingKeys.self
+    )
+    name = try keys.decode(
+      String.self, forKey: .name
+    )
+    items = try keys.decode(
+      [Stack].self, forKey: .items
+    )
+    traits = try keys.decodeIfPresent(
+      [Trait].self, forKey: .traits
+    ) ?? []
+  }
 }
 
 /// A change to what a companion carries:

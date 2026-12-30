@@ -4,9 +4,10 @@ import SwiftData
 /// A campaign for tests and screenshots: the
 /// sample one turn in, with or without a
 /// second turn left unfinished (just begun,
-/// rolled and half told, or drafted and
-/// waiting on the reviewer's question), or
-/// one whose save can't be read.
+/// rolled with a companion and half told,
+/// or drafted and waiting on the reviewer's
+/// question), or one whose save can't be
+/// read.
 enum SeedData {
   enum Kind {
     case played, pending, telling
@@ -47,43 +48,6 @@ enum SeedData {
     ),
   ]
 
-  /// Who travels with the seeded
-  /// character. Their names stand for what
-  /// an AI wrote.
-  static let party = [
-    Companion(
-      name: "Bram",
-      items: [Stack(.charm, count: 1)]
-    ),
-    Companion(name: "Soot", items: []),
-  ]
-
-  /// The seeded character's pools and
-  /// what they can do. Their names and
-  /// notes stand for what an AI wrote.
-  static let pools = [
-    Pool(name: "Mana", now: 4, full: 6),
-    Pool(name: "Stamina", now: 5, full: 5),
-  ]
-  static let traits = [
-    trait(
-      "Spark",
-      .ability,
-      "Lights a small flame.",
-      2
-    ),
-    trait(
-      "Lockpicking",
-      .skill,
-      "Steady hands with a pick."
-    ),
-    trait(
-      "Night eyes",
-      .passive,
-      "You see well in the dark."
-    ),
-  ]
-
   /// What's known of the seeded
   /// character's things, and how much
   /// they can carry. The satchel's name
@@ -111,21 +75,6 @@ enum SeedData {
     _ weight: Double
   ) -> Detail {
     Detail(note: note, weight: weight)
-  }
-
-  private static func trait(
-    _ name: String,
-    _ kind: Trait.Kind,
-    _ note: String,
-    _ mana: Int? = nil
-  ) -> Trait {
-    Trait(
-      name: name,
-      kind: kind,
-      note: note,
-      pool: mana.map { _ in "Mana" },
-      cost: mana
-    )
   }
 
   private static func figure(
@@ -157,7 +106,7 @@ enum SeedData {
       scene: 0, choice: 0, roll: roll
     )
     guard var entry = Sample.entry(
-      for: turn, id: "seed"
+      for: turn, id: "seed", leaning: picks
     ) else { return save }
     entry.mark = Mark(
       outcome: .agreed,
@@ -248,8 +197,9 @@ enum SeedData {
     .joined(separator: " ")
   }
 
-  /// Drawing the dagger on the stranger:
-  /// rolled, and its outcome told so far.
+  /// Drawing the dagger on the stranger, a
+  /// companion rolling beside: a clever
+  /// play, and its outcome told so far.
   private static func telling(
     _ save: Save
   ) -> Pending? {
@@ -265,6 +215,10 @@ enum SeedData {
       message: entry.message
     )
     pending.rolls = entry.rolls
+    pending.rolls.append(beside)
+    for slot in pending.rolls.indices {
+      pending.rolls[slot].play = 2
+    }
     pending.told = [entry.text[0]]
     return pending
   }

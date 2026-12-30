@@ -21,9 +21,9 @@ struct Option {
 
   /// What happens with this roll (`nil`
   /// when there was no check).
-  func outcome(_ roll: Int?) -> Outcome {
+  func outcome(_ roll: Roll?) -> Outcome {
     guard let check, let roll,
-      roll < check.target
+      !roll.passed
     else { return pass }
     return check.fail
   }
@@ -44,9 +44,12 @@ struct Option {
 }
 
 /// A roll to beat: a d20 under `target`
-/// fails.
+/// fails, with the number of the skill
+/// `strength` added if the character has
+/// it.
 struct Check {
   let target: Int
+  var strength: String?
   let fail: Outcome
 }
 
@@ -100,7 +103,7 @@ enum Sample {
     guard let option = beat(here).options
       .first(where: { $0.matches(message) })
     else { return .finish(stuck(here)) }
-    var result: Int?
+    var result: Roll?
     if let check = option.check {
       guard let roll = context.pending.roll(
         for: option.id
@@ -109,11 +112,16 @@ enum Sample {
           Request(
             action: option.id,
             label: option.label,
-            target: check.target
+            target: check.target,
+            strength: check.strength
+              .flatMap {
+                context.staged.traits
+                  .named($0)?.name
+              }
           )
         )
       }
-      result = roll.result
+      result = roll
     }
     let outcome = option.outcome(result)
     let effects = outcome.effects
@@ -135,17 +143,18 @@ enum Sample {
   }
 
   /// A 0.2.0 turn as a finished turn, if the
-  /// story still has its option.
+  /// story still has its option. Its roll
+  /// leans on `skill`, if given.
   static func entry(
     for turn: Turn,
-    id: String
+    id: String,
+    leaning skill: Trait? = nil
   ) -> Entry? {
     let options = beat(turn.scene).options
     guard options.indices.contains(
       turn.choice
     ) else { return nil }
     let option = options[turn.choice]
-    let outcome = option.outcome(turn.roll)
     var rolls: [Roll] = []
     if let check = option.check,
       let result = turn.roll {
@@ -154,10 +163,15 @@ enum Sample {
           action: option.id,
           label: option.label,
           target: check.target,
-          result: result
+          result: result,
+          strength: skill?.name,
+          bonus: skill?.bonus
         ),
       ]
     }
+    let outcome = option.outcome(
+      rolls.first
+    )
     return Entry(
       id: id,
       message: option.label,

@@ -28,10 +28,13 @@ enum ToolError: Error, Equatable {
 
 /// The tools a narrator model calls, each
 /// ending its step of the turn:
-/// - `roll`: a d20 for an action, `{action,
-///   label, target, cost?}`. The cost is
-///   what the action takes whatever the
-///   roll, staged before rolling.
+/// - `roll`: a d20 for each who tries an
+///   action, `{action, target, tries,
+///   play?, cost?}`, each try `{label,
+///   who?, strength?}` (see `Request`).
+///   The cost is what the action takes
+///   whatever the rolls, staged before
+///   rolling.
 /// - `change`: an action's changes to the
 ///   character, `{action, effects}`.
 /// - `finish`: ends the turn, `{suggestions,
@@ -56,8 +59,9 @@ enum ToolError: Error, Equatable {
 /// things; `join` and `leave` bring `who`
 /// into the party or out of it. `spend`,
 /// `restore` and `grow` take a `pool` and
-/// an `amount`; `learn` and `forget` take
-/// a `skill` (see `Power`). `describe`
+/// an `amount`; `learn`, `forget` and
+/// `rate` take a `skill` (see `Power`),
+/// with `who` that companion's. `describe`
 /// sets an `item`'s `note`, `weight` (of
 /// one) and `holds` (how much more the
 /// character can carry with it), and
@@ -237,8 +241,9 @@ struct ToolEffect: Codable {
       kind = "leave"
       self.who = who
     case let .ally(who, trade):
-      self = Self(trade.own)
-      self.who = who
+      self = Self(trade.own).of(who)
+    case let .teach(who, power):
+      self = Self(.power(power)).of(who)
     case .power(let power):
       kind = power.kind
       amount = power.draw?.amount
@@ -261,12 +266,19 @@ struct ToolEffect: Codable {
     }
   }
 
+  /// The change to what's `who`'s.
+  private func of(_ who: String) -> Self {
+    var theirs = self
+    theirs.who = who
+    return theirs
+  }
+
   /// The change, or `ToolError.invalid`
   /// naming its kind if there's no such
   /// change (or `item`, `amount` or `who`
   /// is missing or blank, or `item` extra,
-  /// or `who` is on a change to health,
-  /// a pool or a skill).
+  /// or `who` is on a change to health or
+  /// a pool).
   /// A change with no `who`, or a blank
   /// one, is the character's own
   /// (`plain`).
@@ -276,12 +288,15 @@ struct ToolEffect: Codable {
 
   private func read() throws -> Effect {
     if let power = try power() {
-      // Pools and skills are only the
-      // character's: none for `who`.
-      guard who == nil else {
+      guard let name = companion else {
+        return .power(power)
+      }
+      // Pools are only the character's:
+      // none for `who`.
+      guard power.draw == nil else {
         throw ToolError.invalid(kind)
       }
-      return .power(power)
+      return .teach(name, power)
     }
     // A blank `who` is gone (`plain`).
     guard let name = companion else {
@@ -330,34 +345,6 @@ struct ToolEffect: Codable {
     default:
       throw ToolError.invalid(kind)
     }
-  }
-}
-
-/// `roll`'s arguments.
-private struct RollCall: Codable {
-  let action: String
-  let label: String
-  let target: Int
-  var cost: [ToolEffect]?
-
-  init(_ request: Request) {
-    action = request.action
-    label = request.label
-    target = request.target
-    cost = request.cost.map(
-      ToolEffect.init
-    )
-  }
-
-  func request() throws -> Request {
-    Request(
-      action: action,
-      label: label,
-      target: target,
-      cost: try (cost ?? []).map {
-        try $0.effect()
-      }
-    )
   }
 }
 

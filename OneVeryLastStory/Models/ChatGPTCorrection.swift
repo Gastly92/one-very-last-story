@@ -238,7 +238,7 @@ extension ChatGPT {
       items: \
       \(items(save.items)).
       Companions: \(party(save.party))
-      \(powers(save))
+      \(skills(save))
       \(load(save))
 
       The player: \(pending.message)

@@ -45,8 +45,11 @@ left without reading the whole chat.
   ledger (`Save.pools`, `Save.traits`):
   a `spend` the pool can't pay is
   refused, a `restore` stops at full,
-  and `grow`, `learn` and `forget` are
-  the narrator's awards. The review
+  and `grow`, `learn`, `forget` and
+  `rate` (a skill's number) are the
+  narrator's awards. Companions have
+  skills too (`Companion.traits`), with
+  no pools. The review
   doesn't read them, and when the judge
   keeps the review's reading they stay
   as the narrator staged them.
@@ -123,6 +126,10 @@ as incorrect proposed effects.
    failure, reveal no result. A later
    roll may depend on an earlier one.
    No pre-rolling or invented results.
+   One roll can hold a die for each of
+   several people, saved together; each
+   person's strength is found on their
+   sheet before any die is rolled.
 3. Validate and stage inventory, sheet,
    quest and log changes in the pending
    turn. Later tools can see staged

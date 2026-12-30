@@ -38,12 +38,15 @@ extension ChatGPT {
   }
 
   /// One skill as the sheet lists it:
-  /// its name, its kind and what a use
-  /// takes, then its note.
-  private static func listed(
+  /// its name, its kind, its number and
+  /// what a use takes, then its note.
+  static func listed(
     _ trait: Trait
   ) -> String {
     var facts = [trait.kind.rawValue]
+    if let strength = trait.strength {
+      facts.append(strength)
+    }
     if let pool = trait.pool,
       let cost = trait.cost {
       facts.append("\(cost) \(pool)")
@@ -88,7 +91,8 @@ extension ChatGPT {
     """
 
   /// One skill's schema (`ToolTrait`), for
-  /// `learn`, `forget` and `begin`.
+  /// `learn`, `forget`, `rate` and
+  /// `begin`.
   static let skill = """
     {"type": "object", "properties": {
     "name": {"type": "string"},
@@ -105,31 +109,22 @@ extension ChatGPT {
     on, if any."},
     "cost": {"type": "integer",
     "minimum": 1, "description": "how \
-    much of the pool one use takes."}},
+    much of the pool one use takes."},
+    "bonus": {"type": "integer",
+    "minimum": -5, "maximum": 10,
+    "description": "what it adds to a \
+    roll: 2 trained, 5 an expert, 10 a \
+    legend, below 0 a weakness. For rate: \
+    the new number. For learn on a skill \
+    already there: leave out to keep its \
+    number."}},
     "required": ["name"]}
     """
 
   /// The tools (`Tools`) as the Responses
   /// API takes them.
   static let tools = """
-    [{"type": "function", "name": "roll",
-    "description": "roll a d20 for an \
-    action that could fail. Cost is what \
-    the action takes whatever the roll.",
-    "parameters": {"type": "object",
-    "properties": {
-    "action": {"type": "string",
-    "description": "a short id, unique \
-    this turn."},
-    "label": {"type": "string",
-    "description": "what's attempted, in \
-    the player's language."},
-    "target": {"type": "integer",
-    "minimum": 2, "maximum": 20},
-    "cost": {"type": "array",
-    "items": \(change)}},
-    "required": ["action", "label",
-    "target"]}},
+    [\(rollTool),
     {"type": "function", "name": "change",
     "description": "change the character \
     for an action.",
@@ -169,7 +164,8 @@ extension ChatGPT {
     "shield", "shed",
     "move", "join", "leave", "spend",
     "restore", "grow", "learn",
-    "forget", "describe", "limit"]},
+    "forget", "rate", "describe",
+    "limit"]},
     "amount": {"type": "integer",
     "minimum": 1, "description": "for \
     add, use, hurt, heal, shield, spend, \
@@ -214,12 +210,12 @@ extension ChatGPT {
     the pack."},
     "who": {"type": "string",
     "description": "a companion's name: \
-    for join and leave, and on add, use, \
-    move or describe when the thing is \
-    theirs. \
-    Leave out for the character's own \
-    things, and on spend, restore, grow, \
-    learn and forget."},
+    for join and leave, on add, use, move \
+    or describe when the thing is theirs, \
+    and on learn, forget or rate when the \
+    skill is. Leave out for the \
+    character's own, and on spend, \
+    restore and grow."},
     "pool": {"type": "string",
     "description": "for spend, restore \
     and grow: the pool's name."},

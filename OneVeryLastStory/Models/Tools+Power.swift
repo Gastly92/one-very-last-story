@@ -1,7 +1,7 @@
 /// A skill, ability or passive as the
-/// tools write it (`learn`, `forget`, and
-/// a new adventure's `begin`). A kind the
-/// app doesn't know is a skill.
+/// tools write it (`learn`, `forget`,
+/// `rate`, and a new adventure's `begin`).
+/// A kind the app doesn't know is a skill.
 struct ToolTrait: Codable, Equatable,
   Sendable {
   let name: String
@@ -9,6 +9,7 @@ struct ToolTrait: Codable, Equatable,
   var note: String?
   var pool: String?
   var cost: Int?
+  var bonus: Int?
 
   var trait: Trait {
     Trait(
@@ -18,7 +19,8 @@ struct ToolTrait: Codable, Equatable,
       ) ?? .skill,
       note: note ?? "",
       pool: pool,
-      cost: cost
+      cost: cost,
+      bonus: bonus
     )
   }
 
@@ -28,6 +30,7 @@ struct ToolTrait: Codable, Equatable,
     note = trait.note
     pool = trait.pool
     cost = trait.cost
+    bonus = trait.bonus
   }
 }
 
@@ -45,6 +48,8 @@ extension Power {
       "learn"
     case .forget:
       "forget"
+    case .rate:
+      "rate"
     }
   }
 
@@ -56,13 +61,14 @@ extension Power {
       let .restore(pool, amount),
       let .grow(pool, amount):
       (pool: pool, amount: amount)
-    case .learn, .forget:
+    case .learn, .forget, .rate:
       nil
     }
   }
 
   /// The trait, for `learn` and (by name
-  /// alone) `forget`.
+  /// alone) `forget`, and `rate` with its
+  /// new number.
   var trait: ToolTrait? {
     switch self {
     case .learn(let trait):
@@ -71,6 +77,15 @@ extension Power {
       ToolTrait(
         Trait(
           name: name, kind: .skill, note: ""
+        )
+      )
+    case let .rate(name, bonus, _):
+      ToolTrait(
+        Trait(
+          name: name,
+          kind: .skill,
+          note: "",
+          bonus: bonus
         )
       )
     case .spend, .restore, .grow:
@@ -82,11 +97,13 @@ extension Power {
 extension ToolEffect {
   /// The change to pools or skills this
   /// is; `nil` if its kind is another (or
-  /// it's a `learn` with no named skill,
-  /// which no other kind takes either);
+  /// it's a `learn` with no named skill or
+  /// a `rate` with no number, which no
+  /// other kind takes either);
   /// `ToolError.invalid` if it lacks a
   /// named pool and an amount, or a
-  /// `forget` its skill's name.
+  /// `forget` or a `rate` its skill's
+  /// name.
   func power() throws -> Power? {
     let well = (pool ?? "")
       .cut(to: Pool.nameLength)
@@ -105,6 +122,10 @@ extension ToolEffect {
       skill?.trait.kept.map(Power.learn)
     case "forget":
       .forget(name)
+    case "rate":
+      skill?.bonus.map {
+        .rate(skill: name, bonus: $0)
+      }
     default:
       nil
     }

@@ -108,6 +108,8 @@ enum ChatGPT {
     for anything the character gains, \
     spends, uses, loses or suffers.
 
+    \(rolling)
+
     The character has no health number, \
     only layers: what keeps them in the \
     fight, outermost first (armor, a \
@@ -163,6 +165,8 @@ enum ChatGPT {
     one `change`.
 
     \(growth)
+
+    \(strengths)
 
     \(carrying)
 
@@ -228,7 +232,7 @@ enum ChatGPT {
       \(layers(sheet.layers)), items: \
       \(items(sheet.items)).
       Companions: \(party(sheet.party))
-      \(powers(sheet))
+      \(skills(sheet))
       \(load(sheet))
 
       The journal: \
@@ -247,7 +251,9 @@ enum ChatGPT {
       \(told)
       """
   }
+}
 
+extension ChatGPT {
   /// `layers`, outermost first, each with
   /// what's left of what it holds.
   static func layers(

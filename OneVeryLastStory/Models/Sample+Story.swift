@@ -62,6 +62,7 @@ extension Sample {
       ),
       check: Check(
         target: 10,
+        strength: "Lockpicking",
         fail: Outcome(
           text: String(localized: """
             A lockpick snaps and the chest \

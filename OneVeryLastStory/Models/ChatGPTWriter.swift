@@ -285,7 +285,16 @@ extension ChatGPT {
     fitting the idea, as skills: \
     abilities they use, skills they've \
     trained and passives that always \
-    hold, each with a short note. Where \
+    hold, each with a short note. Give \
+    the few they'd roll with a number \
+    (`bonus`), which the app adds to the \
+    die: 2 for trained, 5 for an expert, \
+    10 for a legend, and below 0 for a \
+    weakness, to -5. Most characters have \
+    two to four from 1 to 5 and a \
+    weakness that makes them who they \
+    are (heavy, a bad knee, no head for \
+    figures). Where \
     abilities should run out and come \
     back with rest, name the pools they \
     draw on (mana for spells, stamina for \
