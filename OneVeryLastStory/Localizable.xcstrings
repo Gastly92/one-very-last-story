@@ -53,7 +53,13 @@
       "comment": "An item used or a pool spent, e.g. Arrow −1."
     },
     "%@: %@": {
-      "comment": "An item the story moved, e.g. Dagger: in your hand."
+      "comment": "An item the story moved, or a need it met, e.g. Dagger: in your hand; Hunger: Well fed."
+    },
+    "%@: %@ for now": {
+      "comment": "Under a skill: a need takes this off it, e.g. Peckish: −2 for now."
+    },
+    "%@: holds less for now": {
+      "comment": "Under a pool: a need weighs on it, e.g. Peckish: holds less for now."
     },
     "%@: noted": {
       "comment": "An item’s details were noted (shown to the narrator only), e.g. Rope: noted."
@@ -171,12 +177,18 @@
     },
     "Checking your character has everything they need": {},
     "Climb the stairs": {},
+    "Comes back: %@": {
+      "comment": "How a pool refills, in the story's words, e.g. Comes back: at sunrise."
+    },
     "Continue": {
       "comment": "The plan notice: carries on to the first turn or new adventure."
     },
     "Couldn’t finish that turn. It’s kept up to its last saved step, so try again.": {},
     "Couldn’t sign in with ChatGPT. Try again.": {
       "comment": "Settings: signing in with ChatGPT failed."
+    },
+    "Critical": {
+      "comment": "A need that's critical, if the story gave no word for it."
     },
     "Dagger": {},
     "Dark": {
@@ -188,6 +200,15 @@
     },
     "Discard turn": {},
     "Draw your dagger": {},
+    "Fine": {
+      "comment": "A need that's met, if the story gave no word for it."
+    },
+    "Low": {
+      "comment": "A need that's low, if the story gave no word for it."
+    },
+    "Needs": {
+      "comment": "Heading: what the character must see to as time passes, e.g. hunger."
+    },
     "The Keeper checks each turn’s changes against its story, and the Guardian says what you have against harm. Counted from the turns played since version 0.7.0.": {},
     "Easygoing": {
       "comment": "How other characters take the player’s ideas."
@@ -367,6 +388,9 @@
     "The stranger laughs, blows out the candle, and is gone.": {},
     "The tower is quiet. Only the rain is left.": {},
     "They bite the coin, smile, and press a lucky charm into your hand. Then they are gone.": {},
+    "They grow as the story’s time passes. Left too long, they wear at you.": {
+      "comment": "Under the character's needs."
+    },
     "They tell of a lantern that never goes out. When you look up, they are gone, and three gold coins glint on their chair.": {},
     "Things": {
       "comment": "The journal’s heading for important things the character met."
@@ -419,7 +443,7 @@
       "comment": "What all of an item weighs, e.g. Weighs 4."
     },
     "What do you do?": {},
-    "What your character can do is noted here as the story goes. Some abilities draw on a pool, which refills with rest and grows as the story earns it. A number is added to the die when a roll leans on that skill, and it rises and falls with the story.": {},
+    "What your character can do is noted here as the story goes. Some abilities draw on a pool, which comes back in its own way and grows as the story earns it. A number is added to the die when a roll leans on that skill, and it rises and falls with the story.": {},
     "Writing the opening and your character": {},
     "Writing your story": {},
     "You can change these inside the story, under How it’s told.": {},

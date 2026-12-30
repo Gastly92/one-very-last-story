@@ -19,19 +19,19 @@ extension ChatGPT {
   static let skillShare = 4000
 
   /// The character's pools and skills, as
-  /// two lines of a sheet.
+  /// two lines of a sheet: the pools as a
+  /// need weighing on them leaves them, the
+  /// skills with their own numbers.
   static func powers(
     _ save: Save
   ) -> String {
-    let pools = save.pools.map {
-      "\($0.name) \($0.now)/\($0.full)"
-    }
+    let held = save.pools.map(save.weighed)
     let traits = fitting(
       save.traits.map(listed),
       in: skillShare
     )
     return """
-      Pools: \(pools.joined(separator: ", "))
+      Pools: \(pools(held))
       Skills: \
       \(traits.joined(separator: "; "))
       """
@@ -70,20 +70,24 @@ extension ChatGPT {
     for a surgeon's steady hands, charge \
     for a suit's systems, favors owed at \
     court, luck for a gambler) that \
-    holds only so much and comes back \
-    with rest. When the character uses \
+    holds only so much and comes back in \
+    its own way, noted beside it. When \
+    the character uses \
     one, `spend` its cost from its `pool` \
     (as the `cost` of its `roll`, if it's \
     rolled). Never spend more than the \
     pool has: tell that they're too \
-    spent for it instead. `restore` \
-    pools as the \
-    story's rest deserves: all of it for \
-    a night's sleep, some for a breather. \
+    spent for it instead. The app \
+    refills what comes back by itself \
+    (with sleep, at sunrise). `restore` \
+    any other pool when the story does \
+    what's noted beside it, or gives a \
+    good reason (a potion, a gift). \
     Growth is yours to award, rarely and \
     only when the story earns it: `grow` \
     a pool to raise what it holds (a new \
-    name starts a new pool, full), \
+    name starts a new pool, full: say in \
+    `refill` how it comes back), \
     `learn` a new skill, or a changed one \
     under its name, and `forget` one \
     that's lost. Not every character \
@@ -172,11 +176,12 @@ extension ChatGPT {
     "move", "join", "leave", "spend",
     "restore", "grow", "learn",
     "forget", "rate", "describe",
-    "limit"]},
+    "limit", "need"]},
     "amount": {"type": "integer",
     "minimum": 1, "description": "for \
     add, use, heal, shield, spend, \
-    restore and grow."},
+    restore and grow. To restore a need: \
+    1 to \(Need.whole), how far it's met."},
     "layer": {"type": "string",
     "description": "for shield and shed: \
     the layer's name. On heal: the one \
@@ -224,7 +229,10 @@ extension ChatGPT {
     restore and grow."},
     "pool": {"type": "string",
     "description": "for spend, restore \
-    and grow: the pool's name."},
+    and grow: the pool's name, or to \
+    restore a need, the need's."},
+    "need": \(need),
+    "refill": \(refill),
     "skill": \(skill)},
     "required": ["kind"]}
     """

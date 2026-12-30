@@ -68,7 +68,9 @@ extension ChatGPT {
     it again under its name to change the \
     note, which keeps its number), and \
     comes back faster than it was first \
-    learned. Numbers rise and fall with \
+    learned. When a season or more has \
+    gone by, you're told to look at them \
+    again. Numbers rise and fall with \
     the story, not with levels.
 
     Companions have skills of their own, \

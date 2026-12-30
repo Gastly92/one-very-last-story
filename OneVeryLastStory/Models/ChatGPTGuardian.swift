@@ -122,7 +122,9 @@ extension ChatGPT {
     Under `stops`, list any of the lasting \
     harm that a layer keeps off \
     completely, by both names (freezing, \
-    by a heated suit). Most aren't.
+    by a heated suit). Most aren't. A \
+    need left too long, like hunger, is \
+    listed with it.
 
     In `plea`, say in a sentence or two \
     why the character should live, in case \

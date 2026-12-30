@@ -68,7 +68,11 @@ enum ToolError: Error, Equatable {
 /// `restore` and `grow` take a `pool` and
 /// an `amount`; `learn`, `forget` and
 /// `rate` take a `skill` (see `Power`),
-/// with `who` that companion's. `describe`
+/// with `who` that companion's. `restore`
+/// also meets a need, by 1 to 20, and
+/// `need` adds or changes one (`Want`);
+/// `grow` can say how the pool comes back,
+/// `refill`. `describe`
 /// sets an `item`'s `note`, `weight` (of
 /// one) and `holds` (how much more the
 /// character can carry with it), and
@@ -211,6 +215,8 @@ struct ToolEffect: Codable {
   var holds: Double?
   var layer: String?
   var condition: ToolCondition?
+  var need: Want?
+  var refill: Refill?
   /// On `describe`: which of `weight` and
   /// `holds` are meant as zero (`Zero`).
   var zero: String?
@@ -259,10 +265,7 @@ struct ToolEffect: Codable {
     case let .teach(who, power):
       self = Self(.power(power)).of(who)
     case .power(let power):
-      kind = power.kind
-      amount = power.draw?.amount
-      pool = power.draw?.pool
-      skill = power.trait
+      self = Self(changing: power)
     case let .detail(item, detail):
       self = Self(item, detail)
     case .limit(let most):
@@ -276,6 +279,9 @@ struct ToolEffect: Codable {
       self = Self(starting: condition)
     case .relieve(let name):
       self = Self(ending: name)
+    case .need(let want):
+      kind = "need"
+      need = want
     }
   }
 
@@ -355,6 +361,8 @@ struct ToolEffect: Codable {
       try afflicted()
     case ("relieve", nil, nil):
       try relieved()
+    case ("need", nil, nil):
+      try needed()
     case ("limit", nil, nil):
       try capped()
     default:

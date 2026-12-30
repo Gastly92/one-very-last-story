@@ -156,6 +156,7 @@ enum SeedData {
     save.party = party
     save.pools = pools
     save.traits = traits
+    save.upkeep.needs = needs
     save = (try? save.applying(kit)) ?? save
     campaign.keep(save)
     if kind == .damaged {

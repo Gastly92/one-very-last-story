@@ -12,11 +12,14 @@ import Foundation
 struct Opening: Decodable, Equatable,
   Sendable {
   /// A pool as `begin` writes it: its
-  /// name and how much it holds.
+  /// name, how much it holds and how it
+  /// comes back. A layer too, which has no
+  /// such way.
   struct Reserve: Decodable, Equatable,
     Sendable {
     let name: String
     let size: Int
+    var refill: Refill?
   }
 
   let title: String
@@ -31,13 +34,18 @@ struct Opening: Decodable, Equatable,
   /// How much the character can carry by
   /// themselves, if the writer said.
   var carry: Double?
+  /// What they must see to as time passes,
+  /// and the time of day the story starts
+  /// at, in minutes since midnight.
+  var needs: [Want]?
+  var time: Int?
 
-  /// The opening's save. Pools and skills
-  /// go through the ledger one by one, so
-  /// one it refuses (a blank name, one too
-  /// many, a skill drawing on a pool
-  /// that isn't there) is left out and
-  /// the rest stay. A pool named twice
+  /// The opening's save. Needs, pools and
+  /// skills go through the ledger one by
+  /// one, so one it refuses (a blank name,
+  /// one too many, a skill drawing on a
+  /// pool that isn't there) is left out
+  /// and the rest stay. A pool named twice
   /// is the first.
   var save: Save {
     var begun = Save(
@@ -57,16 +65,32 @@ struct Opening: Decodable, Equatable,
     if let carry {
       begun.cap(carry)
     }
+    if let time {
+      begun.upkeep.clock = time.held(
+        to: 0...Upkeep.day - 1
+      )
+    }
+    for need in needs ?? []
+    where begun.needs
+      .slot(of: need.name) == nil {
+      begun.award(.need(need))
+    }
     for pool in pools ?? []
     where !begun.hasPool(pool.name) {
       begun.award(
-        .grow(
-          pool: pool.name, amount: pool.size
+        .power(
+          .grow(
+            pool: pool.name,
+            amount: pool.size,
+            refill: pool.refill
+          )
         )
       )
     }
     for skill in skills ?? [] {
-      begun.award(.learn(skill.trait))
+      begun.award(
+        .power(.learn(skill.trait))
+      )
     }
     return begun
   }
@@ -149,12 +173,10 @@ struct Opening: Decodable, Equatable,
 }
 
 private extension Save {
-  /// Applies `power` if the ledger takes
+  /// Applies `effect` if the ledger takes
   /// it.
-  mutating func award(_ power: Power) {
-    self = (try? applying(
-      [.power(power)]
-    )) ?? self
+  mutating func award(_ effect: Effect) {
+    self = (try? applying([effect])) ?? self
   }
 }
 

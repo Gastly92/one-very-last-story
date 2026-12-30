@@ -44,6 +44,8 @@ extension Save {
       try afflict(condition)
     case .relieve(let name):
       try relieve(name)
+    case .need(let want):
+      try apply(want)
     case .join(let who):
       _ = try joining(who)
     case .leave(let who):

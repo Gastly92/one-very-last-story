@@ -276,23 +276,29 @@ extension ChatGPT {
     or gets from them as the character's \
     own loss or gain, and nothing else \
     about theirs (no `who`, `join` or \
-    `leave`). Pools and skills aren't \
-    yours to report either (no `spend`, \
-    `restore`, `grow`, `learn`, `forget` \
-    or `rate`), nor are items' details or \
-    the carrying limit (no `describe` or \
-    `limit`). A roll that starts with \
+    `leave`). What a pool pays and skills \
+    aren't yours to report either (no \
+    `spend`, `grow`, `learn`, `forget` \
+    or `rate`), nor are items' details, \
+    the carrying limit or new needs (no \
+    `describe`, `limit` or `need`). A \
+    roll that starts with \
     someone's name is theirs, not the \
     character's. Don't judge the \
     story or the rules, and don't count \
     what the text only plans or imagines.
+
+    \(restoring)
 
     Call `report` with the changes (none \
     if nothing changed), the words that \
     show them, and `minutes`: how long the \
     turn took in the story, by what it \
     tells (0 for a few words or a moment, \
-    480 for a night's sleep). Only if the \
+    480 for a night's sleep). The clock \
+    says when it began. If turns are \
+    listed whose time wasn't counted, add \
+    theirs. Only if the \
     text leaves unclear a fact no roll \
     settled, such as which of two items \
     was used, call `ask` instead, with one \
@@ -317,8 +323,14 @@ extension ChatGPT {
       \(items(turn.items)).
       Lasting harm: \
       \(lasting(turn.conditions))
+      \(upkeep(turn.upkeep))
+      Pools: \(pools(turn.pools))
       Companions' own things: \
       \(party(turn.party))
+
+      Turns before it whose time wasn't \
+      counted: \
+      \(turn.untimed.joined(separator: "; "))
 
       The player: \(turn.message)
 

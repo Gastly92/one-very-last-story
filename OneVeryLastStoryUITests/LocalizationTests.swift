@@ -32,7 +32,7 @@ final class LocalizationTests: XCTestCase {
       // do the journal's entries and what
       // each is to the character, the
       // companions' names, the pools and
-      // skills, a lasting harm, and an
+      // skills, needs, a lasting harm, an
       // item's name and note, the
       // signed-in account's email address,
       // and its models' names.
@@ -48,6 +48,11 @@ final class LocalizationTests: XCTestCase {
         "wary",
         "Chill",
         "a fire and dry clothes",
+        "Hunger",
+        "Peckish",
+        "Sleep",
+        "Rested",
+        "with sleep",
         "Mana",
         "Stamina",
         "Spark",

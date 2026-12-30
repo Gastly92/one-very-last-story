@@ -24,6 +24,13 @@ struct ReviewRequest: Equatable, Sendable {
   /// The blow the turn ends on, if any,
   /// which the app settles by itself.
   var blow: String?
+  /// The clock, needs and pools before the
+  /// turn.
+  var upkeep = Upkeep()
+  var pools: [Pool] = []
+  /// The turns before it whose time no
+  /// review read (`Save.untimed`).
+  var untimed: [String] = []
 }
 
 extension ReviewRequest {
@@ -169,17 +176,23 @@ struct Correction: Equatable, Sendable {
 }
 
 /// What a turn's changes come to: how much
-/// was mended less what was lost, and the
-/// items and lasting harm there after.
+/// was mended less what was lost, the
+/// items, lasting harm and stage of each
+/// need there after, and the pools that
+/// came back at all.
 private struct Tally {
   let swing: Int
   let stock: [String: Int]
   let lasting: [String]
+  let needs: [Need.Stage]
+  let refilled: Set<String>
 
   func matches(_ other: Self) -> Bool {
     swing == other.swing
       && stock == other.stock
       && lasting == other.lasting
+      && needs == other.needs
+      && refilled == other.refilled
   }
 }
 
@@ -204,8 +217,12 @@ extension Save {
   /// them, and either reading's `move` is
   /// left out. Lasting harm counts by
   /// whether what was there before the turn
-  /// is over. Changes the ledger refuses
-  /// never agree.
+  /// is over, a need by the stage it's left
+  /// at, and a pool by whether it came
+  /// back, not by how much (one that comes
+  /// back with a need that was met is the
+  /// app's to refill). Changes the ledger
+  /// refuses never agree.
   func agrees(
     _ reviewed: [Effect],
     with proposed: [Effect]
@@ -238,10 +255,15 @@ extension Save {
     }
   }
 
-  /// Whether `effect` ends a lasting harm
-  /// that wasn't there before the turn: the
+  /// Whether `effect` ends a lasting harm,
+  /// or restores a need or a pool, that
+  /// wasn't there before the turn: the
   /// narrator's alone, like its start.
   func isBrief(_ effect: Effect) -> Bool {
+    if let name = effect.restored?.name {
+      return needs.slot(of: name) == nil
+        && !hasPool(name)
+    }
     guard case .relieve(let name) = effect
     else { return false }
     return conditions.slot(of: name) == nil
@@ -256,9 +278,26 @@ extension Save {
   ) throws -> Tally {
     var save = self
     var swing = 0
+    var refilled: Set<String> = []
+    let met = effects.compactMap(\.restored)
     for effect in effects {
       let before = save.health
-      save = try save.applying([effect])
+      let next = try save.applying([effect])
+      refilled.formUnion(
+        next.pools.filter { pool in
+          save.pools.contains {
+            $0.name == pool.name
+              && $0.now < pool.now
+          }
+            && !met.contains {
+              pool.refill?.comes(
+                with: $0.name
+              ) == true
+            }
+        }
+        .map(\.name)
+      )
+      save = next
       if !effect.reshapes {
         swing += save.health - before
       }
@@ -266,7 +305,9 @@ extension Save {
     return Tally(
       swing: swing,
       stock: save.stock,
-      lasting: save.conditions.map(\.name)
+      lasting: save.conditions.map(\.name),
+      needs: save.needs.map(\.stage),
+      refilled: refilled
     )
   }
 
@@ -287,98 +328,5 @@ struct SampleReviewer: Reviewer {
     _ request: ReviewRequest
   ) -> Review {
     Sample.review(request)
-  }
-}
-
-extension Effect {
-  /// Whether it changes what the character
-  /// has or how much harm they can still
-  /// take (`move` only moves things,
-  /// companions' things and skills are
-  /// their own, and a layer gained or lost
-  /// or a lasting harm begun is the
-  /// narrator's alone).
-  var counts: Bool {
-    switch self {
-    case .add, .use, .hurt, .heal,
-      .relieve:
-      true
-    case .layer(let cover):
-      !cover.reshapes
-    case .move, .join, .leave, .ally,
-      .power, .teach, .detail, .limit,
-      .afflict:
-      false
-    }
-  }
-
-  /// Whether it's a layer gained or lost.
-  var reshapes: Bool {
-    guard case .layer(let cover) = self
-    else { return false }
-    return cover.reshapes
-  }
-
-  /// Whether it's a layer gained.
-  var isGain: Bool {
-    guard case .layer(let cover) = self
-    else { return false }
-    return cover.isGain
-  }
-
-  /// Whether it's harm or mending.
-  var wounds: Bool {
-    switch self {
-    case .hurt, .heal:
-      true
-    case .layer(let cover):
-      !cover.reshapes
-    case .add, .use, .move, .join, .leave,
-      .ally, .power, .teach, .detail,
-      .limit, .afflict, .relieve:
-      false
-    }
-  }
-}
-
-extension [Effect] {
-  /// The layers these changes (the
-  /// narrator's) gain or lose, split into
-  /// those before their harm and mending
-  /// and those after, to go round another
-  /// reading's (`own`). `nil` if their
-  /// order to that reading's harm can't
-  /// be told: there's no harm here to
-  /// place them by, one sits between two
-  /// hurts, or a roll's cost does harm
-  /// too (`costly`).
-  func framing(
-    around own: Self,
-    costly: Bool
-  ) -> (before: Self, after: Self)? {
-    let made = indices.filter {
-      self[$0].reshapes
-    }
-    let wounds = indices.filter {
-      self[$0].wounds
-    }
-    let read = own.contains(where: \.wounds)
-    guard !made.isEmpty, read || costly
-    else {
-      return (made.map { self[$0] }, [])
-    }
-    guard !costly,
-      let first = wounds.first,
-      let last = wounds.last,
-      !made.contains(where: {
-        $0 > first && $0 < last
-      })
-    else { return nil }
-    let before = made.filter { $0 < first }
-    let after = made.filter { $0 > last }
-    return (
-      before.map { self[$0] },
-      after.map { self[$0] }
-    )
   }
 }

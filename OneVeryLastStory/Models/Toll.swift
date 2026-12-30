@@ -63,13 +63,15 @@ extension Pending {
 
   /// What the Guardian is asked, if the
   /// turn ends on a blow, starts a lasting
-  /// harm or had one that isn't over.
+  /// harm or had one that isn't over, or a
+  /// need is critical.
   func peril(
     _ ending: Ending,
     on save: Save
   ) -> Peril? {
     let sheet = try? save.applying(effects)
-    let lasting = sheet?.conditions ?? []
+    let lasting = (sheet?.conditions ?? [])
+      + (sheet?.wasting ?? [])
     guard ending.blow != nil
       || !lasting.isEmpty
     else { return nil }
@@ -116,7 +118,8 @@ extension Pending {
   /// (`toll`), if anything could hurt the
   /// character, and whether that leaves
   /// them with nothing in any layer: what
-  /// lasted through the turn wears at the
+  /// lasted through the turn, a critical
+  /// need included, wears at the
   /// innermost layers, by the Keeper's
   /// minutes, then the blow lands. Harm a
   /// layer keeps off never starts, and with
@@ -143,14 +146,13 @@ extension Pending {
     var sheet = try save.applying(
       turn.effects
     )
-    for old in save.conditions {
-      guard let slot = sheet.conditions
-        .slot(of: old.name)
-      else { continue }
+    for harm in sheet.lasting(
+      from: save, over: minutes
+    ) {
       toll.wear(
-        sheet.conditions[slot],
+        harm,
         for: minutes,
-        stop: guarded.stop(of: old.name),
+        stop: guarded.stop(of: harm.name),
         on: &sheet,
         cast: cast
       )
@@ -222,6 +224,34 @@ extension Pending {
         isCost: stage.isCost
       )
     }
+  }
+}
+
+private extension Save {
+  /// The harm of its critical needs.
+  var wasting: [Condition] {
+    needs.filter { $0.stage == .critical }
+      .map(\.harm)
+  }
+
+  /// What wears at the character through a
+  /// turn of `minutes` that began as `old`:
+  /// the lasting harm there was that isn't
+  /// over, and the needs still critical,
+  /// unless they had time to see to them.
+  func lasting(
+    from old: Save,
+    over minutes: Int
+  ) -> [Condition] {
+    let kept = old.conditions.compactMap {
+      conditions.slot(of: $0.name)
+        .map { conditions[$0] }
+    }
+    return kept + needs.filter {
+      $0.stage == .critical
+        && !$0.eases(over: minutes)
+    }
+    .map(\.harm)
   }
 }
 

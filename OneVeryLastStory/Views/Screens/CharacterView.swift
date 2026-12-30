@@ -2,7 +2,7 @@ import SwiftUI
 
 /// The character sheet: their layers (what
 /// keeps them in the fight), the harm that
-/// lasts, if any, how much
+/// lasts and their needs, if any, how much
 /// they carry against what they can,
 /// everything they have in one list (each
 /// thing's place under its name, if the
@@ -16,6 +16,9 @@ struct CharacterView: View {
       layers
       if !save.conditions.isEmpty {
         lasting
+      }
+      if !save.needs.isEmpty {
+        needs
       }
       Section("Inventory") {
         if let load = save.loadLabel {
@@ -73,6 +76,26 @@ struct CharacterView: View {
       Text("""
         It wears at you as time passes, \
         until the story ends it.
+        """)
+    }
+  }
+
+  /// Each need, by the story's word for how
+  /// it stands: never a number.
+  private var needs: some View {
+    Section {
+      ForEach(save.needs) {
+        LabeledContent(
+          $0.name, value: $0.word
+        )
+      }
+    } header: {
+      Text("Needs")
+    } footer: {
+      Text("""
+        They grow as the story’s time \
+        passes. Left too long, they wear \
+        at you.
         """)
     }
   }

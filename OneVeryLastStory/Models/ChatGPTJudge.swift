@@ -89,15 +89,18 @@ extension ChatGPT {
     isn't in question), and lasting harm \
     that's over (`relieve`; what begins \
     and what harm is done aren't in \
-    question), including what a roll \
+    question), needs met and pools \
+    refilled (`restore`: a need by how \
+    far, 1 to \(Need.whole), a pool by \
+    whether it was), including what a roll \
     cost. Where things are doesn't \
     matter, nor do companions' own things \
     (changes with `who`, `join`, `leave`) \
-    or pools and skills (`spend`, \
-    `restore`, `grow`, `learn`, \
-    `forget`, `rate`), items' details or \
-    the carrying limit (`describe`, \
-    `limit`). \
+    or skills and what pools pay \
+    (`spend`, `grow`, `learn`, \
+    `forget`, `rate`), items' details, \
+    the carrying limit or new needs \
+    (`describe`, `limit`, `need`). \
     Keep "story" for the narrator's \
     changes, or "check" for the check's. \
     If both fit, keep "story". Call `rule` \
@@ -121,6 +124,8 @@ extension ChatGPT {
       \(items(turn.items)).
       Lasting harm: \
       \(lasting(turn.conditions))
+      \(upkeep(turn.upkeep))
+      Pools: \(pools(turn.pools))
 
       The player: \(turn.message)
       The player's answers to the \

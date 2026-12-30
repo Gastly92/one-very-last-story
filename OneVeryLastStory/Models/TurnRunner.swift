@@ -276,7 +276,8 @@ struct TurnRunner {
   /// to the story, in one save, marked
   /// with how its review came out
   /// (`outcome`). The caller checked the
-  /// turn isn't stale.
+  /// turn isn't stale. The turn's time
+  /// passes with it (`Save.elapse`).
   func commit(
     _ ending: Ending,
     of pending: Pending,
@@ -287,15 +288,20 @@ struct TurnRunner {
     var next = try save.applying(
       pending.effects
     )
+    let shown = next.elapse(
+      pending.minutes,
+      with: try save.spelling(
+        pending.effects
+      ),
+      from: save
+    )
     next.log.append(
       Entry(
         id: pending.id,
         message: pending.message,
         rolls: pending.rolls,
         text: ending.text,
-        effects: try save.spelling(
-          pending.effects
-        ),
+        effects: shown,
         gist: ending.gist?.brief,
         mark: pending.mark(outcome),
         hits: pending.toll?.struck

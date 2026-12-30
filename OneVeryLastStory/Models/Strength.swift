@@ -128,8 +128,8 @@ extension Companion {
     case let .rate(name, bonus, _):
       try traits.rate(name, bonus)
     case let .spend(pool, _),
-      let .restore(pool, _),
-      let .grow(pool, _):
+      let .restore(pool, _, _),
+      let .grow(pool, _, _):
       throw LedgerError.missing(pool)
     }
   }
