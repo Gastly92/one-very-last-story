@@ -115,6 +115,27 @@ final class PlanTests: XCTestCase {
     try await judge.finishing(claim)
   }
 
+  /// "Through" by a layer they don't have,
+  /// twice, is no agreement: the judge is
+  /// asked, and when it finds a defense the
+  /// blow is rolled against a plain one.
+  func testUnreadAgreement() async throws {
+    let bad = fight.met(
+      "Guard", "Cape", .through
+    )
+    let table = FightTable(
+      wards: [bad, bad], ends: [.review]
+    )
+    let save = try await fight.fought(
+      [ending], table, [5, 1]
+    )
+    XCTAssertEqual(
+      save.here[0].layers.map(\.now), [0, 4]
+    )
+    let claims = await table.claims
+    XCTAssertEqual(claims.count, 1)
+  }
+
   /// With no answer the turn is kept, and
   /// goes on once there's one.
   func testUnreached() async throws {

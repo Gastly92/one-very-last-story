@@ -29,7 +29,9 @@ extension TurnRunner {
   /// `draft` once it's settled whether each
   /// blow meant to end a foe outright does:
   /// the Keeper agrees that they had no
-  /// defense, or the judge says. If neither
+  /// defense, by a layer they have (an
+  /// answer that can't be used agrees to
+  /// nothing), or the judge says. If neither
   /// does, the blow rolls its spare die.
   func contested(
     _ draft: Ending,
@@ -45,8 +47,10 @@ extension TurnRunner {
     )
     .filter(\.isFinal)
     for target in finals {
-      let agreed = pending.wards
-        .of(target.who)?.answer == .through
+      let met = pending.wards.of(target.who)
+      let agreed = met?.answer == .through
+        && target.layers
+          .flaw(met?.layer ?? "") == nil
       let ends = agreed
         ? true
         : try await finished(

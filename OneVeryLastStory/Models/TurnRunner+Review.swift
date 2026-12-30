@@ -211,8 +211,7 @@ extension TurnRunner {
     if let correction {
       usable = Self.apply(
         correction, to: &next, draft
-      ) && (try? save.applying(next.effects))
-        != nil
+      ) && next.keepHurt(of: spent, on: save)
     }
     next.revise(spent, draft, used: usable)
     var saved = save
