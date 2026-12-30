@@ -10,6 +10,9 @@ enum LedgerError: Error, Equatable {
   /// counted, or one companion, pool or
   /// skill too many.
   case tooMany(String)
+  /// The character's last layer: there's
+  /// always one for harm to meet.
+  case lastLayer(String)
 }
 
 extension Save {

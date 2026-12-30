@@ -38,7 +38,7 @@ extension TurnRunner {
       ? Self.staging(
         dispute.read, of: turn, save
       ) : nil
-    return try close(
+    return try await close(
       draft,
       of: kept ?? turn,
       save,

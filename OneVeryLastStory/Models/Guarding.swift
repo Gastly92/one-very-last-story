@@ -4,6 +4,15 @@
 /// coming, never the size of its die, and
 /// what the character has against it.
 struct Peril: Equatable, Sendable {
+  /// What an answer rests on: it holds only
+  /// while the character has the same.
+  struct Sight: Codable, Equatable,
+    Sendable {
+    let layers: [Layer]
+    let items: [Stack]
+    let conditions: [Condition]
+  }
+
   let message: String
   let text: [String]
   let layers: [Layer]
@@ -14,6 +23,14 @@ struct Peril: Equatable, Sendable {
   /// The lasting harm the character has,
   /// or that starts with this turn.
   let conditions: [Condition]
+
+  var sight: Sight {
+    Sight(
+      layers: layers,
+      items: items,
+      conditions: conditions
+    )
+  }
 }
 
 /// How a layer meets a blow.
@@ -68,39 +85,57 @@ struct Guarding: Codable, Equatable,
       .cut(to: Condition.nameLength)
       .lowercased()
     return stops.first {
-      $0.name.lowercased() == key
+      $0.name
+        .cut(to: Condition.nameLength)
+        .lowercased() == key
     }?.layer
   }
 }
 
 extension Peril {
   /// Whether `guarding` answers it: with a
-  /// defense if there's a blow, by a layer
-  /// the character has, which isn't broken
-  /// while another still holds. Otherwise
-  /// why not, for the note.
+  /// defense if there's a blow, and only
+  /// lasting harm there is kept off, each
+  /// by a layer that can (`flaw`).
+  /// Otherwise why not, for the note.
   func problem(
     with guarding: Guarding
   ) -> String? {
-    guard blow != nil, !layers.isEmpty
-    else {
-      return nil
-    }
-    guard let defense = guarding.defense
-    else {
-      return "it names no defense"
-    }
-    guard let slot = layers.slot(
-      of: defense.layer
-    ) else {
+    if let stray = guarding.stops.first(
+      where: {
+        conditions.slot(of: $0.name) == nil
+      }
+    ) {
       return """
-        there's no layer \(defense.layer)
+        there's no lasting harm \(stray.name)
         """
+    }
+    var meeting = guarding.stops.map(\.layer)
+    if blow != nil {
+      guard let defense = guarding.defense
+      else {
+        return "it names no defense"
+      }
+      meeting.append(defense.layer)
+    }
+    return meeting.lazy
+      .compactMap(flaw).first
+  }
+
+  /// Why the layer named `name` can't meet
+  /// anything: the character has none, or
+  /// it's broken while another still holds.
+  private func flaw(
+    _ name: String
+  ) -> String? {
+    guard let slot = layers.slot(of: name)
+    else {
+      return "there's no layer \(name)"
     }
     let broken = layers[slot].now == 0
       && layers.contains { $0.now > 0 }
     return broken
-      ? "\(defense.layer) is broken" : nil
+      ? "\(name) is broken" : nil
   }
 
   /// A blow met plainly, by the outermost

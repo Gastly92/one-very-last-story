@@ -54,6 +54,7 @@ extension Pending {
     revised = try keys.maybe(.revised)
     minutes = try keys.maybe(.minutes) ?? 0
     guarded = try keys.maybe(.guarded)
+    sighted = try keys.maybe(.sighted)
     toll = try keys.maybe(.toll)
   }
 }

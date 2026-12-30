@@ -121,6 +121,11 @@ extension Refused {
       """
     case .tooMany(let name):
       "the sheet has no room for \(name)"
+    case .lastLayer(let name):
+      """
+      \(name) is the last layer: `shield` \
+      another before it goes
+      """
     }
     note = "\(call) (\(asked)): \(why)"
   }

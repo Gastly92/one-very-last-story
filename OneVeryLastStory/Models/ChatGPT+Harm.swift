@@ -22,8 +22,9 @@ extension ChatGPT {
     night's sleep for their nerve). \
     `shield` adds a layer the story gives \
     (or makes one larger) and `shed` \
-    loses one for good. A layer at 0 is \
-    broken until mended.
+    loses one for good, never the last \
+    one: add another first. A layer at 0 \
+    is broken until mended.
 
     You never say how much harm is done: \
     dice do. Anything can hurt the \

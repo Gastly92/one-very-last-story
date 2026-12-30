@@ -9,6 +9,7 @@ extension TurnRunner {
   /// came (offline, usage).
   struct Shelter {
     var guarding: Guarding?
+    var sight: Peril.Sight?
     var notes: [String] = []
     var wait: Double?
     var failure: (any Error)?
@@ -26,6 +27,7 @@ extension TurnRunner {
       return shelter
     }
     let began = now()
+    shelter.sight = peril.sight
     while shelter.guarding == nil {
       do {
         let answer = try await reviewer
@@ -94,15 +96,31 @@ extension TurnRunner {
   /// commits it, all in one save (`true`);
   /// if it leaves the character with
   /// nothing, saves the dice instead, for
-  /// the judge to rule on (`false`).
+  /// the judge to rule on (`false`). If the
+  /// judge's reading changed what the
+  /// character has since the Guardian
+  /// answered, it's asked again first; with
+  /// no answer, nothing is saved, so trying
+  /// again asks again.
   func close(
     _ draft: Ending,
     of pending: Pending,
     _ save: Save,
     in campaign: Campaign,
     as outcome: Mark.Outcome
-  ) throws -> Bool {
-    let weighed = try pending.weighing(
+  ) async throws -> Bool {
+    let shelter = await shielded(
+      pending.unguarded(draft, on: save)
+    )
+    if let failure = shelter.failure {
+      throw failure
+    }
+    guard campaign.save == save else {
+      throw TurnError.stale
+    }
+    var ready = pending
+    ready.add(shelter)
+    let weighed = try ready.weighing(
       draft,
       on: save,
       as: outcome,
@@ -176,7 +194,10 @@ extension Pending {
     _ shelter: TurnRunner.Shelter
   ) {
     refused += shelter.notes
-    guarded = shelter.guarding ?? guarded
+    if let answer = shelter.guarding {
+      guarded = answer
+      sighted = shelter.sight
+    }
     if let wait = shelter.wait {
       waited.guarding = wait
         + (waited.guarding ?? 0)

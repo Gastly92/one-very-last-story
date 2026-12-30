@@ -39,6 +39,10 @@ final class DiagnosisTests: XCTestCase {
         "LedgerError.tooMany"
       ),
       (
+        LedgerError.lastLayer(hero),
+        "LedgerError.lastLayer"
+      ),
+      (
         ToolError.unknown(hero),
         "ToolError.unknown"
       ),

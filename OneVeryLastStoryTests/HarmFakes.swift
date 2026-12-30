@@ -10,6 +10,7 @@ import XCTest
 /// used.
 actor ScriptTable: Reviewer {
   private let read: Review
+  private let ruling: Ruling
   private var guards: [Guarding?]
   private var fates: [Fate?]
   private(set) var requests:
@@ -20,11 +21,15 @@ actor ScriptTable: Reviewer {
   init(
     _ guards: [Guarding?] = [],
     fates: [Fate?] = [],
-    read: Review = .changes([], evidence: "")
+    read: Review = .changes(
+      [], evidence: ""
+    ),
+    ruling: Ruling = .narrator
   ) {
     self.guards = guards
     self.fates = fates
     self.read = read
+    self.ruling = ruling
   }
 
   func review(
@@ -32,6 +37,10 @@ actor ScriptTable: Reviewer {
   ) -> Review {
     requests.append(request)
     return read
+  }
+
+  func judge(_: Dispute) -> Ruling {
+    ruling
   }
 
   func guarding(

@@ -83,17 +83,19 @@ extension Pending {
     )
   }
 
-  /// Has the Guardian asked again if a
-  /// correction of `old` starts a lasting
-  /// harm it hasn't seen.
-  mutating func reguard(
-    since old: Self,
+  /// What the Guardian must still answer:
+  /// `peril`, unless it has, and what the
+  /// character has against it is the same
+  /// (a correction or the judge may change
+  /// it).
+  func unguarded(
+    _ ending: Ending,
     on save: Save
-  ) {
-    if begun(on: save)
-      != old.begun(on: save) {
-      guarded = nil
-    }
+  ) -> Peril? {
+    let peril = peril(ending, on: save)
+    let answered = guarded != nil
+      && peril?.sight == sighted
+    return answered ? nil : peril
   }
 
   /// The lasting harm this turn starts:
@@ -129,8 +131,9 @@ extension Pending {
     }
     var turn = self
     var toll = Toll(outcome: outcome)
+    let staged = try save.applying(effects)
     toll.hits = turn.holdOff(
-      guarded, on: save
+      guarded, on: save, staged.layers
     )
     guard !guarded.dropped else {
       return (turn: turn, fatal: false)
@@ -177,7 +180,8 @@ extension Pending {
   /// layer stopped.
   private mutating func holdOff(
     _ guarding: Guarding,
-    on save: Save
+    on save: Save,
+    _ layers: [Layer]
   ) -> [Hit] {
     var hits: [Hit] = []
     for entry in begun(on: save) {
@@ -191,7 +195,7 @@ extension Pending {
         hits.append(
           Hit(
             what: entry.name,
-            layer: save.layers.proper(layer),
+            layer: layers.proper(layer),
             stopped: true
           )
         )

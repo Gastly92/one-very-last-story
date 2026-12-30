@@ -172,7 +172,11 @@ extension Save {
     case let .gain(name, amount):
       try layer(name, Self.positive(amount))
     case .lose(let name):
-      layers.remove(at: try shell(name))
+      let slot = try shell(name)
+      guard layers.count > 1 else {
+        throw LedgerError.lastLayer(name)
+      }
+      layers.remove(at: slot)
     case let .hurt(name, amount):
       let slot = try shell(name)
       let loss = try Self.positive(amount)

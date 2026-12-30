@@ -211,7 +211,10 @@ final class HarmTests: XCTestCase {
   func testCorrectedOnce() async throws {
     let game = harm.campaign()
     let table = ScriptTable(
-      [harm.met(by: "Mail", .die(4))],
+      [
+        harm.met(by: "Mail", .die(4)),
+        harm.met(by: "Mail", .die(4)),
+      ],
       read: .changes(
         [.gainGold(1)], evidence: "A coin."
       )
@@ -234,7 +237,7 @@ final class HarmTests: XCTestCase {
     )
     .play("Look", in: game)
     let perils = await table.perils
-    XCTAssertEqual(perils.count, 1)
+    XCTAssertEqual(perils.count, 2)
     XCTAssertEqual(die.rolls, 2)
     XCTAssertEqual(game.save?.health, 7)
     XCTAssertEqual(

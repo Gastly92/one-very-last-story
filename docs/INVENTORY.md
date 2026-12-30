@@ -34,15 +34,15 @@ left without reading the whole chat.
   innermost first, unless the narrator
   names one.
   The narrator can add or grow a layer
-  (`shield`) or take one away (`shed`),
-  up to six. With nothing left in any,
-  the judge says whether the character
-  lives (see [More game](GAME.md)).
-  The review (called the Keeper in the
-  app) counts mending across all layers,
-  not which one, and what ended a
-  lasting harm. It doesn't report harm:
-  the dice settle it.
+  (`shield`) or take one away (`shed`,
+  never the last), up to six. With
+  nothing left in any, the judge says
+  whether the character lives (see [More
+  game](GAME.md)). The review (called
+  the Keeper in the app) counts mending
+  across all layers, not which one, and
+  what ended a lasting harm. It doesn't
+  report harm: the dice settle it.
 - Followers and allies carry their own
   things (`Save.party`), under the same
   ledger rules: the narrator names whose

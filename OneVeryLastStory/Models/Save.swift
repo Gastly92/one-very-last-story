@@ -272,6 +272,7 @@ struct Pending: Codable, Equatable,
     case told, draft, question, answers
     case corrected, refused, waited, fixed
     case revised, minutes, guarded, toll
+    case sighted
   }
 
   let id: String
@@ -317,6 +318,9 @@ struct Pending: Codable, Equatable,
   /// The Guardian's answer, once it came
   /// (since 0.9.0).
   var guarded: Guarding?
+  /// What the character had when it
+  /// answered (`unguarded`).
+  var sighted: Peril.Sight?
   /// The turn's harm, once it's rolled and
   /// the judge must rule on it (since
   /// 0.9.0).

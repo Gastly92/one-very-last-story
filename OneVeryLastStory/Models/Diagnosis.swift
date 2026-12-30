@@ -58,6 +58,8 @@ enum Diagnosis {
       "LedgerError.missing"
     case .tooMany:
       "LedgerError.tooMany"
+    case .lastLayer:
+      "LedgerError.lastLayer"
     }
   }
 

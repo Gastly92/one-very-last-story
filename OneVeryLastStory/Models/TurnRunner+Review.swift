@@ -41,9 +41,9 @@ extension TurnRunner {
 
   /// Has the reviewer read `draft`, and
   /// the Guardian answer what could hurt
-  /// the character, if it hasn't yet. If
-  /// the review
-  /// can't be used, even asked
+  /// the character, if it hasn't yet for
+  /// what they have (`unguarded`). If the
+  /// review can't be used, even asked
   /// again, commits the turn as the
   /// narrator told it, so a turn never
   /// sticks on its review. If no answer
@@ -72,16 +72,14 @@ extension TurnRunner {
     let asked = request(draft, save, pending)
     let read = try await consult(
       asked,
-      pending.guarded == nil
-        ? pending.peril(draft, on: save)
-        : nil,
+      pending.unguarded(draft, on: save),
       of: pending,
       save,
       in: campaign
     )
     var turn = read.turn
     guard let review = read.review else {
-      return try close(
+      return try await close(
         draft,
         of: turn,
         save,
@@ -137,7 +135,7 @@ extension TurnRunner {
     if save.agrees(
       dispute.read, with: pending.effects
     ) {
-      return try close(
+      return try await close(
         draft,
         of: pending,
         save,
@@ -217,7 +215,6 @@ extension TurnRunner {
         != nil
     }
     next.revise(spent, draft, used: usable)
-    next.reguard(since: spent, on: save)
     var saved = save
     saved.pending = usable ? next : spent
     try keep(saved, in: campaign)

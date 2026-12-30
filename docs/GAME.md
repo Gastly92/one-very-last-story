@@ -971,7 +971,20 @@ Chosen while building, open to change:
 - **A Guardian that can't be read**
   (G45) drops all of the turn's harm,
   what lasts included, and nothing new
-  that lasts starts.
+  that lasts starts. An answer that
+  names a layer that's missing or
+  broken, or lasting harm that isn't
+  there, can't be read.
+- **The Guardian's answer holds only
+  for what the character has.** If the
+  narrator's correction or the judge
+  changes their layers, things or
+  lasting harm, it's asked again before
+  any die is rolled.
+- **The last layer can't be lost**, only
+  broken, so harm always has something
+  to meet and someone spared always has
+  one left.
 - **A blow that's told can't be thrown
   away**: like a turn with dice in it,
   it can be tried again, not dropped.
