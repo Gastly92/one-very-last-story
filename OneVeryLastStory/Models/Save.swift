@@ -12,6 +12,7 @@ struct Save: Codable, Equatable, Sendable {
     case revision, pending, journal
     case party, pools, traits, limit
     case style, flagged, conditions
+    case upkeep
   }
 
   /// Keys only older saves have: 0.2.0's
@@ -66,6 +67,9 @@ struct Save: Codable, Equatable, Sendable {
   var flagged: [String] = []
   /// The harm that lasts (since 0.9.0).
   var conditions: [Condition] = []
+  /// The clock and the needs (since
+  /// 0.10.0).
+  var upkeep = Upkeep()
 
   init(
     layers: [Layer],
@@ -122,6 +126,8 @@ struct Save: Codable, Equatable, Sendable {
     )
     limit = try keys.maybe(.limit)
     style = try keys.maybe(.style)
+    upkeep = try keys.maybe(.upkeep)
+      ?? Upkeep()
     guard keys.contains(.log) else {
       let turns = try decoder
         .container(keyedBy: Legacy.self)

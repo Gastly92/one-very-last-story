@@ -100,7 +100,9 @@ extension TurnRunner {
     case let .changes(
       effects, evidence, minutes
     ):
-      turn.minutes = minutes
+      turn.minutes = minutes.held(
+        to: Upkeep.spans
+      )
       let dispute = Dispute(
         turn: asked,
         told: turn.effects,
@@ -132,7 +134,7 @@ extension TurnRunner {
     _ save: Save,
     in campaign: Campaign
   ) async throws -> Bool {
-    if save.agrees(
+    if save.later(pending.minutes).agrees(
       dispute.read, with: pending.effects
     ) {
       return try await close(
@@ -350,7 +352,10 @@ extension TurnRunner {
       answers: pending.answers,
       party: save.party,
       conditions: save.conditions,
-      blow: draft.blow?.what
+      blow: draft.blow?.what,
+      upkeep: save.upkeep,
+      pools: save.pools,
+      untimed: save.untimed
     )
   }
 }

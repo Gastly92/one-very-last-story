@@ -143,7 +143,8 @@ extension TurnRunner {
       let fits = (try? save.applying(
         turn.effects
       )) != nil
-      if fits, save.agrees(
+      let later = save.later(turn.minutes)
+      if fits, later.agrees(
         read, with: turn.effects
       ) {
         return turn

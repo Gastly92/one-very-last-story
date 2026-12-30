@@ -58,12 +58,20 @@ extension Power {
   var draw: (pool: String, amount: Int)? {
     switch self {
     case let .spend(pool, amount),
-      let .restore(pool, amount),
-      let .grow(pool, amount):
+      let .restore(pool, amount, _),
+      let .grow(pool, amount, _):
       (pool: pool, amount: amount)
     case .learn, .forget, .rate:
       nil
     }
+  }
+
+  /// How a pool that grew comes back.
+  var refill: Refill? {
+    if case let .grow(_, _, way) = self {
+      return way
+    }
+    return nil
   }
 
   /// The trait, for `learn` and (by name
@@ -95,6 +103,14 @@ extension Power {
 }
 
 extension ToolEffect {
+  init(changing power: Power) {
+    kind = power.kind
+    amount = power.draw?.amount
+    pool = power.draw?.pool
+    skill = power.trait
+    refill = power.refill
+  }
+
   /// The change to pools or skills this
   /// is; `nil` if its kind is another (or
   /// it's a `learn` with no named skill or
@@ -117,7 +133,11 @@ extension ToolEffect {
         pool: well, amount: amount ?? 0
       )
     case "grow":
-      .grow(pool: well, amount: amount ?? 0)
+      .grow(
+        pool: well,
+        amount: amount ?? 0,
+        refill: refill?.kept
+      )
     case "learn":
       skill?.trait.kept.map(Power.learn)
     case "forget":

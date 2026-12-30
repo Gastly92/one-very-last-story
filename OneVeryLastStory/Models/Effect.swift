@@ -19,6 +19,8 @@
 /// changes one by name (`Cover`).
 /// `afflict` starts harm that lasts
 /// (`Condition`), and `relieve` ends it.
+/// `need` adds or changes something the
+/// character must see to (`Need`).
 enum Effect: Codable, Equatable, Sendable {
   case add(item: String, count: Int)
   case use(item: String, count: Int)
@@ -35,6 +37,7 @@ enum Effect: Codable, Equatable, Sendable {
   case layer(Cover)
   case afflict(Condition)
   case relieve(String)
+  case need(Want)
 
   init(from decoder: any Decoder) throws {
     self = try Stored(from: decoder).effect
@@ -68,6 +71,7 @@ private enum Stored: Codable {
   case layer(Cover)
   case afflict(Condition)
   case relieve(String)
+  case need(Want)
 
   init(_ effect: Effect) {
     switch effect {
@@ -103,6 +107,8 @@ private enum Stored: Codable {
       self = .afflict(condition)
     case .relieve(let name):
       self = .relieve(name)
+    case .need(let want):
+      self = .need(want)
     }
   }
 
@@ -143,6 +149,8 @@ private enum Stored: Codable {
       .afflict(condition)
     case .relieve(let name):
       .relieve(name)
+    case .need(let want):
+      .need(want)
     }
   }
 }

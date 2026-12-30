@@ -296,7 +296,7 @@ extension ChatGPT {
     are (heavy, a bad knee, no head for \
     figures). Where \
     abilities should run out and come \
-    back with rest, name the pools they \
+    back, name the pools they \
     draw on (mana for spells, stamina for \
     feats, focus for a surgeon's steady \
     hands, charge for a suit's systems, \
@@ -307,6 +307,8 @@ extension ChatGPT {
     every character needs pools: an \
     ordinary person may have only a few \
     skills.
+
+    \(waning)
 
     Give two to four short things the \
     player could do first. Call `begin` \
@@ -367,15 +369,28 @@ extension ChatGPT {
     "size": {"type": "integer",
     "minimum": 1, "maximum": 999,
     "description": "how much it holds; \
-    it starts full."}},
-    "required": ["name", "size"]}},
+    it starts full."},
+    "refill": \(refill)},
+    "required": ["name", "size",
+    "refill"]}},
+    "needs": {"type": "array",
+    "maxItems": \(Need.most),
+    "description": "what they must see to \
+    as time passes. Give each its lasts \
+    and its words.",
+    "items": \(need)},
+    "time": {"type": "integer",
+    "minimum": 0, "maximum": 1439,
+    "description": "the time of day the \
+    story starts, in minutes since \
+    midnight."},
     "skills": {"type": "array",
     "maxItems": 30, "items": \(skill)},
     "suggestions": {"type": "array",
     "items": {"type": "string"},
     "minItems": 1, "maxItems": 4}},
     "required": ["title", "intro",
-    "layers", "items",
+    "layers", "items", "needs", "time",
     "suggestions"]}}]
     """
 }

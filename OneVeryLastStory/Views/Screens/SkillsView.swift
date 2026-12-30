@@ -2,7 +2,8 @@ import SwiftUI
 
 /// What the character can do: the pools
 /// their abilities draw on, with how much
-/// is left of each, then their abilities,
+/// is left of each and how it comes back,
+/// then their abilities,
 /// skills and passives, each with the
 /// narrator's note, its number and what a
 /// use takes; then each companion's
@@ -19,18 +20,18 @@ struct SkillsView: View {
       intro
       if !save.pools.isEmpty {
         Section("Pools") {
-          ForEach(save.pools) { pool in
-            LabeledContent(
-              pool.name, value: pool.label
-            )
-          }
+          ForEach(
+            save.pools, content: well
+          )
         }
       }
       ForEach(save.traits.groups) { group in
         Section(group.kind.title) {
-          ForEach(
-            group.traits, content: row
-          )
+          ForEach(group.traits) {
+            row(
+              $0, strain: save.strain(on: $0)
+            )
+          }
         }
       }
       companions
@@ -44,9 +45,9 @@ struct SkillsView: View {
         What your character can do is \
         noted here as the story goes. \
         Some abilities draw on a pool, \
-        which refills with rest and \
-        grows as the story earns it. A \
-        number is added to the die when \
+        which comes back in its own way \
+        and grows as the story earns it. \
+        A number is added to the die when \
         a roll leans on that skill, and \
         it rises and falls with the \
         story.
@@ -59,18 +60,49 @@ struct SkillsView: View {
   private var companions: some View {
     ForEach(save.skilled) { companion in
       Section(companion.name) {
-        ForEach(
-          companion.traits, content: row
-        )
+        ForEach(companion.traits) {
+          row($0, strain: nil)
+        }
       }
     }
   }
 
+  /// A pool: what's left of what it can
+  /// hold now, how it comes back, and the
+  /// need weighing on it, if they have one.
+  private func well(
+    _ pool: Pool
+  ) -> some View {
+    VStack(alignment: .leading) {
+      LabeledContent(
+        pool.name,
+        value: save.weighed(pool).label
+      )
+      if let way = pool.refill {
+        note(Text("Comes back: \(way.how)"))
+      }
+      if let strain = save.strain(on: pool) {
+        note(Text(strain))
+      }
+    }
+  }
+
+  /// Small print under a pool or a skill.
+  private func note(
+    _ text: Text
+  ) -> some View {
+    text
+      .font(.footnote)
+      .foregroundStyle(.secondary)
+  }
+
   /// A skill: its name, what a use takes
-  /// if it draws on a pool, its number and
-  /// its note, if it has them.
+  /// if it draws on a pool, its number, its
+  /// note and the need weighing on it
+  /// (`strain`), if it has them.
   private func row(
-    _ trait: Trait
+    _ trait: Trait,
+    strain: String?
   ) -> some View {
     VStack(alignment: .leading) {
       HStack {
@@ -86,9 +118,10 @@ struct SkillsView: View {
         }
       }
       if !trait.note.isEmpty {
-        Text(trait.note)
-          .font(.footnote)
-          .foregroundStyle(.secondary)
+        note(Text(trait.note))
+      }
+      if let strain {
+        note(Text(strain))
       }
     }
   }

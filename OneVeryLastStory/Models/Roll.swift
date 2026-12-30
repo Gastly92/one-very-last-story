@@ -226,7 +226,11 @@ extension Save {
         unbacked: name, for: who
       )
     }
-    return (who: who, skill: skill)
+    return (
+      who: who,
+      skill: who == nil
+        ? weighed(skill) : skill
+    )
   }
 }
 

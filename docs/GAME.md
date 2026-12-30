@@ -7,13 +7,13 @@ maintainer on 2026-12-28 and 29. Their
 own words on each idea are in
 [Feedback](FEEDBACK.md) (build 25).
 
-Steps 1 (0.8.0) and 2 (0.9.0) are
-built, not played yet; nothing else here
-is. "Decided" is agreed. What a section
-marks as proposed is Claude's way of
-doing it, open to change when its step is
-built or played. The order of building is
-at the end.
+Steps 1 (0.8.0), 2 (0.9.0) and 3
+(0.10.0) are built, not played yet;
+nothing else here is. "Decided" is
+agreed. What a section marks as proposed
+is Claude's way of doing it, open to
+change when its step is built or played.
+The order of building is at the end.
 
 ## Open decisions
 
@@ -700,8 +700,10 @@ places):
 
 ## Needs: hunger and rest
 
-Agreed: G1 to G3, G5, G6, G40.
-Proposed, to be confirmed:
+Agreed: G1 to G3, G5, G6, G40. Built in
+0.10.0 as proposed, to be confirmed by
+playing (what was chosen while building
+is at the end):
 
 - **What a need is.** A pool marked as
   a need. The story's opening names
@@ -741,13 +743,9 @@ Proposed, to be confirmed:
   same call. A mismatch with the
   Keeper's reading goes the way of any
   other: the narrator's correction,
-  then the judge. New work: today's
-  review isn't told the pools and is
-  told not to report `restore`, and
-  the Keeper must be; and the small
-  line a change leaves in the story
-  shows a need's word (G2), never a
-  number.
+  then the judge. The small line a
+  change leaves in the story shows a
+  need's word (G2), never a number.
 - **The word shown** (G2). Proposed
   reading of "dynamic": the story
   writes the words, as it writes an
@@ -760,6 +758,48 @@ Proposed, to be confirmed:
   word by stage, so what's shown
   always matches the formula.
 - **Nothing new on the story screen.**
+
+Chosen while building, open to change:
+
+- **A need is its own thing**, not a
+  pool: the most a character has is
+  four. `restore` meets it by its name.
+- **How long it lasts** is one number,
+  the minutes until it's low (480 for
+  hunger, 960 for sleep, as the writer
+  is told); critical comes at three
+  times that. Each point of G6 is a
+  twentieth of that whole time, a bit
+  over an hour for hunger.
+- **Time passes before anything is
+  met**, so a night's sleep ends
+  rested, though it took eight hours.
+- **Long turns**: past two days in one
+  turn they saw to it as they went, and
+  past a week every need starts met. A
+  need that lasts longer than that
+  still wears down.
+- **What a low need weighs on** shows on
+  the Skills screen ("Peckish: −2 for
+  now"). Two needs on the same thing
+  don't add up: the heavier counts.
+- **Left critical**, it's rolled like
+  lasting harm: a d4 each time it lasts
+  again (every 8 hours for hunger), off
+  the innermost layer first, with the
+  Guardian asked beside the Keeper. One
+  that turns critical this turn does
+  nothing until the next.
+- **The clock** starts at the opening's
+  time of day. The narrator and the
+  Keeper see it; the player doesn't.
+- **A turn no review could read** is
+  told to the next one, which counts its
+  time too.
+- **`need`** lets the narrator reword a
+  need, change how long it lasts, or
+  start one the story gives (a curse's
+  thirst). It can't take one away yet.
 
 ## Rolls for several at once
 
@@ -803,7 +843,7 @@ their sheets (step 4).
 ## Strengths
 
 Agreed: G16. Built in 0.8.0 as proposed,
-but for what years do (step 3), to be
+and what years do in 0.10.0, to be
 confirmed by playing:
 
 - **They are the skills the character
@@ -822,10 +862,10 @@ confirmed by playing:
   it (practice, a teacher, a hard
   lesson), a point or two at a time.
 - **Down**: an injury, age, a curse, or
-  years without use. Not built, for
-  step 3: when the Keeper's minutes say
-  a season or more went by in a turn,
-  the Scribe asks the narrator,
+  years without use. When the Keeper's
+  minutes say a season (90 days) or more
+  went by in a turn, the Scribe asks the
+  narrator,
   with the next turn, to look at the
   strengths again: some fade, others
   grew with what filled those years.
@@ -839,7 +879,10 @@ confirmed by playing:
 
 ## How skills come back
 
-Agreed: G23. Proposed, to be confirmed:
+Agreed: G23. Built in 0.10.0 as proposed,
+but for places that refill, which come
+with the Keeper's places (step 7). To be
+confirmed by playing:
 
 - **Each pool says how it refills**,
   in the story's words, written with
@@ -858,13 +901,25 @@ Agreed: G23. Proposed, to be confirmed:
 - **At a place, or by doing
   something**: the narrator says so
   when it happens and the Keeper
-  checks it, as with a meal. It puts
-  such places in the world too.
-- **Nothing else refills it**: the
-  Scribe refuses a refill that isn't
-  the pool's way, unless the story
-  gives a reason the Keeper agrees
-  with (a potion, a gift).
+  checks it, as with a meal. It'll put
+  such places in the world too (step
+  7).
+- **Nothing else refills it**, unless
+  the story gives a reason the Keeper
+  agrees with (a potion, a gift). A
+  refill it didn't read goes the way of
+  any other mismatch: the narrator's
+  correction, then the judge. They
+  match on whether a pool came back,
+  not by how much. A potion on top of
+  a night's sleep counts only if the
+  Keeper read it too, or the judge
+  keeps it.
+- **With rest** means with any need: a
+  pool can come back with an android's
+  charge as with sleep. Each refill the
+  Scribe makes shows as a line in the
+  story ("Mana +4").
 
 ## Harm and layers
 
@@ -1416,9 +1471,7 @@ rules sent to the models. Version
 
 1. **Strengths and rolls for several**
    (G15, G16, G20). Built in 0.8.0, not
-   played yet. Left for later:
-   strengths that fade with years
-   (step 3). Numbers on skills,
+   played yet. Numbers on skills,
    the same list for companions, a roll
    that takes several people, lines for
    each in the story. First, as every
@@ -1436,7 +1489,8 @@ rules sent to the models. Version
    The riskiest for how it plays, so
    early.
 3. **Needs** (G1 to G3, G5, G6, G23).
-   The minutes and the story's clock,
+   Built in 0.10.0, not played yet. The
+   minutes and the story's clock,
    hunger and rest, their words on the
    character screen, strengths that
    fade with years, skills that come

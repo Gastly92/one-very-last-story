@@ -27,8 +27,36 @@ extension SeedData {
   ]
 
   static let pools = [
-    Pool(name: "Mana", now: 4, full: 6),
+    Pool(
+      name: "Mana",
+      now: 4,
+      full: 6,
+      refill: Refill(
+        how: "with sleep", need: "Sleep"
+      )
+    ),
     Pool(name: "Stamina", now: 5, full: 5),
+  ]
+
+  /// Hungry enough to tell, and rested.
+  /// Their names and words stand for what
+  /// an AI wrote.
+  static let needs = [
+    Need(
+      name: "Hunger",
+      lasts: 480,
+      words: [
+        "Well fed", "Peckish", "Starving",
+      ],
+      weighs: ["Stamina", "Lockpicking"],
+      since: 600
+    ),
+    Need(
+      name: "Sleep",
+      lasts: 960,
+      words: ["Rested", "Weary", "Spent"],
+      weighs: []
+    ),
   ]
 
   /// What the first turn's roll leaned on.

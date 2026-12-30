@@ -3,9 +3,9 @@ import Foundation
 /// Something the character's abilities
 /// draw on, by the story's own name for
 /// it (mana for spells, stamina for
-/// feats): how much is left, and how much
-/// it holds when full. Resting refills
-/// it; growth makes it larger.
+/// feats): how much is left, how much it
+/// holds when full, and how it refills
+/// (`Refill`); growth makes it larger.
 struct Pool: Codable, Equatable,
   Identifiable, Sendable {
   /// The most pools, the most one holds,
@@ -19,6 +19,9 @@ struct Pool: Codable, Equatable,
   let name: String
   var now: Int
   var full: Int
+  /// How it comes back (since 0.10.0), if
+  /// the story said.
+  var refill: Refill?
 
   var id: String { name }
 
@@ -135,7 +138,9 @@ extension [Trait] {
 
 /// A change to the character's pools and
 /// skills: spending from a pool or
-/// restoring it, and growth (a pool made
+/// restoring it (or a need, whose receipt
+/// says the `word` it came to), and
+/// growth (a pool made
 /// or made larger, a trait learned,
 /// changed or lost). `rate` sets a
 /// trait's number; the story's receipt
@@ -143,8 +148,16 @@ extension [Trait] {
 /// (`Save.spelling`).
 enum Power: Codable, Equatable, Sendable {
   case spend(pool: String, amount: Int)
-  case restore(pool: String, amount: Int)
-  case grow(pool: String, amount: Int)
+  case restore(
+    pool: String,
+    amount: Int,
+    word: String? = nil
+  )
+  case grow(
+    pool: String,
+    amount: Int,
+    refill: Refill? = nil
+  )
   case learn(Trait)
   case forget(String)
   case rate(
@@ -158,9 +171,11 @@ enum Power: Codable, Equatable, Sendable {
     switch self {
     case let .spend(pool, amount):
       String(localized: "\(pool) −\(amount)")
-    case let .restore(pool, amount):
+    case let .restore(need, _, word?):
+      String(localized: "\(need): \(word)")
+    case let .restore(pool, amount, nil):
       String(localized: "\(pool) +\(amount)")
-    case let .grow(pool, amount):
+    case let .grow(pool, amount, _):
       String(
         localized: """
           \(pool) grows by \(amount)
@@ -203,10 +218,13 @@ extension String {
 extension Save {
   /// Applies `power`, by the ledger's
   /// rules: a pool pays only what it has,
-  /// refills no further than full, and
-  /// grows to `Pool.ceiling` at most; a
-  /// new pool starts full. Names match
-  /// trimmed, in any case.
+  /// refills no further than full (or what
+  /// a need weighing on it leaves:
+  /// `weighed`), and grows to
+  /// `Pool.ceiling` at most; a new pool
+  /// starts full. What restores a need
+  /// meets it. Names match trimmed, in any
+  /// case.
   mutating func apply(
     _ power: Power
   ) throws {
@@ -214,18 +232,20 @@ extension Save {
     case let .spend(pool, amount):
       let slot = try well(pool)
       let cost = try Self.positive(amount)
-      guard pools[slot].now >= cost else {
+      let held = weighed(pools[slot]).now
+      guard held >= cost else {
         throw LedgerError.missing(pool)
       }
-      pools[slot].now -= cost
-    case let .restore(pool, amount):
-      let slot = try well(pool)
-      let gain = try Self.positive(amount)
-      let room = pools[slot].full
-        - pools[slot].now
-      pools[slot].now += min(gain, room)
-    case let .grow(pool, amount):
+      pools[slot].now = held - cost
+    case let .restore(name, amount, _):
+      try restore(
+        name, Self.positive(amount)
+      )
+    case let .grow(pool, amount, refill):
       try grow(pool, Self.positive(amount))
+      if let way = refill?.kept {
+        pools[try well(pool)].refill = way
+      }
     case .learn(let trait):
       try learn(trait)
     case .forget(let name):
@@ -233,6 +253,24 @@ extension Save {
     case let .rate(name, bonus, _):
       try traits.rate(name, bonus)
     }
+  }
+
+  /// Meets the need named `name`, or puts
+  /// `amount` back in the pool.
+  private mutating func restore(
+    _ name: String,
+    _ amount: Int
+  ) throws {
+    if let slot = needs.slot(of: name) {
+      upkeep.needs[slot].meet(amount)
+      return
+    }
+    let slot = try well(name)
+    let room = weighed(pools[slot]).full
+      - pools[slot].now
+    pools[slot].now += max(
+      0, min(amount, room)
+    )
   }
 
   /// Whether there's a pool named `name`.
@@ -277,7 +315,9 @@ extension Save {
     guard !short.isEmpty else {
       throw LedgerError.missing(name)
     }
-    guard pools.count < Pool.most else {
+    guard pools.count < Pool.most,
+      needs.slot(of: short) == nil
+    else {
       throw LedgerError.tooMany(short)
     }
     let size = min(amount, Pool.ceiling)

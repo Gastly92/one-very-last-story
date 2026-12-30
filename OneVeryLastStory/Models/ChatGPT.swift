@@ -147,6 +147,8 @@ enum ChatGPT {
 
     \(strengths)
 
+    \(needing)
+
     \(carrying)
 
     Call `finish` once the turn is told, \
@@ -216,6 +218,7 @@ enum ChatGPT {
       \(manner(context.save.style))
 
       The player: \(context.message)
+      \(faded(context.save.upkeep.gone))
 
       The turn so far:
       Rolls: \(rolls.joined(separator: "; "))
@@ -230,14 +233,16 @@ enum ChatGPT {
 
 extension ChatGPT {
   /// The character: layers, items and
-  /// lasting harm, who's with them, what
-  /// they can do and how much they carry.
+  /// lasting harm, needs and the clock,
+  /// who's with them, what they can do and
+  /// how much they carry.
   static func sheet(_ save: Save) -> String {
     """
     layers \(layers(save.layers)), items: \
     \(items(save.items)).
     Lasting harm: \
     \(lasting(save.conditions))
+    \(upkeep(save.upkeep))
     Companions: \(party(save.party))
     \(skills(save))
     \(load(save))

@@ -91,6 +91,17 @@ extension ToolEffect {
     return .afflict(found)
   }
 
+  /// The need to add or change.
+  func needed() throws -> Effect {
+    guard let need,
+      !need.name.cut(to: Need.length)
+        .isEmpty
+    else {
+      throw ToolError.invalid(kind)
+    }
+    return .need(need)
+  }
+
   /// The end of a lasting harm.
   func relieved() throws -> Effect {
     let name = (condition?.name ?? "")

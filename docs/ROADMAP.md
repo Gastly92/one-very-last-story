@@ -685,6 +685,20 @@ As of 2026-12-19:
   spared, or the story ends. The review
   is now called the Keeper. Not
   uploaded.
+- PR 7c: 0.10.0. Step 3 of
+  [More game](GAME.md): needs (G1 to G3,
+  G5, G6, G23). A story opens with what
+  its character must see to (hunger,
+  sleep, a battery), each with its own
+  words on the character screen. The app
+  keeps the story's clock by the
+  Keeper's minutes and wears them down;
+  low, they weigh on pools and skills,
+  and critical, they do harm. Pools come
+  back their own way: with sleep, by the
+  clock, or when the story says. After a
+  season in one turn the narrator looks
+  at the skills again. Not uploaded.
 
 ### Next (proposed order)
 
@@ -912,10 +926,11 @@ meant to work and the order of pull
 requests are in
 [More game: the plan](GAME.md). Step 1,
 strengths and rolls for several at once
-(0.8.0), and step 2, damage and defense
-(0.9.0), are built and not played yet;
-step 3 (needs) waits for the
-maintainer's go-ahead.
+(0.8.0), step 2, damage and defense
+(0.9.0), and step 3, needs (0.10.0), are
+built and not played yet; step 4
+(sheets for companions and foes) waits
+for the maintainer's go-ahead.
 
 ### Faster turns (to try)
 
@@ -1062,6 +1077,19 @@ Only 1 applies there.
     and feels earned; and "How turns
     went" shows what the Guardian and
     the judge add to the wait.
+  - [ ] On 0.10.0 (a new adventure: old
+    ones have no needs): the character
+    has needs that fit, with words in
+    the story's voice; they wear down at
+    a sensible pace and a meal or a
+    night's sleep meets them; the
+    narrator nudges without nagging; a
+    low one shows on the Skills screen
+    and in a roll; pools come back as
+    they say; the narrator's hours agree
+    with the time played; and turns
+    aren't corrected more often over
+    meals and rest.
   - [ ] Seen in a build 25 screenshot,
     not asked for: the story shows a
     line's `**` as typed ("**You got

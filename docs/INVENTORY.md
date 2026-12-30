@@ -60,9 +60,22 @@ left without reading the whole chat.
   narrator's awards. Companions have
   skills too (`Companion.traits`), with
   no pools. The review
-  doesn't read them, and when the judge
-  keeps the review's reading they stay
-  as the narrator staged them.
+  doesn't read them, but for what a
+  `restore` puts back, and when the
+  judge keeps the review's reading they
+  stay as the narrator staged them.
+- Needs (`Save.needs`: hunger, sleep, a
+  battery) wear down by the minutes the
+  review reads in each turn, which move
+  the story's clock too (`Save.elapse`).
+  The narrator meets one with `restore`,
+  from 1 to 20, and the review checks
+  it by where that leaves the need. A
+  low one lowers what the pools and
+  skills it weighs on can do, and a
+  critical one does harm. A pool that
+  comes back with a need or by the clock
+  (`Refill`) is refilled by the app.
 - Items' details (`describe`: a note, a
   weight, what a container holds) and
   the carrying limit (`limit`) are the

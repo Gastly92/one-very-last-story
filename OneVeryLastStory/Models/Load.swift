@@ -217,11 +217,12 @@ extension Save {
 
 extension Effect {
   /// Whether it only notes an item's
-  /// details: the story shows no receipt
-  /// for it.
+  /// details, or a need: the story shows
+  /// no receipt for it.
   var isNote: Bool {
     switch self {
-    case .detail, .ally(_, .detail):
+    case .detail, .need,
+      .ally(_, .detail):
       true
     default:
       false

@@ -122,13 +122,19 @@ extension Save {
     conditions.append(entry)
   }
 
-  /// Sets how long ago each condition was
-  /// last rolled, by its name.
+  /// Sets how long ago each condition, and
+  /// each critical need, was last rolled,
+  /// by its name.
   mutating func wind(_ worn: [String: Int]) {
     for slot in conditions.indices {
       let name = conditions[slot].name
       conditions[slot].worn = worn[name]
         ?? conditions[slot].worn
+    }
+    for slot in needs.indices {
+      let need = needs[slot]
+      upkeep.needs[slot].worn
+        = worn[need.name] ?? need.worn
     }
   }
 

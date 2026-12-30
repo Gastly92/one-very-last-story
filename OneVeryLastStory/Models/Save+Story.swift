@@ -88,6 +88,10 @@ extension Effect {
         """)
     case .relieve(let name):
       String(localized: "\(name) is over")
+    case .need(let want):
+      String(
+        localized: "\(want.name): noted"
+      )
     case let .move(item, place?):
       String(
         localized: """
