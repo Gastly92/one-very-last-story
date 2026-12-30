@@ -71,7 +71,10 @@ final class SaveTests: XCTestCase {
     )
     let rows = save.rolls
     XCTAssertEqual(rows.map(\.turn), [2, 1])
-    XCTAssertEqual(rows[0].id, "2-dagger")
+    XCTAssertEqual(
+      rows[0].id,
+      ["2", "dagger", nil]
+    )
     XCTAssertEqual(
       rows[0].title,
       "Turn 2: Draw your dagger"

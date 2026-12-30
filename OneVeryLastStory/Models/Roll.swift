@@ -119,11 +119,12 @@ struct RollRow: Identifiable, Equatable {
   let roll: Roll
 
   /// One person rolls once for an action.
-  var id: String {
-    let own = "\(turn)-\(roll.action)"
-    return roll.who.map {
-      "\(own)-\($0)"
-    } ?? own
+  /// Each part has its own place, not all
+  /// joined into text: an action can be
+  /// called anything, a companion's name
+  /// included.
+  var id: [String?] {
+    ["\(turn)", roll.action, roll.who]
   }
 
   /// E.g. "Turn 1: Pick the lock".

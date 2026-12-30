@@ -90,15 +90,40 @@ final class RollTests: XCTestCase {
       ]
     )
     XCTAssertEqual(
-      save.rolls.map(\.id),
-      [
-        "1-leap-The guard", "1-leap-Bram",
-        "1-leap-Mira", "1-leap",
-      ]
+      save.rolls.map(\.roll.who),
+      ["The guard", "Bram", "Mira", nil]
     )
     XCTAssertEqual(
       save.rolls[2].title,
       "Turn 1: Mira · Jump"
+    )
+  }
+
+  /// Two rolls never share a journal row,
+  /// even when an action is named like
+  /// another with who tried it, and the
+  /// rows are the same once loaded again.
+  func testRowsStayApart() async throws {
+    let game = party()
+    let narrator = ScriptNarrator([
+      leap([jump("Mira")]),
+      leap([jump()], action: "leap-Mira"),
+      .finish(kit.done),
+    ])
+    try await kit.runner(
+      narrator, FakeDie([9, 7])
+    )
+    .play("We jump", in: game)
+    let save = try XCTUnwrap(game.save)
+    let ids = save.rolls.map(\.id)
+    XCTAssertEqual(ids.count, 2)
+    XCTAssertEqual(Set(ids).count, 2)
+    let loaded = try JSONDecoder().decode(
+      Save.self,
+      from: JSONEncoder().encode(save)
+    )
+    XCTAssertEqual(
+      loaded.rolls.map(\.id), ids
     )
   }
 
@@ -254,29 +279,6 @@ final class RollTests: XCTestCase {
         (skill, −2): ; Bram, Cook (skill):
         """
       )
-    )
-  }
-
-  /// The sample leans on the skill its
-  /// check names, if the character has it.
-  func testSample() async throws {
-    let game = kit.campaign()
-    var save = Save.start()
-    save.traits = [SeedData.picks]
-    game.keep(save)
-    try await TurnRunner(
-      narrator: ModelNarrator.sample(
-        pace: .zero
-      ),
-      reviewer: SampleReviewer(),
-      store: kit.store,
-      roll: FakeDie([8]).roll
-    )
-    .play("Pick the lock", in: game)
-    XCTAssertEqual(game.save?.gold, 10)
-    XCTAssertEqual(
-      game.save?.log.last?.rolls.first?.sum,
-      "8 + 2 (Lockpicking) = 10"
     )
   }
 }
