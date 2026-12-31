@@ -1,13 +1,17 @@
-/// A follower or ally travelling with the
-/// character, and what they carry: their
-/// own things, under the same ledger rules
-/// as the character's (`Save.applying`).
-/// And what they can do (since 0.8.0): a
-/// short list of skills, with no pools.
+/// The sheet of someone other than the
+/// character: a follower or ally traveling
+/// with them (`Save.party`), and since
+/// 0.11.0 a foe, a stranger or a crowd
+/// (`Save.others`). What they carry goes by
+/// the same ledger rules as the character's
+/// things (`Save.applying`). They have a
+/// short list of skills (since 0.8.0), with
+/// no pools, and layers (since 0.11.0).
 struct Companion: Codable, Equatable,
   Identifiable, Sendable {
   enum CodingKeys: String, CodingKey {
     case name, items, traits
+    case layers, count, note, isAway
   }
 
   /// The most companions at once, and the
@@ -19,6 +23,19 @@ struct Companion: Codable, Equatable,
   let name: String
   var items: [Stack]
   var traits: [Trait] = []
+  /// What keeps them in the fight,
+  /// outermost first; none until the Keeper
+  /// makes their sheet.
+  var layers: [Layer] = []
+  /// How many they are: a crowd has one
+  /// sheet, its layers for all of it.
+  var count = 1
+  /// Who they are, as the narrator said
+  /// when they came in.
+  var note = ""
+  /// Whether they've left: kept for when
+  /// they're met again.
+  var isAway = false
 
   var id: String { name }
 
@@ -29,7 +46,8 @@ struct Companion: Codable, Equatable,
 
 extension Companion {
   /// Reads one saved before 0.8.0 too,
-  /// with no skills.
+  /// with no skills, or before 0.11.0,
+  /// with no layers.
   init(from decoder: any Decoder) throws {
     let keys = try decoder.container(
       keyedBy: CodingKeys.self
@@ -43,18 +61,25 @@ extension Companion {
     traits = try keys.decodeIfPresent(
       [Trait].self, forKey: .traits
     ) ?? []
+    layers = try keys.maybe(.layers) ?? []
+    count = try keys.maybe(.count) ?? 1
+    note = try keys.maybe(.note) ?? ""
+    isAway = try keys.maybe(.isAway)
+      ?? false
   }
 }
 
-/// A change to what a companion carries:
+/// A change to what someone else carries:
 /// the character's `add`, `use`, `move`
-/// and `detail`, for someone else's
-/// things.
+/// and `detail`, for their things. And to
+/// their layers (since 0.11.0).
 enum Trade: Codable, Equatable, Sendable {
   case add(item: String, count: Int)
   case use(item: String, count: Int)
   case move(item: String, place: String?)
   case detail(item: String, Detail)
+  case heal(Int)
+  case layer(Cover)
 
   /// The same change to the character's
   /// own things.
@@ -68,11 +93,16 @@ enum Trade: Codable, Equatable, Sendable {
       .move(item: item, place: place)
     case let .detail(item, detail):
       .detail(item: item, detail)
+    case .heal(let amount):
+      .heal(amount)
+    case .layer(let cover):
+      .layer(cover)
     }
   }
 
-  /// `effect` for a companion's things, if
-  /// it's one they can have (not health).
+  /// `effect` for someone else, if it's one
+  /// they can have (not lasting harm or a
+  /// need).
   init?(_ effect: Effect) {
     switch effect {
     case let .add(item, count):
@@ -83,6 +113,10 @@ enum Trade: Codable, Equatable, Sendable {
       self = .move(item: item, place: place)
     case let .detail(item, detail):
       self = .detail(item: item, detail)
+    case .heal(let amount):
+      self = .heal(amount)
+    case .layer(let cover):
+      self = .layer(cover)
     default:
       return nil
     }

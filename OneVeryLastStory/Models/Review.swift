@@ -31,6 +31,10 @@ struct ReviewRequest: Equatable, Sendable {
   /// The turns before it whose time no
   /// review read (`Save.untimed`).
   var untimed: [String] = []
+  /// Those not with the character whom it
+  /// ends on a blow for: the Keeper says how
+  /// each meets it.
+  var foes: [Target] = []
 }
 
 extension ReviewRequest {
@@ -52,11 +56,13 @@ enum Review: Equatable, Sendable {
   /// (none if nothing changed), and the
   /// text that shows it.
   /// `minutes`: how long the turn took in
-  /// the story.
+  /// the story. `wards`: how each foe hurt
+  /// meets it.
   case changes(
     [Effect],
     evidence: String,
-    minutes: Int = 0
+    minutes: Int = 0,
+    wards: [Ward] = []
   )
   /// A question for the player, about a
   /// fact no roll settled.
@@ -101,6 +107,23 @@ protocol Reviewer: Sendable {
   func sentence(
     _ trial: Trial
   ) async throws -> Fate
+
+  /// The Keeper's sheets for those who need
+  /// one, asked apart from its check of a
+  /// turn. Fails as `Refused` if they can't
+  /// be used.
+  func making(
+    _ casting: Casting
+  ) async throws -> [Companion]
+
+  /// Whether the judge finds the player's
+  /// plan left a foe no defense, where the
+  /// Keeper read that it did. Fails as
+  /// `Refused` if its answer can't be used:
+  /// then the Keeper's reading stands.
+  func finishing(
+    _ claim: Claim
+  ) async throws -> Bool
 }
 
 extension Reviewer {
@@ -122,6 +145,18 @@ extension Reviewer {
   /// sample's, which never comes to it.
   func sentence(_: Trial) -> Fate {
     Fate(isFinal: true, reason: "")
+  }
+
+  /// Plain sheets: the sample's.
+  func making(
+    _ casting: Casting
+  ) -> [Companion] {
+    casting.plain
+  }
+
+  /// Never: the sample's plans end no one.
+  func finishing(_: Claim) -> Bool {
+    false
   }
 }
 

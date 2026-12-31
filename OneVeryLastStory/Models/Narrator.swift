@@ -37,6 +37,15 @@ struct Ending: Codable, Equatable,
   /// The harm the turn ends on, if any
   /// (since 0.9.0).
   var blow: Blow?
+  /// The harm it ends on for anyone else,
+  /// one each at most (since 0.11.0).
+  var strikes: [Blow]?
+
+  /// All of it, the character's first.
+  var blows: [Blow] {
+    [blow].compactMap(\.self)
+      + (strikes ?? [])
+  }
 }
 
 /// One step of a turn. The engine takes each

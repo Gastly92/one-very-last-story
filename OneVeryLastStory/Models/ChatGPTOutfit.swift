@@ -107,7 +107,7 @@ extension Opening {
   }
 }
 
-private extension String {
+extension String {
   /// Trimmed and lowercased, to compare
   /// item names.
   var folded: String {

@@ -108,6 +108,10 @@ extension Effect {
       String(localized: "\(who) joined you")
     case .leave(let who):
       String(localized: "\(who) left")
+    case .enter(let newcomer):
+      newcomer.name
+    case .sheet(let made):
+      made.name
     case let .ally(who, trade):
       Self.receipt(trade.own.receipt, who)
     case .power(let power):

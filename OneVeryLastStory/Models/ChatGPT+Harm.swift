@@ -33,7 +33,8 @@ extension ChatGPT {
     does ends the turn. Tell it up to the \
     moment it lands, not how badly it \
     hurts or what stops it, and call \
-    `finish` with a `blow`: what's \
+    `finish` with `blows`, one for each \
+    person hurt: what's \
     coming, in a few words ("an arrow \
     from the dark", "the drop to the \
     street"), and the size of its damage \
@@ -49,12 +50,11 @@ extension ChatGPT {
     jump from 20 stories. The app rolls the \
     blow against a defense and shows what \
     was left: pick it up from there next \
-    turn. Give `play` with the blow too, \
+    turn. Give `play` with the blows too, \
     if nothing was rolled this turn. A \
-    failed roll that would hurt the \
-    character ends the turn on a blow in \
-    the same way. Harm to anyone else is \
-    just told.
+    failed roll that would hurt someone \
+    ends the turn on a blow in the same \
+    way.
 
     Show danger before it lands, a turn \
     ahead, wherever the character could \
@@ -121,12 +121,14 @@ extension ChatGPT {
     "required": ["name"]}
     """
 
-  /// The blow's schema (`ToolBlow`).
+  /// A blow's schema (`ToolBlow`).
   static let blow = """
     {"type": "object",
-    "description": "the harm the turn \
-    ends on. Leave out if none.",
     "properties": {
+    "who": {"type": "string",
+    "description": "whom it hits, by the \
+    name on their sheet. Leave out for \
+    the character."},
     "what": {"type": "string",
     "description": "what's coming, in a \
     few words, in the player's language."},
@@ -137,7 +139,9 @@ extension ChatGPT {
     "deadly": {"type": "string",
     "enum": ["no", "yes"],
     "description": "yes only for what no \
-    die fits."}},
+    die fits, or for a foe the player's \
+    plan left no defense. Give the die it \
+    would roll all the same."}},
     "required": ["what", "die"]}
     """
 

@@ -173,7 +173,7 @@ final class RefusedTests: XCTestCase {
         "`roll`: its arguments don't fit: "
           + #"{"a":1}"#,
         "`change`: harm isn't a change: end "
-          + "the turn on a `blow`, or "
+          + "the turn on `blows`, or "
           + "`afflict` what lasts",
         "`change` (Harm 0, Mended 2): "
           + "an amount must be 1 or more",

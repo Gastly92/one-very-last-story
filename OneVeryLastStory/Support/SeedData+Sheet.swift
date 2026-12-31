@@ -1,10 +1,18 @@
 /// The seeded character's skills and
 /// pools, and who travels with them. Their
-/// names and notes stand for what an AI
-/// wrote (`LocalizationTests` lets them
-/// through).
+/// names, layers and notes stand for what
+/// an AI wrote (`LocalizationTests` lets
+/// them through).
 extension SeedData {
   static let party = [
+    bram,
+    ally(
+      Companion(name: "Soot", items: []),
+      [Layer("Feathers", 2)]
+    ),
+  ]
+
+  private static let bram = ally(
     Companion(
       name: "Bram",
       items: [Stack(.charm, count: 1)],
@@ -23,8 +31,17 @@ extension SeedData {
         ),
       ]
     ),
-    Companion(name: "Soot", items: []),
-  ]
+    [Layer("Oilskin", 3), Layer("Nerve", 5)]
+  )
+
+  private static func ally(
+    _ one: Companion,
+    _ layers: [Layer]
+  ) -> Companion {
+    var made = one
+    made.layers = layers
+    return made
+  }
 
   static let pools = [
     Pool(
@@ -101,6 +118,17 @@ extension SeedData {
     layer: Save.start().layers[0].name,
     defense: 1,
     after: 2
+  )
+
+  /// The harm of the same fall to Bram, met
+  /// by their nerve.
+  static let tumble = Hit(
+    what: fall.what,
+    dice: [3],
+    layer: party[0].layers[1].name,
+    defense: 1,
+    after: fall.after,
+    who: party[0].name
   )
 
   /// Bram's roll beside the character's,

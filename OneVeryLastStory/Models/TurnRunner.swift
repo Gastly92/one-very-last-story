@@ -149,6 +149,13 @@ struct TurnRunner {
         return
       }
       if let draft = pending.draft {
+        if let staffed = try await casting(
+          pending, draft, save, in: campaign
+        ) {
+          save.pending = staffed
+          try keep(save, in: campaign)
+          continue
+        }
         let settled = try await end(
           draft,
           of: pending,

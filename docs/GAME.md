@@ -7,8 +7,8 @@ maintainer on 2026-12-28 and 29. Their
 own words on each idea are in
 [Feedback](FEEDBACK.md) (build 25).
 
-Steps 1 (0.8.0), 2 (0.9.0) and 3
-(0.10.0) are built, not played yet;
+Steps 1 (0.8.0), 2 (0.9.0), 3 (0.10.0)
+and 4 (0.11.0) are built, not played yet;
 nothing else here is. "Decided" is
 agreed. What a section marks as proposed
 is Claude's way of doing it, open to
@@ -827,18 +827,18 @@ to be confirmed by playing:
   person's sheet is refused before any
   die is rolled, and the narrator told,
   so no one rolls without a bonus they
-  were due. A stranger or a foe rolls
-  with none until they have sheets
-  (step 4).
+  were due. Since 0.11.0 a stranger or
+  a foe leans on their own sheet's;
+  with no sheet yet, they roll with
+  none.
 - One person rolls once in a list; a
   crowd rolls once, as one.
 - It's one step of the turn however
   many roll, so it adds no request.
 
 Since 0.9.0 a failed roll may end the
-turn on a blow (G9), for the character
-only. A companion's or a foe's waits for
-their sheets (step 4).
+turn on a blow (G9), and since 0.11.0
+for anyone who tried.
 
 ## Strengths
 
@@ -848,9 +848,10 @@ confirmed by playing:
 
 - **They are the skills the character
   has today**, with a number added.
-  Companions get the same short list,
-  up to six each, with no pools. The
-  Skills screen shows both.
+  Everyone else with a sheet gets the
+  same short list, up to six each, with
+  no pools. The Skills screen shows the
+  character's and their companions'.
 - **`rate` sets a number** and nothing
   else does by accident: a skill
   learned again without one keeps it.
@@ -1047,6 +1048,12 @@ Chosen while building, open to change:
   saved before the judge is asked, so
   closing the app changes nothing.
 
+Since 0.11.0 companions and foes have
+layers too, and a turn can end on a blow
+for each of them ("Combat without
+turns"). Harm that lasts is the
+character's only.
+
 ## Death and after
 
 Agreed: G42 to G44. Built in 0.9.0: the
@@ -1219,8 +1226,10 @@ Player   App (Scribe)   Narrator   Keeper  Guardian
 ## Combat without turns
 
 Agreed: exchanges (G14), each ending on
-the blow, if there is one (G9).
-Proposed, to be confirmed:
+the blow, if there is one (G9). Built in
+0.11.0 as proposed, to be confirmed by
+playing (what was chosen while building
+is at the end):
 
 - **An exchange is one turn of the
   story**, played with the calls any
@@ -1258,6 +1267,70 @@ Proposed, to be confirmed:
   narrator and the Keeper read
   differently, never the dice.
 - Everyone in it has a sheet (G13).
+
+Chosen while building, open to change:
+
+- **The narrator brings someone in** by
+  name (`enter`), with who they are in a
+  few words and how many. The Keeper
+  makes the sheet: one to three layers,
+  two or three skills and what they
+  carry. Someone the narrator hits
+  without bringing in comes in by
+  themselves.
+- **Sheets are made while the player
+  reads.** The next turn waits for one
+  on its way, 30 seconds at most. If a
+  blow hits someone who has none yet, the
+  sheet is made before the dice, which
+  adds a request to that turn. The
+  Keeper isn't told what the player is
+  doing.
+- **What the story told comes first**: the
+  Keeper's sheet only adds to it.
+- **Who leaves keeps their sheet** as it
+  was and comes back with it, a
+  companion who parts too. Twelve at
+  most are there at once, and 24 kept
+  with those who left.
+- **One blow each**: at most one for each
+  person hurt in an exchange, and none
+  for someone already out of the fight.
+  Several foes on one person are one
+  blow with a larger die.
+- **The view of the play counts for the
+  character's side**: it helps their
+  defense, and adds to the harm their
+  foes take.
+- **Nothing left in any layer** puts
+  anyone else out of the fight, and the
+  narrator tells how. Only the
+  character's life is the judge's.
+- **A crowd's layers are for all of it**.
+  As they go, fewer stand: with half
+  left, half the guards are still up.
+  The narrator is told how many.
+- **A plan that ends a foe** (G25) is a
+  blow marked deadly. The Keeper agrees
+  by saying it meets no defense. If it
+  doesn't, the judge decides, and if the
+  judge finds a defense the blow is
+  rolled like any other.
+- **An answer that can't be used**: for a
+  foe the Keeper is asked once more, then
+  the foe is met plainly (their outermost
+  layer, a d4). For the character's side
+  it's as before (G45): no harm. A sheet
+  that can't be read twice is a plain
+  one, with grit only.
+- **What a foe has isn't on any screen**:
+  the player sees the lines in the story
+  and what the narrator shows. What's
+  hidden, and searching for it, is step
+  6. Companions' layers are on the
+  character screen.
+- **Needs and harm that lasts** stay the
+  character's.
 
 ## Creativity over dice
 
@@ -1498,7 +1571,8 @@ rules sent to the models. Version
    as a low need weighs on rolls and
    can deal harm.
 4. **Sheets for companions and foes**
-   (G13, G14, G22, G25). Layers,
+   (G13, G14, G22, G25). Built in
+   0.11.0, not played yet. Layers,
    strengths and things for each,
    made by the Keeper (G17), blows
    for anyone, fights in exchanges,

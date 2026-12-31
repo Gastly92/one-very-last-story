@@ -7,7 +7,8 @@ extension Pending {
   /// before 0.5.19 noted refused steps,
   /// before 0.7.0 timed the wait, before
   /// 0.7.5 kept what a correction changed,
-  /// or before 0.9.0 rolled harm.
+  /// before 0.9.0 rolled harm, or before
+  /// 0.11.0 gave others sheets.
   init(from decoder: any Decoder) throws {
     let keys = try decoder.container(
       keyedBy: CodingKeys.self
@@ -56,5 +57,7 @@ extension Pending {
     guarded = try keys.maybe(.guarded)
     sighted = try keys.maybe(.sighted)
     toll = try keys.maybe(.toll)
+    made = try keys.maybe(.made) ?? []
+    wards = try keys.maybe(.wards) ?? []
   }
 }

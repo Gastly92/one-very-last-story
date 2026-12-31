@@ -12,7 +12,7 @@ struct Save: Codable, Equatable, Sendable {
     case revision, pending, journal
     case party, pools, traits, limit
     case style, flagged, conditions
-    case upkeep
+    case upkeep, others
   }
 
   /// Keys only older saves have: 0.2.0's
@@ -70,6 +70,10 @@ struct Save: Codable, Equatable, Sendable {
   /// The clock and the needs (since
   /// 0.10.0).
   var upkeep = Upkeep()
+  /// Those met who aren't with the
+  /// character, here or gone, with a sheet
+  /// each (since 0.11.0). Foes too.
+  var others: [Companion] = []
 
   init(
     layers: [Layer],
@@ -128,6 +132,7 @@ struct Save: Codable, Equatable, Sendable {
     style = try keys.maybe(.style)
     upkeep = try keys.maybe(.upkeep)
       ?? Upkeep()
+    others = try Self.list(keys, .others)
     guard keys.contains(.log) else {
       let turns = try decoder
         .container(keyedBy: Legacy.self)
@@ -153,9 +158,7 @@ struct Save: Codable, Equatable, Sendable {
     revision = try keys.decode(
       Int.self, forKey: .revision
     )
-    pending = try keys.decodeIfPresent(
-      Pending.self, forKey: .pending
-    )
+    pending = try keys.maybe(.pending)
   }
 
   /// The layers, or the one a save from
@@ -283,7 +286,7 @@ struct Pending: Codable, Equatable,
     case told, draft, question, answers
     case corrected, refused, waited, fixed
     case revised, minutes, guarded, toll
-    case sighted
+    case sighted, made, wards
   }
 
   let id: String
@@ -336,11 +339,19 @@ struct Pending: Codable, Equatable,
   /// the judge must rule on it (since
   /// 0.9.0).
   var toll: Toll?
+  /// The sheets the Keeper made in the
+  /// turn's course, for someone it hurts
+  /// (since 0.11.0).
+  var made: [Companion] = []
+  /// How each foe it hurts meets that, as
+  /// the Keeper last read it.
+  var wards: [Ward] = []
 
-  /// Every staged change, in order, then
-  /// the harm rolled.
+  /// Every staged change, in order, the
+  /// sheets made, then the harm rolled.
   var effects: [Effect] {
     stages.flatMap(\.effects)
+      + made.map(Effect.sheet)
       + (toll?.effects ?? [])
   }
 
@@ -349,7 +360,7 @@ struct Pending: Codable, Equatable,
   /// told.
   var canDrop: Bool {
     rolls.isEmpty && toll == nil
-      && draft?.blow == nil
+      && draft?.blows.isEmpty != false
   }
 
   /// The roll that settled `action`, if any.

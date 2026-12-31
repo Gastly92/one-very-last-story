@@ -61,6 +61,8 @@ struct Outcome {
   var effects: [Effect] = []
   /// The harm it ends on, if any.
   var blow: Blow?
+  /// The harm it ends on for others.
+  var strikes: [Blow]?
   let next: Int
 }
 
@@ -191,7 +193,8 @@ enum Sample {
       text: [outcome.text, beat(next).text],
       suggestions: labels(next),
       scene: next,
-      blow: outcome.blow
+      blow: outcome.blow,
+      strikes: outcome.strikes
     )
   }
 

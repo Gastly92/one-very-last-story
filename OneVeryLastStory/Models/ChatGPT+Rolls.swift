@@ -10,16 +10,16 @@ extension ChatGPT {
     everyone who tries it at the same \
     time. List in `tries` each person who \
     could fail by themselves: the \
-    character (no `who`), companions by \
-    name, anyone else the story has \
-    there. Four people jump a gap: four \
-    tries, so one can trip while the rest \
-    land. List each person once; a crowd \
-    rolls once, as one. `target` is how \
-    hard the thing itself is, the same \
-    for all of them. Don't make it easier \
-    or harder for who tries it or how \
-    well the player plays: the app adds \
+    character (no `who`), companions, and \
+    anyone else there, by the names on \
+    their sheets. Four people jump a gap: \
+    four tries, so one can trip while the \
+    rest land. List each person once; a \
+    crowd rolls once, as one. `target` is \
+    how hard the thing itself is, the \
+    same for all of them. Don't make it \
+    easier or harder for who tries it or \
+    how well the player plays: the app adds \
     those (being encumbered still makes it \
     harder). For each, name in `strength` \
     the one skill on their own sheet that \
@@ -32,8 +32,10 @@ extension ChatGPT {
     `play` is your view of how the player \
     plays this turn, from -5 to 5, and \
     the app adds it to every die of the \
-    turn, and to the character's defense \
-    against a blow (as "your play"). \
+    turn, to the defense of the character \
+    and those with them against a blow, \
+    and to the harm their foes take (as \
+    "your play"). \
     Settle it \
     before any die is rolled; the turn's \
     first one holds. Judge the idea, not \
@@ -73,15 +75,13 @@ extension ChatGPT {
     again. Numbers rise and fall with \
     the story, not with levels.
 
-    Companions have skills of their own, \
-    listed under Companions' skills, up \
-    to \(Trait.few) each and with no \
-    pools. When someone joins, `learn` \
-    the two or three that matter most \
-    about them, a weakness too if they \
-    have one, with `who` and a `bonus`, \
-    in the same `change`. `rate` and \
-    `forget` take `who` for theirs too.
+    Everyone else with a sheet has skills \
+    of their own, up to \(Trait.few) each \
+    and with no pools. The Keeper gives \
+    them; add one with `learn` only when \
+    the story shows something it can't \
+    have known. `rate` and `forget` take \
+    `who` for theirs too.
     """
 
   /// What `companions` can do: each skill
@@ -100,7 +100,7 @@ extension ChatGPT {
   }
 
   /// What the character can do, and what
-  /// their companions can, as lines of a
+  /// everyone else there can, as lines of a
   /// sheet.
   static func skills(
     _ save: Save
@@ -109,6 +109,7 @@ extension ChatGPT {
     \(powers(save))
     Companions' skills: \
     \(gifts(save.party))
+    Others' skills: \(gifts(save.here))
     """
   }
 

@@ -4,7 +4,7 @@ extension ToolEffect {
   /// The kinds that take an amount.
   private static let counted: Set = [
     "add", "use", "heal", "shield",
-    "spend", "restore", "grow",
+    "spend", "restore", "grow", "enter",
   ]
 
   /// The change without what a model

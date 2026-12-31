@@ -11,6 +11,7 @@ struct Peril: Equatable, Sendable {
     let layers: [Layer]
     let items: [Stack]
     let conditions: [Condition]
+    var others: [Target]?
 
     /// Whether the character of `peril`
     /// has the same.
@@ -18,6 +19,7 @@ struct Peril: Equatable, Sendable {
       layers == peril.layers
         && items == peril.items
         && conditions == peril.conditions
+        && others ?? [] == peril.others
     }
   }
 
@@ -31,12 +33,16 @@ struct Peril: Equatable, Sendable {
   /// The lasting harm the character has,
   /// or that starts with this turn.
   let conditions: [Condition]
+  /// Those with the character whom it ends
+  /// on a blow for (since 0.11.0).
+  var others: [Target] = []
 
   var sight: Sight {
     Sight(
       layers: layers,
       items: items,
-      conditions: conditions
+      conditions: conditions,
+      others: others
     )
   }
 }
@@ -74,13 +80,17 @@ struct Guarding: Codable, Equatable,
   /// How the blow is met; `nil` with no
   /// blow.
   var defense: Defense?
+  /// The same for those with the character
+  /// (since 0.11.0).
+  var others: [Ward]?
   var stops: [Stop] = []
   /// Why the character should live, in case
   /// this kills them: for the judge.
   var plea = ""
   /// Whether no answer could be used, even
   /// asked again: then nothing hurts the
-  /// character this turn.
+  /// character, or those with them, this
+  /// turn.
   var dropped = false
 
   /// No usable answer.
@@ -104,7 +114,8 @@ extension Peril {
   /// Whether `guarding` answers it: with a
   /// defense if there's a blow, and only
   /// lasting harm there is kept off, each
-  /// by a layer that can (`flaw`).
+  /// by a layer that can (`flaw`), and with
+  /// one for each of the others hurt.
   /// Otherwise why not, for the note.
   func problem(
     with guarding: Guarding
@@ -127,37 +138,21 @@ extension Peril {
       meeting.append(defense.layer)
     }
     return meeting.lazy
-      .compactMap(flaw).first
-  }
-
-  /// Why the layer named `name` can't meet
-  /// anything: the character has none, or
-  /// it's broken while another still holds.
-  private func flaw(
-    _ name: String
-  ) -> String? {
-    guard let slot = layers.slot(of: name)
-    else {
-      return "there's no layer \(name)"
-    }
-    let broken = layers[slot].now == 0
-      && layers.contains { $0.now > 0 }
-    return broken
-      ? "\(name) is broken" : nil
+      .compactMap(layers.flaw).first
+      ?? others.problem(
+        with: guarding.others ?? []
+      )
   }
 
   /// A blow met plainly, by the outermost
   /// layer still holding, with the smallest
   /// die: the scripted sample's.
   var plain: Guarding {
-    let layer = layers.first { $0.now > 0 }
-    return Guarding(
+    Guarding(
       defense: blow.map { _ in
-        Defense(
-          layer: layer?.name ?? "",
-          answer: .die(Dice.sizes[0])
-        )
-      }
+        layers.plain
+      },
+      others: others.map(\.plain)
     )
   }
 }

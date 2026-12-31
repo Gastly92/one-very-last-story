@@ -699,6 +699,20 @@ As of 2026-12-19:
   clock, or when the story says. After a
   season in one turn the narrator looks
   at the skills again. Not uploaded.
+- PR 7d: 0.11.0. Step 4 of
+  [More game](GAME.md): sheets for
+  companions and foes (G13, G14, G22,
+  G25). Anyone who matters has layers,
+  skills and things of their own, made
+  by the Keeper while the player reads,
+  and a crowd shares one sheet. A turn
+  is one exchange and can end on a blow
+  for each person hurt: the Guardian
+  answers for the player's side, the
+  Keeper for their foes. A plan that
+  leaves a foe no defense ends them at
+  once, if the Keeper or the judge
+  agrees. Not uploaded.
 
 ### Next (proposed order)
 
@@ -907,7 +921,7 @@ each finished turn over the same route
 (`Models/ChatGPTCorrection.swift`); the
 scripted sample keeps the turn.
 
-### More game (agreed; steps 1, 2 built)
+### More game (agreed; 4 steps built)
 
 The maintainer, playing build 25
 (2026-12-27, in their words in
@@ -927,10 +941,11 @@ requests are in
 [More game: the plan](GAME.md). Step 1,
 strengths and rolls for several at once
 (0.8.0), step 2, damage and defense
-(0.9.0), and step 3, needs (0.10.0), are
-built and not played yet; step 4
-(sheets for companions and foes) waits
-for the maintainer's go-ahead.
+(0.9.0), step 3, needs (0.10.0), and
+step 4, sheets for companions and foes
+(0.11.0), are built and not played yet;
+step 5 (death and after) waits for the
+maintainer's go-ahead.
 
 ### Faster turns (to try)
 
@@ -1090,6 +1105,18 @@ Only 1 applies there.
     with the time played; and turns
     aren't corrected more often over
     meals and rest.
+  - [ ] On 0.11.0: a companion's layers
+    show on the character screen soon
+    after they join; a foe's layers,
+    skills and things fit who they are; a
+    fight is over in a few exchanges and
+    each hurt person has a line that adds
+    up; a crowd thins as it's hurt; a
+    clever plan ends a foe at once, and a
+    weak one doesn't; foes flee or yield;
+    and a turn in a fight doesn't take
+    much longer than others ("How turns
+    went").
   - [ ] Seen in a build 25 screenshot,
     not asked for: the story shows a
     line's `**` as typed ("**You got

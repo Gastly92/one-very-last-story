@@ -34,6 +34,8 @@ struct CampaignView: View {
   @State private var busy: Bool
   @State private var problem: TurnProblem?
   @State private var telling = Telling()
+  /// The Keeper's work between turns.
+  @State private var stage = Backstage()
   /// The screen open from the toolbar.
   @State private var page: ToolbarPage?
 
@@ -293,7 +295,9 @@ struct CampaignView: View {
   ) {
     busy = true
     Task {
-      problem = await TurnRunner.run(work)
+      problem = await stage.run(
+        work, with: runner, in: campaign
+      )
       busy = false
     }
   }

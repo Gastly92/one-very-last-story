@@ -174,6 +174,17 @@ extension Sample {
           The stranger laughs, blows out \
           the candle, and is gone.
           """),
+        strikes: [
+          Blow(
+            what: String(
+              localized: "your dagger"
+            ),
+            die: Dice.sizes[0],
+            who: String(
+              localized: "The stranger"
+            )
+          ),
+        ],
         next: 2
       ),
       check: Check(

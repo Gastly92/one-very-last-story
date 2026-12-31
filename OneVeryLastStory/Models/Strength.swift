@@ -143,18 +143,15 @@ extension Save {
   }
 
   /// What `who` can do: the character's
-  /// skills (`nil`), or a companion's.
-  /// None for anyone else: no one keeps
-  /// theirs.
+  /// skills (`nil`), or those of anyone
+  /// with a sheet. None for anyone else.
   func skills(
     of who: String?
   ) -> [Trait] {
     guard let who else {
       return traits
     }
-    return member(who).map {
-      party[$0].traits
-    } ?? []
+    return person(who)?.traits ?? []
   }
 
   /// `effects` as the story shows them
@@ -230,6 +227,17 @@ private extension Effect {
     from old: Save,
     to new: Save
   ) -> [Effect] {
+    // Who's here is told, not listed, and
+    // no log keeps what's on their sheets.
+    switch self {
+    case .sheet:
+      return []
+    case .leave(let who)
+      where !old.isAlly(who):
+      return []
+    default:
+      break
+    }
     if case .relieve(let name) = self,
       let slot = old.conditions.slot(
         of: name

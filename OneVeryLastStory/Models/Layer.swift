@@ -106,12 +106,129 @@ extension [Layer] {
   }
 }
 
-extension Save {
+extension [Layer] {
   /// What's left in every layer: how much
-  /// more harm the character can take.
-  var health: Int {
-    layers.reduce(0) { $0 + $1.now }
+  /// more harm they can take.
+  var left: Int {
+    reduce(0) { $0 + $1.now }
   }
+
+  /// Takes `amount` off the layers at
+  /// `slots`, one after another, and gives
+  /// what each lost; what's past the last
+  /// of them is lost.
+  mutating func lose(
+    _ amount: Int,
+    over slots: [Int]
+  ) -> [Cover] {
+    var rest = amount
+    var lost: [Cover] = []
+    for slot in slots {
+      let loss = Swift.min(
+        rest, self[slot].now
+      )
+      guard loss > 0 else {
+        continue
+      }
+      self[slot].now -= loss
+      rest -= loss
+      lost.append(
+        .hurt(
+          layer: self[slot].name,
+          amount: loss
+        )
+      )
+    }
+    return lost
+  }
+
+  /// Mends `amount`, from the innermost
+  /// layer out; what's past whole is lost.
+  mutating func mend(_ amount: Int) {
+    var rest = amount
+    for slot in indices.reversed() {
+      let layer = self[slot]
+      let gain = Swift.min(
+        rest, layer.full - layer.now
+      )
+      self[slot].now += gain
+      rest -= gain
+    }
+  }
+
+  mutating func apply(
+    _ cover: Cover
+  ) throws {
+    switch cover {
+    case let .gain(name, amount):
+      try gain(name, Save.positive(amount))
+    case .lose(let name):
+      let slot = try shell(name)
+      guard count > 1 else {
+        throw LedgerError.lastLayer(name)
+      }
+      remove(at: slot)
+    case let .hurt(name, amount):
+      let slot = try shell(name)
+      let loss = try Save.positive(amount)
+      self[slot].now -= Swift.min(
+        loss, self[slot].now
+      )
+    case let .heal(name, amount):
+      let slot = try shell(name)
+      let gain = try Save.positive(amount)
+      let layer = self[slot]
+      self[slot].now += Swift.min(
+        gain, layer.full - layer.now
+      )
+    }
+  }
+
+  /// Where the layer named `name` is.
+  private func shell(
+    _ name: String
+  ) throws -> Int {
+    guard let slot = slot(of: name) else {
+      throw LedgerError.missing(name)
+    }
+    return slot
+  }
+
+  /// Makes the layer `name` larger by
+  /// `amount`, with as much more in it; a
+  /// new one goes on the outside, whole.
+  private mutating func gain(
+    _ name: String,
+    _ amount: Int
+  ) throws {
+    if let slot = slot(of: name) {
+      let room = Layer.ceiling
+        - self[slot].full
+      let more = Swift.min(amount, room)
+      self[slot].full += more
+      self[slot].now += more
+      return
+    }
+    let short = name.cut(
+      to: Layer.nameLength
+    )
+    guard !short.isEmpty else {
+      throw LedgerError.missing(name)
+    }
+    guard count < Layer.most else {
+      throw LedgerError.tooMany(short)
+    }
+    let size = Swift.min(
+      amount, Layer.ceiling
+    )
+    insert(Layer(short, size), at: 0)
+  }
+}
+
+extension Save {
+  /// What's left in every layer of the
+  /// character's.
+  var health: Int { layers.left }
 
   /// Takes `amount` of harm, from the
   /// outermost layer in; what's past the
@@ -122,113 +239,14 @@ extension Save {
     )
   }
 
-  /// Takes `amount` off the layers at
-  /// `slots`, one after another, and gives
-  /// what each lost as changes; what's past
-  /// the last of them is lost.
+  /// Takes `amount` off the character's
+  /// layers at `slots`, and gives what each
+  /// lost as changes.
   mutating func lose(
     _ amount: Int,
     over slots: [Int]
   ) -> [Effect] {
-    var left = amount
-    var lost: [Effect] = []
-    for slot in slots {
-      let loss = min(left, layers[slot].now)
-      guard loss > 0 else {
-        continue
-      }
-      layers[slot].now -= loss
-      left -= loss
-      lost.append(
-        .layer(
-          .hurt(
-            layer: layers[slot].name,
-            amount: loss
-          )
-        )
-      )
-    }
-    return lost
-  }
-
-  /// Mends `amount`, from the innermost
-  /// layer out; what's past whole is lost.
-  mutating func mend(_ amount: Int) {
-    var left = amount
-    for slot in layers.indices.reversed() {
-      let layer = layers[slot]
-      let gain = min(
-        left, layer.full - layer.now
-      )
-      layers[slot].now += gain
-      left -= gain
-    }
-  }
-
-  mutating func apply(
-    _ cover: Cover
-  ) throws {
-    switch cover {
-    case let .gain(name, amount):
-      try layer(name, Self.positive(amount))
-    case .lose(let name):
-      let slot = try shell(name)
-      guard layers.count > 1 else {
-        throw LedgerError.lastLayer(name)
-      }
-      layers.remove(at: slot)
-    case let .hurt(name, amount):
-      let slot = try shell(name)
-      let loss = try Self.positive(amount)
-      layers[slot].now -= min(
-        loss, layers[slot].now
-      )
-    case let .heal(name, amount):
-      let slot = try shell(name)
-      let gain = try Self.positive(amount)
-      let layer = layers[slot]
-      layers[slot].now += min(
-        gain, layer.full - layer.now
-      )
-    }
-  }
-
-  /// Where the layer named `name` is.
-  private func shell(
-    _ name: String
-  ) throws -> Int {
-    guard let slot = layers.slot(of: name)
-    else {
-      throw LedgerError.missing(name)
-    }
-    return slot
-  }
-
-  /// Makes the layer `name` larger by
-  /// `amount`, with as much more in it; a
-  /// new one goes on the outside, whole.
-  private mutating func layer(
-    _ name: String,
-    _ amount: Int
-  ) throws {
-    if let slot = try? shell(name) {
-      let room = Layer.ceiling
-        - layers[slot].full
-      let more = min(amount, room)
-      layers[slot].full += more
-      layers[slot].now += more
-      return
-    }
-    let short = name.cut(
-      to: Layer.nameLength
-    )
-    guard !short.isEmpty else {
-      throw LedgerError.missing(name)
-    }
-    guard layers.count < Layer.most else {
-      throw LedgerError.tooMany(short)
-    }
-    let size = min(amount, Layer.ceiling)
-    layers.insert(Layer(short, size), at: 0)
+    layers.lose(amount, over: slots)
+      .map(Effect.layer)
   }
 }

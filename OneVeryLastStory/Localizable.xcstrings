@@ -55,6 +55,9 @@
     "%@: %@": {
       "comment": "An item the story moved, or a need it met, e.g. Dagger: in your hand; Hunger: Well fed."
     },
+    "%@: %lld of %lld": {
+      "comment": "A crowd's name as a heading, with how many still stand, e.g. Hounds: 3 of 4."
+    },
     "%@: %@ for now": {
       "comment": "Under a skill: a need takes this off it, e.g. Peckish: −2 for now."
     },
@@ -385,6 +388,9 @@
     "The lock clicks open. Inside are five gold coins and a coil of rope. You take them and climb the stairs.": {},
     "The narrator is writing…": {},
     "The people, animals and important things you meet, and every roll of the dice, are noted here as the story goes.": {},
+    "The stranger": {
+      "comment": "The sample story: whom the dagger hits, before what it was, e.g. The stranger · Your dagger: harm 3."
+    },
     "The stranger laughs, blows out the candle, and is gone.": {},
     "The tower is quiet. Only the rain is left.": {},
     "They bite the coin, smile, and press a lucky charm into your hand. Then they are gone.": {},
@@ -546,6 +552,9 @@
     },
     "It wears at you as time passes, until the story ends it.": {
       "comment": "Character screen, under the lasting harm."
+    },
+    "your dagger": {
+      "comment": "The sample story: what hits the stranger, in a line on the harm it did."
     },
     "the top step": {
       "comment": "The sample story: what the character falls on, as it hurts them."

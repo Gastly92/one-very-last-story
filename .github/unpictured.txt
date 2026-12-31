@@ -126,7 +126,8 @@ CampaignView.swift
   run { try runner.discard(campaign) }
   busy = true
   Task {
-  problem = await TurnRunner.run(work)
+  problem = await stage.run(
+  work, with: runner, in: campaign
   busy = false
 
 # Taps: a toolbar button opens its screen

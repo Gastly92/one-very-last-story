@@ -189,7 +189,7 @@ final class PartyTests: XCTestCase {
     XCTAssertThrowsError(try tool.effect())
     tool = ToolEffect(.join(" "))
     XCTAssertThrowsError(try tool.effect())
-    XCTAssertNil(Trade(.heal(1)))
+    XCTAssertNil(Trade(.limit(1)))
   }
 
   /// Receipts name the companion, and the

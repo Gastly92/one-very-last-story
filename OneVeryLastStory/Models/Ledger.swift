@@ -37,9 +37,9 @@ extension Save {
     case .hurt(let amount):
       harm(try Self.positive(amount))
     case .heal(let amount):
-      mend(try Self.positive(amount))
+      layers.mend(try Self.positive(amount))
     case .layer(let cover):
-      try apply(cover)
+      try layers.apply(cover)
     case .afflict(let condition):
       try afflict(condition)
     case .relieve(let name):
@@ -47,16 +47,23 @@ extension Save {
     case .need(let want):
       try apply(want)
     case .join(let who):
-      _ = try joining(who)
+      try joining(who)
     case .leave(let who):
-      party.remove(at: try seat(who))
+      try depart(who)
+    case .enter(let newcomer):
+      try enter(newcomer)
+    case .sheet(let made):
+      // Dropped if they've gone meanwhile.
+      if let seat = seat(of: made.name) {
+        self[keyPath: seat].fill(from: made)
+      }
     case let .ally(who, trade):
       try change(who, trade)
     case .power(let power):
       try apply(power)
     case let .teach(who, power):
-      let slot = try seat(who)
-      try party[slot].apply(power)
+      let seat = try seated(who)
+      try self[keyPath: seat].apply(power)
     case .limit(let most):
       cap(most)
     case let .detail(item, detail):
@@ -78,50 +85,58 @@ extension Save {
     }
   }
 
-  /// Changes what `who` carries. Someone
-  /// given a thing joins the party if they
-  /// weren't in it; to use or move one,
-  /// they must be.
+  /// Changes what `who` carries, or their
+  /// layers. A stranger with no sheet who's
+  /// given a thing joins the party; for
+  /// anything else they need a sheet, and
+  /// to be here. A layer of theirs only
+  /// changes once the Keeper has made them.
   private mutating func change(
     _ who: String,
     _ trade: Trade
   ) throws {
-    var slot = member(who)
-    if case .add = trade {
-      slot = try joining(who)
+    if case .add = trade,
+      seat(of: who) == nil {
+      try joining(who)
     }
-    guard let slot else {
+    let seat = try seated(who)
+    guard !self[keyPath: seat].isAway else {
       throw LedgerError.missing(who)
     }
-    try party[slot].items.apply(trade)
+    switch trade {
+    case .heal(let amount):
+      self[keyPath: seat].layers.mend(
+        try Self.positive(amount)
+      )
+    case .layer(let cover):
+      guard self[keyPath: seat].isMade else {
+        throw LedgerError.missing(cover.name)
+      }
+      try self[keyPath: seat].layers
+        .apply(cover)
+    case .add, .use, .move, .detail:
+      try self[keyPath: seat].items
+        .apply(trade)
+    }
   }
 
-  /// Where `who` is in the party, joining
-  /// it if they weren't in it and there's
-  /// room.
+  /// Has `who` join the party, with their
+  /// sheet if they have one, unless they're
+  /// in it.
   private mutating func joining(
     _ who: String
-  ) throws -> Int {
-    if let slot = member(who) {
-      return slot
+  ) throws {
+    if isAlly(who) {
+      return
     }
     guard party.count < Companion.most else {
       throw LedgerError.tooMany(who)
     }
-    party.append(
-      Companion(name: who, items: [])
-    )
-    return party.count - 1
-  }
-
-  /// Where `who` is in the party.
-  private func seat(
-    _ who: String
-  ) throws -> Int {
-    guard let slot = member(who) else {
-      throw LedgerError.missing(who)
-    }
-    return slot
+    var ally = person(who)
+      ?? Companion(name: who, items: [])
+    ally.isAway = false
+    others.removeAll { $0.key == ally.key }
+    party.append(ally)
   }
 
   static func positive(
@@ -156,6 +171,9 @@ extension [Stack] {
         self[slot] = self[slot]
           .noting(detail.kept)
       }
+    case .heal, .layer:
+      // Not a thing (`Save.change`).
+      break
     }
   }
 

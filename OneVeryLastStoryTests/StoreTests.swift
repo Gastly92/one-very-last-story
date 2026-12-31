@@ -45,6 +45,27 @@ final class StoreTests: XCTestCase {
     XCTAssertTrue(all.isEmpty)
   }
 
+  /// A deleted campaign is gone, so work in
+  /// the background leaves its data alone;
+  /// one never stored isn't.
+  func testDeletedIsGone() throws {
+    let store = try AppStore.open(
+      ModelConfiguration(
+        isStoredInMemoryOnly: true
+      )
+    )
+    let context = store.mainContext
+    let campaign = Campaign.sample(at: .now)
+    XCTAssertFalse(campaign.isGone)
+    context.insert(campaign)
+    try context.save()
+    XCTAssertFalse(campaign.isGone)
+    context.delete(campaign)
+    XCTAssertTrue(campaign.isGone)
+    try context.save()
+    XCTAssertTrue(campaign.isGone)
+  }
+
   /// A campaign and its save survive closing
   /// and reopening the store. Keep a test
   /// like this for each released schema, as

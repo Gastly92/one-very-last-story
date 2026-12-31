@@ -245,7 +245,7 @@ extension ChatGPT {
       Roll costs (settled): \(costs)
 
       The blow it ends on (settled): \
-      \(pending.draft?.blow?.what ?? "none")
+      \(blows(pending.draft))
 
       Your changes: \(own)
       Your summary of the turn: \

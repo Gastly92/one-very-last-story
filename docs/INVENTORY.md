@@ -49,6 +49,12 @@ left without reading the whole chat.
   item a change is (`who`), and handing
   something over uses it from one and
   adds it to the other in one batch.
+  So does anyone else who matters
+  (`Save.others`: foes, strangers, a
+  crowd on one sheet). All of them have
+  layers and skills too, made by the
+  Keeper (`Casting`), and lose layers to
+  the app's dice as the character does.
   The review reads only the character's
   own changes.
 - Pools and skills go through the same
@@ -57,7 +63,7 @@ left without reading the whole chat.
   refused, a `restore` stops at full,
   and `grow`, `learn`, `forget` and
   `rate` (a skill's number) are the
-  narrator's awards. Companions have
+  narrator's awards. Others have
   skills too (`Companion.traits`), with
   no pools. The review
   doesn't read them, but for what a

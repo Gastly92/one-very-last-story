@@ -36,7 +36,7 @@ extension Refused {
     case .invalid(ToolEffect.harm):
       note = """
         `\(name)`: harm isn't a change: end \
-        the turn on a `blow`, or `afflict` \
+        the turn on `blows`, or `afflict` \
         what lasts
         """
     case .invalid(name):
