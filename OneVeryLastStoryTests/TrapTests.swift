@@ -197,7 +197,10 @@ final class TrapTests: XCTestCase {
       id: "t", start: 0, message: "Go"
     )
     pending.spring(
-      PlaceKit.needle, on: "Altar", by: nil
+      PlaceKit.needle,
+      on: "Altar",
+      in: "crypt",
+      by: nil
     )
     let read = try JSONDecoder().decode(
       Pending.self,
@@ -212,7 +215,7 @@ final class TrapTests: XCTestCase {
     let niche = PlaceKit.spot("Niche")
     XCTAssertThrowsError(
       try read.allow(
-        niche, by: nil, isSpot: true
+        niche, by: nil, in: "crypt"
       )
     )
   }
@@ -225,7 +228,10 @@ final class TrapTests: XCTestCase {
     )
     XCTAssertTrue(pending.canDrop)
     pending.spring(
-      PlaceKit.needle, on: "Altar", by: nil
+      PlaceKit.needle,
+      on: "Altar",
+      in: "crypt",
+      by: nil
     )
     pending.strayed = "Moor"
     XCTAssertFalse(pending.canDrop)

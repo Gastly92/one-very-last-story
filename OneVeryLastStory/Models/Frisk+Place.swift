@@ -50,11 +50,17 @@ extension TurnRunner {
           name: place.name, items: []
         ),
         by: backing.who,
-        isSpot: true
+        in: place.key
       )
       turn.look(
         round: place,
-        die(frisk, backing, turn, place.name)
+        die(
+          frisk,
+          backing,
+          turn,
+          place.name,
+          in: place.key
+        )
       )
       return turn
     }
@@ -96,12 +102,18 @@ extension TurnRunner {
     try turn.allow(
       staged[keyPath: now],
       by: backing.who,
-      isSpot: true
+      in: here.world.spot
     )
     try staged[keyPath: now].reach()
     let spot = here[keyPath: seat]
     turn.settle(
-      die(frisk, backing, turn, spot.name),
+      die(
+        frisk,
+        backing,
+        turn,
+        spot.name,
+        in: here.world.spot
+      ),
       of: spot,
       1,
       after: turn.trades(on: save)
@@ -183,7 +195,10 @@ extension TurnRunner {
         .map({ here[keyPath: $0] }),
         let trap = spot.missed(at: 0) {
         next.spring(
-          trap, on: spot.name, by: nil
+          trap,
+          on: spot.name,
+          in: here.world.spot,
+          by: nil
         )
       }
       return try work(next)
@@ -212,18 +227,6 @@ extension TurnRunner {
       kept.told = save.pending?.told ?? []
       return kept
     }
-  }
-}
-
-extension World {
-  /// What the Keeper still has to do for the
-  /// place at hand.
-  var lacking: Site.Need? {
-    guard let here else {
-      return .here
-    }
-    return here.isFilled
-      ? nil : .filling(here)
   }
 }
 
@@ -280,12 +283,14 @@ extension Pending {
     )
   }
 
-  /// Sets off `trap`, on the spot `name`: it
-  /// hits whoever rolled `die`, or the
-  /// character, when the turn ends.
+  /// Sets off `trap`, on `name` (a spot of
+  /// `place`, or a person): it hits whoever
+  /// rolled `die`, or the character, when
+  /// the turn ends.
   mutating func spring(
     _ trap: Secret,
     on name: String,
+    in place: String?,
     by die: Roll?
   ) {
     var blow = Blow(
@@ -305,8 +310,7 @@ extension Pending {
         .search(
           Found(
             who: name,
-            isSpot: die?.search?.isSpot
-              != false,
+            place: place,
             members: die == nil ? 0 : 1,
             traps: [trap.stack.item]
           )
@@ -338,7 +342,7 @@ extension Pending {
           .search(
             Found(
               who: spot.name,
-              isSpot: true,
+              place: place.key,
               members: 0,
               signs: signs
             )

@@ -229,6 +229,16 @@ private extension Setting {
 }
 
 extension World {
+  /// What the Keeper still has to do for the
+  /// place at hand.
+  var lacking: Site.Need? {
+    guard let here else {
+      return .here
+    }
+    return here.isFilled
+      ? nil : .filling(here)
+  }
+
   /// What's still to be made around the
   /// character, soonest needed first.
   var next: Site.Need? {

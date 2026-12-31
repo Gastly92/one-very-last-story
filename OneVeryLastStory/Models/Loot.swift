@@ -123,8 +123,7 @@ extension Pending {
       $0.names.contains(name)
     }
     let owners = found.map {
-      $0.isSpot ? Trading.spot($0.who)
-        : $0.who.lowercased()
+      Trading.owner($0.who, in: $0.place)
     }
     let prior = found.first?.prior ?? []
     return Loot(owners, trades.of(name))
@@ -141,8 +140,8 @@ private extension Sweep {
 
 /// Some of a thing someone (the character:
 /// no name) gains, or gives up or uses. Both
-/// names are folded; a spot's is told from a
-/// person's (`spot`).
+/// names are folded; a spot's has its place
+/// with it (`owner`).
 struct Trading:
   Codable, Equatable, Sendable {
   let who: String
@@ -167,18 +166,24 @@ struct Trading:
     self.isGain = isGain
   }
 
-  /// What the spot `name` goes by here: no
-  /// person's name has a line break.
-  static func spot(
-    _ name: String
+  /// What `name`, a spot of `place` or a
+  /// person, goes by here: no person's name
+  /// has a line break.
+  static func owner(
+    _ name: String,
+    in place: String?
   ) -> String {
-    "\n" + name.lowercased()
+    let key = name.lowercased()
+    return place.map { $0 + "\n" + key }
+      ?? key
   }
 }
 
 private extension Owned {
   var trading: Trading? {
-    let owner = spot.map(Trading.spot)
+    let owner = spot.map {
+      Trading.owner($0, in: place)
+    }
     return switch effect {
     case let .add(item, count):
       Trading("", item, count, isGain: true)

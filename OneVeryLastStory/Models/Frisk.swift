@@ -29,8 +29,9 @@ struct Frisk: Equatable, Sendable {
 struct Sweep: Codable, Equatable, Sendable {
   /// Whose things they are.
   let who: String
-  /// Whether it's a spot, not a person.
-  var isSpot = false
+  /// The key of the place it's a spot of;
+  /// `nil` if it's a person.
+  var place: String?
   var found: [Stack] = []
   /// Whether it was open: nothing to do
   /// unnoticed.
@@ -131,20 +132,20 @@ extension Pending {
   }
 
   /// Throws `Refused` if `searcher` went
-  /// through `person` (or a spot, `isSpot`)
+  /// through `person` (or a spot of `place`)
   /// in this turn already: no rolling until
   /// it's found. So it does once a trap
   /// went off on them.
   func allow(
     _ person: Companion,
     by searcher: String?,
-    isSpot: Bool = false
+    in place: String? = nil
   ) throws {
     try spared(searcher)
     let isDone = rolls.contains {
       $0.who == searcher
         && $0.search?.who == person.name
-        && $0.search?.isSpot == isSpot
+        && $0.search?.place == place
     }
     guard isDone, person.count == 1 else {
       return
@@ -173,7 +174,12 @@ extension Pending {
     )
     if die.passed,
       let trap = one.missed(at: die.total) {
-      spring(trap, on: one.name, by: die)
+      spring(
+        trap,
+        on: one.name,
+        in: die.search?.place,
+        by: die
+      )
       return
     }
     let seen = die.passed ? one.hidden(
@@ -194,8 +200,7 @@ extension Pending {
         .search(
           Found(
             who: one.name,
-            isSpot: die.search?.isSpot
-              == true,
+            place: die.search?.place,
             items: found.map(\.stack.item),
             members: many,
             traps: traps,
@@ -303,12 +308,13 @@ extension TurnRunner {
   }
 
   /// The die for `frisk`, of what's called
-  /// `name`.
+  /// `name`: a spot, if it's in `place`.
   func die(
     _ frisk: Frisk,
     _ backing: (who: String?, skill: Trait?),
     _ turn: Pending,
-    _ name: String
+    _ name: String,
+    in place: String? = nil
   ) -> Roll {
     let play = turn.play(or: frisk.play)
     return Roll(
@@ -323,7 +329,7 @@ extension TurnRunner {
       play: play == 0 ? nil : play,
       search: Sweep(
         who: name,
-        isSpot: frisk.isSpot,
+        place: place,
         isOpen: frisk.target == nil
       )
     )

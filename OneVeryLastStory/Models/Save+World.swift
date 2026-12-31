@@ -36,8 +36,17 @@ extension Save {
   func nook(
     _ name: String
   ) -> WritableKeyPath<Self, Companion>? {
-    guard let slot = world.spot
-      .flatMap(world.slot)
+    world.spot.flatMap {
+      nook(name, in: $0)
+    }
+  }
+
+  /// Where the spot `name` of `place` is.
+  func nook(
+    _ name: String,
+    in place: String
+  ) -> WritableKeyPath<Self, Companion>? {
+    guard let slot = world.slot(of: place)
     else { return nil }
     let key = name.lowercased()
     return world.places[slot].spots
@@ -191,9 +200,11 @@ extension Effect {
 }
 
 /// A change with the spot of the place at
-/// hand it's to, by key, if it's to one.
+/// hand it's to, if it's to one: the keys
+/// of both.
 struct Owned {
   let effect: Effect
+  let place: String?
   let spot: String?
 
   /// The spot, if the change takes something
@@ -221,6 +232,7 @@ extension Save {
     return effects.map { effect in
       let one = Owned(
         effect: effect,
+        place: now.world.spot,
         spot: now.spot(of: effect)
       )
       now = (try? now.applying([effect]))
