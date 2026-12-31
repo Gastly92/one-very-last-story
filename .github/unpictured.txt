@@ -133,7 +133,6 @@ CampaignView.swift
 # question before the end (UI tests).
 CrossroadsView.swift
   isEnding = true
-  Path.end.label, role: .destructive
   choose(.end)
 
 # Taps: a toolbar button opens its screen
