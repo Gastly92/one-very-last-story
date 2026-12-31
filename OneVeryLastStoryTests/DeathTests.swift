@@ -39,7 +39,7 @@ final class DeathTests: XCTestCase {
       [guarding],
       fates: [
         Fate(
-          isFinal: false,
+          isDead: false,
           reason: "Brave.",
           condition: wound
         ),
@@ -120,7 +120,7 @@ final class DeathTests: XCTestCase {
         [guarding],
         fates: [
           Fate(
-            isFinal: true, reason: "Why?"
+            isDead: true, reason: "Why?"
           ),
         ]
       ),
@@ -182,7 +182,7 @@ final class DeathTests: XCTestCase {
     let die = FakeDie([8])
     try await leaveUnruled(game, die)
     let fate = Fate(
-      isFinal: false, reason: ""
+      isDead: false, reason: ""
     )
     let next = harm.runner(
       [
@@ -281,6 +281,6 @@ private struct SlowSentence: Reviewer {
 
   func sentence(_: Trial) async -> Fate {
     await gate.pass()
-    return Fate(isFinal: true, reason: "")
+    return Fate(isDead: true, reason: "")
   }
 }

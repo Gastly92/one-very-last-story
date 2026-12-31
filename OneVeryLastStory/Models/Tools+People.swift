@@ -6,6 +6,9 @@ struct FinishCall: Codable {
   var met: [ToolFigure]?
   var blows: [ToolBlow]?
   var play: Int?
+  /// The name of the character, if they
+  /// died.
+  var fallen: String?
 }
 
 extension FinishCall {
@@ -44,6 +47,23 @@ extension ToolEffect {
   init(making made: Companion) {
     kind = "sheet"
     who = made.name
+  }
+
+  /// A change that only names someone.
+  init(_ kind: String, _ who: String) {
+    self.kind = kind
+    self.who = who
+  }
+
+  /// Bringing someone back, or the app's own
+  /// word that it's too late.
+  init(raising soul: Soul) {
+    switch soul {
+    case .back(let name):
+      self.init("revive", name)
+    case .lost(let name):
+      self.init("lost", name)
+    }
   }
 
   init(entering newcomer: Newcomer) {

@@ -33,7 +33,8 @@ extension TurnRunner {
           gist: ending.gist,
           met: ending.met,
           blow: turn.judged(ending.blow),
-          strikes: aimed.strikes
+          strikes: aimed.strikes,
+          fallen: ending.fallen
         ),
         on: save
       )

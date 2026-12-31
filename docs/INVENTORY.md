@@ -57,6 +57,14 @@ left without reading the whole chat.
   the app's dice as the character does.
   The review reads only the character's
   own changes.
+- A character who dies (`Save.lives`)
+  leaves their things where they fell, on
+  a sheet of their own in `Save.others`.
+  The player may go on with someone
+  else's sheet. A `revive` uses up what
+  the way back takes, in one batch, only
+  in time and only once, and the review
+  must read it too.
 - Pools and skills go through the same
   ledger (`Save.pools`, `Save.traits`):
   a `spend` the pool can't pay is

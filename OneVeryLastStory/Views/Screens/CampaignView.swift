@@ -16,7 +16,9 @@ import SwiftUI
 /// happens; an unfinished turn can be
 /// finished, or dropped if nothing was
 /// rolled. The reviewer's question waits
-/// for the player's answer. A save that
+/// for the player's answer. After a death
+/// it offers what's open (`Crossroads`),
+/// and waits. A save that
 /// can't be read shows an error and is left
 /// alone.
 struct CampaignView: View {
@@ -97,7 +99,7 @@ struct CampaignView: View {
           }
         }
     }
-    .toolbar { toolbar }
+    .toolbar { StoryToolbar(open: open) }
     .navigationDestination(item: $page) {
       ToolbarPageView(
         page: $0, save: save, in: campaign
@@ -112,7 +114,11 @@ struct CampaignView: View {
   ) -> some View {
     List {
       Section {
-        ForEach(lines) { line($0) }
+        ForEach(lines) {
+          StoryLine(
+            line: $0, height: rowHeight
+          )
+        }
       } header: {
         Text("Story")
       } footer: {
@@ -123,6 +129,12 @@ struct CampaignView: View {
       if !ideas.isEmpty {
         picks(ideas)
       }
+      if let roads = roads(save) {
+        CrossroadsView(
+          roads: roads, choose: take
+        )
+        .disabled(busy)
+      }
       StoryEnd()
     }
     .thinRows()
@@ -130,21 +142,6 @@ struct CampaignView: View {
     // Dragging the story puts the
     // keyboard away.
     .scrollDismissesKeyboard(.immediately)
-  }
-
-  private func line(
-    _ line: Line
-  ) -> some View {
-    let kind = line.kind
-    let small = kind == .detail
-    return Text(line.text)
-      .font(small ? .footnote : .body)
-      .italic(kind == .player)
-      .foregroundStyle(
-        kind == .narration
-          ? .primary : .secondary
-      )
-      .frame(minHeight: rowHeight)
   }
 
   /// The suggestions: a tap plays one;
@@ -182,7 +179,8 @@ struct CampaignView: View {
       if busy, save.pending != nil {
         writing
       } else if save.pending != nil
-        || !save.isOver {
+        || !save.isOver
+        || save.waiting != nil && !isReady {
         next(save)
       }
     }
@@ -217,38 +215,6 @@ struct CampaignView: View {
     }
   }
 
-  /// The character, skills, journal and
-  /// how the story is told. Each puts the
-  /// keyboard away first (`open`).
-  @ToolbarContentBuilder
-  private var toolbar: some ToolbarContent {
-    ToolbarItemGroup(
-      placement: .primaryAction
-    ) {
-      Button(
-        "Character", systemImage: "person"
-      ) {
-        open(.character)
-      }
-      Button(
-        "Skills", systemImage: "sparkles"
-      ) {
-        open(.skills)
-      }
-      Button(
-        "Journal", systemImage: "book"
-      ) {
-        open(.journal)
-      }
-      Button(
-        "How it’s told",
-        systemImage: "slider.horizontal.3"
-      ) {
-        open(.style)
-      }
-    }
-  }
-
   /// Opens a toolbar screen with the
   /// keyboard put away: left up, it came
   /// back on the way back and covered the
@@ -275,6 +241,16 @@ struct CampaignView: View {
     run {
       try await runner.submit(
         idea, in: campaign
+      )
+    }
+  }
+
+  /// Goes on after a death as the player
+  /// chose.
+  private func take(_ path: Path) {
+    run {
+      try await runner.choose(
+        path, in: campaign
       )
     }
   }
@@ -353,11 +329,24 @@ private extension CampaignView {
   /// turns can't be played yet.
   func shown(_ save: Save) -> [String] {
     guard save.pending == nil, !save.isOver,
-      canPlay, !needsNotice
+      isReady
     else { return [] }
     return Suggestions.shown(
       save.suggestions, count: count
     )
+  }
+
+  /// What the player can choose after a
+  /// death, once turns can be played.
+  func roads(_ save: Save) -> Crossroads? {
+    save.pending == nil && isReady
+      ? save.crossroads : nil
+  }
+
+  /// Whether turns can be played, and the
+  /// plan notice was read.
+  var isReady: Bool {
+    canPlay && !needsNotice
   }
 
   /// A row's least height (`thinRows`).

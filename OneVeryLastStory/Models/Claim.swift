@@ -16,12 +16,13 @@ extension ReviewRequest {
   func problem(
     with review: Review
   ) -> String? {
-    guard case let .changes(_, _, _, wards)
-      = review
+    guard case let .changes(
+      _, _, _, asides
+    ) = review
     else { return nil }
-    return foes.problem(with: wards).map {
-      "the review: \($0)"
-    }
+    return foes
+      .problem(with: asides.wards)
+      .map { "the review: \($0)" }
   }
 }
 

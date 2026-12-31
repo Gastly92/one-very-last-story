@@ -1,12 +1,16 @@
 /// The judge's ruling on a character with
 /// nothing left in any layer (since 0.9.0).
 struct Fate: Codable, Equatable, Sendable {
-  /// Whether the story ends here; otherwise
-  /// they live, barely.
-  let isFinal: Bool
+  /// Whether they die; otherwise they live,
+  /// barely.
+  let isDead: Bool
   let reason: String
   /// The harm that lasts, if they live.
   var condition: Condition?
+  /// The way back the judge allows, if the
+  /// Keeper named one (since 0.12.0);
+  /// `nil`: the death is final.
+  var way: Way?
 }
 
 /// What the judge sees of a turn that may
@@ -19,6 +23,8 @@ struct Trial: Sendable {
   let text: [String]
   let hits: [Hit]
   let plea: String
+  /// The way back the Keeper named, if any.
+  var way: Way?
 }
 
 /// A turn's harm once it's rolled. Kept

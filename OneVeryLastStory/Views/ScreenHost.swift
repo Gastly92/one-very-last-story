@@ -74,7 +74,7 @@ struct ScreenHost: View {
       .campaignPending, .campaignTelling,
       .campaignQuestion,
       .campaignUnreadable, .campaignEnded,
-      .campaignLong,
+      .campaignLong, .campaignFallen,
       .campaignSignedOut,
       .campaignSignedOutPending,
       .campaignPlanNotice:
@@ -88,7 +88,7 @@ struct ScreenHost: View {
           )
         }
       }
-    case .character:
+    case .character, .characterSeeking:
       NavigationStack {
         FirstCampaign {
           if let save = $0.save {

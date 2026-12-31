@@ -69,7 +69,7 @@ extension TurnRunner {
     _ save: Save,
     in campaign: Campaign
   ) async throws -> Bool {
-    let asked = request(draft, save, pending)
+    let asked = pending.asking(draft, save)
     let read = try await consult(
       asked,
       pending.unguarded(draft, on: save),
@@ -98,19 +98,16 @@ extension TurnRunner {
       try keep(next, in: campaign)
       return true
     case let .changes(
-      effects, evidence, minutes, wards
+      effects, evidence, minutes, asides
     ):
-      turn.hear(minutes, wards)
-      let dispute = Dispute(
-        turn: asked,
-        told: turn.effects,
-        read: effects.filter {
-          !save.isBrief($0)
-        },
-        evidence: evidence
-      )
+      turn.hear(minutes, asides)
       return try await resolve(
-        dispute,
+        turn.dispute(
+          asked,
+          read: effects,
+          evidence,
+          on: save
+        ),
         draft,
         of: turn,
         save,
@@ -332,47 +329,6 @@ extension TurnRunner {
       && stages[slot...].contains(
         where: \.changes
       )
-  }
-
-  /// What the reviewer gets: no proposals,
-  /// receipts or roll costs.
-  private func request(
-    _ draft: Ending,
-    _ save: Save,
-    _ pending: Pending
-  ) -> ReviewRequest {
-    ReviewRequest(
-      message: pending.message,
-      layers: save.layers,
-      items: save.items,
-      rolls: pending.rolls,
-      text: draft.text,
-      answers: pending.answers,
-      party: save.party,
-      conditions: save.conditions,
-      blow: draft.blow?.what,
-      upkeep: save.upkeep,
-      pools: save.pools,
-      untimed: save.untimed,
-      foes: draft.targets(
-        on: (try? save.applying(
-          pending.effects
-        )) ?? save,
-        allied: false
-      )
-    )
-  }
-}
-
-private extension Pending {
-  /// Notes the Keeper's minutes, and its
-  /// defenses for those hurt.
-  mutating func hear(
-    _ time: Int,
-    _ defenses: [Ward]
-  ) {
-    minutes = time.held(to: Upkeep.spans)
-    wards = defenses
   }
 }
 

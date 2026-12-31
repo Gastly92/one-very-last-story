@@ -162,7 +162,7 @@ final class HarmToolTests: XCTestCase {
         outcome: .agreed,
         hits: [drop],
         fate: Fate(
-          isFinal: final, reason: "Why?"
+          isDead: final, reason: "Why?"
         )
       )
       let context = TurnContext(

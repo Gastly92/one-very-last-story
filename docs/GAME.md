@@ -7,13 +7,14 @@ maintainer on 2026-12-28 and 29. Their
 own words on each idea are in
 [Feedback](FEEDBACK.md) (build 25).
 
-Steps 1 (0.8.0), 2 (0.9.0), 3 (0.10.0)
-and 4 (0.11.0) are built, not played yet;
-nothing else here is. "Decided" is
-agreed. What a section marks as proposed
-is Claude's way of doing it, open to
-change when its step is built or played.
-The order of building is at the end.
+Steps 1 (0.8.0), 2 (0.9.0), 3 (0.10.0),
+4 (0.11.0) and 5 (0.12.0) are built, not
+played yet; nothing else here is.
+"Decided" is agreed. What a section marks
+as proposed is Claude's way of doing it,
+open to change when its step is built or
+played. The order of building is at the
+end.
 
 ## Open decisions
 
@@ -542,7 +543,9 @@ asked.
   step 5, which settles how it fits
   with the Keeper naming ways back and
   the Joker not bringing anyone back
-  (G37).
+  (G37). How it fits, settled while
+  building step 5: "The dark bargain" in
+  "Death and after".
 
 ## Who does what
 
@@ -1062,10 +1065,11 @@ blow, the plea, the judge's ruling
 death". Spared leaves one in the
 innermost layer and harm that lasts,
 rolled no more than once an hour. Final
-ends the story there. The rest (the
-Joker, ways back, going on as someone
-else) is for later steps. Proposed, to be
-confirmed:
+ends the story there. Built in 0.12.0:
+ways back and going on as someone else, as
+proposed, to be confirmed by playing (what
+was chosen while building is at the end).
+The Joker is for step 8.
 
 - **What comes before the judge**: a
   blow that leaves nothing in any
@@ -1155,6 +1159,92 @@ confirmed:
   known yet.
 - It adds no request to a turn where
   nobody dies.
+
+**The dark bargain** (G46), settled in
+step 5, proposed until played. It's a way
+back like any other: the Keeper names it,
+the judge allows it, the player chooses
+it, seeing what it leaves. So:
+
+- The Joker never makes a way back or
+  brings anyone back (G37). In step 8 it
+  may only darken one the Keeper named:
+  easier or nearer, at a worse price for
+  good (an oath sworn to an evil power).
+  That is its offer to sway the judge.
+- With no way named, there's no bargain.
+- Until step 8 there's no Joker, but the
+  Keeper is told a price may be dark
+  where the world is.
+
+Chosen while building (0.12.0):
+
+- **When the Keeper is asked**: only when
+  the blow's worst roll could take what's
+  left, or something wears at the
+  character. It isn't told whether they
+  died. One way back is open at a time.
+- **What a way back says**: what must be
+  done, up to four things it uses up,
+  how long there is (an hour to a year),
+  who does it (someone who was with them,
+  or the fallen), what it leaves, and
+  which skill or layer it weakens.
+- **Bringing them back** is a change of
+  the narrator's (`revive`) that the
+  Keeper must read too, like any other.
+  The ledger refuses it without the
+  things, on the player's own sheet. One
+  that comes after the time, by the
+  Keeper's minutes, never counts,
+  whatever was told.
+  If the Keeper's reading can't be used,
+  or they disagree and the judge's ruling
+  can't, the turn is kept to be tried
+  again: no one comes back unread.
+- **They come back** with half of their
+  innermost layer, the rest broken, their
+  lasting harm gone, their pools and
+  needs as they were, the weakened skill
+  2 lower (or the layer a quarter
+  smaller) and the mark as a passive. The
+  mark is always added, beside a skill of
+  the same name or past the most they can
+  learn. The
+  player has them again, and whoever
+  sought the way travels with them.
+- **Whom to go on as**: anyone with a
+  sheet who's still in the fight, met
+  earlier or not; no crowds. Someone only
+  in the Journal has no sheet, so isn't
+  offered: nothing is made up. The
+  choice is one tap, and the Keeper makes
+  a sheet still missing first.
+- **A foe or a stranger** doesn't get the
+  fallen's companions, and no one looks
+  for a way back any more.
+- **Pools, needs and the carrying limit**
+  aren't on other people's sheets, so
+  someone new starts without; the
+  narrator can give them.
+- **Bonds in the Journal** were the
+  fallen's. They're cleared for someone
+  new, told to the narrator, and put back
+  if the fallen return, who takes on none
+  of the seeker's.
+- **The fallen's things** lie with them,
+  and can be taken like anyone's. What's
+  taken isn't there when they return.
+- **A second death on the way back** is
+  final. If whoever seeks it dies, a
+  companion can carry on the search.
+- **With no one to go on as and no way
+  back**, the story ends, as before.
+- **The end** asks once more, as it can't
+  be undone.
+- **The character's name**: the app didn't
+  have one, so the narrator gives it as it
+  tells the death.
 
 ## How a turn runs
 
@@ -1577,7 +1667,8 @@ rules sent to the models. Version
    made by the Keeper (G17), blows
    for anyone, fights in exchanges,
    crowds on one sheet.
-5. **Death and after** (G42, G43).
+5. **Death and after** (G42, G43, G46).
+   Built in 0.12.0, not played yet.
    Ways back, and going on as someone
    else, once others have sheets to
    take over.
@@ -1604,10 +1695,6 @@ Decided later, when its step comes:
 - Times of peace (G32): not designed.
 - A full sheet for everyone in a crowd
   (G22): maybe a setting.
-- How the dark bargain (G46) fits with
-  the Keeper naming ways back and the
-  Joker not bringing anyone back
-  (step 5).
 - The numbers (how long a need lasts,
   die sizes, how often the Joker
   stirs): starting values with each

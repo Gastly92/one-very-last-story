@@ -72,6 +72,21 @@ extension [Trait] {
     append(entry)
   }
 
+  /// `name`, or with a number if an entry
+  /// has it.
+  func free(_ name: String) -> String {
+    // Room for the number.
+    let short = name
+      .cut(to: Trait.nameLength - 4)
+    var title = short
+    var count = 1
+    while (try? slot(of: title)) != nil {
+      count += 1
+      title = "\(short) \(count)"
+    }
+    return title
+  }
+
   mutating func forget(
     _ name: String
   ) throws {

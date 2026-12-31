@@ -173,7 +173,7 @@ final class ConditionTests: XCTestCase {
       ScriptTable(
         [Guarding()],
         fates: [
-          Fate(isFinal: true, reason: ""),
+          Fate(isDead: true, reason: ""),
         ],
         read: .changes(
           [], evidence: "", minutes: 1

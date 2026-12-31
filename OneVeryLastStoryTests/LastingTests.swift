@@ -100,7 +100,7 @@ final class LastingTests: XCTestCase {
         .relieve("Chill"),
       ],
       worn: ["Chill": 2],
-      fate: Fate(isFinal: true, reason: "")
+      fate: Fate(isDead: true, reason: "")
     )
     save.pending = pending
     let data = try JSONEncoder().encode(save)

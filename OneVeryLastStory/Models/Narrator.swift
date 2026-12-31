@@ -40,6 +40,9 @@ struct Ending: Codable, Equatable,
   /// The harm it ends on for anyone else,
   /// one each at most (since 0.11.0).
   var strikes: [Blow]?
+  /// The character's name, if the turn tells
+  /// their death (since 0.12.0).
+  var fallen: String?
 
   /// All of it, the character's first.
   var blows: [Blow] {

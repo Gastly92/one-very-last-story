@@ -713,6 +713,18 @@ As of 2026-12-19:
   leaves a foe no defense ends them at
   once, if the Keeper or the judge
   agrees. Not uploaded.
+- PR 7e: 0.12.0. Step 5 of
+  [More game](GAME.md): death and after
+  (G42, G43, G46). When the character
+  dies, the story waits. If the Keeper
+  named a way back and the judge allowed
+  it, the player can try it, as a
+  companion or as the fallen, against the
+  clock and at a price. Or they go on as
+  someone else with a sheet, the one who
+  did it included, or end the story. The
+  dark bargain waits for the Joker. Not
+  uploaded.
 
 ### Next (proposed order)
 
@@ -921,7 +933,7 @@ each finished turn over the same route
 (`Models/ChatGPTCorrection.swift`); the
 scripted sample keeps the turn.
 
-### More game (agreed; 4 steps built)
+### More game (agreed; 5 steps built)
 
 The maintainer, playing build 25
 (2026-12-27, in their words in
@@ -941,11 +953,12 @@ requests are in
 [More game: the plan](GAME.md). Step 1,
 strengths and rolls for several at once
 (0.8.0), step 2, damage and defense
-(0.9.0), step 3, needs (0.10.0), and
-step 4, sheets for companions and foes
-(0.11.0), are built and not played yet;
-step 5 (death and after) waits for the
-maintainer's go-ahead.
+(0.9.0), step 3, needs (0.10.0), step 4,
+sheets for companions and foes (0.11.0),
+and step 5, death and after (0.12.0), are
+built and not played yet; step 6 (what
+people hide) waits for the maintainer's
+go-ahead.
 
 ### Faster turns (to try)
 
@@ -1117,6 +1130,15 @@ Only 1 applies there.
     and a turn in a fight doesn't take
     much longer than others ("How turns
     went").
+  - [ ] On 0.12.0, when a character dies:
+    the choices fit the story and are
+    clear; a way back is rare, hard and
+    fits the world; the narrator doesn't
+    hand it over, says how time goes, and
+    brings them back only once it's done;
+    going on as a companion or a foe
+    reads as them, not as the one who
+    died; and deaths stay rare.
   - [ ] Seen in a build 25 screenshot,
     not asked for: the story shows a
     line's `**` as typed ("**You got

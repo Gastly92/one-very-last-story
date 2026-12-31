@@ -40,6 +40,13 @@ struct Mark: Codable, Equatable, Sendable {
     /// second look couldn't be used: the
     /// corrected turn stood.
     case lapsed
+
+    /// Whether the narrator's word stood
+    /// for want of a usable answer.
+    var isBlind: Bool {
+      [.fallback, .unread, .lapsed]
+        .contains(self)
+    }
   }
 
   /// Someone besides the reviewer whose
@@ -201,13 +208,19 @@ private extension Fate {
   /// judge's ruling, with its reason, which
   /// isn't translated.
   var title: String {
-    isFinal
+    guard isDead else {
+      return String(localized: """
+        Judge spared you: \(reason)
+        """)
+    }
+    return way == nil
       ? String(localized: """
         Judge ruled the death final: \
         \(reason)
         """)
       : String(localized: """
-        Judge spared you: \(reason)
+        Judge allowed a way back: \
+        \(reason)
         """)
   }
 }

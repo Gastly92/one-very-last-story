@@ -59,8 +59,8 @@ and leaving things behind.
    (strengths and rolls for several,
    0.8.0; damage and defense, 0.9.0;
    needs, 0.10.0; sheets for companions
-   and foes, 0.11.0) are built, not
-   played yet.
+   and foes, 0.11.0; death and after,
+   0.12.0) are built, not played yet.
    - **Hunger.** "Over time your
      character gets hungry and needs to
      eat." "Eating it didn't do much of
