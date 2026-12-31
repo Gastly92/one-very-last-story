@@ -242,9 +242,7 @@ extension TurnRunner {
     else { return false }
     turn.stages = staged
     guard
-      (try? turn.check(
-        taking: correction.effects
-      )) != nil
+      (try? turn.check()) != nil
     else { return false }
     let places = correction.places ?? []
     for (slot, place) in zip(

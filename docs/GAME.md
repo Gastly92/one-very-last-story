@@ -1567,8 +1567,12 @@ building, open to change:
   becomes of the turn's other changes in
   a correction or the judge's ruling.
 - **Taking it** is a change like any
-  hand-over. The app refuses a found
-  thing gained while it's still on them.
+  hand-over. In the turn it's found, the
+  app refuses anyone more of it than was
+  taken from whoever had it, whether the
+  narrator, a correction or the judge
+  says so. In later turns it's theirs
+  like the rest of their things.
 - **The Keeper's check** and the judge see
   what's hidden, so a turn that tells of
   finding what no search found is put

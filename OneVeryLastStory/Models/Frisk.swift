@@ -26,6 +26,9 @@ struct Sweep: Codable, Equatable, Sendable {
   /// Whether it was open: nothing to do
   /// unnoticed.
   var isOpen = true
+  /// How many of each thing the turn had
+  /// anyone gain before it, if any (`Loot`).
+  var prior: [String: Int]?
 
   /// E.g. "brass key, coins ×3".
   var things: String {
@@ -125,35 +128,6 @@ extension Pending {
     )
   }
 
-  /// Throws `Refused` if `effects` have
-  /// someone gain a thing a search found
-  /// that's still on whoever had it.
-  func check(
-    taking effects: [Effect]
-  ) throws {
-    let found = rolls.compactMap(\.search)
-      .flatMap(\.found)
-      .map(\.item.folded)
-    let used = (self.effects + effects)
-      .compactMap(\.given)
-    let gained = effects
-      .compactMap(\.gained)
-      .first {
-        found.contains($0.folded)
-          && !used.contains($0.folded)
-      }
-    if let gained {
-      throw Refused(
-        note: """
-          `change`: \(gained) is still on \
-          the one searched: `use` it from \
-          them (`who`) in the same `change`
-          """,
-        cause: LedgerError.missing(gained)
-      )
-    }
-  }
-
   /// Notes `die`, a search of `members` of
   /// `one`, with what it finds.
   mutating func settle(
@@ -169,6 +143,8 @@ extension Pending {
     ) : []
     var kept = die
     kept.search?.found = found.map(\.stack)
+    kept.search?.prior = gains.isEmpty
+      ? nil : gains
     rolls.append(kept)
     meet(
       [
@@ -211,29 +187,6 @@ private extension Stage {
   var isMeeting: Bool {
     isCost
       && effects.allSatisfy(\.isMeeting)
-  }
-}
-
-private extension Effect {
-  /// The thing someone gains by it.
-  var gained: String? {
-    switch self {
-    case let .add(item, _),
-      let .ally(_, .add(item, _)):
-      item
-    default:
-      nil
-    }
-  }
-
-  /// The thing someone else gives up by it,
-  /// folded.
-  var given: String? {
-    if case let .ally(_, .use(item, _))
-      = self {
-      return item.folded
-    }
-    return nil
   }
 }
 

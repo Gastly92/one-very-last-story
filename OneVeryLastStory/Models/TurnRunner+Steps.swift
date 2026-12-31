@@ -71,6 +71,7 @@ extension TurnRunner {
     var next = pending
     let cost = request.cost
     if !cost.isEmpty {
+      try pending.check(taking: cost)
       _ = try staged.taking(
         cost, for: "the cost of `roll`"
       )

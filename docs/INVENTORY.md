@@ -64,9 +64,10 @@ left without reading the whole chat.
   (`Frisk`) is rolled by the app, moves
   what it finds among their items and
   says only that. Taking it is then a
-  hand-over like any other, and the app
-  refuses it gained without the other
-  side.
+  hand-over like any other. In the turn
+  it's found, the app refuses anyone more
+  of it than was taken from whoever had
+  it (`Loot`).
 - A character who dies (`Save.lives`)
   leaves their things where they fell, on
   a sheet of their own in `Save.others`.
