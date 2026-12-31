@@ -172,7 +172,8 @@ final class SurveyTests: XCTestCase {
   /// Nothing the story has settled since is
   /// changed.
   func testFits() throws {
-    let save = try kit.save()
+    var save = try kit.save()
+    save.world.lay(Place(name: "Attic"))
     let bare = try kit.save(
       in: PlaceKit.bare
     )
@@ -206,6 +207,10 @@ final class SurveyTests: XCTestCase {
     let need = Site.Need.beyond([])
     XCTAssertEqual(
       fits(need, [cave, some[0]], save), 1
+    )
+    // Someone else had the attic meanwhile.
+    XCTAssertEqual(
+      fits(need, [cave], try kit.save()), 0
     )
     var told = save
     told.intro = ["They speak of the attic."]

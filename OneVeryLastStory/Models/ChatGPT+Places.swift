@@ -26,8 +26,9 @@ extension ChatGPT {
     with the spot as `who`. To take \
     something from a spot, `use` it from \
     the spot (`who`) and `add` it to \
-    whoever takes it, in one `change`; to \
-    leave it there, the other way round. \
+    whoever takes it, in one `change`, \
+    one spot in each; to leave it there, \
+    the other way round. \
     Under Set off are traps that went off \
     this turn: the app has each hurt \
     someone when the turn ends, so end it \
@@ -45,9 +46,9 @@ extension ChatGPT {
     When the character leaves for \
     somewhere else, call `travel` before \
     you tell what's there: `to` is the way \
-    on \
-    as it's listed, a place they know, or \
-    where they're headed if no way listed \
+    on as it's listed, a place they know, \
+    or where they're headed if no way \
+    listed \
     leads there. The place comes back as \
     Place, with who's there; tell their \
     arrival by it. Those with them come \

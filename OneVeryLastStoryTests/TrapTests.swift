@@ -127,6 +127,96 @@ final class TrapTests: XCTestCase {
     )
   }
 
+  /// The crypt with a second altar like the
+  /// first.
+  private func altars() throws -> Save {
+    var place = PlaceKit.crypt
+    var niche = PlaceKit.spot(
+      "Niche", [PlaceKit.needle]
+    )
+    niche.items = place.spots[1].items
+    place.spots.append(niche)
+    return try kit.save(in: place)
+  }
+
+  /// Every trap that goes off does its harm:
+  /// a change touches one spot, and once
+  /// caught, the character goes through no
+  /// other this turn. That one stays set.
+  func testOneEach() async throws {
+    let both = kit.taking("candle", "Altar")
+      + kit.taking("candle", "Niche")
+    let save = try await kit.play(
+      [
+        .stage(
+          action: "both", effects: both
+        ),
+        .stage(
+          action: "one",
+          effects: kit.taking(
+            "candle", "Altar"
+          )
+        ),
+        .stage(
+          action: "two",
+          effects: kit.taking(
+            "candle", "Niche"
+          )
+        ),
+        kit.search("Niche", by: "Bram"),
+      ],
+      on: try altars(),
+      PlaceTable(reads: [
+        .changes(
+          [.add(item: "candle", count: 1)],
+          evidence: ""
+        ),
+      ]),
+      [2],
+      harm: [1, 1, 1, 1]
+    )
+    let entry = save.log[0]
+    XCTAssertEqual(entry.mark?.refused, 2)
+    XCTAssertEqual(
+      entry.hits?.map(\.who), [nil, "Bram"]
+    )
+    XCTAssertEqual(
+      save.count(of: "candle"), 1
+    )
+    XCTAssertEqual(
+      save.world.here?.spots[3].items
+        .map(\.count),
+      [2]
+    )
+  }
+
+  /// So it is when the turn is picked up
+  /// again from what was saved.
+  func testCaughtIsKept() throws {
+    var pending = Pending(
+      id: "t", start: 0, message: "Go"
+    )
+    pending.spring(
+      PlaceKit.needle, on: "Altar", by: nil
+    )
+    let read = try JSONDecoder().decode(
+      Pending.self,
+      from: try JSONEncoder().encode(pending)
+    )
+    XCTAssertThrowsError(
+      try read.spared(nil)
+    )
+    XCTAssertNoThrow(
+      try read.spared("Bram")
+    )
+    let niche = PlaceKit.spot("Niche")
+    XCTAssertThrowsError(
+      try read.allow(
+        niche, by: nil, isSpot: true
+      )
+    )
+  }
+
   /// A turn that set one off can't be
   /// dropped, and is kept so.
   func testKept() throws {

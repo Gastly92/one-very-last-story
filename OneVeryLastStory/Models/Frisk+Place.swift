@@ -37,19 +37,20 @@ extension TurnRunner {
     _ save: Save,
     _ backing: (who: String?, skill: Trait?)
   ) throws -> Pending {
-    var turn = pending
-    var here = try save.applying(
-      turn.arrival
+    let here = try save.applying(
+      pending.arrival
     )
     if let place = here.world.here,
       [place.key, Frisk.around].contains(
         frisk.who.folded
       ) {
+      var turn = pending
       try turn.allow(
         Companion(
           name: place.name, items: []
         ),
-        by: backing.who
+        by: backing.who,
+        isSpot: true
       )
       turn.look(
         round: place,
@@ -57,6 +58,22 @@ extension TurnRunner {
       )
       return turn
     }
+    return try comb(
+      spot: frisk, pending, save, backing
+    )
+  }
+
+  /// The turn with `frisk`, of one spot.
+  private func comb(
+    spot frisk: Frisk,
+    _ pending: Pending,
+    _ save: Save,
+    _ backing: (who: String?, skill: Trait?)
+  ) throws -> Pending {
+    var turn = pending
+    var here = try save.applying(
+      turn.arrival
+    )
     if here.nook(frisk.who) == nil {
       turn.meet(
         [
@@ -77,7 +94,9 @@ extension TurnRunner {
       throw Refused(full: frisk.who)
     }
     try turn.allow(
-      staged[keyPath: now], by: backing.who
+      staged[keyPath: now],
+      by: backing.who,
+      isSpot: true
     )
     try staged[keyPath: now].reach()
     let spot = here[keyPath: seat]
@@ -114,7 +133,10 @@ extension TurnRunner {
   /// The turn after `work`, which stages
   /// `step`: the place is filled in
   /// first if it touches a spot, and a trap
-  /// nobody noticed goes off.
+  /// nobody noticed goes off. One spot at a
+  /// time, and none after a trap went off on
+  /// the character: each trap that goes off
+  /// does its harm.
   func touching(
     _ step: Stage,
     _ pending: Pending,
@@ -130,14 +152,21 @@ extension TurnRunner {
       pending.effects
     )
     let spots = step.effects
-      .compactMap(\.touched)
-      .filter {
-        staged.seat(of: $0) == nil
-          && staged.nook($0) != nil
-      }
-    guard !isDone, !spots.isEmpty else {
+      .compactMap { staged.touched(by: $0) }
+    guard !isDone, let name = spots.first
+    else {
       return try work(pending)
     }
+    guard Set(spots).count == 1 else {
+      throw Refused(
+        note: """
+          `change`: take from or open one \
+          spot in each `change`
+          """,
+        cause: LedgerError.missing(name)
+      )
+    }
+    try pending.spared(nil)
     var turn = pending
     try await ground(
       &turn, save, in: campaign
@@ -149,14 +178,12 @@ extension TurnRunner {
       let here = try save.applying(
         turn.arrival
       )
-      for name in spots {
-        if let spot = here.nook(name)
-          .map({ here[keyPath: $0] }),
-          let trap = spot.missed(at: 0) {
-          next.spring(
-            trap, on: spot.name, by: nil
-          )
-        }
+      if let spot = here.nook(name)
+        .map({ here[keyPath: $0] }),
+        let trap = spot.missed(at: 0) {
+        next.spring(
+          trap, on: spot.name, by: nil
+        )
       }
       return try work(next)
     }
@@ -230,22 +257,28 @@ private extension Refused {
   }
 }
 
-extension Effect {
-  /// The spot or person whose things it
-  /// takes or opens.
-  var touched: String? {
-    switch self {
-    case .ally(let who, .use),
-      .ally(let who, .move),
-      .ally(let who, .layer(.lose)):
-      who
-    default:
-      nil
-    }
-  }
-}
-
 extension Pending {
+  /// Throws `Refused` if a trap went off on
+  /// `who` in this turn (`nil`: the
+  /// character).
+  func spared(_ who: String?) throws {
+    let trap = sprung.first {
+      $0.who == who
+    }
+    guard let trap else {
+      return
+    }
+    throw Refused(
+      note: """
+        \(trap.what) went off on \
+        \(who ?? "the character"): end the \
+        turn on it, and leave any other \
+        spot or search for the next one
+        """,
+      cause: LedgerError.missing(trap.what)
+    )
+  }
+
   /// Sets off `trap`, on the spot `name`: it
   /// hits whoever rolled `die`, or the
   /// character, when the turn ends.
@@ -271,6 +304,8 @@ extension Pending {
         .search(
           Found(
             who: name,
+            isSpot: die?.search?.isSpot
+              != false,
             members: die == nil ? 0 : 1,
             traps: [trap.stack.item]
           )
@@ -302,6 +337,7 @@ extension Pending {
           .search(
             Found(
               who: spot.name,
+              isSpot: true,
               members: 0,
               signs: signs
             )

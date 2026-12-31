@@ -106,6 +106,19 @@ extension Companion {
   }
 }
 
+extension Pending {
+  /// Whom the story brought in, by key.
+  var met: [String] {
+    effects.compactMap {
+      if case .enter(let one) = $0 {
+        one.sheet?.key
+      } else {
+        nil
+      }
+    }
+  }
+}
+
 extension Save {
   /// The most kept who aren't with the
   /// character, here or gone: past it, the

@@ -41,6 +41,9 @@ struct Secret: Codable, Equatable, Sendable {
 /// crowd were gone through.
 struct Found: Codable, Equatable, Sendable {
   let who: String
+  /// Whether it was a spot of the place at
+  /// hand: someone may share its name.
+  var isSpot = false
   var items: [String] = []
   var members = 1
   /// The traps that are no longer hidden:
@@ -143,7 +146,10 @@ extension Save {
   /// Applies a search; dropped if they've
   /// gone meanwhile.
   mutating func reveal(_ found: Found) {
-    if let seat = sheet(of: found.who) {
+    let seat = found.isSpot
+      ? nook(found.who)
+      : seat(of: found.who)
+    if let seat {
       self[keyPath: seat].reveal(found)
     }
   }

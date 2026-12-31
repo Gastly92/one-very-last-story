@@ -74,7 +74,9 @@ final class SiteTests: XCTestCase {
     )
     let noted = try save.applying([
       .place(.spotted(Nook(name: "Bin"))),
-      .search(Found(who: "Bin")),
+      .search(
+        Found(who: "Bin", isSpot: true)
+      ),
     ])
     XCTAssertEqual(noted, save)
     let apart = try save.applying([

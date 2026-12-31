@@ -87,10 +87,12 @@ extension Save {
     _ trade: Trade
   ) throws {
     if case .add = trade,
-      sheet(of: who) == nil {
+      sheet(of: who, for: trade) == nil {
       try joining(who)
     }
-    guard let seat = sheet(of: who) else {
+    let spot = spot(of: who, for: trade)
+    guard let seat = spot ?? seat(of: who)
+    else {
       throw LedgerError.missing(who)
     }
     guard !self[keyPath: seat].isAway else {
@@ -110,7 +112,9 @@ extension Save {
         throw LedgerError.missing(cover.name)
       }
       if case .lose(let name) = cover,
-        let slot = open(who, name) {
+        spot != nil,
+        let slot = self[keyPath: seat]
+          .layers.slot(of: name) {
         // All that's in the way of a spot
         // can go.
         self[keyPath: seat].layers

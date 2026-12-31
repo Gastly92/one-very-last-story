@@ -319,7 +319,7 @@ struct TurnRunner {
     )
     if let place = pending.strayed,
       place.folded != next.world.spot {
-      next.world.lose(place)
+      next.lose(place, with: pending.met)
     }
     next.journal = next.journal.noting(
       ending.met ?? []

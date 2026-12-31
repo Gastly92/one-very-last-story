@@ -1,12 +1,34 @@
 /// The place at hand in the ledger: its
 /// spots hold things as people do.
 extension Save {
-  /// Where the sheet called `name` is: a
-  /// person's, or a spot's here.
+  /// Where the sheet that `trade` changes
+  /// is, of `name`: a person's, or a
+  /// spot's here.
   func sheet(
-    of name: String
+    of name: String,
+    for trade: Trade
   ) -> WritableKeyPath<Self, Companion>? {
-    seat(of: name) ?? nook(name)
+    spot(of: name, for: trade)
+      ?? seat(of: name)
+  }
+
+  /// Where the spot `name` is, if `trade` is
+  /// a change to it. If someone here has the
+  /// same name, it's to whichever has the
+  /// thing.
+  func spot(
+    of name: String,
+    for trade: Trade
+  ) -> WritableKeyPath<Self, Companion>? {
+    guard let spot = nook(name) else {
+      return nil
+    }
+    guard let one = person(name),
+      !one.isAway
+    else { return spot }
+    return !one.has(trade)
+      && self[keyPath: spot].has(trade)
+      ? spot : nil
   }
 
   /// Where the spot `name` of the place at
@@ -25,19 +47,6 @@ extension Save {
       }
   }
 
-  /// Which layer of the spot `who` here is
-  /// called `name`, if `who` is a spot.
-  func open(
-    _ who: String,
-    _ name: String
-  ) -> Int? {
-    guard seat(of: who) == nil,
-      let spot = nook(who)
-    else { return nil }
-    return self[keyPath: spot].layers
-      .slot(of: name)
-  }
-
   /// Applies `setting`.
   mutating func apply(
     _ setting: Setting
@@ -51,27 +60,63 @@ extension Save {
       try go(to: name, minutes)
     case .settled(let name):
       try world.arrive(name)
+      settle()
     case .lost(let name):
-      world.lose(name)
+      lose(name, with: [])
     case .spotted(let nook):
       world.note(nook)
     }
   }
 
+  /// Takes the character to where the story
+  /// says they are, `name`, made or not.
+  /// Those who were here stay behind, but
+  /// not those the story just `met`: they're
+  /// where it is now.
+  mutating func lose(
+    _ name: String,
+    with met: [String]
+  ) {
+    let left = world.whereabouts
+    world.lose(name)
+    leave(left, but: met)
+    settle()
+  }
+
   /// Leaves whoever isn't with the character
-  /// at the place `left`, and meets those
-  /// who were left where the character is
-  /// now.
-  mutating func leave(_ left: String?) {
-    for other in others.indices {
-      if !others[other].isAway {
-        others[other].isAway = true
-        others[other].haunt = left
-      } else if others[other].haunt
-        == world.spot {
-        others[other].isAway = false
-        others[other].haunt = nil
-      }
+  /// at the place `left`, but those in `met`
+  /// (keys), and meets those who were left
+  /// where the character is now.
+  mutating func leave(
+    _ left: String?,
+    but met: [String] = []
+  ) {
+    for other in others.indices
+    where !others[other].isAway
+      && !met.contains(others[other].key) {
+      others[other].isAway = true
+      others[other].haunt = left
+    }
+    guard let place = world.whereabouts
+    else { return }
+    for other in others.indices
+    where others[other].haunt == place {
+      others[other].isAway = false
+      others[other].haunt = nil
+    }
+  }
+
+  /// Meets those the Keeper put in the place
+  /// at hand, once.
+  private mutating func settle() {
+    guard let slot = world.spot
+      .flatMap(world.slot)
+    else { return }
+    let folk = world.places[slot].folk
+    world.places[slot].folk = []
+    for newcomer in folk {
+      // One too many just isn't there.
+      try? enter(newcomer)
     }
   }
 
@@ -83,18 +128,36 @@ extension Save {
     to name: String,
     _ minutes: Int
   ) throws {
-    let left = world.spot
+    let left = world.whereabouts
     try world.arrive(name, minutes)
-    guard let slot = world.slot(of: name),
-      world.spot != left
-    else { return }
     leave(left)
-    let folk = world.places[slot].folk
-    world.places[slot].folk = []
-    for newcomer in folk {
-      // One too many just isn't there.
-      try? enter(newcomer)
+    settle()
+  }
+}
+
+private extension Companion {
+  /// Whether they have what `trade` takes
+  /// or changes.
+  func has(_ trade: Trade) -> Bool {
+    switch trade {
+    case .use(let item, _),
+      .move(let item, _),
+      .detail(let item, _):
+      items.contains { $0.item == item }
+    case .layer(let cover):
+      layers.slot(of: cover.name) != nil
+    case .add, .heal:
+      false
     }
+  }
+}
+
+extension World {
+  /// What people are left at, wherever the
+  /// character is: the key of the place, or
+  /// of what the story calls it.
+  var whereabouts: String? {
+    spot ?? lead?.folded
   }
 }
 
@@ -124,5 +187,23 @@ extension Effect {
       return true
     }
     return false
+  }
+}
+
+extension Save {
+  /// The key of the spot here that `effect`
+  /// takes something from, or opens.
+  func touched(
+    by effect: Effect
+  ) -> String? {
+    guard case let .ally(who, trade) = effect
+    else { return nil }
+    switch trade {
+    case .use, .move, .layer(.lose):
+      return spot(of: who, for: trade)
+        .map { self[keyPath: $0].key }
+    default:
+      return nil
+    }
   }
 }

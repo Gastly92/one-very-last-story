@@ -1624,7 +1624,11 @@ Chosen while building, open to change:
   ends on: the Guardian and the dice
   settle it like any other, in place of
   any the narrator had for them. A search
-  that finds it makes it harmless.
+  that finds it makes it harmless. One
+  goes off on each character in a turn at
+  most: a `change` takes from one spot,
+  and whoever was caught goes through no
+  other until the next turn.
 - **A spot nobody made** has nothing, by
   the same line as any other, and is on
   the place's sheet from then on (G37).
@@ -1638,7 +1642,14 @@ Chosen while building, open to change:
   character ended up**, if the story moved
   them without the app. The app then has
   them there, or asks for that place to
-  be made.
+  be made. Those who were here stay
+  behind, but whoever the story brought
+  in that same turn is taken to be where
+  it is now.
+- **A spot and a person may share a
+  name**: a search is of the one meant,
+  and taking something is from whichever
+  has it, the person first.
 - **No screen lists a place** yet: the
   story shows only "Now at:" and the
   name.
@@ -1776,7 +1787,8 @@ open to change:
 - **Which backroom fits is the Keeper's
   to say**, so a turn that needs an exit
   not ready yet waits for that one
-  request either way.
+  request either way. The app holds it to
+  the ones that are free, each used once.
 - **What people carry** is made as before,
   with their sheets, once they're met.
 - **Kept**: 24 places they've been in and

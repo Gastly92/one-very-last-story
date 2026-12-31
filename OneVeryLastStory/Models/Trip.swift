@@ -69,9 +69,10 @@ extension Site {
   func settings(
     from made: [Made]
   ) throws -> [Setting] {
+    var free = spare
     if case .beyond(let exits) = need {
       return try exits.map {
-        try behind($0, of: made)
+        try behind($0, of: made, &free)
       }
     }
     guard let first = made.first else {
@@ -91,19 +92,15 @@ extension Site {
       place.spots = first.place.spots
       return [.laid(place)]
     case .beyond, .toward:
-      return [
-        .laid(
-          try reusing(first),
-          instead: first.instead
-        ),
-      ]
+      return [try laid(first, &free)]
     }
   }
 
   /// The place `made` has behind `exit`.
   private func behind(
     _ exit: Exit,
-    of made: [Made]
+    of made: [Made],
+    _ free: inout [Place]
   ) throws -> Setting {
     let found = made.first {
       $0.sign?.folded == exit.sign.folded
@@ -113,10 +110,8 @@ extension Site {
         site: "nothing behind \(exit.sign)"
       )
     }
-    return .laid(
-      try reusing(found),
-      behind: door(exit),
-      instead: found.instead
+    return try laid(
+      found, &free, behind: door(exit)
     )
   }
 
@@ -128,10 +123,15 @@ extension Site {
 
   /// The place in `made`, with what the
   /// unseen one it reuses has, unless it
-  /// says otherwise.
-  private func reusing(
-    _ made: Made
-  ) throws -> Place {
+  /// says otherwise. Only one of `free` is
+  /// reused, and once: with any other name
+  /// it's a new place, and the one with that
+  /// name stays.
+  private func laid(
+    _ made: Made,
+    _ free: inout [Place],
+    behind door: Door? = nil
+  ) throws -> Setting {
     guard made.place.key != save.world.spot
     else {
       throw Refused(
@@ -139,12 +139,13 @@ extension Site {
       )
     }
     var place = made.place
-    let old = spare.first {
+    let slot = free.firstIndex {
       $0.key == made.instead?.folded
     }
-    guard let old else {
-      return place
+    guard let slot else {
+      return .laid(place, behind: door)
     }
+    let old = free.remove(at: slot)
     if place.spots.isEmpty {
       place.spots = old.spots
       place.isFilled = old.isFilled
@@ -155,7 +156,9 @@ extension Site {
     if place.exits.isEmpty {
       place.exits = old.exits
     }
-    return place
+    return .laid(
+      place, behind: door, instead: old.name
+    )
   }
 
   /// What a turn goes on with when no

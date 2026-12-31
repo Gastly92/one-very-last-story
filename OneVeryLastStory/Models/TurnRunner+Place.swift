@@ -194,9 +194,11 @@ extension Survey {
         .isFilled == false
       return isOpen ? made : []
     case .beyond, .toward:
-      let words = save.words
+      let free = world
+        .backrooms(after: save.words)
+        .map(\.key)
       return made.filter {
-        $0.fits(world, after: words)
+        $0.fits(world, free: free)
       }
     }
   }
@@ -205,10 +207,10 @@ extension Survey {
 private extension Setting {
   /// Whether what lies behind its door is
   /// still open, and the place it reuses
-  /// still unknown.
+  /// still one of the `free` ones.
   func fits(
     _ world: World,
-    after story: String
+    free: [String]
   ) -> Bool {
     guard
       case let .laid(_, door, old) = self,
@@ -220,7 +222,7 @@ private extension Setting {
         && $0.goal == nil
     }
     let isFree = old.map {
-      !world.knows($0) && !story.names($0)
+      free.contains($0.folded)
     }
     return isBare && isFree != false
   }

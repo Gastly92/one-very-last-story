@@ -29,6 +29,8 @@ struct Frisk: Equatable, Sendable {
 struct Sweep: Codable, Equatable, Sendable {
   /// Whose things they are.
   let who: String
+  /// Whether it's a spot, not a person.
+  var isSpot = false
   var found: [Stack] = []
   /// Whether it was open: nothing to do
   /// unnoticed.
@@ -129,15 +131,20 @@ extension Pending {
   }
 
   /// Throws `Refused` if `searcher` went
-  /// through `person` in this turn already:
-  /// no rolling until it's found.
+  /// through `person` (or a spot, `isSpot`)
+  /// in this turn already: no rolling until
+  /// it's found. So it does once a trap
+  /// went off on them.
   func allow(
     _ person: Companion,
-    by searcher: String?
+    by searcher: String?,
+    isSpot: Bool = false
   ) throws {
+    try spared(searcher)
     let isDone = rolls.contains {
       $0.who == searcher
         && $0.search?.who == person.name
+        && $0.search?.isSpot == isSpot
     }
     guard isDone, person.count == 1 else {
       return
@@ -185,6 +192,8 @@ extension Pending {
         .search(
           Found(
             who: one.name,
+            isSpot: die.search?.isSpot
+              == true,
             items: found.map(\.stack.item),
             members: many,
             traps: traps,
@@ -268,8 +277,10 @@ extension TurnRunner {
     )
     if staged.seat(of: frisk.who) == nil,
       staged.nook(frisk.who) != nil {
+      var spot = frisk
+      spot.isSpot = true
       return try await comb(
-        frisk, pending, save, in: campaign
+        spot, pending, save, in: campaign
       )
     }
     let backing = try staged.backing(
@@ -309,6 +320,7 @@ extension TurnRunner {
       play: play == 0 ? nil : play,
       search: Sweep(
         who: name,
+        isSpot: frisk.isSpot,
         isOpen: frisk.target == nil
       )
     )
