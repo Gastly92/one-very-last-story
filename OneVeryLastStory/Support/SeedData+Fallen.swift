@@ -21,11 +21,23 @@ extension SeedData {
 
   /// The character died of the fall, with
   /// two companions and the stranger there,
-  /// and a way back.
+  /// and a way back. The story is cut to its
+  /// last words, as a snapshot draws from
+  /// the top and must reach the choices.
   static func mourned(
     _ save: Save
   ) -> Save {
     var next = save
+    next.intro = []
+    next.log = next.log.suffix(1).map {
+      Entry(
+        id: $0.id,
+        message: $0.message,
+        rolls: [],
+        text: $0.text.suffix(1),
+        effects: []
+      )
+    }
     for slot in next.layers.indices {
       next.layers[slot].now = 0
     }
