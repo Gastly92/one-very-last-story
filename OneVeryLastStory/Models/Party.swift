@@ -12,6 +12,7 @@ struct Companion: Codable, Equatable,
   enum CodingKeys: String, CodingKey {
     case name, items, traits
     case layers, count, note, isAway
+    case secrets, searched
   }
 
   /// The most companions at once, and the
@@ -36,6 +37,10 @@ struct Companion: Codable, Equatable,
   /// Whether they've left: kept for when
   /// they're met again.
   var isAway = false
+  /// What can't be seen on them.
+  var secrets: [Secret] = []
+  /// How many of a crowd were searched.
+  var searched = 0
 
   var id: String { name }
 
@@ -47,7 +52,8 @@ struct Companion: Codable, Equatable,
 extension Companion {
   /// Reads one saved before 0.8.0 too,
   /// with no skills, or before 0.11.0,
-  /// with no layers.
+  /// with no layers, or before 0.13.0, with
+  /// nothing hidden.
   init(from decoder: any Decoder) throws {
     let keys = try decoder.container(
       keyedBy: CodingKeys.self
@@ -66,6 +72,8 @@ extension Companion {
     note = try keys.maybe(.note) ?? ""
     isAway = try keys.maybe(.isAway)
       ?? false
+    secrets = try keys.maybe(.secrets) ?? []
+    searched = try keys.maybe(.searched) ?? 0
   }
 }
 

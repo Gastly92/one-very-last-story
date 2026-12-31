@@ -112,6 +112,8 @@ extension Effect {
       newcomer.name
     case .sheet(let made):
       made.name
+    case .search(let found):
+      found.who
     case .soul(let soul):
       soul.receipt
     case let .ally(who, trade):

@@ -73,6 +73,18 @@
     "%@: rolled %@, needed %lld: success": {
       "comment": "A roll in the story: the action (with whose it is), the die or its sum, and the target, e.g. Mira · Leap the gap: rolled 9 + 4 (Nimble) = 13, needed 12: success."
     },
+    "%@: rolled %@, needed %lld: unnoticed, found %@": {
+      "comment": "A search in the story: the action (with whose it is), the die or its sum, how hard it was to do unnoticed, and what turned up, e.g. Mira · Go through the coat: rolled 9 + 4 (Nimble) = 13: found brass key."
+    },
+    "%@: rolled %@, needed %lld: unnoticed, nothing found": {
+      "comment": "A search in the story: the action (with whose it is), the die or its sum, how hard it was to do unnoticed, and what turned up, e.g. Mira · Go through the coat: rolled 9 + 4 (Nimble) = 13: found brass key."
+    },
+    "%@: rolled %@: found %@": {
+      "comment": "A search in the story: the action (with whose it is), the die or its sum, how hard it was to do unnoticed, and what turned up, e.g. Mira · Go through the coat: rolled 9 + 4 (Nimble) = 13: found brass key."
+    },
+    "%@: rolled %@: nothing found": {
+      "comment": "A search in the story: the action (with whose it is), the die or its sum, how hard it was to do unnoticed, and what turned up, e.g. Mira · Go through the coat: rolled 9 + 4 (Nimble) = 13: found brass key."
+    },
     "%lld %@": {
       "comment": "What one use of an ability takes: how much, of which pool, e.g. 2 Mana."
     },
@@ -211,6 +223,22 @@
     },
     "Needs": {
       "comment": "Heading: what the character must see to as time passes, e.g. hunger."
+    },
+    "Pick their pocket": {},
+    "Rolled %@, needed %lld: unnoticed, found %@": {
+      "comment": "A search in the journal: the die or its sum, how hard it was to do unnoticed, and what turned up."
+    },
+    "Rolled %@, needed %lld: unnoticed, nothing found": {
+      "comment": "A search in the journal: the die or its sum, how hard it was to do unnoticed, and what turned up."
+    },
+    "Rolled %@: found %@": {
+      "comment": "A search in the journal: the die or its sum, how hard it was to do unnoticed, and what turned up."
+    },
+    "Rolled %@: nothing found": {
+      "comment": "A search in the journal: the die or its sum, how hard it was to do unnoticed, and what turned up."
+    },
+    "silver button": {
+      "comment": "A thing found in the sample adventure."
     },
     "The Keeper checks each turn’s changes against its story, and the Guardian says what you have against harm. Counted from the turns played since version 0.7.0.": {},
     "Easygoing": {
@@ -453,6 +481,7 @@
     "Writing the opening and your character": {},
     "Writing your story": {},
     "You can change these inside the story, under How it’s told.": {},
+    "You come away with nothing. The stranger smiles as if they knew, and is gone.": {},
     "You don’t have what that takes.": {},
     "You doze by the hearth until the rain eases, then climb the stairs.": {},
     "You leave the chest and climb the creaking stairs.": {},
@@ -473,6 +502,7 @@
     },
     "Your answer": {},
     "Your data is safe. Close the app and open it again. If this keeps happening, free up some storage on your iPhone.": {},
+    "Your fingers close on a silver button. The stranger yawns, says good night, and is gone.": {},
     "Your idea": {},
     "Your last turn didn’t finish. Finish it to carry on.": {},
     "Your last turn didn’t finish. Sign in with ChatGPT under Settings to finish it.": {

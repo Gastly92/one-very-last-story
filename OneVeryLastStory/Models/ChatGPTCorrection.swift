@@ -313,7 +313,8 @@ extension ChatGPT {
     let encoder = JSONEncoder()
     encoder.outputFormatting = .sortedKeys
     let data = try encoder.encode(
-      effects.map(ToolEffect.init)
+      effects.filter { !$0.isInner }
+        .map(ToolEffect.init)
     )
     return String(
       bytes: data, encoding: .utf8

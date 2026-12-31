@@ -97,7 +97,9 @@ extension TurnRunner {
       do {
         let made = try await reviewer
           .making(casting)
-        drawn.made = casting.filled(made)
+        drawn.made = deal(
+          casting.filled(made), for: casting
+        )
         guard let why = casting.problem(
           with: made
         ) else { return drawn }

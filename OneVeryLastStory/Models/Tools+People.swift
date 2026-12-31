@@ -55,6 +55,12 @@ extension ToolEffect {
     self.who = who
   }
 
+  /// Harm or mending.
+  init(_ kind: String, by amount: Int) {
+    self.kind = kind
+    self.amount = amount
+  }
+
   /// Bringing someone back, or the app's own
   /// word that it's too late.
   init(raising soul: Soul) {
@@ -92,7 +98,7 @@ struct ToolSheet: Decodable {
   let name: String
   let layers: [Opening.Reserve]
   var skills: [ToolTrait]?
-  var items: [Stack]?
+  var items: [ToolThing]?
 
   /// The sheet, held to the app's bounds:
   /// what doesn't fit is left out.
@@ -120,14 +126,18 @@ struct ToolSheet: Decodable {
       try? made.apply(.learn(skill.trait))
     }
     var names: Set<String> = []
-    made.items = (items ?? []).map(\.tidy)
-      .filter {
-        $0.isCounted
-          && !$0.item.folded.isEmpty
-          && names.insert(
-            $0.item.folded
-          ).inserted
-      }
+    let kept = (items ?? []).filter {
+      $0.stack.isCounted
+        && !$0.stack.item.folded.isEmpty
+        && names.insert(
+          $0.stack.item.folded
+        ).inserted
+    }
+    made.items = kept
+      .filter { $0.secret == nil }
+      .map(\.stack)
+    made.secrets = kept
+      .compactMap(\.secret)
     return made
   }
 }

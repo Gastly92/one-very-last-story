@@ -121,6 +121,7 @@ extension ChatGPT {
   /// API takes them.
   static let tools = """
     [\(rollTool),
+    \(searchTool),
     {"type": "function", "name": "change",
     "description": "change the character \
     for an action.",

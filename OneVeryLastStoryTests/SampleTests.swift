@@ -115,6 +115,30 @@ final class SampleTests: XCTestCase {
     XCTAssertEqual(left.scene, 2)
   }
 
+  /// The stranger's pocket isn't suggested,
+  /// but it can be picked: caught at it,
+  /// with nothing turning up, or the button
+  /// found.
+  func testPocket() async throws {
+    for (die, count) in [
+      (9, 0), (13, 0), (14, 1),
+    ] {
+      let save = try await play(
+        "Pick their pocket",
+        on: atStranger(),
+        die: [die]
+      )
+      XCTAssertEqual(
+        save.count(of: "silver button"),
+        count
+      )
+      XCTAssertEqual(save.scene, 2)
+      XCTAssertEqual(
+        save.log[0].mark?.outcome, .agreed
+      )
+    }
+  }
+
   func testOffer() async throws {
     let paid = try await play(
       "give them a coin", on: atStranger()

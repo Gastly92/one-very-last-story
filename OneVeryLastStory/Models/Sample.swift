@@ -18,12 +18,15 @@ struct Option {
   let words: [String]
   let pass: Outcome
   var check: Check?
+  /// Whose things it goes through, if it's a
+  /// search. It isn't among the suggestions.
+  var search: String?
 
   /// What happens with this roll (`nil`
   /// when there was no check).
   func outcome(_ roll: Roll?) -> Outcome {
     guard let check, let roll,
-      !roll.passed
+      !roll.worked
     else { return pass }
     return check.fail
   }
@@ -93,7 +96,9 @@ enum Sample {
   static func labels(
     _ index: Int
   ) -> [String] {
-    beat(index).options.map(\.label)
+    beat(index).options
+      .filter { $0.search == nil }
+      .map(\.label)
   }
 
   /// The narrator's next step: roll for the
@@ -117,17 +122,8 @@ enum Sample {
       guard let roll = context.pending.roll(
         for: option.id
       ) else {
-        return .roll(
-          Request(
-            action: option.id,
-            label: option.label,
-            target: check.target,
-            strength: check.strength
-              .flatMap {
-                context.staged.traits
-                  .named($0)?.name
-              }
-          )
+        return asking(
+          option, check, context.staged
         )
       }
       result = roll
@@ -149,6 +145,37 @@ enum Sample {
       )
     }
     return .finish(ending(outcome))
+  }
+
+  /// The roll `option` takes, or the search
+  /// it is.
+  private static func asking(
+    _ option: Option,
+    _ check: Check,
+    _ sheet: Save
+  ) -> Step {
+    if let who = option.search {
+      return .search(
+        Frisk(
+          action: option.id,
+          who: who,
+          attempt: Request.Try(
+            label: option.label
+          ),
+          target: check.target
+        )
+      )
+    }
+    return .roll(
+      Request(
+        action: option.id,
+        label: option.label,
+        target: check.target,
+        strength: check.strength.flatMap {
+          sheet.traits.named($0)?.name
+        }
+      )
+    )
   }
 
   /// A 0.2.0 turn as a finished turn, if the

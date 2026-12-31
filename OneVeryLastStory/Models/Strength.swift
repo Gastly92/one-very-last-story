@@ -245,7 +245,7 @@ private extension Effect {
     // Who's here is told, not listed, and
     // no log keeps what's on their sheets.
     switch self {
-    case .sheet:
+    case .sheet, .search:
       return []
     case .leave(let who)
       where !old.isAlly(who):

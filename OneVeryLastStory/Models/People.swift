@@ -97,6 +97,12 @@ extension Companion {
     }) {
       items.append(stack)
     }
+    secrets = made.secrets.filter { secret in
+      !items.contains {
+        $0.item.folded
+          == secret.stack.item.folded
+      }
+    }
   }
 }
 

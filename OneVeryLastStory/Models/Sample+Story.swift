@@ -22,7 +22,9 @@ extension Sample {
         candle. “Stay,” they say. “Let me \
         tell you one very last story.”
         """),
-      options: [listen, dagger, offer, leave]
+      options: [
+        listen, dagger, offer, leave, rob,
+      ]
     )
   }
 
@@ -231,6 +233,65 @@ extension Sample {
         ],
         next: 2
       )
+    )
+  }
+
+  /// What the stranger keeps up a sleeve.
+  static var button: Secret {
+    Secret(
+      stack: Stack(
+        item: String(
+          localized: "silver button"
+        ),
+        count: 1
+      ),
+      target: 14
+    )
+  }
+
+  /// What going through the stranger's
+  /// pockets is called.
+  static var robbing: String {
+    String(localized: "Pick their pocket")
+  }
+
+  private static var rob: Option {
+    let who = String(
+      localized: "The stranger"
+    )
+    let item = button.stack.item
+    return Option(
+      id: "rob",
+      label: robbing,
+      words: [
+        "steal", "rob", "pocket", "sleeve",
+      ],
+      pass: Outcome(
+        text: String(localized: """
+          Your fingers close on a silver \
+          button. The stranger yawns, says \
+          good night, and is gone.
+          """),
+        effects: [
+          .ally(
+            who, .use(item: item, count: 1)
+          ),
+          .add(item: item, count: 1),
+        ],
+        next: 2
+      ),
+      check: Check(
+        target: 10,
+        fail: Outcome(
+          text: String(localized: """
+            You come away with nothing. \
+            The stranger smiles as if they \
+            knew, and is gone.
+            """),
+          next: 2
+        )
+      ),
+      search: who
     )
   }
 

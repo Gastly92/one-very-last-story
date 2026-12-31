@@ -114,6 +114,8 @@ enum ChatGPT {
 
     \(fighting)
 
+    \(searching)
+
     \(returning)
 
     \(money)
@@ -205,6 +207,7 @@ enum ChatGPT {
     let pending = context.pending
     let rolls = pending.rolls.map(\.summary)
     let changes = pending.effects
+      .filter { !$0.isInner }
       .map(\.receipt)
     let told = pending.told
       .joined(separator: "\n\n")

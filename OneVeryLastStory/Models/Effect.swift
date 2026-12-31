@@ -26,6 +26,8 @@
 /// sends off again, and `sheet` puts what
 /// the Keeper made on someone's sheet: the
 /// app's own, never a model's to ask for.
+/// `search` tells what a search of someone
+/// found (`Found`), the app's own too.
 /// `soul` brings the player's character
 /// back from death, by the way back the
 /// save has (`Way`), or lets them go.
@@ -48,6 +50,7 @@ enum Effect: Codable, Equatable, Sendable {
   case need(Want)
   case enter(Newcomer)
   case sheet(Companion)
+  case search(Found)
   case soul(Soul)
 
   init(from decoder: any Decoder) throws {
@@ -85,6 +88,7 @@ private enum Stored: Codable {
   case need(Want)
   case enter(Newcomer)
   case sheet(Companion)
+  case search(Found)
   case soul(Soul)
 
   init(_ effect: Effect) {
@@ -127,6 +131,8 @@ private enum Stored: Codable {
       self = .enter(newcomer)
     case .sheet(let made):
       self = .sheet(made)
+    case .search(let found):
+      self = .search(found)
     case .soul(let soul):
       self = .soul(soul)
     }
@@ -175,6 +181,8 @@ private enum Stored: Codable {
       .enter(newcomer)
     case .sheet(let made):
       .sheet(made)
+    case .search(let found):
+      .search(found)
     case .soul(let soul):
       .soul(soul)
     }

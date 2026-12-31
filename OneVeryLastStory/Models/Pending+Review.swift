@@ -82,6 +82,13 @@ extension Pending {
     let sheet = (
       try? save.applying(effects)
     ) ?? save
+    // Who's there and what's on them, before
+    // anything was done about it.
+    let met = (
+      try? save.applying(
+        effects.filter(\.isMeeting)
+      )
+    ) ?? save
     return ReviewRequest(
       message: message,
       layers: save.layers,
@@ -89,7 +96,7 @@ extension Pending {
       rolls: rolls,
       text: draft.text,
       answers: answers,
-      party: save.party,
+      party: met.party,
       conditions: save.conditions,
       blow: draft.blow?.what,
       upkeep: save.upkeep,
@@ -99,7 +106,8 @@ extension Pending {
         on: sheet, allied: false
       ),
       lives: save.lives,
-      isGrave: draft.isGrave(on: sheet)
+      isGrave: draft.isGrave(on: sheet),
+      others: met.here
     )
   }
 }

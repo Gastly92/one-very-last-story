@@ -6,12 +6,17 @@ extension TurnRunner {
     _ step: Step,
     _ turn: Pending,
     _ save: Save,
-    staged: Save
-  ) throws -> Pending? {
+    staged: Save,
+    in campaign: Campaign
+  ) async throws -> Pending? {
     switch step {
     case .roll(let request):
       return try rolling(
         request, turn, staged: staged
+      )
+    case .search(let frisk):
+      return try await search(
+        frisk, turn, save, in: campaign
       )
     case let .stage(action, effects):
       return try staging(
@@ -60,9 +65,9 @@ extension TurnRunner {
     else { return nil }
     let backed = try request.tries
       .map(staged.backing)
-    let play = pending.rolls.first.map {
-      $0.play ?? 0
-    } ?? request.play
+    let play = pending.play(
+      or: request.play
+    )
     var next = pending
     let cost = request.cost
     if !cost.isEmpty {
@@ -109,6 +114,7 @@ extension TurnRunner {
     guard !pending.isStaged(action) else {
       return nil
     }
+    try pending.check(taking: effects)
     _ = try staged.taking(
       effects, for: "`change`"
     )

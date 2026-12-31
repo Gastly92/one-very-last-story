@@ -56,6 +56,8 @@ extension ChatGPT {
 
     \(defending)
 
+    \(hushing)
+
     \(reaching)
 
     Call `report` with the changes (none \

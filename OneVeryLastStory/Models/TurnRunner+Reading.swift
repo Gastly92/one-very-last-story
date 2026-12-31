@@ -16,7 +16,8 @@ extension TurnRunner {
 
   /// Asks for the review of `asked`, again
   /// while its answer can't be used
-  /// (`readings`).
+  /// (`readings`), and keeps what anyone
+  /// hides out of it.
   private func reviewed(
     _ asked: ReviewRequest
   ) async -> Reading {
@@ -36,7 +37,8 @@ extension TurnRunner {
             >= Self.readings
           else { continue }
         }
-        reading.review = review
+        reading.review = asked
+          .discreet(review)
         return reading
       } catch let refused as Refused {
         reading.notes.append(refused.note)
