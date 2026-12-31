@@ -190,20 +190,51 @@ extension Effect {
   }
 }
 
+/// A change with the spot of the place at
+/// hand it's to, by key, if it's to one.
+struct Owned {
+  let effect: Effect
+  let spot: String?
+
+  /// The spot, if the change takes something
+  /// from it or opens it.
+  var touched: String? {
+    switch effect {
+    case .ally(_, .use), .ally(_, .move),
+      .ally(_, .layer(.lose)):
+      spot
+    default:
+      nil
+    }
+  }
+}
+
 extension Save {
-  /// The key of the spot here that `effect`
-  /// takes something from, or opens.
-  func touched(
-    by effect: Effect
+  /// `effects`, each with the spot it's to:
+  /// as the ledger finds it once those
+  /// before it are done. One the ledger
+  /// refuses is passed over.
+  func owned(
+    _ effects: [Effect]
+  ) -> [Owned] {
+    var now = self
+    return effects.map { effect in
+      let one = Owned(
+        effect: effect,
+        spot: now.spot(of: effect)
+      )
+      now = (try? now.applying([effect]))
+        ?? now
+      return one
+    }
+  }
+
+  private func spot(
+    of effect: Effect
   ) -> String? {
     guard case let .ally(who, trade) = effect
     else { return nil }
-    switch trade {
-    case .use, .move, .layer(.lose):
-      return spot(of: who, for: trade)
-        .map { self[keyPath: $0].key }
-    default:
-      return nil
-    }
+    return spot(of: who, for: trade)
+      .map { self[keyPath: $0].key }
   }
 }

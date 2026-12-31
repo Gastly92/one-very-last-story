@@ -71,7 +71,8 @@ final class LootTests: XCTestCase {
     turn.stages = effects.map {
       Stage(action: "a", effects: [$0])
     }
-    return (try? turn.check()) != nil
+    let fits = try? turn.check(on: .start())
+    return fits != nil
   }
 
   /// As many as were taken, by whoever takes

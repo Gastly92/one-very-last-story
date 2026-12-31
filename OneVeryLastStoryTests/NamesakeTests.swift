@@ -80,6 +80,142 @@ final class NamesakeTests: XCTestCase {
     }
   }
 
+  /// Found in the spot, a thing isn't had by
+  /// the person of that name, or anyone,
+  /// until it's taken from the spot.
+  func testNotGiven() async throws {
+    let gain = Effect.add(
+      item: "ring", count: 1
+    )
+    let gift = Effect.ally(
+      "Urn", .add(item: "ring", count: 1)
+    )
+    for effect in [gain, gift] {
+      let first = try twins(isAway: false)
+      let save = try await kit.play(
+        [
+          kit.search("Urn"),
+          .stage(
+            action: "a", effects: [effect]
+          ),
+        ],
+        on: first,
+        PlaceTable(),
+        [12]
+      )
+      XCTAssertEqual(
+        save.log[0].mark?.refused, 1
+      )
+      XCTAssertEqual(
+        save.count(of: "ring"), 0
+      )
+      XCTAssertEqual(
+        save.others, first.others
+      )
+      XCTAssertEqual(
+        save.world.here?.spots[0].items
+          .map(\.item),
+        ["ring"]
+      )
+    }
+  }
+
+  /// The spot with a trap and a coin, like
+  /// the person's, beside an altar with one.
+  private func trapped() throws -> Save {
+    var save = try twins(isAway: false)
+    save.world.places[0].spots[0].secrets = [
+      PlaceKit.needle,
+    ]
+    save.world.places[0].spots[0].items = [
+      Stack(item: "coin", count: 1),
+    ]
+    save.world.places[0].spots.append(
+      PlaceKit.crypt.spots[1]
+    )
+    return save
+  }
+
+  private var coin: Effect {
+    .ally(
+      "Urn", .use(item: "coin", count: 1)
+    )
+  }
+
+  /// Once the person's is gone, the next is
+  /// the spot's, within a change too: its
+  /// trap goes off, and it counts as one of
+  /// the spots taken from.
+  func testRunsOut() async throws {
+    let save = try await kit.play(
+      [
+        .stage(
+          action: "both",
+          effects: [
+            coin,
+            coin,
+            .ally(
+              "Altar",
+              .use(item: "candle", count: 1)
+            ),
+          ]
+        ),
+        .stage(
+          action: "a", effects: [coin, coin]
+        ),
+      ],
+      on: try trapped(),
+      harm: [1, 1]
+    )
+    XCTAssertEqual(
+      save.log[0].mark?.refused, 1
+    )
+    XCTAssertEqual(
+      save.log[0].hits?.map(\.what),
+      ["needle"]
+    )
+    XCTAssertEqual(
+      save.world.here?.spots[0].items, []
+    )
+  }
+
+  /// One already caught can't get at the
+  /// spot that way.
+  func testRunsOutCaught() async throws {
+    let save = try await kit.play(
+      [
+        .stage(
+          action: "a",
+          effects: [
+            .ally(
+              "Altar",
+              .use(item: "candle", count: 1)
+            ),
+          ]
+        ),
+        .stage(
+          action: "b", effects: [coin, coin]
+        ),
+      ],
+      on: try trapped(),
+      harm: [1, 1]
+    )
+    XCTAssertEqual(
+      save.log[0].mark?.refused, 1
+    )
+    XCTAssertEqual(
+      save.log[0].hits?.count, 1
+    )
+    XCTAssertEqual(
+      save.world.here?.spots[0].secrets,
+      [PlaceKit.needle]
+    )
+    XCTAssertEqual(
+      save.others[0].items.map(\.item),
+      ["coin"]
+    )
+  }
+
   /// What's in the way of the spot can be
   /// got past, and the person stays whole.
   func testLid() throws {
@@ -128,7 +264,7 @@ final class NamesakeTests: XCTestCase {
       [PlaceKit.ring]
     )
     // What only the person has is theirs.
-    let coin = try save.applying([
+    let after = try save.applying([
       .ally(
         "Urn", .use(item: "coin", count: 1)
       ),
@@ -138,7 +274,7 @@ final class NamesakeTests: XCTestCase {
       .ally("Urn", .heal(1)),
     ])
     XCTAssertEqual(
-      coin.others[0].items.map(\.item),
+      after.others[0].items.map(\.item),
       ["key", "cup"]
     )
   }

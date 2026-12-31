@@ -76,9 +76,10 @@ extension Pending {
   /// search found without as many taken
   /// from whoever had it.
   func check(
+    on save: Save,
     taking effects: [Effect] = []
   ) throws {
-    let all = self.effects + effects
+    let all = trades(on: save, and: effects)
     let searches = rolls.compactMap(\.search)
     let names = Set(
       searches.flatMap(\.names)
@@ -99,31 +100,35 @@ extension Pending {
     }
   }
 
-  /// What the turn has had anyone gain or
-  /// give up so far.
-  var trades: [Trading] {
-    effects.compactMap(\.trading)
+  /// What the turn, begun on `save`, has had
+  /// anyone gain or give up so far, and
+  /// then `more`.
+  func trades(
+    on save: Save,
+    and more: [Effect] = []
+  ) -> [Trading] {
+    save.owned(effects + more)
+      .compactMap(\.trading)
   }
 
   /// What became of `name`, found in one of
-  /// `searches`, by `effects`: all since
+  /// `searches`, by `trades`: all since
   /// the first search that found it.
   private func loot(
     _ name: String,
     _ searches: [Sweep],
-    _ effects: [Effect]
+    _ trades: [Trading]
   ) -> Loot {
     let found = searches.filter {
       $0.names.contains(name)
     }
     let owners = found.map {
-      $0.who.lowercased()
+      $0.isSpot ? Trading.spot($0.who)
+        : $0.who.lowercased()
     }
     let prior = found.first?.prior ?? []
-    let all = effects.compactMap(\.trading)
-    return Loot(owners, all.of(name)).after(
-      Loot(owners, prior.of(name))
-    )
+    return Loot(owners, trades.of(name))
+      .after(Loot(owners, prior.of(name)))
   }
 }
 
@@ -136,7 +141,8 @@ private extension Sweep {
 
 /// Some of a thing someone (the character:
 /// no name) gains, or gives up or uses. Both
-/// names are folded.
+/// names are folded; a spot's is told from a
+/// person's (`spot`).
 struct Trading:
   Codable, Equatable, Sendable {
   let who: String
@@ -160,20 +166,37 @@ struct Trading:
     self.count = count
     self.isGain = isGain
   }
+
+  /// What the spot `name` goes by here: no
+  /// person's name has a line break.
+  static func spot(
+    _ name: String
+  ) -> String {
+    "\n" + name.lowercased()
+  }
 }
 
-private extension Effect {
+private extension Owned {
   var trading: Trading? {
-    switch self {
+    let owner = spot.map(Trading.spot)
+    return switch effect {
     case let .add(item, count):
       Trading("", item, count, isGain: true)
     case let .use(item, count):
       Trading("", item, count, isGain: false)
     case let .ally(who, .add(item, count)):
-      Trading(who, item, count, isGain: true)
+      Trading(
+        owner ?? who,
+        item,
+        count,
+        isGain: true
+      )
     case let .ally(who, .use(item, count)):
       Trading(
-        who, item, count, isGain: false
+        owner ?? who,
+        item,
+        count,
+        isGain: false
       )
     default:
       nil

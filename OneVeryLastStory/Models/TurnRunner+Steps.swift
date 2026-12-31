@@ -23,7 +23,7 @@ extension TurnRunner {
         try rolling(
           request,
           $0,
-          staged: save.applying($0.effects)
+          on: save
         )
       }
     case .travel(let trip):
@@ -94,11 +94,14 @@ extension TurnRunner {
   private func rolling(
     _ request: Request,
     _ pending: Pending,
-    staged: Save
+    on save: Save
   ) throws -> Pending? {
     let action = request.action
     guard pending.roll(for: action) == nil
     else { return nil }
+    let staged = try save.applying(
+      pending.effects
+    )
     let backed = try request.tries
       .map(staged.backing)
     let play = pending.play(
@@ -107,7 +110,9 @@ extension TurnRunner {
     var next = pending
     let cost = request.cost
     if !cost.isEmpty {
-      try pending.check(taking: cost)
+      try pending.check(
+        on: save, taking: cost
+      )
       _ = try staged.taking(
         cost, for: "the cost of `roll`"
       )
@@ -159,7 +164,7 @@ extension TurnRunner {
       next.meet(notes, for: action)
     }
     let own = effects.filter { !$0.isInner }
-    try pending.check(taking: own)
+    try pending.check(on: save, taking: own)
     _ = try save.applying(next.effects)
       .taking(own, for: "`change`")
     next.stages.append(

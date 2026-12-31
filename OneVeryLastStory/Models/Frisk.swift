@@ -160,11 +160,13 @@ extension Pending {
   }
 
   /// Notes `die`, a search of `members` of
-  /// `one`, with what it finds.
+  /// `one`, with what it finds, and what
+  /// the turn traded before it.
   mutating func settle(
     _ die: Roll,
     of one: Companion,
-    _ members: Int
+    _ members: Int,
+    after trades: [Trading]
   ) {
     let many = members.held(
       to: 1...one.count
@@ -294,7 +296,8 @@ extension TurnRunner {
     turn.settle(
       die(frisk, backing, turn, one.name),
       of: one,
-      frisk.members
+      frisk.members,
+      after: turn.trades(on: save)
     )
     return turn
   }

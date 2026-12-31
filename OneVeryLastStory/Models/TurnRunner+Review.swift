@@ -207,7 +207,7 @@ extension TurnRunner {
     var usable = false
     if let correction {
       usable = Self.apply(
-        correction, to: &next, draft
+        correction, to: &next, draft, save
       ) && next.keepHurt(of: spent, on: save)
     }
     next.revise(spent, draft, used: usable)
@@ -232,7 +232,8 @@ extension TurnRunner {
   private static func apply(
     _ correction: Correction,
     to turn: inout Pending,
-    _ draft: Ending
+    _ draft: Ending,
+    _ save: Save
   ) -> Bool {
     guard
       let staged = stages(
@@ -242,7 +243,7 @@ extension TurnRunner {
     else { return false }
     turn.stages = staged
     guard
-      (try? turn.check()) != nil
+      (try? turn.check(on: save)) != nil
     else { return false }
     let places = correction.places ?? []
     for (slot, place) in zip(

@@ -103,7 +103,8 @@ extension TurnRunner {
     turn.settle(
       die(frisk, backing, turn, spot.name),
       of: spot,
-      1
+      1,
+      after: turn.trades(on: save)
     )
     return turn
   }
@@ -151,8 +152,8 @@ extension TurnRunner {
     let staged = try save.applying(
       pending.effects
     )
-    let spots = step.effects
-      .compactMap { staged.touched(by: $0) }
+    let spots = staged.owned(step.effects)
+      .compactMap(\.touched)
     guard !isDone, let name = spots.first
     else {
       return try work(pending)
