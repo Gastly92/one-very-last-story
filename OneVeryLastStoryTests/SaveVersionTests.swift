@@ -72,7 +72,10 @@ final class SaveVersionTests: XCTestCase {
           return roll
         },
         text: $0.text,
-        effects: $0.effects
+        // Nor were there places.
+        effects: $0.effects.filter {
+          !$0.isInner
+        }
       )
     })
     // Its gold is an item now; its dagger

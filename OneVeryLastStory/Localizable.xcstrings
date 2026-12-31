@@ -709,7 +709,30 @@
     },
     "A way back for %@": {
       "comment": "Heading on the character sheet: who died, and may be brought back."
-    }
+    },
+    "%@: rolled %@: set off %@": {
+      "comment": "A search in the story that set off a trap: the action (with whose it is), the die or its sum, and the trap, e.g. Search the altar: rolled 4: set off poison needle."
+    },
+    "Rolled %@: set off %@": {
+      "comment": "A search in the journal that set off a trap: the die or its sum, and the trap."
+    },
+    "Now at: %@": {
+      "comment": "A line of the story when the character goes somewhere: the place's name."
+    },
+    "Here": {
+      "comment": "The name of a place that has none."
+    },
+    "The hearth": {},
+    "Stairs into the dark": {},
+    "Cold ashes, stirred once.": {},
+    "The iron chest": {},
+    "Lock": {
+      "comment": "What's in the way of opening the sample's chest."
+    },
+    "The top room": {},
+    "An old watchtower’s round room, rain on the roof.": {},
+    "A small room under the roof, lit by one candle.": {},
+    "There’s nothing but ash. You wipe your hands and climb the stairs.": {}
   },
   "version": "1.0"
 }

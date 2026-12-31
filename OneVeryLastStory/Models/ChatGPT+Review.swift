@@ -60,6 +60,8 @@ extension ChatGPT {
 
     \(reaching)
 
+    \(placing)
+
     Call `report` with the changes (none \
     if nothing changed), the words that \
     show them, and `minutes`: how long the \
@@ -97,7 +99,11 @@ extension ChatGPT {
     "description": "how long the turn \
     took in the story."},
     "defenses": \(wards),
-    "way": \(way)},
+    "way": \(way),
+    "place": {"type": "string",
+    "description": "where the character \
+    is at the end, only if it isn't the \
+    place given."}},
     "required": ["effects", "evidence",
     "minutes"]}},
     {"type": "function", "name": "ask",

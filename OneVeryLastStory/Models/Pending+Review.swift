@@ -11,8 +11,8 @@ extension Pending {
     """
 
   /// Notes the Keeper's minutes, its
-  /// defenses for those hurt, and the way
-  /// back it names.
+  /// defenses for those hurt, the way back
+  /// it names, and where they are.
   mutating func hear(
     _ time: Int,
     _ asides: Asides
@@ -20,6 +20,9 @@ extension Pending {
     minutes = time.held(to: Upkeep.spans)
     wards = asides.wards
     way = asides.way?.kept
+    strayed = asides.place?.filled(
+      Companion.nameLength
+    )
   }
 
   /// The two readings of the turn, as
@@ -86,7 +89,9 @@ extension Pending {
     // anything was done about it.
     let met = (
       try? save.applying(
-        effects.filter(\.isMeeting)
+        effects.filter {
+          $0.isMeeting || $0.isGoing
+        }
       )
     ) ?? save
     return ReviewRequest(
@@ -107,7 +112,9 @@ extension Pending {
       ),
       lives: save.lives,
       isGrave: draft.isGrave(on: sheet),
-      others: met.here
+      others: met.here,
+      place: met.world.here?.name,
+      spots: met.world.here?.spots ?? []
     )
   }
 }

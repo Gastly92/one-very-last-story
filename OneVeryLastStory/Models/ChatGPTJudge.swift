@@ -104,9 +104,9 @@ extension ChatGPT {
     `learn`, `forget`, `rate`), items' \
     details, the carrying limit or new \
     needs (`describe`, `limit`, `need`). \
-    What's under Hidden is on someone and \
-    no one found it: a reading that has it \
-    gained is wrong. \
+    What's under Hidden is on someone, or \
+    in the place, and no one found it: a \
+    reading that has it gained is wrong. \
     Keep "story" for the narrator's \
     changes, or "check" for the check's. \
     If both fit, keep "story". Call `rule` \
@@ -134,8 +134,10 @@ extension ChatGPT {
       Pools: \(pools(turn.pools))
       What others there have on them: \
       \(party(turn.party + turn.others))
+      What's in that place: \
+      \(party(turn.spots))
       Hidden: \
-      \(hidden(turn.party + turn.others))
+      \(hidden(turn.sheets))
 
       The player: \(turn.message)
       The player's answers to the \

@@ -71,9 +71,18 @@ final class SampleTests: XCTestCase {
 
   func testTowerOptions() async throws {
     let hearth = try await play(
-      "search the hearth"
+      "search the hearth", die: [5]
     )
     XCTAssertEqual(hearth.gold, 7)
+    XCTAssertEqual(
+      hearth.world.here?.name,
+      "The top room"
+    )
+    let ashes = try await play(
+      "search the hearth", die: [4]
+    )
+    XCTAssertEqual(ashes.gold, 5)
+    XCTAssertEqual(ashes.scene, 1)
     let rest = try await play("wait")
     XCTAssertEqual(rest.gold, 5)
     XCTAssertEqual(rest.scene, 1)

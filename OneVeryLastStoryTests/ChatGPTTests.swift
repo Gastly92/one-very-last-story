@@ -136,7 +136,10 @@ final class ChatGPTTests: XCTestCase {
     }
     XCTAssertEqual(
       names,
-      ["roll", "search", "change", "finish"]
+      [
+        "roll", "search", "travel",
+        "change", "finish",
+      ]
     )
   }
 

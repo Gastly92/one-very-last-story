@@ -44,6 +44,11 @@ struct ReviewRequest: Equatable, Sendable {
   var isGrave = false
   /// Those there who aren't with them.
   var others: [Companion] = []
+  /// The place the app has the character in
+  /// at the end (since 0.14.0), and its
+  /// spots before anything was done to them.
+  var place: String?
+  var spots: [Companion] = []
 }
 
 extension ReviewRequest {
@@ -57,15 +62,6 @@ extension ReviewRequest {
   var canAsk: Bool {
     answers.count < Self.questions
   }
-}
-
-/// What the Keeper adds to its reading for
-/// what the turn ends on: how each foe hurt
-/// meets it, and the way back if it kills
-/// the character.
-struct Asides: Equatable, Sendable {
-  var wards: [Ward] = []
-  var way: Way?
 }
 
 /// The reviewer's reading of a turn.
@@ -141,6 +137,13 @@ protocol Reviewer: Sendable {
   func finishing(
     _ claim: Claim
   ) async throws -> Bool
+
+  /// The Keeper's places for what `site`
+  /// asks for. Fails as `Refused` if they
+  /// can't be used.
+  func building(
+    _ site: Site
+  ) async throws -> [Made]
 }
 
 extension Reviewer {
@@ -162,6 +165,11 @@ extension Reviewer {
   /// sample's, which never comes to it.
   func sentence(_: Trial) -> Fate {
     Fate(isDead: true, reason: "")
+  }
+
+  /// The sample's places.
+  func building(_ site: Site) -> [Made] {
+    Sample.places(site)
   }
 
   /// The sample's sheets.

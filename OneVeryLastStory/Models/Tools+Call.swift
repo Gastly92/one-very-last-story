@@ -14,6 +14,8 @@ extension Tools {
       call(.roll, RollCall(request))
     case .search(let frisk):
       call(.search, SearchCall(frisk))
+    case .travel(let trip):
+      call(.travel, GoCall(trip))
     case let .stage(action, effects):
       call(
         .change,

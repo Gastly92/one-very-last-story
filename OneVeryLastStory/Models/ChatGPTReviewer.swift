@@ -162,7 +162,8 @@ struct ChatGPTReviewer: Reviewer {
           asides: Asides(
             wards: (report.defenses ?? [])
               .compactMap(\.ward),
-            way: report.way?.way
+            way: report.way?.way,
+            place: report.place
           )
         )
       case .ask:
@@ -192,6 +193,7 @@ private struct Report: Decodable {
   var minutes: Int?
   var defenses: [ToolWard]?
   var way: ToolWay?
+  var place: String?
 }
 
 private extension [String: Any] {
@@ -270,8 +272,12 @@ extension ChatGPT {
       \(party(turn.party))
       What others there have on them: \
       \(party(turn.others))
+      Where they are at the end: \
+      \(turn.place ?? "not known")
+      What's in that place: \
+      \(party(turn.spots))
       Hidden: \
-      \(hidden(turn.party + turn.others))
+      \(hidden(turn.sheets))
       \(passing(
         turn.lives, at: turn.upkeep.clock
       ))

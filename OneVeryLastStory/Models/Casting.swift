@@ -179,6 +179,12 @@ extension TurnRunner {
 @MainActor
 final class Backstage {
   private var work: Task<Void, Never>?
+  /// The places being made. The next turn
+  /// doesn't wait for them.
+  private(set) var survey: Task<Void, Never>?
+  /// One made while a turn was played, to
+  /// put in once it's over.
+  private var plan: Survey?
 
   /// Starts `job`, given up on after
   /// `patience`.
@@ -198,7 +204,8 @@ final class Backstage {
   /// Runs a turn's `work` once the last job
   /// is done, and gives what the screen
   /// should say if it stops. Then `runner`
-  /// has the sheets still missing made,
+  /// has the sheets still missing made, and
+  /// the places the story may need next,
   /// while the player reads.
   func run(
     _ work: @MainActor () async throws
@@ -209,6 +216,16 @@ final class Backstage {
     await wait()
     let problem = await TurnRunner.run(work)
     start { await runner.furnish(campaign) }
+    if let plan {
+      runner.land(plan, in: campaign)
+    }
+    plan = nil
+    if survey == nil {
+      survey = Task {
+        plan = await runner.survey(campaign)
+        survey = nil
+      }
+    }
     return problem
   }
 

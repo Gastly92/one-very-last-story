@@ -122,6 +122,7 @@ extension ChatGPT {
   static let tools = """
     [\(rollTool),
     \(searchTool),
+    \(travelTool),
     {"type": "function", "name": "change",
     "description": "change the character \
     for an action.",
@@ -178,7 +179,7 @@ extension ChatGPT {
     "spend",
     "restore", "grow", "learn",
     "forget", "rate", "describe",
-    "limit", "need", "revive"]},
+    "limit", "need", "revive", "spot"]},
     "amount": {"type": "integer",
     "minimum": 1, "description": "for \
     add, use, heal, shield, spend, \
@@ -200,7 +201,8 @@ extension ChatGPT {
     "description": "for describe: what \
     the item is and can do, in a \
     sentence. For enter: who they are, \
-    in a few words."},
+    in a few words. For spot: what anyone \
+    sees there."},
     "weight": {"type": "number",
     "minimum": 0, "description": "for \
     describe: what one of the item \
@@ -230,7 +232,9 @@ extension ChatGPT {
     describe when the thing is theirs, on \
     learn, forget or rate when the skill \
     is, and on heal, shield or shed when \
-    the layer is. Leave out for the \
+    the layer is. A spot of the place is \
+    named here too, for spot, add, use, \
+    move and shed. Leave out for the \
     character's own, and on spend, \
     restore and grow."},
     "pool": {"type": "string",

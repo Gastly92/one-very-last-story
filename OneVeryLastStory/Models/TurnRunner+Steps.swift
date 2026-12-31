@@ -11,40 +11,76 @@ extension TurnRunner {
   ) async throws -> Pending? {
     switch step {
     case .roll(let request):
-      return try rolling(
-        request, turn, staged: staged
+      return try await touching(
+        Stage(
+          action: request.action,
+          effects: request.cost
+        ),
+        turn,
+        save,
+        in: campaign
+      ) {
+        try rolling(
+          request,
+          $0,
+          staged: save.applying($0.effects)
+        )
+      }
+    case .travel(let trip):
+      return try await going(
+        trip, turn, save, in: campaign
       )
     case .search(let frisk):
       return try await search(
         frisk, turn, save, in: campaign
       )
     case let .stage(action, effects):
-      return try staging(
-        action,
-        effects,
-        turn,
-        staged: staged
-      )
-    case .finish(let ending):
-      let aimed = turn.aiming(
-        ending.strikes ?? [], on: staged
-      )
-      var drafted = aimed.turn
-      drafted.draft = try turn.concluding(
-        Ending(
-          text: turn.told + ending.text,
-          suggestions: ending.suggestions,
-          scene: ending.scene,
-          gist: ending.gist,
-          met: ending.met,
-          blow: turn.judged(ending.blow),
-          strikes: aimed.strikes,
-          fallen: ending.fallen
+      return try await touching(
+        Stage(
+          action: action, effects: effects
         ),
-        on: save
+        turn,
+        save,
+        in: campaign
+      ) {
+        try staging(
+          action, effects, $0, on: save
+        )
+      }
+    case .finish(let ending):
+      return try drafting(
+        ending, turn, save, staged: staged
       )
-      return drafted
     }
+  }
+
+  /// The turn ending as `ending` says, on
+  /// the harm it can still do.
+  private func drafting(
+    _ ending: Ending,
+    _ turn: Pending,
+    _ save: Save,
+    staged: Save
+  ) throws -> Pending {
+    let harm = turn.landing(ending)
+    let aimed = turn.aiming(
+      harm.others, on: staged
+    )
+    var drafted = aimed.turn
+    drafted.draft = try turn.concluding(
+      Ending(
+        text: turn.told + ending.text,
+        suggestions: ending.suggestions,
+        scene: ending.scene,
+        gist: ending.gist,
+        met: ending.met,
+        blow: harm.own,
+        strikes: aimed.strikes,
+        fallen: ending.fallen
+      ),
+      on: save
+    )
+    return drafted
   }
 
   /// The turn with `request` rolled, a die
@@ -105,23 +141,29 @@ extension TurnRunner {
 
   /// The turn with `effects` staged for
   /// `action`, or `nil` if it already has
-  /// changes staged.
+  /// changes staged. What it notes of the
+  /// place stands, whatever becomes of the
+  /// rest.
   private func staging(
     _ action: String,
     _ effects: [Effect],
     _ pending: Pending,
-    staged: Save
+    on save: Save
   ) throws -> Pending? {
     guard !pending.isStaged(action) else {
       return nil
     }
-    try pending.check(taking: effects)
-    _ = try staged.taking(
-      effects, for: "`change`"
-    )
     var next = pending
+    let notes = effects.filter(\.isInner)
+    if !notes.isEmpty {
+      next.meet(notes, for: action)
+    }
+    let own = effects.filter { !$0.isInner }
+    try pending.check(taking: own)
+    _ = try save.applying(next.effects)
+      .taking(own, for: "`change`")
     next.stages.append(
-      Stage(action: action, effects: effects)
+      Stage(action: action, effects: own)
     )
     return next
   }

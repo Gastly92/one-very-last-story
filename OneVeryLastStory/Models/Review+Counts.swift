@@ -16,7 +16,8 @@ extension Effect {
       !cover.reshapes
     case .move, .join, .leave, .ally,
       .teach, .detail, .limit, .afflict,
-      .need, .enter, .sheet, .search:
+      .need, .enter, .sheet, .search,
+      .place:
       false
     case .power:
       restored != nil
@@ -47,7 +48,8 @@ extension Effect {
     case .add, .use, .move, .join, .leave,
       .ally, .power, .teach, .detail,
       .limit, .afflict, .relieve, .need,
-      .enter, .sheet, .search, .soul:
+      .enter, .sheet, .search, .place,
+      .soul:
       false
     }
   }
