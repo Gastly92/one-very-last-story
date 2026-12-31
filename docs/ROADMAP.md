@@ -735,6 +735,14 @@ As of 2026-12-19:
   rolls and says what was found, or
   "nothing found". What's found is taken
   through the ledger, once. Not uploaded.
+- PR 7g: 0.14.0. Step 7 of
+  [More game](GAME.md): places (G17, G18,
+  G26, G27). The Keeper makes each place
+  with its spots, exits, hidden things
+  and traps, mostly between turns, and
+  keeps the unseen ones to use again. The
+  app searches spots, moves the character
+  and sets off traps. Not uploaded.
 
 ### Next (proposed order)
 
@@ -943,7 +951,7 @@ each finished turn over the same route
 (`Models/ChatGPTCorrection.swift`); the
 scripted sample keeps the turn.
 
-### More game (agreed; 6 steps built)
+### More game (agreed; 7 steps built)
 
 The maintainer, playing build 25
 (2026-12-27, in their words in
@@ -965,13 +973,14 @@ strengths and rolls for several at once
 (0.8.0), step 2, damage and defense
 (0.9.0), step 3, needs (0.10.0), step 4,
 sheets for companions and foes (0.11.0),
-step 5, death and after (0.12.0), and
-step 6, what people hide (0.13.0), are
-built and not played yet. The maintainer
+step 5, death and after (0.12.0), step 6,
+what people hide (0.13.0), and step 7,
+places (0.14.0), are built and not
+played yet. The maintainer
 (2026-12-31) wants every step built
 before playing any, one pull request at
 a time, then one playtest of it all
-(G47): so 7 to 10 follow, and no
+(G47): so 8 to 10 follow, and no
 TestFlight build until asked for.
 
 ### Faster turns (to try)
@@ -1161,6 +1170,15 @@ Only 1 applies there.
     once; what people hide fits them; and
     a search of someone new doesn't take
     much longer.
+  - [ ] On 0.14.0: places feel made for
+    the story and stay as they were on the
+    way back; searching a spot and looking
+    round pay without giving things away;
+    traps are fair and rare; going
+    somewhere new isn't slow; the story
+    moves the character with "Now at:";
+    and what the extra requests between
+    turns take of the plan's usage.
   - [ ] Seen in a build 25 screenshot,
     not asked for: the story shows a
     line's `**` as typed ("**You got

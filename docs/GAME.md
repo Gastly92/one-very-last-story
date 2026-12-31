@@ -8,9 +8,9 @@ own words on each idea are in
 [Feedback](FEEDBACK.md) (build 25).
 
 Steps 1 (0.8.0), 2 (0.9.0), 3 (0.10.0),
-4 (0.11.0), 5 (0.12.0) and 6 (0.13.0)
-are built, not played yet; nothing else
-here is.
+4 (0.11.0), 5 (0.12.0), 6 (0.13.0) and 7
+(0.14.0) are built, not played yet;
+nothing else here is.
 "Decided" is agreed. What a section marks
 as proposed is Claude's way of doing it,
 open to change when its step is built or
@@ -19,8 +19,19 @@ end.
 
 ## Open decisions
 
-None. A new one goes here before it's
-asked.
+A new one goes here before it's asked.
+
+- [ ] **Times of peace** (G32, step 10):
+  whether a game with companions can earn
+  anything, and who judges it. Claude's
+  recommendation: a stronger bond and an
+  easier rest, never things, money or
+  skills, so nobody plays riddles for
+  loot; the narrator plays the companion
+  and says how it went, with no roll and
+  no judge, as nothing much hangs on it.
+  To be settled before step 10 is built;
+  steps 8 and 9 don't wait for it.
 
 ## Decided
 
@@ -1527,7 +1538,7 @@ to be confirmed:
 
 Built in 0.13.0: what people have on them
 (G19, G21). Places, their spots, traps
-and hints come in step 7. Chosen while
+and hints: 0.14.0, below. Chosen while
 building, open to change:
 
 - **The Keeper marks what's hidden** as it
@@ -1587,6 +1598,50 @@ building, open to change:
 - **Only things are hidden so far**. What
   someone knows or lies about isn't on
   their sheet; the narrator plays that.
+
+Built in 0.14.0: places (G17, G18, G27).
+Chosen while building, open to change:
+
+- **A spot is a sheet** like a person's:
+  what's on it, what's hidden there, and
+  what's in the way as layers. The
+  narrator gets it without what's hidden.
+- **`search` takes a spot** as it takes a
+  person, once a turn by the same hands.
+  What's in the way comes first: the app
+  refuses the search and says what bars
+  it, as anyone can see that.
+- **A look round the whole place** is a
+  search too. It shows the signs of what's
+  hidden (scratches by the hearth), at 5
+  less than finding it takes, and never
+  says what they're signs of. Signs plain
+  to anyone are in the spot's own words.
+- **A trap goes off** on whoever goes
+  through its spot and misses it, or takes
+  or opens something there with nobody
+  having found it. It's a blow the turn
+  ends on: the Guardian and the dice
+  settle it like any other, in place of
+  any the narrator had for them. A search
+  that finds it makes it harmless.
+- **A spot nobody made** has nothing, by
+  the same line as any other, and is on
+  the place's sheet from then on (G37).
+  The narrator can also note a spot, or
+  what changed at one, with `spot`.
+- **What was looked through stays as it
+  was.** If the hidden things come in
+  after a spot was searched, that one
+  gets none.
+- **The Keeper's check says where the
+  character ended up**, if the story moved
+  them without the app. The app then has
+  them there, or asks for that place to
+  be made.
+- **No screen lists a place** yet: the
+  story shows only "Now at:" and the
+  name.
 
 ## Quests
 
@@ -1700,6 +1755,40 @@ Agreed: G26. Proposed, to be confirmed:
   fits, and an unfinished place being
   searched. Nothing else.
 
+Built in 0.14.0. Chosen while building,
+open to change:
+
+- **Going somewhere is a tool**
+  (`travel`): by an exit, back to a place
+  they know, or toward one no exit leads
+  to. Companions come along; everyone
+  else stays, and is there again on the
+  way back. A way back is added by the
+  app.
+- **After each turn** the Keeper makes what
+  the story needs next, up to three
+  requests, one at a time: the place at
+  hand, what's hidden there, then what
+  lies behind its exits. The next turn
+  doesn't wait. What comes in meanwhile
+  is put in once that turn is over, if it
+  still fits.
+- **Which backroom fits is the Keeper's
+  to say**, so a turn that needs an exit
+  not ready yet waits for that one
+  request either way.
+- **What people carry** is made as before,
+  with their sheets, once they're met.
+- **Kept**: 24 places they've been in and
+  20 they haven't, the oldest dropped
+  first. An exit to a dropped one is made
+  anew. What's "told of" is a place whose
+  name was in the story or the Journal.
+- **If the Keeper's answers can't be
+  used** twice, the turn goes on with a
+  plain place with nothing in it. If it
+  can't be reached, the turn is kept.
+
 ## Building it (proposed)
 
 One pull request a step, each playable
@@ -1753,6 +1842,7 @@ Version
    What's kept and not shown, stealing
    and searching settled by the ledger.
 7. **Places** (G17, G18, G26, G27).
+   Built in 0.14.0, not played yet.
    Places made by the Keeper while the
    player reads, hidden things, traps,
    finding them.
@@ -1769,7 +1859,8 @@ Version
 
 Decided later, when its step comes:
 
-- Times of peace (G32): not designed.
+- Times of peace (G32): see Open
+  decisions.
 - A full sheet for everyone in a crowd
   (G22): maybe a setting.
 - The numbers (how long a need lasts,
