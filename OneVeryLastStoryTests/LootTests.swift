@@ -204,6 +204,16 @@ final class LootTests: XCTestCase {
     XCTAssertFalse(
       allows(first + [trade(1)], also: gate)
     )
+    // The first one's key can still be
+    // passed on.
+    XCTAssertTrue(
+      allows(
+        first + [
+          trade(-1), trade(1, "Bram"),
+        ],
+        also: gate
+      )
+    )
     XCTAssertTrue(
       allows(
         first + [
