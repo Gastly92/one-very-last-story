@@ -240,10 +240,13 @@ extension Save {
 
   /// Lets go of the first who left, past
   /// the most kept.
+  /// Never one the player had who died.
   private mutating func forget() {
     while others.count > Self.known,
       let slot = others.firstIndex(
-        where: \.isAway
+        where: {
+          $0.isAway && !isFallen($0.name)
+        }
       ) {
       others.remove(at: slot)
     }

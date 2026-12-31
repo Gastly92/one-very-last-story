@@ -89,7 +89,7 @@ extension TurnRunner {
   /// answer can't be used (`readings`);
   /// after that, whoever is missing gets a
   /// plain one. Fails if no answer came.
-  private func draw(
+  func draw(
     _ casting: Casting
   ) async throws -> Drawn {
     var drawn = Drawn()

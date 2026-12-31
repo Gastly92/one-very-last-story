@@ -112,6 +112,8 @@ extension Effect {
       newcomer.name
     case .sheet(let made):
       made.name
+    case .soul(let soul):
+      soul.receipt
     case let .ally(who, trade):
       Self.receipt(trade.own.receipt, who)
     case .power(let power):
@@ -253,7 +255,9 @@ extension Save {
     return rows
   }
 
-  /// Whether the story has ended.
+  /// Whether the story has ended, or waits
+  /// on what the player chooses after a
+  /// death (`crossroads`).
   var isOver: Bool { suggestions.isEmpty }
 
   /// Whether `draft` can be sent: as a turn,
@@ -275,9 +279,10 @@ extension Save {
       : String(localized: "\(count) rolls")
   }
 
-  /// Under the story, once it has ended.
+  /// Under the story, once it has ended for
+  /// good.
   var footer: String? {
-    isOver
+    isOver && waiting == nil
       ? String(localized: """
         This story has ended. Tap + in \
         the list to start a new one.

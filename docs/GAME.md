@@ -9,8 +9,8 @@ own words on each idea are in
 
 Steps 1 (0.8.0), 2 (0.9.0), 3 (0.10.0),
 4 (0.11.0) and 5 (0.12.0) are built, not
-played yet; nothing else here is. "Decided" is
-agreed. What a section marks as proposed
+played yet; nothing else here is.
+"Decided" is agreed. What a section marks as proposed
 is Claude's way of doing it, open to
 change when its step is built or played.
 The order of building is at the end.

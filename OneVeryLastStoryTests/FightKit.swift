@@ -50,7 +50,9 @@ actor FightTable: Reviewer {
     let met = wards.isEmpty
       ? [] : wards.removeFirst()
     return .changes(
-      [], evidence: "", wards: met
+      [],
+      evidence: "",
+      asides: Asides(wards: met)
     )
   }
 

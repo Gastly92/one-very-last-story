@@ -10,7 +10,7 @@ extension Effect {
   var counts: Bool {
     switch self {
     case .add, .use, .hurt, .heal,
-      .relieve:
+      .relieve, .soul:
       true
     case .layer(let cover):
       !cover.reshapes
@@ -47,7 +47,7 @@ extension Effect {
     case .add, .use, .move, .join, .leave,
       .ally, .power, .teach, .detail,
       .limit, .afflict, .relieve, .need,
-      .enter, .sheet:
+      .enter, .sheet, .soul:
       false
     }
   }

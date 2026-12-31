@@ -19,16 +19,21 @@ extension ChatGPTReviewer {
       )
     }
     return try Self.answer(
-      call, with: Self.fate
-    )
+      call
+    ) {
+      try Self.fate($0, way: trial.way)
+    }
   }
 
   /// The ruling `call` gives, or
   /// `ToolError` if it isn't `sentence` or
   /// doesn't fit it. A lasting harm that
-  /// can't be used is left out.
+  /// can't be used is left out. The judge
+  /// can only allow the `way` back the
+  /// Keeper named, as it stands.
   static func fate(
-    _ call: ToolCall
+    _ call: ToolCall,
+    way: Way? = nil
   ) throws -> Fate {
     guard call.name == ChatGPT.sentence
     else {
@@ -40,15 +45,21 @@ extension ChatGPTReviewer {
     switch found?.fate ?? "" {
     case "spared":
       return Fate(
-        isFinal: false,
+        isDead: false,
         reason: found?.reason ?? "",
         condition: found?.condition?
           .condition
       )
     case "final":
       return Fate(
-        isFinal: true,
+        isDead: true,
         reason: found?.reason ?? ""
+      )
+    case "reachable" where way != nil:
+      return Fate(
+        isDead: true,
+        reason: found?.reason ?? "",
+        way: way
       )
     default:
       throw ToolError.invalid(call.name)
@@ -79,7 +90,15 @@ extension ChatGPT {
 
     Rule "spared" and they live, barely, \
     with a harm that lasts; rule "final" \
-    and the story ends here. Death is rare \
+    and they're dead for good. If the \
+    Keeper names a way back, you may rule \
+    "reachable" instead: they die, but \
+    others, or they themselves, may try \
+    it. Allow it where the death was \
+    earned but the story isn't done with \
+    them; you can't change its terms or \
+    make one up, and with none named, \
+    never rule it. Death is rare \
     and earned. Weigh what the player did, \
     what they were warned of and what it \
     was for. Bad luck in a brave or \
@@ -126,6 +145,9 @@ extension ChatGPT {
       It left nothing in any layer.
 
       The Guardian's plea: \(trial.plea)
+
+      The way back the Keeper names: \
+      \(trial.way.map(terms) ?? "none")
       """
   }
 
@@ -141,7 +163,10 @@ extension ChatGPT {
     "reason": {"type": "string",
     "description": "why, in a sentence."},
     "fate": {"type": "string",
-    "enum": ["spared", "final"]},
+    "enum": ["spared", "reachable",
+    "final"],
+    "description": "reachable only if the \
+    Keeper names a way back."},
     "condition": \(condition)},
     "required": ["reason", "fate"]}}]
     """

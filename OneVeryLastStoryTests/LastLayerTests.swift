@@ -32,7 +32,7 @@ final class LastLayerTests: XCTestCase {
         [harm.met(by: "Grit", .die(4))],
         fates: [
           nil,
-          Fate(isFinal: false, reason: ""),
+          Fate(isDead: false, reason: ""),
         ]
       ),
       FakeDie([])
@@ -90,7 +90,7 @@ final class LastLayerTests: XCTestCase {
       ScriptTable(
         [harm.met(by: "Grit", .die(4))],
         fates: [
-          Fate(isFinal: false, reason: ""),
+          Fate(isDead: false, reason: ""),
         ]
       ),
       FakeDie([8, 1])

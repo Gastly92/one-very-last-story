@@ -14,7 +14,7 @@ extension Pending {
     draft = nil
     toll?.draft = ending
     toll?.fate = fate
-    guard !fate.isFinal else {
+    guard !fate.isDead else {
       return
     }
     let sheet = try? save.applying(effects)
@@ -64,12 +64,13 @@ extension Pending {
     ].first { !$0.isEmpty }
     return Ending(
       text: ending.text,
-      suggestions: fate.isFinal
+      suggestions: fate.isDead
         ? [] : next ?? [],
       scene: ending.scene,
       gist: ending.gist ?? old.gist,
       met: (old.met ?? [])
-        + (ending.met ?? [])
+        + (ending.met ?? []),
+      fallen: ending.fallen
     )
   }
 }

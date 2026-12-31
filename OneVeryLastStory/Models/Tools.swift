@@ -71,6 +71,8 @@ enum ToolError: Error, Equatable {
 /// out of it, and `enter` brings in
 /// someone else, with `amount` how many
 /// and `note` who they are (`Newcomer`).
+/// `revive` brings `who` back from death
+/// (`Way`).
 /// `spend`, `restore` and `grow` take a
 /// `pool` and an `amount`; `learn`,
 /// `forget` and `rate` take a `skill` (see
@@ -140,6 +142,7 @@ enum Tools {
       let finish = try decoder.decode(
         FinishCall.self, from: json
       )
+      let landed = try finish.landed()
       return .finish(
         Ending(
           text: [],
@@ -147,8 +150,9 @@ enum Tools {
           scene: finish.scene ?? scene,
           gist: finish.summary,
           met: finish.met?.map(\.figure),
-          blow: try finish.landed().own,
-          strikes: try finish.landed().others
+          blow: landed.own,
+          strikes: landed.others,
+          fallen: finish.fallen
         )
       )
     }
@@ -187,7 +191,8 @@ enum Tools {
           blows: ending.blows.map(
             ToolBlow.init
           ),
-          play: ending.blows.first?.play
+          play: ending.blows.first?.play,
+          fallen: ending.fallen
         )
       )
     }
@@ -262,11 +267,9 @@ struct ToolEffect: Codable {
       self.item = item
       self.place = place
     case .join(let who):
-      kind = "join"
-      self.who = who
+      self = Self("join", who)
     case .leave(let who):
-      kind = "leave"
-      self.who = who
+      self = Self("leave", who)
     case let .ally(who, trade):
       self = Self(trade.own).of(who)
     case let .teach(who, power):
@@ -291,6 +294,8 @@ struct ToolEffect: Codable {
       self = Self(entering: newcomer)
     case .sheet(let made):
       self = Self(making: made)
+    case .soul(let soul):
+      self = Self(raising: soul)
     }
   }
 
@@ -337,6 +342,8 @@ struct ToolEffect: Codable {
       return .leave(name)
     case "enter":
       return entering(name)
+    case "revive":
+      return .soul(.back(name))
     default:
       guard let trade = Trade(try own())
       else {

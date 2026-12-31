@@ -220,7 +220,7 @@ final class ChatGPTHarmTests: XCTestCase {
     XCTAssertEqual(
       fate,
       Fate(
-        isFinal: false,
+        isDead: false,
         reason: "Brave.",
         condition: Condition(
           name: "Torn side",
@@ -233,7 +233,7 @@ final class ChatGPTHarmTests: XCTestCase {
     fate = try await judge.sentence(trial)
     XCTAssertEqual(
       fate,
-      Fate(isFinal: true, reason: "Why?")
+      Fate(isDead: true, reason: "Why?")
     )
     let sent = await transport.replies
       .requests.last

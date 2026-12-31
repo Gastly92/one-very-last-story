@@ -35,6 +35,13 @@ struct ReviewRequest: Equatable, Sendable {
   /// ends on a blow for: the Keeper says how
   /// each meets it.
   var foes: [Target] = []
+  /// Whom the player has played, before the
+  /// turn: the way back someone looks for.
+  var lives = Lives()
+  /// Whether the turn could kill the
+  /// character, so the Keeper says if this
+  /// world has a way back.
+  var isGrave = false
 }
 
 extension ReviewRequest {
@@ -50,19 +57,27 @@ extension ReviewRequest {
   }
 }
 
+/// What the Keeper adds to its reading for
+/// what the turn ends on: how each foe hurt
+/// meets it, and the way back if it kills
+/// the character.
+struct Asides: Equatable, Sendable {
+  var wards: [Ward] = []
+  var way: Way?
+}
+
 /// The reviewer's reading of a turn.
 enum Review: Equatable, Sendable {
   /// What was spent, used, gained or lost
   /// (none if nothing changed), and the
   /// text that shows it.
   /// `minutes`: how long the turn took in
-  /// the story. `wards`: how each foe hurt
-  /// meets it.
+  /// the story.
   case changes(
     [Effect],
     evidence: String,
     minutes: Int = 0,
-    wards: [Ward] = []
+    asides: Asides = Asides()
   )
   /// A question for the player, about a
   /// fact no roll settled.
@@ -144,7 +159,7 @@ extension Reviewer {
   /// Ends the story, with no reason: the
   /// sample's, which never comes to it.
   func sentence(_: Trial) -> Fate {
-    Fate(isFinal: true, reason: "")
+    Fate(isDead: true, reason: "")
   }
 
   /// Plain sheets: the sample's.
@@ -213,14 +228,16 @@ struct Correction: Equatable, Sendable {
 /// What a turn's changes come to: how much
 /// was mended less what was lost, the
 /// items, lasting harm and stage of each
-/// need there after, and the pools that
-/// came back at all.
+/// need there after, the pools that came
+/// back at all, and whether someone did
+/// from death.
 private struct Tally {
   let swing: Int
   let stock: [String: Int]
   let lasting: [String]
   let needs: [Need.Stage]
   let refilled: Set<String>
+  let isReturn: Bool
 
   func matches(_ other: Self) -> Bool {
     swing == other.swing
@@ -228,6 +245,7 @@ private struct Tally {
       && lasting == other.lasting
       && needs == other.needs
       && refilled == other.refilled
+      && isReturn == other.isReturn
   }
 }
 
@@ -355,7 +373,8 @@ extension Save {
       stock: save.stock,
       lasting: save.conditions.map(\.name),
       needs: save.needs.map(\.stage),
-      refilled: refilled
+      refilled: refilled,
+      isReturn: save.quest != quest
     )
   }
 

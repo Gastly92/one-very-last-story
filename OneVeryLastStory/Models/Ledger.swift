@@ -53,10 +53,9 @@ extension Save {
     case .enter(let newcomer):
       try enter(newcomer)
     case .sheet(let made):
-      // Dropped if they've gone meanwhile.
-      if let seat = seat(of: made.name) {
-        self[keyPath: seat].fill(from: made)
-      }
+      fill(from: made)
+    case .soul(let soul):
+      try apply(soul)
     case let .ally(who, trade):
       try change(who, trade)
     case .power(let power):
@@ -104,6 +103,10 @@ extension Save {
       throw LedgerError.missing(who)
     }
     switch trade {
+    case .heal where isFallen(who),
+      .layer where isFallen(who):
+      // Nothing on them mends.
+      throw LedgerError.missing(who)
     case .heal(let amount):
       self[keyPath: seat].layers.mend(
         try Self.positive(amount)
@@ -137,6 +140,16 @@ extension Save {
     ally.isAway = false
     others.removeAll { $0.key == ally.key }
     party.append(ally)
+  }
+
+  /// Puts `made` on their sheet; dropped if
+  /// they've gone meanwhile.
+  private mutating func fill(
+    from made: Companion
+  ) {
+    if let seat = seat(of: made.name) {
+      self[keyPath: seat].fill(from: made)
+    }
   }
 
   static func positive(

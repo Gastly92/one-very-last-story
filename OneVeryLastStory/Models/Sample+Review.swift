@@ -20,7 +20,9 @@ extension Sample {
     return .changes(
       found?.effects ?? [],
       evidence: first,
-      wards: request.foes.map(\.plain)
+      asides: Asides(
+        wards: request.foes.map(\.plain)
+      )
     )
   }
 }

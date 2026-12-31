@@ -25,11 +25,12 @@ enum ScreenID: String, CaseIterable,
   case campaignPending, campaignTelling
   case campaignQuestion
   case campaignUnreadable, campaignEnded
-  case campaignLong
+  case campaignLong, campaignFallen
   case campaignSignedOut
   case campaignSignedOutPending
   case campaignPlanNotice
-  case character, skills, journal
+  case character, characterSeeking
+  case skills, journal
   case style, turns
   case settings, settingsSignedIn
   case settingsSignInFailed

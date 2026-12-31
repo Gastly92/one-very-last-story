@@ -576,6 +576,109 @@
     },
     "Typical wait for the judge": {
       "comment": "Turns screen: how long the judge usually takes."
+    },
+    "Judge allowed a way back: %@": {
+      "comment": "Turns screen: the judge’s ruling, then its reason."
+    },
+    "%@ is back": {
+      "comment": "Someone the player had was brought back from death."
+    },
+    "Time ran out for %@": {
+      "comment": "The way back from death closed: they stay dead."
+    },
+    "The fallen": {
+      "comment": "What a dead character is called, if the story gave no name."
+    },
+    "Look around": {
+      "comment": "A suggested action, after the player goes on as someone else."
+    },
+    "Walk the way back": {
+      "comment": "Button and the player’s turn: the dead character tries to come back themselves."
+    },
+    "As %@": {
+      "comment": "Button under “Find a way back”: whom the player looks for it as."
+    },
+    "End it": {
+      "comment": "Button that confirms ending the story."
+    },
+    "As %@, look for a way to bring %@ back": {
+      "comment": "The player’s turn: whom they play now, then who died."
+    },
+    "Go on as %@": {
+      "comment": "The player’s turn: whom they play now."
+    },
+    "It’s quiet for a while. Then the story goes on, and it’s yours.": {
+      "comment": "The sample, when the player goes on as someone else."
+    },
+    "%lld days": {
+      "comment": "How long is left.",
+      "localizations": {
+        "en": {
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld day"
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld days"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "%lld hours": {
+      "comment": "How long is left.",
+      "localizations": {
+        "en": {
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld hour"
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld hours"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "Time left": {
+      "comment": "How long there is to bring someone back."
+    },
+    "It leaves": {
+      "comment": "What coming back from death leaves a character with, for good."
+    },
+    "Find a way back": {
+      "comment": "Heading: ways to bring the dead character back."
+    },
+    "Go on as someone else": {
+      "comment": "Heading: whom the player can play after their character died."
+    },
+    "You get what’s on their sheet. %@ stays dead.": {
+      "comment": "Under whom to go on as; the name is the dead character’s."
+    },
+    "End the story here": {
+      "comment": "Button, after the character died."
+    },
+    "End the story here?": {
+      "comment": "Asked before ending the story."
+    },
+    "A way back for %@": {
+      "comment": "Heading on the character sheet: who died, and may be brought back."
     }
   },
   "version": "1.0"

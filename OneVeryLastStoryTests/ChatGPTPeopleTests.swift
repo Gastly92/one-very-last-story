@@ -213,7 +213,11 @@ final class ChatGPTPeopleTests: XCTestCase {
     )
     XCTAssertEqual(
       review,
-      .changes([], evidence: "", wards: met)
+      .changes(
+        [],
+        evidence: "",
+        asides: Asides(wards: met)
+      )
     )
     let guarding = try ChatGPTReviewer
       .guarding(

@@ -15,6 +15,10 @@ enum SeedData {
     /// Ended, its first and last
     /// paragraphs taller than the screen.
     case long
+    /// The character died, and the story
+    /// waits; or a companion looks for the
+    /// way back.
+    case fallen, seeking
   }
 
   /// The reviewer's question. It stands for
@@ -145,7 +149,7 @@ enum SeedData {
       save.pending = telling(save)
     case .question:
       save.pending = drafted(save)
-    case .ended:
+    case .ended, .fallen, .seeking:
       save = fallen(save)
     case .long:
       save = lengthy(save)
@@ -159,6 +163,12 @@ enum SeedData {
     save.upkeep.needs = needs
     save = (try? save.applying(kit)) ?? save
     save.items = detailedFirst(save.items)
+    if kind == .fallen || kind == .seeking {
+      save = mourned(save)
+    }
+    if kind == .seeking {
+      save = sought(save)
+    }
     campaign.keep(save)
     if kind == .damaged {
       campaign.data = unreadable

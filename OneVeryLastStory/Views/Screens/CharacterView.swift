@@ -1,7 +1,8 @@
 import SwiftUI
 
 /// The character sheet: their layers (what
-/// keeps them in the fight), the harm that
+/// keeps them in the fight), the way back
+/// they look for, if any, the harm that
 /// lasts and their needs, if any, how much
 /// they carry against what they can,
 /// everything they have in one list (each
@@ -14,6 +15,9 @@ struct CharacterView: View {
   var body: some View {
     List {
       layers
+      if let search = save.search {
+        seeking(search)
+      }
       if !save.conditions.isEmpty {
         lasting
       }
@@ -35,7 +39,7 @@ struct CharacterView: View {
         }
       }
     }
-    .navigationTitle("Character")
+    .navigationTitle(save.title)
   }
 
   private var layers: some View {
@@ -50,6 +54,19 @@ struct CharacterView: View {
         With nothing left in any, a judge \
         decides whether you live.
         """)
+    }
+  }
+
+  /// The way back they look for.
+  private func seeking(
+    _ search: Search
+  ) -> some View {
+    Section(
+      "A way back for \(search.name)"
+    ) {
+      WayDetails(
+        way: search.way, time: search.time
+      )
     }
   }
 

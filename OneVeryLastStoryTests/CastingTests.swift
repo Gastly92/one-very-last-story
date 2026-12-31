@@ -249,7 +249,7 @@ final class CastingTests: XCTestCase {
 }
 
 /// Makes plain sheets, once let through.
-private struct SlowKeeper: Reviewer {
+struct SlowKeeper: Reviewer {
   let gate: Gate
 
   func review(_: ReviewRequest) -> Review {

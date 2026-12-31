@@ -112,7 +112,7 @@ extension TurnRunner {
     in campaign: Campaign,
     as outcome: Mark.Outcome
   ) async throws -> Bool {
-    var ready = pending
+    var ready = pending.punctual(on: save)
     let draft = try await contested(
       told, of: &ready, save
     )
@@ -164,7 +164,8 @@ extension TurnRunner {
       message: pending.message,
       text: draft.text,
       hits: pending.toll?.hits ?? [],
-      plea: pending.guarded?.plea ?? ""
+      plea: pending.guarded?.plea ?? "",
+      way: pending.way
     )
     let began = now()
     var turn = pending

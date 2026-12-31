@@ -37,3 +37,38 @@ struct ToolbarPageView: View {
     self.campaign = campaign
   }
 }
+
+/// An adventure's toolbar: the character,
+/// skills, journal and how the story is
+/// told.
+struct StoryToolbar: ToolbarContent {
+  let open: (ToolbarPage) -> Void
+
+  var body: some ToolbarContent {
+    ToolbarItemGroup(
+      placement: .primaryAction
+    ) {
+      Button(
+        "Character", systemImage: "person"
+      ) {
+        open(.character)
+      }
+      Button(
+        "Skills", systemImage: "sparkles"
+      ) {
+        open(.skills)
+      }
+      Button(
+        "Journal", systemImage: "book"
+      ) {
+        open(.journal)
+      }
+      Button(
+        "How it’s told",
+        systemImage: "slider.horizontal.3"
+      ) {
+        open(.style)
+      }
+    }
+  }
+}

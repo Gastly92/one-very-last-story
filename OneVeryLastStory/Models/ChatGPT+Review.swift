@@ -56,6 +56,8 @@ extension ChatGPT {
 
     \(defending)
 
+    \(reaching)
+
     Call `report` with the changes (none \
     if nothing changed), the words that \
     show them, and `minutes`: how long the \
@@ -92,7 +94,8 @@ extension ChatGPT {
     "minimum": 0,
     "description": "how long the turn \
     took in the story."},
-    "defenses": \(wards)},
+    "defenses": \(wards),
+    "way": \(way)},
     "required": ["effects", "evidence",
     "minutes"]}},
     {"type": "function", "name": "ask",

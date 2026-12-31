@@ -114,6 +114,8 @@ enum ChatGPT {
 
     \(fighting)
 
+    \(returning)
+
     \(money)
 
     Everything the character has is in \
@@ -214,6 +216,10 @@ enum ChatGPT {
 
       The character: \
       \(sheet(context.staged))
+      \(passing(
+        context.save.lives,
+        at: context.save.upkeep.clock
+      ))
 
       The journal: \
       \(journal(context.save.journal))
@@ -222,6 +228,9 @@ enum ChatGPT {
 
       The player: \(context.message)
       \(faded(context.save.upkeep.gone))
+      \(handover(
+        context.save, context.message
+      ))
 
       The turn so far:
       Rolls: \(rolls.joined(separator: "; "))

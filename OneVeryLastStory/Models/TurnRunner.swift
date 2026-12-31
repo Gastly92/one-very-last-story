@@ -284,7 +284,9 @@ struct TurnRunner {
   /// with how its review came out
   /// (`outcome`). The caller checked the
   /// turn isn't stale. The turn's time
-  /// passes with it (`Save.elapse`).
+  /// passes with it (`Save.elapse`), and
+  /// who lives is settled last
+  /// (`Save.reckon`).
   func commit(
     _ ending: Ending,
     of pending: Pending,
@@ -322,6 +324,7 @@ struct TurnRunner {
     next.scene = ending.scene
     next.pending = nil
     next.revision += 1
+    next.reckon(ending, after: pending)
     try keep(next, in: campaign)
   }
 

@@ -104,6 +104,11 @@ enum Sample {
   ) -> Step {
     let here = context.save.scene
     let message = context.message
+    guard context.save.lives.opening
+      != message
+    else {
+      return .finish(taken(here))
+    }
     guard let option = beat(here).options
       .first(where: { $0.matches(message) })
     else { return .finish(stuck(here)) }
@@ -209,6 +214,24 @@ enum Sample {
           scripted sample only follows its \
           suggestions, so try one of those.
           """),
+      ],
+      suggestions: labels(here),
+      scene: here
+    )
+  }
+
+  /// For the turn someone else starts with,
+  /// after a death.
+  private static func taken(
+    _ here: Int
+  ) -> Ending {
+    Ending(
+      text: [
+        String(localized: """
+          It’s quiet for a while. Then the \
+          story goes on, and it’s yours.
+          """),
+        beat(here).text,
       ],
       suggestions: labels(here),
       scene: here

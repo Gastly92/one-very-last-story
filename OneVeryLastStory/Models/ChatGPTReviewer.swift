@@ -154,8 +154,11 @@ struct ChatGPTReviewer: Reviewer {
           try report.effects.read(),
           evidence: report.evidence,
           minutes: report.minutes ?? 0,
-          wards: (report.defenses ?? [])
-            .compactMap(\.ward)
+          asides: Asides(
+            wards: (report.defenses ?? [])
+              .compactMap(\.ward),
+            way: report.way?.way
+          )
         )
       case .ask:
         let ask = try decoder.decode(
@@ -183,6 +186,7 @@ private struct Report: Decodable {
   let evidence: String
   var minutes: Int?
   var defenses: [ToolWard]?
+  var way: ToolWay?
 }
 
 private extension [String: Any] {
@@ -259,6 +263,9 @@ extension ChatGPT {
       Pools: \(pools(turn.pools))
       Companions' own things: \
       \(party(turn.party))
+      \(passing(
+        turn.lives, at: turn.upkeep.clock
+      ))
 
       Turns before it whose time wasn't \
       counted: \
@@ -273,6 +280,8 @@ extension ChatGPT {
 
       The blow it ends on (settled): \
       \(turn.blow ?? "none")
+      Could this turn kill the character: \
+      \(turn.isGrave ? "yes" : "no")
 
       Blows for others, to defend: \
       \(targets(turn.foes))

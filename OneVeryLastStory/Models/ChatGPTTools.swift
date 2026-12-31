@@ -155,7 +155,11 @@ extension ChatGPT {
     "minimum": -5, "maximum": 5,
     "description": "with blows, if \
     nothing was rolled this turn: your \
-    view of how the player plays it."}},
+    view of how the player plays it."},
+    "fallen": {"type": "string",
+    "description": "only once you're told \
+    the character dies: their name, as \
+    the story has it."}},
     "required": ["suggestions",
     "summary"]}}]
     """
@@ -173,7 +177,7 @@ extension ChatGPT {
     "spend",
     "restore", "grow", "learn",
     "forget", "rate", "describe",
-    "limit", "need"]},
+    "limit", "need", "revive"]},
     "amount": {"type": "integer",
     "minimum": 1, "description": "for \
     add, use, heal, shield, spend, \
@@ -220,8 +224,8 @@ extension ChatGPT {
     the pack."},
     "who": {"type": "string",
     "description": "someone's name, as \
-    their sheet has it: for join, leave \
-    and enter, on add, use, move or \
+    their sheet has it: for join, leave, \
+    enter and revive, on add, use, move or \
     describe when the thing is theirs, on \
     learn, forget or rate when the skill \
     is, and on heal, shield or shed when \

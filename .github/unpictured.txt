@@ -98,10 +98,6 @@ CampaignView.swift
   draft = idea
   ToolbarPageView(
   page: $0, save: save, in: campaign
-  open(.character)
-  open(.skills)
-  open(.journal)
-  open(.style)
   private func open(_ next: ToolbarPage) {
   Keyboard.dismiss()
   page = next
@@ -120,6 +116,9 @@ CampaignView.swift
   draft = ""
   private func pick(_ idea: String) {
   idea, in: campaign
+  private func take(_ path: Path) {
+  try await runner.choose(
+  path, in: campaign
   private func resume() {
   run { try await runner.resume(campaign) }
   private func discard() {
@@ -130,10 +129,21 @@ CampaignView.swift
   work, with: runner, in: campaign
   busy = false
 
+# Taps: a choice after a death, and the
+# question before the end (UI tests).
+CrossroadsView.swift
+  isEnding = true
+  Path.end.label, role: .destructive
+  choose(.end)
+
 # Taps: a toolbar button opens its screen
 # (pictured as their own screens; UI
 # tests).
 ToolbarPage.swift
+  open(.character)
+  open(.skills)
+  open(.journal)
+  open(.style)
   var body: some View {
   switch page {
   case .character:

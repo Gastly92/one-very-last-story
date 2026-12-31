@@ -26,6 +26,9 @@
 /// sends off again, and `sheet` puts what
 /// the Keeper made on someone's sheet: the
 /// app's own, never a model's to ask for.
+/// `soul` brings the player's character
+/// back from death, by the way back the
+/// save has (`Way`), or lets them go.
 enum Effect: Codable, Equatable, Sendable {
   case add(item: String, count: Int)
   case use(item: String, count: Int)
@@ -45,6 +48,7 @@ enum Effect: Codable, Equatable, Sendable {
   case need(Want)
   case enter(Newcomer)
   case sheet(Companion)
+  case soul(Soul)
 
   init(from decoder: any Decoder) throws {
     self = try Stored(from: decoder).effect
@@ -81,6 +85,7 @@ private enum Stored: Codable {
   case need(Want)
   case enter(Newcomer)
   case sheet(Companion)
+  case soul(Soul)
 
   init(_ effect: Effect) {
     switch effect {
@@ -122,6 +127,8 @@ private enum Stored: Codable {
       self = .enter(newcomer)
     case .sheet(let made):
       self = .sheet(made)
+    case .soul(let soul):
+      self = .soul(soul)
     }
   }
 
@@ -168,6 +175,8 @@ private enum Stored: Codable {
       .enter(newcomer)
     case .sheet(let made):
       .sheet(made)
+    case .soul(let soul):
+      .soul(soul)
     }
   }
 }

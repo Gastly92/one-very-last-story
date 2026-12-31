@@ -12,7 +12,7 @@ struct Save: Codable, Equatable, Sendable {
     case revision, pending, journal
     case party, pools, traits, limit
     case style, flagged, conditions
-    case upkeep, others
+    case upkeep, others, lives
   }
 
   /// Keys only older saves have: 0.2.0's
@@ -74,6 +74,9 @@ struct Save: Codable, Equatable, Sendable {
   /// character, here or gone, with a sheet
   /// each (since 0.11.0). Foes too.
   var others: [Companion] = []
+  /// Whom the player has played, and those
+  /// of them who died (since 0.12.0).
+  var lives = Lives()
 
   init(
     layers: [Layer],
@@ -133,6 +136,7 @@ struct Save: Codable, Equatable, Sendable {
     upkeep = try keys.maybe(.upkeep)
       ?? Upkeep()
     others = try Self.list(keys, .others)
+    lives = try keys.maybe(.lives) ?? .init()
     guard keys.contains(.log) else {
       let turns = try decoder
         .container(keyedBy: Legacy.self)
@@ -286,7 +290,7 @@ struct Pending: Codable, Equatable,
     case told, draft, question, answers
     case corrected, refused, waited, fixed
     case revised, minutes, guarded, toll
-    case sighted, made, wards
+    case sighted, made, wards, way
   }
 
   let id: String
@@ -346,6 +350,9 @@ struct Pending: Codable, Equatable,
   /// How each foe it hurts meets that, as
   /// the Keeper last read it.
   var wards: [Ward] = []
+  /// The way back the Keeper names, if the
+  /// turn kills them (since 0.12.0).
+  var way: Way?
 
   /// Every staged change, in order, the
   /// sheets made, then the harm rolled.

@@ -154,12 +154,15 @@ extension ChatGPT {
   ) -> String {
     let dice = toll.hits.map(\.summary)
       .joined(separator: "; ")
-    let ruling = fate.isFinal
+    let ruling = fate.isDead
       ? """
-      they die, and this story ends with \
-      them. Tell their end as it deserves, \
-      in a paragraph or two, and call \
-      `finish` with no suggestions.
+      they die\(hope(fate.way)). Tell \
+      their end as it deserves, in a \
+      paragraph or two, but not what comes \
+      after: the player decides if the \
+      story goes on, and as whom. Call \
+      `finish` with no suggestions and \
+      their name as `fallen`.
       """
       : """
       they live, barely. Tell how, in a \
@@ -181,6 +184,20 @@ extension ChatGPT {
 }
 
 extension ChatGPT {
+  /// What the narrator hears of a way back
+  /// the judge allowed.
+  private static func hope(
+    _ way: Way?
+  ) -> String {
+    way.map {
+      """
+      , but not beyond reach: \(terms($0)). \
+      Let the story hint at it, without \
+      starting on it
+      """
+    } ?? ""
+  }
+
   /// A request for one tool call, from
   /// someone told `rules` and shown
   /// `prompt`, with `tools` of their own.
