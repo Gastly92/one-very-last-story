@@ -104,7 +104,8 @@ extension TurnRunner {
   /// again asks again. A blow meant to end a
   /// foe outright that the Keeper read
   /// otherwise goes to the judge before any
-  /// die (`contested`).
+  /// die (`contested`). No one comes back
+  /// unread (`witnessed`).
   func close(
     _ told: Ending,
     of pending: Pending,
@@ -112,7 +113,12 @@ extension TurnRunner {
     in campaign: Campaign,
     as outcome: Mark.Outcome
   ) async throws -> Bool {
-    var ready = pending.punctual(on: save)
+    var ready = try witnessed(
+      pending,
+      save,
+      in: campaign,
+      as: outcome
+    )
     let draft = try await contested(
       told, of: &ready, save
     )
@@ -146,6 +152,30 @@ extension TurnRunner {
     next.pending = weighed.turn
     try keep(next, in: campaign)
     return false
+  }
+
+  /// `pending` without a return that came
+  /// too late. One in time needs the
+  /// Keeper's reading, and the judge's
+  /// ruling if they read it otherwise: if
+  /// either couldn't be used, the turn is
+  /// kept, to try again.
+  private func witnessed(
+    _ pending: Pending,
+    _ save: Save,
+    in campaign: Campaign,
+    as outcome: Mark.Outcome
+  ) throws -> Pending {
+    let turn = pending.punctual(on: save)
+    guard !outcome.isBlind || !turn.effects
+      .contains(where: \.isReturn)
+    else {
+      var next = save
+      next.pending = turn
+      try keep(next, in: campaign)
+      throw ReviewError.noCall
+    }
+    return turn
   }
 
   /// Has the judge rule on the harm that

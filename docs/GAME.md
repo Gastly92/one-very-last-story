@@ -1198,12 +1198,19 @@ Chosen while building (0.12.0):
   that comes after the time, by the
   Keeper's minutes, never counts,
   whatever was told.
+  If the Keeper's reading can't be used,
+  or they disagree and the judge's ruling
+  can't, the turn is kept to be tried
+  again: no one comes back unread.
 - **They come back** with half of their
   innermost layer, the rest broken, their
   lasting harm gone, their pools and
   needs as they were, the weakened skill
   2 lower (or the layer a quarter
   smaller) and the mark as a passive. The
+  mark is always added, beside a skill of
+  the same name or past the most they can
+  learn. The
   player has them again, and whoever
   sought the way travels with them.
 - **Whom to go on as**: anyone with a
@@ -1223,7 +1230,8 @@ Chosen while building (0.12.0):
 - **Bonds in the Journal** were the
   fallen's. They're cleared for someone
   new, told to the narrator, and put back
-  if the fallen return.
+  if the fallen return, who takes on none
+  of the seeker's.
 - **The fallen's things** lie with them,
   and can be taken like anyone's. What's
   taken isn't there when they return.

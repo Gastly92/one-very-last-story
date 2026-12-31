@@ -40,6 +40,13 @@ struct Mark: Codable, Equatable, Sendable {
     /// second look couldn't be used: the
     /// corrected turn stood.
     case lapsed
+
+    /// Whether the narrator's word stood
+    /// for want of a usable answer.
+    var isBlind: Bool {
+      [.fallback, .unread, .lapsed]
+        .contains(self)
+    }
   }
 
   /// Someone besides the reviewer whose

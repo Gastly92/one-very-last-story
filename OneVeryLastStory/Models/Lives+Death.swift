@@ -155,8 +155,9 @@ extension Save {
     by fate: Fate,
     as ending: Ending
   ) {
+    // Room for a number (`free`).
     let said = (ending.fallen ?? "")
-      .cut(to: Companion.nameLength)
+      .cut(to: Companion.nameLength - 4)
     let title = lives.name ?? free(
       said.isEmpty
         ? String(localized: "The fallen")
@@ -230,9 +231,10 @@ extension Save {
       items = things ?? []
       lives.name = one.name
       for entry in journal.indices {
+        // None if they had none: the
+        // seeker's bonds aren't theirs.
         journal[entry].bond = one
           .bonds[journal[entry].key]
-          ?? journal[entry].bond
       }
     }
     upkeep.needs = hero.needs
@@ -268,7 +270,9 @@ extension Save {
 
   /// What coming back cost: something of
   /// theirs is weaker for good, and what
-  /// stays with them is on their sheet.
+  /// stays with them is on their sheet,
+  /// under a name no skill of theirs has,
+  /// even past the most they can learn.
   private mutating func mark(by way: Way) {
     let key = way.weakens.lowercased()
     if let slot = traits.firstIndex(
@@ -287,13 +291,11 @@ extension Save {
         1, full - max(1, full / 4)
       )
     }
-    try? apply(
-      Power.learn(
-        Trait(
-          name: way.mark,
-          kind: .passive,
-          note: way.how
-        )
+    traits.append(
+      Trait(
+        name: traits.free(way.mark),
+        kind: .passive,
+        note: way.how
       )
     )
   }
