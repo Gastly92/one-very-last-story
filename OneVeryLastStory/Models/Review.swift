@@ -42,6 +42,8 @@ struct ReviewRequest: Equatable, Sendable {
   /// character, so the Keeper says if this
   /// world has a way back.
   var isGrave = false
+  /// Those there who aren't with them.
+  var others: [Companion] = []
 }
 
 extension ReviewRequest {
@@ -162,11 +164,11 @@ extension Reviewer {
     Fate(isDead: true, reason: "")
   }
 
-  /// Plain sheets: the sample's.
+  /// The sample's sheets.
   func making(
     _ casting: Casting
   ) -> [Companion] {
-    casting.plain
+    Sample.sheets(casting)
   }
 
   /// Never: the sample's plans end no one.
@@ -384,16 +386,5 @@ extension Save {
       items.map { ($0.item, $0.count) },
       uniquingKeysWith: +
     )
-  }
-}
-
-/// The scripted sample's reviewer: it finds
-/// the outcome whose text the draft opens
-/// with and reports that outcome's changes.
-struct SampleReviewer: Reviewer {
-  func review(
-    _ request: ReviewRequest
-  ) -> Review {
-    Sample.review(request)
   }
 }

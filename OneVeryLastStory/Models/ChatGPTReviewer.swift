@@ -51,7 +51,7 @@ struct ChatGPTReviewer: Reviewer {
       )
     }
     return try Self.answer(
-      call, with: Self.review
+      call, quoted: false, with: Self.review
     )
   }
 
@@ -85,16 +85,21 @@ struct ChatGPTReviewer: Reviewer {
   }
 
   /// What `read` makes of `call`; fails as
-  /// `Refused`, quoting it, if it doesn't
-  /// fit.
+  /// `Refused` if it doesn't fit, quoting
+  /// it, unless it's the Keeper's: the
+  /// narrator and the player may read that,
+  /// and it can name what's hidden.
   static func answer<Answer>(
     _ call: ToolCall,
+    quoted: Bool = true,
     with read: (ToolCall) throws -> Answer
   ) throws -> Answer {
     do {
       return try read(call)
     } catch let error as ToolError {
-      throw Refused(error, call: call)
+      throw quoted
+        ? Refused(error, call: call)
+        : Refused(error)
     }
   }
 
@@ -263,6 +268,10 @@ extension ChatGPT {
       Pools: \(pools(turn.pools))
       Companions' own things: \
       \(party(turn.party))
+      What others there have on them: \
+      \(party(turn.others))
+      Hidden: \
+      \(hidden(turn.party + turn.others))
       \(passing(
         turn.lives, at: turn.upkeep.clock
       ))

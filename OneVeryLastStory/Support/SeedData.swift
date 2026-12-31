@@ -260,8 +260,9 @@ enum SeedData {
   }
 
   /// Drawing the dagger on the stranger, a
-  /// companion rolling beside: a clever
-  /// play, and its outcome told so far.
+  /// companion rolling beside and going
+  /// through their pockets: a clever play,
+  /// and its outcome told so far.
   private static func telling(
     _ save: Save
   ) -> Pending? {
@@ -277,7 +278,7 @@ enum SeedData {
       message: entry.message
     )
     pending.rolls = entry.rolls
-    pending.rolls.append(beside)
+    pending.rolls += [beside, frisk]
     for slot in pending.rolls.indices {
       pending.rolls[slot].play = 2
     }

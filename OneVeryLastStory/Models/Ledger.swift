@@ -54,6 +54,8 @@ extension Save {
       try enter(newcomer)
     case .sheet(let made):
       fill(from: made)
+    case .search(let found):
+      reveal(found)
     case .soul(let soul):
       try apply(soul)
     case let .ally(who, trade):
@@ -65,22 +67,10 @@ extension Save {
       try self[keyPath: seat].apply(power)
     case .limit(let most):
       cap(most)
-    case let .detail(item, detail):
-      try items.apply(
-        .detail(item: item, detail)
-      )
-    case let .add(item, count):
-      try items.apply(
-        .add(item: item, count: count)
-      )
-    case let .use(item, count):
-      try items.apply(
-        .use(item: item, count: count)
-      )
-    case let .move(item, place):
-      try items.apply(
-        .move(item: item, place: place)
-      )
+    case .add, .use, .move, .detail:
+      if let trade = Trade(effect) {
+        try items.apply(trade)
+      }
     }
   }
 

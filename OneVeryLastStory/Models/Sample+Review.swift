@@ -25,4 +25,31 @@ extension Sample {
       )
     )
   }
+
+  /// Plain sheets, but the stranger has
+  /// something up a sleeve.
+  static func sheets(
+    _ casting: Casting
+  ) -> [Companion] {
+    let who = String(
+      localized: "The stranger"
+    )
+    return casting.plain.map {
+      var made = $0
+      made.secrets = made.name == who
+        ? [button] : []
+      return made
+    }
+  }
+}
+
+/// The scripted sample's reviewer: it finds
+/// the outcome whose text the draft opens
+/// with and reports that outcome's changes.
+struct SampleReviewer: Reviewer {
+  func review(
+    _ request: ReviewRequest
+  ) -> Review {
+    Sample.review(request)
+  }
 }

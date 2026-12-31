@@ -68,7 +68,9 @@ extension Save {
   }
 
   /// The player's character is `heir` now,
-  /// with what's on their sheet, and `one`
+  /// with what's on their sheet, hidden
+  /// things included (the player's to know
+  /// now), and `one`
   /// lies where they fell with their
   /// things. Whoever was with `one` stays
   /// with `heir` only if `heir` was too; if
@@ -93,7 +95,7 @@ extension Save {
     others.append(body)
     lives.name = heir.name
     layers = heir.layers
-    items = heir.items
+    items = heir.opened.items
     traits = heir.traits
     pools = []
     limit = nil

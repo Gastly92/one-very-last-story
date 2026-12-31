@@ -71,7 +71,7 @@ struct RollCall: Codable {
   }
 }
 
-private extension String {
+extension String {
   /// Trimmed and cut to `length`; `nil` if
   /// blank.
   func filled(_ length: Int) -> String? {

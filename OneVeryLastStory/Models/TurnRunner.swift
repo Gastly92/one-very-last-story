@@ -215,11 +215,12 @@ struct TurnRunner {
     var turn = timed
     turn.told += telling.take()
     do {
-      let taken = try take(
+      let taken = try await take(
         answer.get(),
         turn,
         save,
-        staged: staged
+        staged: staged,
+        in: campaign
       )
       // A step taken already changes
       // nothing, but its wait counts.

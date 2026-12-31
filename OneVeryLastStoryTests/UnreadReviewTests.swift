@@ -206,8 +206,9 @@ final class UnreadReviewTests: XCTestCase {
       (twice, crowded),
       (
         [SSE.function("report", "{}")],
-        "`report`: its arguments don't "
-          + "fit: {}"
+        // Not quoted: it can name what's
+        // hidden.
+        "`report`: its arguments don't fit"
       ),
     ]
     for (answer, note) in cases {

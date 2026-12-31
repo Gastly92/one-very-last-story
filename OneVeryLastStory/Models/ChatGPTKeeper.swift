@@ -21,7 +21,7 @@ extension ChatGPTReviewer {
       )
     }
     return try Self.answer(
-      call, with: Self.sheets
+      call, quoted: false, with: Self.sheets
     )
   }
 
@@ -103,6 +103,8 @@ extension ChatGPT {
     of them. Don't repeat what they're \
     already listed with.
 
+    \(concealing)
+
     Write in the story's language. Call \
     `make` exactly once, with a sheet for \
     everyone listed, by the very name \
@@ -126,6 +128,8 @@ extension ChatGPT {
         (save.party + save.others)
           .filter(\.isMade)
       ))
+      Hidden on them: \
+      \(hidden(save.party + save.others))
 
       Make a sheet for:
       \(casting.people.map(asked)
@@ -184,7 +188,15 @@ extension ChatGPT {
     not in a pack or a pocket."},
     "weight": {"type": "number",
     "minimum": 0},
-    "note": {"type": "string"}},
+    "note": {"type": "string"},
+    "hidden": {"type": "integer",
+    "minimum": 2, "maximum": 25,
+    "description": "how hard it is to \
+    find, if it can't be seen. Leave out \
+    if it can."},
+    "one": {"type": "boolean",
+    "description": "in a crowd: only one \
+    of them has it."}},
     "required": ["item", "count"]}}},
     "required": ["name", "layers",
     "skills", "items"]}}},

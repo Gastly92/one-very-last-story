@@ -143,6 +143,23 @@ extension SeedData {
     bonus: party[0].traits[0].bonus
   )
 
+  /// Bram going through the stranger's
+  /// pockets, with what turned up.
+  static let frisk = Roll(
+    action: "rob",
+    label: Sample.robbing,
+    target: 10,
+    result: 9,
+    who: party[0].name,
+    strength: party[0].traits[0].name,
+    bonus: party[0].traits[0].bonus,
+    search: Sweep(
+      who: journal[2].name,
+      found: [Sample.button.stack],
+      isOpen: false
+    )
+  )
+
   private static func trait(
     _ name: String,
     _ kind: Trait.Kind,

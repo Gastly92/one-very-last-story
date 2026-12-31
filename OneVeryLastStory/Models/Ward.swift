@@ -151,9 +151,7 @@ extension Pending {
       else { continue }
       var blow = asked
       blow.who = person.name
-      let view = rolls.first.map {
-        $0.play ?? 0
-      } ?? asked.play
+      let view = play(or: asked.play)
       blow.play = sheet.isAlly(person.name)
         ? view : -view
       aimed.append(blow)

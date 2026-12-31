@@ -12,10 +12,16 @@ struct Claim: Sendable {
 extension ReviewRequest {
   /// Why `review` can't be used as it is:
   /// it leaves a foe without a defense, or
-  /// with one they can't have.
+  /// with one they can't have, or it tells
+  /// more than it may (`tells`).
   func problem(
     with review: Review
   ) -> String? {
+    if tells(review) {
+      return """
+        the review: it said more than it may
+        """
+    }
     guard case let .changes(
       _, _, _, asides
     ) = review

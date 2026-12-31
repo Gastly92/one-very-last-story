@@ -223,7 +223,7 @@ extension Effect {
   var isNote: Bool {
     switch self {
     case .detail, .need, .enter, .sheet,
-      .ally(_, .detail):
+      .search, .ally(_, .detail):
       true
     default:
       false

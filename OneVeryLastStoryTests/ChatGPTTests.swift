@@ -135,7 +135,8 @@ final class ChatGPTTests: XCTestCase {
       $0["name"] as? String
     }
     XCTAssertEqual(
-      names, ["roll", "change", "finish"]
+      names,
+      ["roll", "search", "change", "finish"]
     )
   }
 

@@ -33,13 +33,28 @@ struct Roll: Codable, Equatable, Sendable {
   /// played the turn (since 0.8.0), from
   /// `plays`; `nil`: nothing to add.
   var play: Int?
+  /// What it found, if it was a search
+  /// (since 0.13.0); `target` is then how
+  /// hard it was to do unnoticed.
+  var search: Sweep?
 
   /// The die with all that's added.
   var total: Int {
     result + (bonus ?? 0) + (play ?? 0)
   }
 
-  var passed: Bool { total >= target }
+  /// Whether it came off. An open search
+  /// always does: what it finds is another
+  /// matter.
+  var passed: Bool {
+    search?.isOpen == true
+      || total >= target
+  }
+
+  /// Whether it came to anything.
+  var worked: Bool {
+    passed && search?.found.isEmpty != true
+  }
 
   /// What was tried, and who by if it
   /// wasn't the character, e.g. "Mira ·
@@ -101,7 +116,10 @@ extension Roll {
   /// E.g. "Pick the lock: rolled 14, needed
   /// 10: success".
   var summary: String {
-    passed
+    if passed, let search {
+      return told(search)
+    }
+    return passed
       ? String(localized: """
         \(title): rolled \(sum), needed \
         \(target): success
@@ -139,6 +157,10 @@ struct RollRow: Identifiable, Equatable {
   var detail: String {
     let sum = roll.sum
     let target = roll.target
+    if roll.passed,
+      let search = roll.search {
+      return roll.noted(search)
+    }
     return roll.passed
       ? String(localized: """
         Rolled \(sum), needed \(target): \

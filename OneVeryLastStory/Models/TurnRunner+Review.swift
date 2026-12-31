@@ -241,6 +241,9 @@ extension TurnRunner {
       )
     else { return false }
     turn.stages = staged
+    guard
+      (try? turn.check()) != nil
+    else { return false }
     let places = correction.places ?? []
     for (slot, place) in zip(
       turn.rolls.indices, places

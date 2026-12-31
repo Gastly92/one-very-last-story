@@ -57,6 +57,17 @@ left without reading the whole chat.
   the app's dice as the character does.
   The review reads only the character's
   own changes.
+- What can't be seen on someone is kept
+  apart from their items
+  (`Companion.secrets`): not on screen,
+  and not told to the narrator. A search
+  (`Frisk`) is rolled by the app, moves
+  what it finds among their items and
+  says only that. Taking it is then a
+  hand-over like any other. In the turn
+  it's found, the app refuses anyone more
+  of it than was taken from whoever had
+  it (`Loot`).
 - A character who dies (`Save.lives`)
   leaves their things where they fell, on
   a sheet of their own in `Save.others`.
