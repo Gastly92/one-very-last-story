@@ -8,8 +8,9 @@ own words on each idea are in
 [Feedback](FEEDBACK.md) (build 25).
 
 Steps 1 (0.8.0), 2 (0.9.0), 3 (0.10.0),
-4 (0.11.0) and 5 (0.12.0) are built, not
-played yet; nothing else here is.
+4 (0.11.0), 5 (0.12.0) and 6 (0.13.0)
+are built, not played yet; nothing else
+here is.
 "Decided" is agreed. What a section marks
 as proposed is Claude's way of doing it,
 open to change when its step is built or
@@ -546,6 +547,18 @@ asked.
   (G37). How it fits, settled while
   building step 5: "The dark bargain" in
   "Death and after".
+
+- [x] **G47. Every step is built before
+  any is played** (the maintainer,
+  2026-12-31): "build all these steps
+  before playing and then test all at
+  once", going on "one by one". So one
+  pull request a step still, the next
+  after the last is merged, and no
+  TestFlight build until the last one,
+  when the maintainer asks for it. This
+  replaces playing each step before the
+  next.
 
 ## Who does what
 
@@ -1416,8 +1429,8 @@ Chosen while building, open to change:
 - **What a foe has isn't on any screen**:
   the player sees the lines in the story
   and what the narrator shows. What's
-  hidden, and searching for it, is step
-  6. Companions' layers are on the
+  hidden, and searching for it, is
+  below. Companions' layers are on the
   character screen.
 - **Needs and harm that lasts** stay the
   character's.
@@ -1511,6 +1524,65 @@ to be confirmed:
   the models; places the player has
   been in are kept as they were, up to
   a limit.
+
+Built in 0.13.0: what people have on them
+(G19, G21). Places, their spots, traps
+and hints come in step 7. Chosen while
+building, open to change:
+
+- **The Keeper marks what's hidden** as it
+  makes a sheet, with how hard it is to
+  find (2 to 25) and where it is. What's
+  marked is kept apart: the narrator, the
+  Guardian and every screen see the
+  sheet without it, a companion's too.
+- **A search is a tool of its own**
+  (`search`), beside `roll`: whose
+  things, who goes through them, the
+  skill it leans on. The app rolls one
+  die. What the total reaches is found
+  and is on their sheet from then on.
+- **Its line in the story** says what was
+  found or "nothing found", which reads
+  the same for a poor roll and for
+  someone with nothing to hide. It never
+  says how hard the thing was to find.
+- **Doing it unnoticed** (picking a
+  pocket) has the narrator's difficulty
+  too, on the same die. If that fails
+  they're caught at it and find nothing.
+- **Once a turn** for one person by the
+  same hands, so it isn't rolled until it
+  works.
+- **In a crowd** the Keeper can say only
+  one of them has a thing. The app draws
+  which, by a die nobody sees. Each
+  search is of the next ones not searched
+  yet, and starts over after the last.
+- **Someone with no sheet yet** gets one
+  before the die is rolled. The Keeper
+  isn't told what the player tried. If it
+  can't be reached the turn is kept.
+- **What a search found stands**, whatever
+  becomes of the turn's other changes in
+  a correction or the judge's ruling.
+- **Taking it** is a change like any
+  hand-over. The app refuses a found
+  thing gained while it's still on them.
+- **The Keeper's check** and the judge see
+  what's hidden, so a turn that tells of
+  finding what no search found is put
+  right. What the Keeper says of it is
+  read by others, so the app leaves out a
+  question, a change, a way back or a
+  piece of evidence that names a hidden
+  thing.
+- **Whoever the player goes on as** after
+  a death knows what they hide: it's
+  among their things then.
+- **Only things are hidden so far**. What
+  someone knows or lies about isn't on
+  their sheet; the narrator plays that.
 
 ## Quests
 
@@ -1627,9 +1699,9 @@ Agreed: G26. Proposed, to be confirmed:
 ## Building it (proposed)
 
 One pull request a step, each playable
-on its own and played on the phone
-before the next, as each changes the
-rules sent to the models. Version
+on its own. All are built before any is
+played (G47), then played at once.
+Version
 0.<step>.0 each; the first is 0.8.0.
 
 1. **Strengths and rolls for several**
@@ -1673,6 +1745,7 @@ rules sent to the models. Version
    else, once others have sheets to
    take over.
 6. **What people hide** (G19, G21).
+   Built in 0.13.0, not played yet.
    What's kept and not shown, stealing
    and searching settled by the ledger.
 7. **Places** (G17, G18, G26, G27).

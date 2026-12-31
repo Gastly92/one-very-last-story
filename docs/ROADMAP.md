@@ -725,6 +725,16 @@ As of 2026-12-19:
   did it included, or end the story. The
   dark bargain waits for the Joker. Not
   uploaded.
+- PR 7f: 0.13.0. Step 6 of
+  [More game](GAME.md): what people hide
+  (G19, G21). The Keeper marks what
+  can't be seen on someone, and only the
+  app, the Keeper and the judge know of
+  it. Going through a body, a pocket or a
+  crowd is a search: the app looks,
+  rolls and says what was found, or
+  "nothing found". What's found is taken
+  through the ledger, once. Not uploaded.
 
 ### Next (proposed order)
 
@@ -933,7 +943,7 @@ each finished turn over the same route
 (`Models/ChatGPTCorrection.swift`); the
 scripted sample keeps the turn.
 
-### More game (agreed; 5 steps built)
+### More game (agreed; 6 steps built)
 
 The maintainer, playing build 25
 (2026-12-27, in their words in
@@ -955,10 +965,14 @@ strengths and rolls for several at once
 (0.8.0), step 2, damage and defense
 (0.9.0), step 3, needs (0.10.0), step 4,
 sheets for companions and foes (0.11.0),
-and step 5, death and after (0.12.0), are
-built and not played yet; step 6 (what
-people hide) waits for the maintainer's
-go-ahead.
+step 5, death and after (0.12.0), and
+step 6, what people hide (0.13.0), are
+built and not played yet. The maintainer
+(2026-12-31) wants every step built
+before playing any, one pull request at
+a time, then one playtest of it all
+(G47): so 7 to 10 follow, and no
+TestFlight build until asked for.
 
 ### Faster turns (to try)
 
@@ -1139,6 +1153,14 @@ Only 1 applies there.
     going on as a companion or a foe
     reads as them, not as the one who
     died; and deaths stay rare.
+  - [ ] On 0.13.0: going through a body or
+    a pocket rolls and says what turned
+    up; the story doesn't hint at what
+    wasn't found, or make up a key or a
+    weapon; what's found can be taken
+    once; what people hide fits them; and
+    a search of someone new doesn't take
+    much longer.
   - [ ] Seen in a build 25 screenshot,
     not asked for: the story shows a
     line's `**` as typed ("**You got
