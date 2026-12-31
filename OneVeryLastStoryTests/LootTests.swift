@@ -24,11 +24,22 @@ final class LootTests: XCTestCase {
     return .ally(who, theirs)
   }
 
+  private func gain(
+    _ who: String,
+    _ count: Int,
+    isGain: Bool = true
+  ) -> Trading? {
+    Trading(
+      who, "Brass key", count, isGain: isGain
+    )
+  }
+
   /// Whether a turn that found the key may
   /// have `effects`, a change each.
   private func allows(
     _ effects: [Effect],
-    prior: [String: Int]? = nil
+    prior: [Trading]? = nil,
+    also other: Sweep? = nil
   ) -> Bool {
     var turn = Pending(
       id: "t", start: 0, message: "Go"
@@ -46,6 +57,17 @@ final class LootTests: XCTestCase {
         )
       ),
     ]
+    if let other {
+      turn.rolls.append(
+        Roll(
+          action: "frisk",
+          label: "Look",
+          target: 0,
+          result: 20,
+          search: other
+        )
+      )
+    }
     turn.stages = effects.map {
       Stage(action: "a", effects: [$0])
     }
@@ -108,7 +130,8 @@ final class LootTests: XCTestCase {
   /// What came from elsewhere before the
   /// search is no part of it.
   func testPrior() async throws {
-    let prior = ["brass key": 2]
+    let prior = [gain("", 2)]
+      .compactMap(\.self)
     XCTAssertTrue(
       allows([trade(2)], prior: prior)
     )
@@ -137,6 +160,57 @@ final class LootTests: XCTestCase {
     XCTAssertEqual(
       save.log[0].rolls[0].search?.prior,
       prior
+    )
+  }
+
+  /// What was handed over before the search
+  /// doesn't count as taken again.
+  func testBefore() {
+    let prior = [
+      gain(owner, 1, isGain: false),
+      gain("", 1),
+    ]
+    .compactMap(\.self)
+    let given = [trade(-1, owner), trade(1)]
+    XCTAssertTrue(
+      allows(given, prior: prior)
+    )
+    XCTAssertFalse(
+      allows(
+        given + [trade(1)], prior: prior
+      )
+    )
+    XCTAssertTrue(
+      allows(given + given, prior: prior)
+    )
+  }
+
+  /// Two people found with the same thing:
+  /// what came of the first is no part of
+  /// what's taken from the second.
+  func testTwoOwners() {
+    let prior = [
+      gain(owner, 1, isGain: false),
+      gain("", 1),
+    ]
+    .compactMap(\.self)
+    let gate = Sweep(
+      who: "Gate guard",
+      found: [SearchKit.key.stack],
+      prior: prior
+    )
+    let first = [trade(-1, owner), trade(1)]
+    XCTAssertTrue(allows(first, also: gate))
+    XCTAssertFalse(
+      allows(first + [trade(1)], also: gate)
+    )
+    XCTAssertTrue(
+      allows(
+        first + [
+          trade(-1, "Gate guard"), trade(1),
+        ],
+        also: gate
+      )
     )
   }
 

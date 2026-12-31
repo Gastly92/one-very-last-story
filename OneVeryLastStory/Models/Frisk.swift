@@ -26,9 +26,9 @@ struct Sweep: Codable, Equatable, Sendable {
   /// Whether it was open: nothing to do
   /// unnoticed.
   var isOpen = true
-  /// How many of each thing the turn had
-  /// anyone gain before it, if any (`Loot`).
-  var prior: [String: Int]?
+  /// What the turn had anyone gain or give
+  /// up before it, if anything (`Loot`).
+  var prior: [Trading]?
 
   /// E.g. "brass key, coins ×3".
   var things: String {
@@ -143,8 +143,8 @@ extension Pending {
     ) : []
     var kept = die
     kept.search?.found = found.map(\.stack)
-    kept.search?.prior = gains.isEmpty
-      ? nil : gains
+    kept.search?.prior = trades.isEmpty
+      ? nil : trades
     rolls.append(kept)
     meet(
       [

@@ -5,9 +5,6 @@
 private struct Loot {
   /// Those it was found on, by key.
   let owners: Set<String>
-  /// How many were gained before it was
-  /// found, from elsewhere.
-  let prior: Int
   var gained: [String: Int] = [:]
   var spent: [String: Int] = [:]
 
@@ -29,7 +26,6 @@ private struct Loot {
       )
     }
     let given = taken.values.total
-      .adding(prior)
     // No one gets back what they spent.
     let isEach = others.allSatisfy { one in
       one.value <= given.adding(
@@ -44,6 +40,33 @@ private struct Loot {
     )
     return isEach
       && others.values.total <= most
+  }
+
+  init(
+    _ owners: [String],
+    _ trades: [Trading]
+  ) {
+    self.owners = Set(owners)
+    for trade in trades {
+      let count = trade.count
+      if trade.isGain {
+        gained[trade.who, default: 0]
+          .add(count)
+      } else {
+        spent[trade.who, default: 0]
+          .add(count)
+      }
+    }
+  }
+
+  /// Leaves out `prior`: what was gained and
+  /// given up before it was found has no
+  /// part in it.
+  func after(_ prior: Self) -> Self {
+    var rest = self
+    rest.gained = gained.less(prior.gained)
+    rest.spent = spent.less(prior.spent)
+    return rest
   }
 }
 
@@ -76,18 +99,15 @@ extension Pending {
     }
   }
 
-  /// How many of each thing the turn has
-  /// had anyone gain so far.
-  var gains: [String: Int] {
-    Dictionary(
-      effects.compactMap(\.trading)
-        .filter { $0.change > 0 }
-        .map { ($0.item, $0.change) }
-    ) { $0.adding($1) }
+  /// What the turn has had anyone gain or
+  /// give up so far.
+  var trades: [Trading] {
+    effects.compactMap(\.trading)
   }
 
   /// What became of `name`, found in one of
-  /// `searches`, by `effects`.
+  /// `searches`, by `effects`: all since
+  /// the first search that found it.
   private func loot(
     _ name: String,
     _ searches: [Sweep],
@@ -96,27 +116,14 @@ extension Pending {
     let found = searches.filter {
       $0.names.contains(name)
     }
-    var loot = Loot(
-      owners: Set(
-        found.map { $0.who.lowercased() }
-      ),
-      prior: found.compactMap {
-        $0.prior?[name]
-      }
-      .min() ?? 0
-    )
-    for trade in effects
-      .compactMap(\.trading)
-    where trade.item == name {
-      if trade.change > 0 {
-        loot.gained[trade.who, default: 0]
-          .add(trade.change)
-      } else {
-        loot.spent[trade.who, default: 0]
-          .add(-trade.change)
-      }
+    let owners = found.map {
+      $0.who.lowercased()
     }
-    return loot
+    let prior = found.first?.prior ?? []
+    let all = effects.compactMap(\.trading)
+    return Loot(owners, all.of(name)).after(
+      Loot(owners, prior.of(name))
+    )
   }
 }
 
@@ -127,40 +134,70 @@ private extension Sweep {
   }
 }
 
-/// Some of a thing given to someone (the
-/// character: no name), or taken from them
-/// (below 0). Both names are folded.
-private struct Trading {
+/// Some of a thing someone (the character:
+/// no name) gains, or gives up or uses. Both
+/// names are folded.
+struct Trading:
+  Codable, Equatable, Sendable {
   let who: String
   let item: String
-  let change: Int
+  let count: Int
+  let isGain: Bool
+
+  /// `nil` for an amount the ledger refuses
+  /// (`Save.positive`).
+  init?(
+    _ who: String,
+    _ item: String,
+    _ count: Int,
+    isGain: Bool
+  ) {
+    guard (1...).contains(count) else {
+      return nil
+    }
+    self.who = who.lowercased()
+    self.item = item.folded
+    self.count = count
+    self.isGain = isGain
+  }
 }
 
 private extension Effect {
   var trading: Trading? {
     switch self {
     case let .add(item, count):
-      Self.trading("", item, count)
+      Trading("", item, count, isGain: true)
     case let .use(item, count):
-      Self.trading("", item, -count)
+      Trading("", item, count, isGain: false)
     case let .ally(who, .add(item, count)):
-      Self.trading(who, item, count)
+      Trading(who, item, count, isGain: true)
     case let .ally(who, .use(item, count)):
-      Self.trading(who, item, -count)
+      Trading(
+        who, item, count, isGain: false
+      )
     default:
       nil
     }
   }
+}
 
-  static func trading(
-    _ who: String,
-    _ item: String,
-    _ change: Int
-  ) -> Trading {
-    Trading(
-      who: who.lowercased(),
-      item: item.folded,
-      change: change
+private extension [Trading] {
+  func of(_ name: String) -> [Trading] {
+    filter { $0.item == name }
+  }
+}
+
+private extension [String: Int] {
+  /// Each count less that person's in
+  /// `other`, and no one left with none.
+  func less(_ other: Self) -> Self {
+    let rest = map { who, count in
+      (who, count - (other[who] ?? 0))
+    }
+    return Dictionary(
+      uniqueKeysWithValues: rest.filter {
+        $0.1 > 0
+      }
     )
   }
 }
