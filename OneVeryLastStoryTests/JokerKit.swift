@@ -175,6 +175,32 @@ struct JokerKit {
     )
   }
 
+  /// An antidote hidden in the altar, which
+  /// a careful look shows as `sign`, and
+  /// whoever finds it reads `note`.
+  func antidote(
+    sign: String,
+    note: String = ""
+  ) -> Prank {
+    var stack = Stack(
+      item: "antidote", count: 1
+    )
+    stack.note = note
+    return Prank(
+      act: .thing(
+        Plant(
+          place: "Crypt",
+          spot: "Altar",
+          secret: Secret(
+            stack: stack,
+            target: 15,
+            sign: sign
+          )
+        )
+      )
+    )
+  }
+
   @MainActor
   func runner(
     _ table: JokerTable,

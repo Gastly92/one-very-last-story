@@ -203,7 +203,8 @@ extension ChatGPT {
     wolf hunter's camp. A "way" and a \
     "thing" always have one: say it in \
     `price`. A thing's price is read by \
-    whoever finds it.
+    whoever finds it, so it never names \
+    anything else that's hidden.
 
     Call `stir` exactly once.
     """

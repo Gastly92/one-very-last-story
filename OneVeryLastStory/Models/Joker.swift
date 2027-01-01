@@ -177,10 +177,9 @@ extension Save {
     case .way(let exit):
       return flaw(in: exit)
     case .thing(let plant):
-      return prank.notice
-        .names(plant.secret.stack.item)
-        ? "it names what it hides"
-        : flaw(in: plant)
+      return flaw(
+        in: plant, noticed: prank.notice
+      )
     }
   }
 
@@ -197,13 +196,24 @@ extension Save {
       ? "the way names what's hidden" : nil
   }
 
+  /// Its sign is told before it's found, by
+  /// a careful look, and its note after: the
+  /// sign can't name it, and neither can
+  /// name anything else that's hidden.
   private func flaw(
-    in plant: Plant
+    in plant: Plant,
+    noticed notice: String
   ) -> String? {
     let item = plant.secret.stack.item
-    guard item != Gear.gold.rawValue else {
-      return "it gives money"
-    }
+    guard item.folded != Gear.gold.rawValue
+    else { return "it gives money" }
+    let sign = plant.secret.sign ?? ""
+    guard !notice.names(item),
+      !sign.names(item)
+    else { return "it names what it hides" }
+    let note = plant.secret.stack.note ?? ""
+    guard !givesAway(sign), !givesAway(note)
+    else { return "it names what's hidden" }
     guard let seat = nook(
       plant.spot, in: plant.place
     ),

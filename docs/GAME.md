@@ -757,7 +757,9 @@ open to change:
   it. A hidden thing's catch is on the
   thing, for whoever finds it.
 - **What the app refuses**: what names a
-  hidden thing or an untold place, a spot
+  hidden thing or an untold place (a
+  hidden thing's own sign and catch
+  included), a spot
   already gone through, money, a thing
   that's there already, a way on that's
   there already, and an idea in the

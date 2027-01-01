@@ -132,6 +132,7 @@ final class JokerTests: XCTestCase {
       Prank(act: .way(same)),
       Prank(act: .way(told)),
       kit.hiding("gold"),
+      kit.hiding(" Gold "),
       kit.hiding("key", "Shelf"),
       kit.hiding("key", "Desk"),
       kit.hiding("key", of: "Moor"),
@@ -145,6 +146,44 @@ final class JokerTests: XCTestCase {
     save.intro = ["The attic creaks."]
     XCTAssertNil(
       save.flaw(in: Prank(act: .way(told)))
+    )
+  }
+
+  /// A hidden thing's sign, which a careful
+  /// look shows before it's found, doesn't
+  /// name it or anything else hidden, and
+  /// nor does its note name anything else:
+  /// not when it's thought of, nor when it
+  /// lands.
+  func testSigns() throws {
+    var save = try kit.save()
+    save.world.lay(Place(name: "Attic"))
+    let start = save
+    for prank in [
+      kit.antidote(
+        sign: "The Antidote is here"
+      ),
+      kit.antidote(sign: "A needle glints"),
+      kit.antidote(sign: "Attic dust"),
+      kit.antidote(
+        sign: "Fresh wax",
+        note: "Bitter; the attic has more"
+      ),
+    ] {
+      XCTAssertNotNil(save.flaw(in: prank))
+      save.bend(by: prank)
+      XCTAssertEqual(save, start)
+    }
+    save.bend(
+      by: kit.antidote(
+        sign: "Fresh wax",
+        note: "This antidote burns"
+      )
+    )
+    XCTAssertEqual(
+      save.world.here?.spots[1].secrets.last?
+        .sign,
+      "Fresh wax"
     )
   }
 
