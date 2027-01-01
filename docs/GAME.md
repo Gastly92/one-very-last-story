@@ -9,8 +9,9 @@ own words on each idea are in
 
 Steps 1 (0.8.0), 2 (0.9.0), 3 (0.10.0),
 4 (0.11.0), 5 (0.12.0), 6 (0.13.0), 7
-(0.14.0) and 8 (0.15.0) are built, not
-played yet; nothing else here is.
+(0.14.0), 8 (0.15.0) and 9 (0.16.0) are
+built, not played yet; nothing else here
+is.
 "Decided" is agreed. What a section marks
 as proposed is Claude's way of doing it,
 open to change when its step is built or
@@ -744,12 +745,12 @@ open to change:
   quarter or less left in the layers, a
   harm that lasts, a critical need, a way
   back with a quarter of its time left,
-  or five turns with nothing gained. Then
+  a quest whose time they know with a
+  quarter of it left (since 0.16.0), or
+  five turns with nothing gained. Then
   the Guardian asks first, in a request
   of its own, and the Joker answers it or
-  refuses. Outside of a way back, no
-  clock counts yet: step 9's events may
-  add one.
+  refuses.
 - **Help has a price**, or the app won't
   take it. What's really behind a new way
   on, its catch included, goes to the
@@ -1781,6 +1782,64 @@ confirmed:
   new line appears as the character
   learns something.
 
+Built in 0.16.0. Chosen while building,
+open to change:
+
+- **When they're made**: between turns, in
+  a request of its own, one or two at a
+  time. It's asked at most every five
+  turns, and every fifteen while the
+  character is on one or two are waiting
+  to be found. What the story has offered
+  already is made first. Up to four wait;
+  past that the oldest one not heard of
+  goes.
+- **What the narrator hears**: how word of
+  it could reach the character, one quest
+  at a time and where it can be heard, to
+  tell once in passing. What's really
+  behind a quest goes only to the Keeper,
+  who makes its place by it, under the
+  name the quest gave.
+- **Three at once** at most. One let go may
+  be taken up again until its time is up.
+  What they do about a quest isn't
+  something the Keeper's check argues
+  over, so a corrected turn keeps it.
+- **Signs** show from two hours before.
+  What happens is told once, on arriving
+  or when its time comes. It finds someone
+  who stayed there even if they slept
+  through it; coming too late doesn't
+  count.
+- **A quest they're on** doesn't end around
+  them while they're at its place, if they
+  came in time. Once they leave after its
+  time, it ends. What came of it is told
+  the turn after, and only then does the
+  Journal say so.
+- **The Journal's time** is how long until
+  it starts, or how long is left: the
+  story's clock isn't shown anywhere.
+- **Getting there** takes at least the way
+  on foot: what an exit says, the shortest
+  known way, or the Keeper's word for a
+  new place. The narrator says how many
+  times faster they go on a horse or by
+  car, and the app divides.
+- **What the app refuses**: a quest that
+  could never be come across, one with a
+  time and no ending, a name used before,
+  and words that name a hidden thing.
+- **Going on as someone else**: a companion
+  who was there keeps the quests. For
+  anyone else they're open again, and
+  still to be heard of.
+- **The story may still offer something**
+  the Keeper hasn't made. It can be done,
+  but it's in the Journal's quests only
+  once the Keeper has made it one.
+
 ## Times of peace
 
 G32, not designed. Riddles, a story
@@ -1940,7 +1999,7 @@ Version
    taken by the player, kept in the
    Journal; the narrator told what to
    nudge toward, and to be calm with
-   none.
+   none. Built in 0.16.0, not played yet.
 10. **Times of peace** (G32), once
    designed.
 
