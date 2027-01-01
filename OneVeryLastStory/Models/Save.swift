@@ -13,6 +13,7 @@ struct Save: Codable, Equatable, Sendable {
     case party, pools, traits, limit
     case style, flagged, conditions
     case upkeep, others, lives, world
+    case mischief
   }
 
   /// Keys only older saves have: 0.2.0's
@@ -80,6 +81,9 @@ struct Save: Codable, Equatable, Sendable {
   /// The places the Keeper made, and where
   /// the character is (since 0.14.0).
   var world = World()
+  /// What the Joker is up to (since
+  /// 0.15.0).
+  var mischief = Mischief()
 
   init(
     layers: [Layer],
@@ -139,6 +143,8 @@ struct Save: Codable, Equatable, Sendable {
     others = try Self.list(keys, .others)
     lives = try keys.maybe(.lives) ?? .init()
     world = try keys.maybe(.world) ?? .init()
+    mischief = try keys.maybe(.mischief)
+      ?? .init()
     guard keys.contains(.log) else {
       let turns = try decoder
         .container(keyedBy: Legacy.self)
@@ -299,7 +305,7 @@ struct Pending: Codable, Equatable,
     case corrected, refused, waited, fixed
     case revised, minutes, guarded, toll
     case sighted, made, wards, way
-    case sprung, strayed
+    case sprung, strayed, jest
   }
 
   let id: String
@@ -369,6 +375,9 @@ struct Pending: Codable, Equatable,
   /// character ended up, if the app doesn't
   /// have them there.
   var strayed: String?
+  /// What the Joker did before the ruling,
+  /// once it had its chance (since 0.15.0).
+  var jest: Jest?
 
   /// Every staged change, in order, the
   /// sheets made, then the harm rolled.

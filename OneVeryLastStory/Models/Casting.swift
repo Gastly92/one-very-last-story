@@ -185,6 +185,11 @@ final class Backstage {
   /// One made while a turn was played, to
   /// put in once it's over.
   private var plan: Survey?
+  /// What the Joker is up to, and what it
+  /// did while a turn was played. No turn
+  /// waits for it either.
+  private(set) var antic: Task<Void, Never>?
+  private var trick: Trick?
 
   /// Starts `job`, given up on after
   /// `patience`.
@@ -220,13 +225,45 @@ final class Backstage {
       runner.land(plan, in: campaign)
     }
     plan = nil
+    if let trick {
+      runner.land(trick, in: campaign)
+    }
+    trick = nil
+    explore(with: runner, in: campaign)
+    play(with: runner, in: campaign)
+    return problem
+  }
+
+  private func explore(
+    with runner: TurnRunner,
+    in campaign: Campaign
+  ) {
     if survey == nil {
       survey = Task {
         plan = await runner.survey(campaign)
         survey = nil
       }
     }
-    return problem
+  }
+
+  /// Has the Joker stir once the places are
+  /// made, and then what it opened.
+  private func play(
+    with runner: TurnRunner,
+    in campaign: Campaign
+  ) {
+    guard antic == nil else {
+      return
+    }
+    antic = Task {
+      await survey?.value
+      trick = await runner.trick(campaign)
+      antic = nil
+      if !campaign.isGone,
+        campaign.save?.mischief.stir != nil {
+        explore(with: runner, in: campaign)
+      }
+    }
   }
 
   /// Returns once the job is done.

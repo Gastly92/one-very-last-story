@@ -150,7 +150,8 @@ extension ChatGPT {
   /// how the turn ends.
   static func aftermath(
     _ toll: Toll,
-    _ fate: Fate
+    _ fate: Fate,
+    gust: String = ""
   ) -> String {
     let dice = toll.hits.map(\.summary)
       .joined(separator: "; ")
@@ -177,6 +178,7 @@ extension ChatGPT {
       It left the character with nothing. \
       The judge ruled: \(ruling)
       The judge's reason: \(fate.reason)
+      \(blown(gust))
       Carry on right after your own words. \
       No more rolls, changes or blows.
       """
@@ -184,6 +186,17 @@ extension ChatGPT {
 }
 
 extension ChatGPT {
+  /// What the narrator hears of the Joker's
+  /// `gust`; empty with none.
+  private static func blown(
+    _ gust: String
+  ) -> String {
+    gust.isEmpty ? "" : """
+      Just before, this happened, so tell \
+      it: \(gust)
+      """
+  }
+
   /// What the narrator hears of a way back
   /// the judge allowed.
   private static func hope(

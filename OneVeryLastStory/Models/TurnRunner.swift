@@ -78,6 +78,10 @@ struct TurnRunner {
   var now: @MainActor () -> Moment = {
     .now
   }
+  /// The hidden d20 that says when the
+  /// Joker stirs: a low one, so never unless
+  /// it's given a die.
+  var prank: @MainActor () -> Int = { 20 }
   var roll: @MainActor () -> Int = Dice.d20
   var newID: @MainActor () -> String = {
     UUID().uuidString
@@ -321,6 +325,7 @@ struct TurnRunner {
       place.folded != next.world.spot {
       next.lose(place, with: pending.met)
     }
+    next.calm(after: pending)
     next.journal = next.journal.noting(
       ending.met ?? []
     )

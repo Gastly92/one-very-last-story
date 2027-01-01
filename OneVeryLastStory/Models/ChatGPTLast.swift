@@ -38,7 +38,12 @@ extension ChatGPT {
       return """
         \(game)
 
-        \(aftermath(toll, fate))
+        \(aftermath(
+          toll,
+          fate,
+          gust: context.pending.jest?.gust
+            ?? ""
+        ))
         """
     }
     return """

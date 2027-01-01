@@ -272,14 +272,15 @@ extension Save {
   /// theirs is weaker for good, and what
   /// stays with them is on their sheet,
   /// under a name no skill of theirs has,
-  /// even past the most they can learn.
+  /// even past the most they can learn. A
+  /// dark bargain costs twice as much.
   private mutating func mark(by way: Way) {
     let key = way.weakens.lowercased()
     if let slot = traits.firstIndex(
       where: { $0.name.lowercased() == key }
     ) {
       let bonus = (traits[slot].bonus ?? 0)
-        - 2
+        - (way.isDark ? 4 : 2)
       traits[slot].bonus = bonus == 0
         ? nil : bonus.held(to: Trait.bounds)
     } else {
@@ -288,7 +289,10 @@ extension Save {
       ) ?? layers.count - 1
       let full = layers[slot].full
       layers[slot].full = max(
-        1, full - max(1, full / 4)
+        1,
+        full - max(
+          1, full / (way.isDark ? 2 : 4)
+        )
       )
     }
     traits.append(

@@ -116,7 +116,10 @@ extension ChatGPT {
     going down, music behind a door, the \
     road north), and `minutes` how long \
     the way takes. The place behind it \
-    keeps that promise.
+    keeps that promise. Where you're told \
+    what's really there, make it so, its \
+    catch too, but never say it in what \
+    can be seen.
 
     Unseen places were made before, and \
     the player knows nothing of them. If \
@@ -160,6 +163,13 @@ extension ChatGPT {
       """
   }
 
+  /// What the Joker made so, for the Keeper.
+  private static func bent(
+    _ truth: String
+  ) -> String {
+    "What's really there: \(truth)"
+  }
+
   /// What's asked for, in words.
   private static func need(
     _ site: Site
@@ -178,10 +188,14 @@ extension ChatGPT {
         spot by its very name, and in its \
         `items` only what's hidden there. \
         Its spots: \(party(old.spots))
+        \(old.truth.map(bent) ?? "")
         """
     case .beyond(let exits):
       let signs = exits.map {
-        "\($0.sign) (\($0.minutes) min)"
+        """
+        \($0.sign) (\($0.minutes) min) \
+        \($0.truth.map(bent) ?? "")
+        """
       }
       return """
         Make the place behind each of \

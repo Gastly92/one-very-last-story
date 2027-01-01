@@ -236,6 +236,7 @@ enum ChatGPT {
       \(handover(
         context.save, context.message
       ))
+      \(stirring(context.save.mischief.stir))
 
       The turn so far:
       Rolls: \(rolls.joined(separator: "; "))

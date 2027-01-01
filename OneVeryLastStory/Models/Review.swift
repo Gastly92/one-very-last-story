@@ -144,6 +144,27 @@ protocol Reviewer: Sendable {
   func building(
     _ site: Site
   ) async throws -> [Made]
+
+  /// What the Guardian asks the Joker for,
+  /// when the player is in trouble between
+  /// turns. Fails as `Refused` if it can't
+  /// be used: then the Joker isn't asked.
+  func pleading(
+    _ plight: Plight
+  ) async throws -> String
+
+  /// What the Joker does to the world
+  /// between turns; `nil` for nothing. Fails
+  /// as `Refused` if it can't be used.
+  func stirring(
+    _ antic: Antic
+  ) async throws -> Prank?
+
+  /// What the Joker does before the judge
+  /// rules on a life.
+  func jesting(
+    _ trial: Trial
+  ) async throws -> Jest
 }
 
 extension Reviewer {
@@ -179,59 +200,24 @@ extension Reviewer {
     Sample.sheets(casting)
   }
 
+  /// Nothing much: the sample's.
+  func pleading(_: Plight) -> String {
+    ""
+  }
+
+  /// The sample's Joker.
+  func stirring(_: Antic) -> Prank? {
+    Sample.prank
+  }
+
+  /// Nothing: the sample's.
+  func jesting(_: Trial) -> Jest {
+    Jest()
+  }
+
   /// Never: the sample's plans end no one.
   func finishing(_: Claim) -> Bool {
     false
-  }
-}
-
-/// What the judge sees of a turn the
-/// narrator and the review still read
-/// differently: the turn as the reviewer
-/// saw it, both readings (each with the
-/// rolls' costs) and the review's evidence.
-struct Dispute: Equatable, Sendable {
-  let turn: ReviewRequest
-  let told: [Effect]
-  let read: [Effect]
-  let evidence: String
-}
-
-/// Whose changes the judge keeps.
-enum Ruling: Equatable, Sendable {
-  case narrator, review
-}
-
-/// The narrator's answer to a mismatch: the
-/// changes to stage in place of its own (a
-/// roll's cost stays as it was), and the
-/// text.
-struct Correction: Equatable, Sendable {
-  let effects: [Effect]
-  let text: [String]
-  /// Where each roll now goes in `text`
-  /// (`Roll.after`), in order, if the text
-  /// moved them; `nil` keeps them.
-  var places: [Int]?
-  /// The turn's summary, if the correction
-  /// changes it; `nil` keeps the draft's.
-  var gist: String?
-  /// The turn's journal entries, if the
-  /// correction changes them (none drops
-  /// them); `nil` keeps the draft's.
-  var met: [Figure]?
-
-  /// The turn as the narrator wrote it.
-  static func keeping(
-    _ context: TurnContext
-  ) -> Self {
-    let pending = context.pending
-    return Self(
-      effects: pending.stages
-        .filter { !$0.isCost }
-        .flatMap(\.effects),
-      text: pending.draft?.text ?? []
-    )
   }
 }
 

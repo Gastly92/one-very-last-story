@@ -195,10 +195,17 @@ extension TurnRunner {
       text: draft.text,
       hits: pending.toll?.hits ?? [],
       plea: pending.guarded?.plea ?? "",
-      way: pending.way
+      way: pending.way,
+      jest: pending.jest ?? Jest()
     )
-    let began = now()
+    guard pending.jest != nil else {
+      try await jest(
+        pending, trial, save, in: campaign
+      )
+      return
+    }
     var turn = pending
+    let began = now()
     var failure: (any Error)?
     for _ in 0..<Self.readings {
       do {
@@ -222,6 +229,31 @@ extension TurnRunner {
     if let failure {
       throw failure
     }
+  }
+
+  /// Gives the Joker its chance before the
+  /// judge hears `trial`, if a hidden roll
+  /// says so, and saves it: however often
+  /// the judge is asked, it has only one.
+  private func jest(
+    _ pending: Pending,
+    _ trial: Trial,
+    _ save: Save,
+    in campaign: Campaign
+  ) async throws {
+    var turn = pending
+    turn.jest = Jest()
+    if prank() <= Jest.odds {
+      let began = now()
+      turn.jest = await jested(trial)
+      turn.waited.joke(since(began))
+    }
+    guard campaign.save == save else {
+      throw TurnError.stale
+    }
+    var next = save
+    next.pending = turn
+    try keep(next, in: campaign)
   }
 }
 

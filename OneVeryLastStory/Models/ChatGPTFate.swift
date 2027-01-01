@@ -21,7 +21,11 @@ extension ChatGPTReviewer {
     return try Self.answer(
       call
     ) {
-      try Self.fate($0, way: trial.way)
+      try Self.fate(
+        $0,
+        way: trial.way,
+        bargain: trial.jest.way
+      )
     }
   }
 
@@ -30,10 +34,12 @@ extension ChatGPTReviewer {
   /// doesn't fit it. A lasting harm that
   /// can't be used is left out. The judge
   /// can only allow the `way` back the
-  /// Keeper named, as it stands.
+  /// Keeper named, or the Joker's darker
+  /// one, as it stands.
   static func fate(
     _ call: ToolCall,
-    way: Way? = nil
+    way: Way? = nil,
+    bargain: Way? = nil
   ) throws -> Fate {
     guard call.name == ChatGPT.sentence
     else {
@@ -60,6 +66,12 @@ extension ChatGPTReviewer {
         isDead: true,
         reason: found?.reason ?? "",
         way: way
+      )
+    case "bargain" where bargain != nil:
+      return Fate(
+        isDead: true,
+        reason: found?.reason ?? "",
+        way: bargain
       )
     default:
       throw ToolError.invalid(call.name)
@@ -98,7 +110,12 @@ extension ChatGPT {
     earned but the story isn't done with \
     them; you can't change its terms or \
     make one up, and with none named, \
-    never rule it. Death is rare \
+    never rule it. The Joker may offer a \
+    darker way, easier but at a worse \
+    price: it's there to tempt you. Rule \
+    "bargain" to allow that one in its \
+    place, if the story would be better \
+    for it. Death is rare \
     and earned. Weigh what the player did, \
     what they were warned of and what it \
     was for. Bad luck in a brave or \
@@ -108,7 +125,9 @@ extension ChatGPT {
     nobody walks away from jumping off a \
     tower for fun. The Guardian's plea is \
     on their side; hear it, but you \
-    decide.
+    decide. If the Joker had something \
+    happen just then, it did: weigh what \
+    it could have changed.
 
     Give your `reason` in a sentence, in \
     the player's language: they'll read \
@@ -148,7 +167,24 @@ extension ChatGPT {
 
       The way back the Keeper names: \
       \(trial.way.map(terms) ?? "none")
+      \(stepping(trial.jest))
       """
+  }
+
+  /// What the Joker did, as the judge hears
+  /// it; empty if nothing.
+  private static func stepping(
+    _ jest: Jest
+  ) -> String {
+    let gust = jest.gust.isEmpty
+      ? nil : """
+        Just then: \(jest.gust)
+        """
+    let offer = jest.way.map {
+      "The Joker's bargain: \(terms($0))"
+    }
+    return [gust, offer].compactMap(\.self)
+      .joined(separator: "\n")
   }
 
   /// The judge's tool for a life, as the
@@ -164,9 +200,10 @@ extension ChatGPT {
     "description": "why, in a sentence."},
     "fate": {"type": "string",
     "enum": ["spared", "reachable",
-    "final"],
+    "bargain", "final"],
     "description": "reachable only if the \
-    Keeper names a way back."},
+    Keeper names a way back; bargain only \
+    if the Joker offers one."},
     "condition": \(condition)},
     "required": ["reason", "fate"]}}]
     """
