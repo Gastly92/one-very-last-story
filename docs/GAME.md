@@ -1877,6 +1877,46 @@ confirmed by playing:
 - **It can't be milked.** Someone who lost
   enough, or has had their fun, stops.
 
+Built in 0.17.0. Chosen while building,
+open to change:
+
+- **A game is set, then played.** The app
+  refuses to play it in the same turn,
+  unless the player said they'd play for
+  just that. A riddle's answer is settled
+  when it's set, always a turn before the
+  guess. It's in no screen. One that's set
+  can't be changed, only played or called
+  off.
+- **The app draws** a number from 1 to 20
+  for each, no two alike, and the highest
+  wins. No skill counts: it's luck. The
+  story and the dice history show every
+  number. Where skill decides (darts, a
+  bluff), the narrator rolls for it as for
+  anything else, then says who won.
+- **What's put in** must be on the sheet
+  of whoever puts it in, and the app hands
+  it over when the game is settled: the
+  winner takes what each of the others put
+  in. If some of it is gone by then, what's
+  left. Something no sheet has (a hot
+  meal, a song, a secret) is a favor: the
+  story's to give, never money or a thing.
+- **Enough** is three games with the same
+  person in twelve hours of the story, or
+  two that cost them something. Then they
+  stop, as they would.
+- **A bond** is the narrator's to deepen in
+  the Journal after a game, in words: the
+  app has no number for it.
+- **A game goes by itself** when someone
+  in it leaves, or after ten turns
+  unfinished. Nothing is lost by leaving.
+- **When one comes up** is the narrator's
+  to judge: told to offer in quiet hours,
+  never in danger, and not to press it.
+
 ## Exits and backrooms
 
 Agreed: G26. Proposed, to be confirmed:
@@ -2030,7 +2070,8 @@ Version
    none. Built in 0.16.0, not played yet.
 10. **Times of peace** (G32, G48): games
    with whoever is there, for what the
-   story makes of them.
+   story makes of them. Built in 0.17.0,
+   not played yet.
 
 Decided later, when its step comes:
 

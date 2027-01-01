@@ -107,8 +107,22 @@ extension Pending {
     on save: Save,
     and more: [Effect] = []
   ) -> [Trading] {
-    save.owned(effects + more)
-      .compactMap(\.trading)
+    // What a game had change hands was the
+    // other player's.
+    let isWon = stages.flatMap { stage in
+      let isGame = stage.effects
+        .contains(where: \.isGame)
+      return stage.effects.map { _ in
+        isGame
+      }
+    }
+    return save.owned(effects + more)
+      .enumerated()
+      .filter {
+        !isWon.indices.contains($0.offset)
+          || !isWon[$0.offset]
+      }
+      .compactMap(\.element.trading)
   }
 
   /// What became of `name`, found in one of

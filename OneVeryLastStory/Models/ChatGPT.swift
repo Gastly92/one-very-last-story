@@ -120,6 +120,8 @@ enum ChatGPT {
 
     \(questing)
 
+    \(gaming)
+
     \(returning)
 
     \(money)
@@ -234,6 +236,8 @@ enum ChatGPT {
       \(manner(context.save.style))
 
       \(quests(context))
+
+      \(games(context.staged))
 
       The player: \(context.message)
       \(faded(context.save.upkeep.gone))

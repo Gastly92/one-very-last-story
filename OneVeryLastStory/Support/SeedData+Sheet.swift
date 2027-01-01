@@ -160,6 +160,26 @@ extension SeedData {
     )
   )
 
+  /// Straws drawn with Bram and the stranger
+  /// for a coin.
+  static let straws = Roll(
+    action: "straws",
+    label: Sample.shortStraw,
+    target: 0,
+    result: 17,
+    game: Draw(
+      others: [
+        Draw.Lot(
+          who: party[0].name, number: 4
+        ),
+        Draw.Lot(
+          who: journal[2].name, number: 11
+        ),
+      ],
+      goods: [Stack(.gold, count: 2)]
+    )
+  )
+
   private static func trait(
     _ name: String,
     _ kind: Trait.Kind,

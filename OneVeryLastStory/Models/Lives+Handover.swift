@@ -104,6 +104,7 @@ extension Save {
         leave(left)
       }
     }
+    games.table = nil
     lives.name = heir.name
     layers = heir.layers
     items = heir.opened.items

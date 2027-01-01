@@ -18,7 +18,11 @@ extension Sample {
       $0.text == first
     }
     return .changes(
-      found?.effects ?? [],
+      (found?.effects ?? [])
+        + request.rolls.flatMap {
+          $0.game?.effects(won: $0.passed)
+            ?? []
+        },
       evidence: first,
       asides: Asides(
         wards: request.foes.map(\.plain)
@@ -38,6 +42,8 @@ extension Sample {
       var made = $0
       made.secrets = made.name == who
         ? [button] : []
+      made.items += made.name == who
+        ? [Stack(.gold, count: 1)] : []
       return made
     }
   }

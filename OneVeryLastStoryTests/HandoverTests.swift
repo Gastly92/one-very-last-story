@@ -167,7 +167,9 @@ final class HandoverTests: XCTestCase {
     save.lives.fallen.append(
       Fallen(name: "Bram", how: "")
     )
+    save.games.table = GameKit.riddle
     _ = try save.take(.follow("Guard"))
+    XCTAssertNil(save.games.table)
     XCTAssertNil(save.quest)
   }
 

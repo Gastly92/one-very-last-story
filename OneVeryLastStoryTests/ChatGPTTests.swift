@@ -138,7 +138,7 @@ final class ChatGPTTests: XCTestCase {
       names,
       [
         "roll", "search", "travel",
-        "change", "finish",
+        "game", "change", "finish",
       ]
     )
   }

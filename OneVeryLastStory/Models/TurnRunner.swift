@@ -328,6 +328,7 @@ struct TurnRunner {
     }
     next.unfold(after: pending, from: save)
     next.calm(after: pending)
+    next.tidy()
     next.journal = next.journal.noting(
       ending.met ?? []
     )

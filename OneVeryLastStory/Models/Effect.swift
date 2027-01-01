@@ -36,6 +36,8 @@
 /// save has (`Way`), or lets them go.
 /// `quest` is what the character does about
 /// a quest the Keeper made (`Deed`).
+/// `game` is what's done about a game
+/// (`Play`), the app's own too.
 enum Effect: Codable, Equatable, Sendable {
   case add(item: String, count: Int)
   case use(item: String, count: Int)
@@ -59,6 +61,7 @@ enum Effect: Codable, Equatable, Sendable {
   case place(Setting)
   case soul(Soul)
   case quest(Deed)
+  case game(Play)
 
   init(from decoder: any Decoder) throws {
     self = try Stored(from: decoder).effect
@@ -99,6 +102,7 @@ private enum Stored: Codable {
   case place(Setting)
   case soul(Soul)
   case quest(Deed)
+  case game(Play)
 
   init(_ effect: Effect) {
     switch effect {
@@ -148,6 +152,8 @@ private enum Stored: Codable {
       self = .soul(soul)
     case .quest(let deed):
       self = .quest(deed)
+    case .game(let play):
+      self = .game(play)
     }
   }
 
@@ -202,6 +208,8 @@ private enum Stored: Codable {
       .soul(soul)
     case .quest(let deed):
       .quest(deed)
+    case .game(let play):
+      .game(play)
     }
   }
 }

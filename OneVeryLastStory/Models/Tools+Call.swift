@@ -16,6 +16,8 @@ extension Tools {
       call(.search, SearchCall(frisk))
     case .travel(let trip):
       call(.travel, GoCall(trip))
+    case .game(let bid):
+      call(.game, GameCall(bid))
     case let .stage(action, effects):
       call(
         .change,

@@ -248,7 +248,7 @@ final class LastAnswerTests: XCTestCase {
       try names(context),
       [
         "roll", "search", "travel",
-        "change", "finish",
+        "game", "change", "finish",
       ]
     )
     XCTAssertEqual(

@@ -58,6 +58,7 @@ enum Step: Equatable, Sendable {
   case roll(Request)
   case search(Frisk)
   case travel(Trip)
+  case game(Bid)
   case stage(
     action: String,
     effects: [Effect]

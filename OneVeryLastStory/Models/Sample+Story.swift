@@ -24,6 +24,7 @@ extension Sample {
         """),
       options: [
         listen, dagger, offer, leave, rob,
+        straws,
       ]
     )
   }

@@ -123,6 +123,7 @@ extension ChatGPT {
     [\(rollTool),
     \(searchTool),
     \(travelTool),
+    \(gameTool),
     {"type": "function", "name": "change",
     "description": "change the character \
     for an action.",

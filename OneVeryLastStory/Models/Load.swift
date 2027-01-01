@@ -219,14 +219,19 @@ extension Effect {
   /// Whether it only notes an item's
   /// details, a need, or someone who came
   /// in or whose sheet was made, or adds to
-  /// what's known of a quest: the story
-  /// shows no receipt for it.
+  /// what's known of a quest, or sets a game
+  /// or calls it off (a draw has its roll's
+  /// line): the story shows no receipt for
+  /// it.
   var isNote: Bool {
     switch self {
     case .detail, .need, .enter, .sheet,
       .search, .ally(_, .detail),
-      .quest(.learn):
+      .quest(.learn), .game(.set),
+      .game(.stop):
       true
+    case .game(.over(let end)):
+      end.isChance
     case .place:
       !isGoing
     default:
