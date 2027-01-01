@@ -999,9 +999,8 @@ played yet. The maintainer
 (2026-12-31) wants every step built
 before playing any, one pull request at
 a time, then one playtest of it all
-(G47): so 10 follows, once its open
-decision in the plan is settled, and no
-TestFlight build until asked for.
+(G47): so 10, times of peace, follows, and
+no TestFlight build until asked for.
 
 ### Faster turns (to try)
 

@@ -22,17 +22,7 @@ end.
 
 A new one goes here before it's asked.
 
-- [ ] **Times of peace** (G32, step 10):
-  whether a game with companions can earn
-  anything, and who judges it. Claude's
-  recommendation: a stronger bond and an
-  easier rest, never things, money or
-  skills, so nobody plays riddles for
-  loot; the narrator plays the companion
-  and says how it went, with no roll and
-  no judge, as nothing much hangs on it.
-  To be settled before step 10 is built;
-  steps 8 and 9 don't wait for it.
+None right now.
 
 ## Decided
 
@@ -315,7 +305,8 @@ A new one goes here before it's asked.
 - [x] **G32. Word games with companions
   in times of peace** (the maintainer,
   2026-12-29: "we could add"). An
-  idea to design later, after quests.
+  idea to design later, after quests:
+  see G48.
 
 - [x] **G31. The Keeper makes the
   quests, and every one is optional**
@@ -571,6 +562,18 @@ A new one goes here before it's asked.
   when the maintainer asks for it. This
   replaces playing each step before the
   next.
+
+- [x] **G48. What a game earns comes from
+  the story** (the maintainer,
+  2027-01-01): "Stronger bond with
+  friends. Gold from the inn keeper. Cast
+  lots with strangers. It should be
+  dynamic and based on the story". So it
+  depends on who plays and what fits
+  there, with no fixed reward, and games
+  aren't for companions only. Turned
+  down: Claude's "never things, money or
+  skills".
 
 ## Who does what
 
@@ -1842,12 +1845,33 @@ open to change:
 
 ## Times of peace
 
-G32, not designed. Riddles, a story
-told a line each, guessing games: a
-companion plays as who they are, and
-time passes. To settle then: whether a
-game can earn anything (a stronger
-bond, rest), and who judges it.
+Agreed: G32, G48. Riddles, a story told a
+line each, guessing games, casting lots:
+whoever plays does it as who they are,
+and time passes. Proposed, to be
+confirmed by playing:
+
+- **Who plays sets what it can earn.** A
+  friend: a stronger bond. An innkeeper:
+  some gold, or a meal. Strangers: what
+  each of them puts in. Or something else
+  the story suggests, or only a good
+  evening.
+- **Nothing comes from nowhere.** What's
+  won is something the other one has, and
+  passes through the ledger like any
+  hand-over. The player can lose what
+  they put in.
+- **The stake is said before the game**,
+  in the story, and is the player's to
+  take or leave.
+- **Chance is rolled by the app**: lots,
+  dice and cards. A game of wits goes by
+  what the player says: the narrator
+  settles the answer before they guess,
+  and keeps to it.
+- **It can't be milked.** Someone who lost
+  enough, or has had their fun, stops.
 
 ## Exits and backrooms
 
@@ -2000,13 +2024,12 @@ Version
    Journal; the narrator told what to
    nudge toward, and to be calm with
    none. Built in 0.16.0, not played yet.
-10. **Times of peace** (G32), once
-   designed.
+10. **Times of peace** (G32, G48): games
+   with whoever is there, for what the
+   story makes of them.
 
 Decided later, when its step comes:
 
-- Times of peace (G32): see Open
-  decisions.
 - A full sheet for everyone in a crowd
   (G22): maybe a setting.
 - The numbers (how long a need lasts,
