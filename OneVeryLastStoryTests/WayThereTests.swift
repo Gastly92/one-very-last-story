@@ -151,6 +151,11 @@ final class WayThereTests: XCTestCase {
         90 min on foot. From
         """)
     )
+    XCTAssertFalse(
+      taken.contains(
+        "reach them, The cave raid"
+      )
+    )
     let calm = try kit.prompt(
       try kit.place.save()
     )

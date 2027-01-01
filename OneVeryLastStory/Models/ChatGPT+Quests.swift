@@ -51,8 +51,9 @@ extension ChatGPT {
     _ context: TurnContext
   ) -> String {
     let save = context.staged
-    let heard = save.plot.at(.open)
-      .filter(\.isHeard)
+    let free = save.plot.at(.open)
+    let open = free.map(\.name)
+    let heard = free.filter(\.isHeard)
     let lines = [
       listed(
         "They're on",
@@ -74,6 +75,11 @@ extension ChatGPT {
     ]
     + context.pending
       .cues(from: context.save)
+      .filter {
+        // Taken this turn: it's listed.
+        $0.cue != .hook
+          || open.contains($0.quest.name)
+      }
       .map(told)
     let all = lines.filter { !$0.isEmpty }
     return """
