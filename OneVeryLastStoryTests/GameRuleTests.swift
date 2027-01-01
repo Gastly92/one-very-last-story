@@ -122,14 +122,16 @@ final class GameRuleTests: XCTestCase {
   func testSpent() throws {
     var save = try kit.save()
     var table = Kit.lots
-    table.stakes[0].count = 9
+    table.stakes[0] = Stake(
+      what: Kit.gold, count: 9
+    )
     table.stakes[1].who = "Hobb"
     XCTAssertEqual(
       save.payout(
         of: table, to: .other("Hobb")
       )
       .first,
-      .use(item: "Gold", count: 5)
+      .use(item: Kit.gold, count: 5)
     )
     save.others[1].items = []
     XCTAssertEqual(

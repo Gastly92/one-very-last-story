@@ -1885,7 +1885,9 @@ open to change:
   unless the player said they'd play for
   just that. A riddle's answer is settled
   when it's set, always a turn before the
-  guess. It's in no screen.
+  guess. It's in no screen. One that's set
+  can't be changed, only played or called
+  off.
 - **The app draws** a number from 1 to 20
   for each, no two alike, and the highest
   wins. No skill counts: it's luck. The

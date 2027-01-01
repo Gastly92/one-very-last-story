@@ -39,7 +39,10 @@ extension ChatGPT {
     leave it to the player: unless they \
     said they'd play for just that \
     (`agreed`), end the turn there. If \
-    they don't want to, "stop" it.
+    they don't want to, "stop" it. What's \
+    set can't be changed: to play for \
+    something else, "stop" it and set a \
+    new one.
 
     If only luck decides (lots, dice, a \
     cut of cards), set `chance`: when you \

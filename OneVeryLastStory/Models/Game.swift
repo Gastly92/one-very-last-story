@@ -223,9 +223,23 @@ extension Save {
     }
   }
 
+  /// How many of exactly `item` they have.
+  private func count(
+    _ item: String,
+    of who: String?
+  ) -> Int {
+    let held = who.map {
+      person($0)?.items ?? []
+    } ?? items
+    return held.first { $0.item == item }?
+      .count ?? 0
+  }
+
   /// What changes hands when `winner` takes
   /// what the others put in: what they still
-  /// have of it. Favors are the story's.
+  /// have of it, and no more than the winner
+  /// can hold, so the ledger takes it all.
+  /// Favors are the story's.
   func payout(
     of table: Table,
     to winner: Victor
@@ -233,16 +247,21 @@ extension Save {
     guard winner != .nobody else {
       return []
     }
+    var room: [String: Int] = [:]
     return table.stakes.flatMap { stake in
       let item = stake.what
-      let count = min(
+      let left = room[item] ?? .max
+        - count(item, of: winner.name)
+      let count = [
         stake.count ?? 0,
-        holding(item, of: stake.who)?.count
-          ?? 0
-      )
+        count(item, of: stake.who),
+        left,
+      ]
+      .min() ?? 0
       guard count > 0,
         stake.who != winner.name
       else { return [Effect]() }
+      room[item] = left - count
       return [
         Effect.use(item: item, count: count)
           .made(by: stake.who),
