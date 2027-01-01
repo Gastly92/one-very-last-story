@@ -3,8 +3,7 @@
 /// Keeper makes it, whole; the narrator
 /// hears each part only when the character
 /// could, and taking it is the player's.
-struct Quest: Codable, Equatable,
-  Identifiable, Sendable {
+struct Quest: Codable, Equatable, Sendable {
   enum Stage: String, Codable, Sendable {
     /// Not taken, heard of or not.
     case open
@@ -72,7 +71,6 @@ struct Quest: Codable, Equatable,
   /// told.
   var isNews = false
 
-  var id: String { name }
   var key: String { name.folded }
 
   /// Whether it's still going on, taken or
