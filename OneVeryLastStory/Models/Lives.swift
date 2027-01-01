@@ -28,6 +28,9 @@ struct Way: Codable, Equatable, Sendable {
   /// (an underworld), and not someone who
   /// was with them.
   var isWalked = false
+  /// Whether the Joker made a bargain of it
+  /// (since 0.15.0): what it costs is worse.
+  var isDark = false
 
   /// The way held to the app's bounds;
   /// `nil` if it doesn't say how, or what

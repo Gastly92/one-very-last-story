@@ -25,6 +25,9 @@ struct Trial: Sendable {
   let plea: String
   /// The way back the Keeper named, if any.
   var way: Way?
+  /// What the Joker did (since 0.15.0), and
+  /// its darker way back.
+  var jest = Jest()
 }
 
 /// A turn's harm once it's rolled. Kept

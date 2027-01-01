@@ -81,6 +81,9 @@ struct Mark: Codable, Equatable, Sendable {
   /// the character with nothing (since
   /// 0.9.0).
   var fate: Fate?
+  /// What the Joker had to do with it (since
+  /// 0.15.0; `nil`: nothing).
+  var joker: Hand?
 }
 
 /// A reading of the clock waits are timed
@@ -103,6 +106,9 @@ struct Wait: Codable, Equatable, Sendable {
   var reviewing = 0.0
   var guarding: Double?
   var judging: Double?
+  /// For the Joker, before a ruling (since
+  /// 0.15.0).
+  var joking: Double?
 
   var total: Double { telling + reviewing }
 
@@ -110,6 +116,12 @@ struct Wait: Codable, Equatable, Sendable {
   mutating func judge(_ time: Double) {
     reviewing += time
     judging = (judging ?? 0) + time
+  }
+
+  /// Adds a wait for the Joker.
+  mutating func joke(_ time: Double) {
+    reviewing += time
+    joking = (joking ?? 0) + time
   }
 }
 
@@ -213,9 +225,15 @@ private extension Fate {
         Judge spared you: \(reason)
         """)
     }
-    return way == nil
-      ? String(localized: """
+    guard let way else {
+      return String(localized: """
         Judge ruled the death final: \
+        \(reason)
+        """)
+    }
+    return way.isDark
+      ? String(localized: """
+        Judge allowed a dark bargain: \
         \(reason)
         """)
       : String(localized: """
@@ -244,6 +262,7 @@ extension Entry {
       mark.outcome.title,
       revised,
       mark.shelter,
+      mark.joker?.title,
       mark.fate?.title,
       String(
         localized: "Waited \(whole) seconds"

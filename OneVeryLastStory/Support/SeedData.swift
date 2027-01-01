@@ -119,6 +119,7 @@ enum SeedData {
       refused: 0,
       waited: Wait(telling: 9, reviewing: 4)
     )
+    entry.mark?.joker = .stir
     let top = Sample.top
     entry.effects += [
       .place(.laid(top)),

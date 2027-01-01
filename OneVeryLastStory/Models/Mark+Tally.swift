@@ -102,8 +102,8 @@ extension Save {
     ] + asides(marks.map(\.waited))
   }
 
-  /// The typical wait for the Guardian and
-  /// for the judge, once either was asked.
+  /// The typical wait for the Guardian, the
+  /// judge and the Joker, once asked.
   private func asides(
     _ waits: [Wait]
   ) -> [Fact] {
@@ -123,6 +123,12 @@ extension Save {
           Typical wait for the judge
           """),
         judging
+      ),
+      (
+        String(localized: """
+          Typical wait for the Joker
+          """),
+        waits.compactMap(\.joking)
       ),
     ]
     return facts.compactMap { label, waits in

@@ -23,6 +23,9 @@ struct Place: Codable, Equatable, Sendable {
   var isFilled = false
   /// Whether the character has been in.
   var isSeen = false
+  /// What's really there, if the Joker said
+  /// (since 0.15.0): only the Keeper hears.
+  var truth: String?
 
   /// What places match by, in any case.
   var key: String { name.folded }
@@ -42,6 +45,9 @@ struct Exit: Codable, Equatable, Sendable {
   /// The name of the place behind it, once
   /// there's one.
   var goal: String?
+  /// What's really there, if it's the
+  /// Joker's (`Place.truth`).
+  var truth: String?
 }
 
 /// A change to where the character is, and
@@ -198,6 +204,22 @@ extension World {
     where places[slot].exits[exit].sign
       .folded == door.sign.folded {
       places[slot].exits[exit].goal = name
+      tell(
+        places[slot].exits[exit].truth,
+        of: name
+      )
+    }
+  }
+
+  /// Keeps the Joker's `truth` with the
+  /// place `name`, until it's seen.
+  private mutating func tell(
+    _ truth: String?,
+    of name: String
+  ) {
+    if let truth, let slot = slot(of: name),
+      !places[slot].isSeen {
+      places[slot].truth = truth
     }
   }
 

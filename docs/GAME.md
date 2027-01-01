@@ -8,9 +8,9 @@ own words on each idea are in
 [Feedback](FEEDBACK.md) (build 25).
 
 Steps 1 (0.8.0), 2 (0.9.0), 3 (0.10.0),
-4 (0.11.0), 5 (0.12.0), 6 (0.13.0) and 7
-(0.14.0) are built, not played yet;
-nothing else here is.
+4 (0.11.0), 5 (0.12.0), 6 (0.13.0), 7
+(0.14.0) and 8 (0.15.0) are built, not
+played yet; nothing else here is.
 "Decided" is agreed. What a section marks
 as proposed is Claude's way of doing it,
 open to change when its step is built or
@@ -725,6 +725,75 @@ places):
   the player's ChatGPT allowance.
 - Only while the app is open.
 
+Chosen while building the Joker (0.15.0),
+open to change:
+
+- **It does one thing at a time**: an
+  event the character can notice, an idea
+  in the head of someone there, a new way
+  on, a thing hidden in a spot no one has
+  gone through, or nothing. The narrator
+  hears of it on the next turn, and may
+  leave it out if it can't fit.
+- **The hidden d20**: after a turn it
+  stirs on 1 or 2, or on up to 5 in
+  trouble or when the last three turns had
+  no dice. Then it rests three turns,
+  whatever it did.
+- **Trouble**, as the Scribe tells it: a
+  quarter or less left in the layers, a
+  harm that lasts, a critical need, a way
+  back with a quarter of its time left,
+  or five turns with nothing gained. Then
+  the Guardian asks first, in a request
+  of its own, and the Joker answers it or
+  refuses. Outside of a way back, no
+  clock counts yet: step 9's events may
+  add one.
+- **Help has a price**, or the app won't
+  take it. What's really behind a new way
+  on, its catch included, goes to the
+  Keeper alone, who makes the place by
+  it. A hidden thing's catch is on the
+  thing, for whoever finds it.
+- **What the app refuses**: what names a
+  hidden thing or an untold place (a
+  hidden thing's own sign and catch
+  included), a spot
+  already gone through, money, a thing
+  that's there already, a way on that's
+  there already, and an idea in the
+  player's character or someone gone. It
+  asks once more, then lets it be. Whether
+  an event fits what was told is left to
+  the models.
+- **If the player sends first**, what it
+  did waits for the turn after, and is
+  dropped if the character has moved on
+  or is someone else by then.
+- **The gust comes after the dice**, not
+  beside the Guardian: only once a blow
+  has left nothing, on 10 or less of a
+  hidden d20, and never twice in a turn.
+  So no other turn pays for it, and the
+  Joker knows by then whether the Keeper
+  named a way back. It adds a wait to
+  that one turn, and the turn goes on
+  without it if it can't be reached.
+- **The dark bargain** is offered in the
+  same answer. It's the Keeper's way, with
+  the same things or fewer, the same time
+  or more, and another price; the app
+  doesn't take anything harder. What it
+  weakens, it weakens twice as much. The
+  judge may allow it in place of the
+  Keeper's own, and the player then sees
+  its terms and chooses.
+- **After the fact**, "How turns went"
+  says that the Joker had a hand in a
+  turn, never in what. A thing it hid
+  isn't mentioned.
+
 ## Needs: hunger and rest
 
 Agreed: G1 to G3, G5, G6, G40. Built in
@@ -1093,7 +1162,9 @@ ends the story there. Built in 0.12.0:
 ways back and going on as someone else, as
 proposed, to be confirmed by playing (what
 was chosen while building is at the end).
-The Joker is for step 8.
+The Joker's gust and the dark bargain:
+0.15.0, as "Chosen while building the
+Joker" says.
 
 - **What comes before the judge**: a
   blow that leaves nothing in any
@@ -1858,8 +1929,12 @@ Version
    Places made by the Keeper while the
    player reads, hidden things, traps,
    finding them.
-8. **The Joker** (G35 to G37, G39),
-   once there's a world to bend.
+8. **The Joker** (G35 to G37, G39, and
+   the dark bargain of G46). Built in
+   0.15.0, not played yet. What it does
+   between turns, the Guardian's
+   bargains with it, and its gust before
+   a ruling.
 9. **Quests** (G30, G31, G33). Events
    and distances; made by the Keeper,
    taken by the player, kept in the

@@ -383,7 +383,8 @@ private extension CampaignView {
         access: chatGPT, defaults: defaults
       ),
       store: context,
-      telling: telling
+      telling: telling,
+      prank: Dice.d20
     )
   }
 }

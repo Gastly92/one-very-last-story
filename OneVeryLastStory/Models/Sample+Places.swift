@@ -65,6 +65,16 @@ extension Sample {
     )
   }
 
+  /// What its Joker does, wherever they are.
+  static var prank: Prank {
+    Prank(
+      act: .event,
+      notice: String(localized: """
+        Somewhere above, a bell rings once.
+        """)
+    )
+  }
+
   static var top: Place {
     Place(
       name: String(

@@ -27,7 +27,9 @@ struct TurnsView: View {
           The Keeper checks each turn’s \
           changes against its story, and \
           the Guardian says what you have \
-          against harm. Counted from the \
+          against harm. The Joker stirs \
+          things up now and then. Counted \
+          from the \
           turns played since version 0.7.0.
           """)
       }

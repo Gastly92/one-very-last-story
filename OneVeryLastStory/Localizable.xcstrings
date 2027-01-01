@@ -240,7 +240,7 @@
     "silver button": {
       "comment": "A thing found in the sample adventure."
     },
-    "The Keeper checks each turn’s changes against its story, and the Guardian says what you have against harm. Counted from the turns played since version 0.7.0.": {},
+    "The Keeper checks each turn’s changes against its story, and the Guardian says what you have against harm. The Joker stirs things up now and then. Counted from the turns played since version 0.7.0.": {},
     "Easygoing": {
       "comment": "How other characters take the player’s ideas."
     },
@@ -732,7 +732,22 @@
     "The top room": {},
     "An old watchtower’s round room, rain on the roof.": {},
     "A small room under the roof, lit by one candle.": {},
-    "There’s nothing but ash. You wipe your hands and climb the stairs.": {}
+    "There’s nothing but ash. You wipe your hands and climb the stairs.": {},
+    "The Joker had a hand in this": {
+      "comment": "On the Turns screen: something in this turn came from the Joker, the role that stirs the story's world up between turns."
+    },
+    "The Joker stepped in before the ruling": {
+      "comment": "On the Turns screen: the Joker had something happen, or offered a bargain, before the judge ruled on the character's life."
+    },
+    "Judge allowed a dark bargain: %@": {
+      "comment": "On the Turns screen: the character died, but may come back at a worse price, with the judge's reason."
+    },
+    "Typical wait for the Joker": {
+      "comment": "On the Turns screen: a label, with e.g. 3 seconds beside it."
+    },
+    "Somewhere above, a bell rings once.": {
+      "comment": "The sample story: something the character notices."
+    }
   },
   "version": "1.0"
 }

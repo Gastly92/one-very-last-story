@@ -40,5 +40,6 @@ extension Pending {
     way = try keys.maybe(.way)
     sprung = try keys.maybe(.sprung) ?? []
     strayed = try keys.maybe(.strayed)
+    jest = try keys.maybe(.jest)
   }
 }
