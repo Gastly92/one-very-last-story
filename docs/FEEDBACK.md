@@ -62,8 +62,8 @@ and leaving things behind.
    and foes, 0.11.0; death and after,
    0.12.0; what people hide, 0.13.0;
    places, 0.14.0; the Joker, 0.15.0;
-   quests, 0.16.0) are built, not played
-   yet.
+   quests, 0.16.0; times of peace,
+   0.17.0) are built, not played yet.
    - **Hunger.** "Over time your
      character gets hungry and needs to
      eat." "Eating it didn't do much of

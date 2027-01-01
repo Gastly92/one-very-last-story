@@ -761,6 +761,13 @@ As of 2026-12-19:
   what they know of it. Going somewhere
   takes at least as long as the way is.
   Not uploaded.
+- PR 7j: 0.17.0. Step 10 of
+  [More game](GAME.md), the last: times of
+  peace (G32, G48). Games with whoever is
+  there. What each puts in is said first,
+  the app draws where luck decides, and
+  what's won changes hands on the sheets.
+  Not uploaded.
 
 ### Next (proposed order)
 
@@ -969,7 +976,7 @@ each finished turn over the same route
 (`Models/ChatGPTCorrection.swift`); the
 scripted sample keeps the turn.
 
-### More game (agreed; 9 steps built)
+### More game (agreed; all 10 steps built)
 
 The maintainer, playing build 25
 (2026-12-27, in their words in
@@ -993,14 +1000,15 @@ strengths and rolls for several at once
 sheets for companions and foes (0.11.0),
 step 5, death and after (0.12.0), step 6,
 what people hide (0.13.0), step 7, places
-(0.14.0), step 8, the Joker (0.15.0), and
-step 9, quests (0.16.0), are built and not
+(0.14.0), step 8, the Joker (0.15.0),
+step 9, quests (0.16.0), and step 10,
+times of peace (0.17.0), are built and not
 played yet. The maintainer
 (2026-12-31) wants every step built
 before playing any, one pull request at
 a time, then one playtest of it all
-(G47): so 10, times of peace, follows, and
-no TestFlight build until asked for.
+(G47): that comes next, and no TestFlight
+build until asked for.
 
 ### Faster turns (to try)
 
@@ -1214,6 +1222,14 @@ Only 1 applies there.
     it arrives; ways take as long as they
     should; and turns still feel quick
     with the extra request.
+  - [ ] On 0.17.0: games come up when it's
+    quiet and aren't pushed; the stake is
+    said first; a riddle's answer stays
+    what it was, and a right guess in
+    other words counts; what's won is on
+    the sheet once, not twice; people stop
+    in their own way; and a friend's bond
+    in the Journal grows.
   - [ ] Seen in a build 25 screenshot,
     not asked for: the story shows a
     line's `**` as typed ("**You got
