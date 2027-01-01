@@ -303,7 +303,9 @@ struct TurnRunner {
       pending.effects
     )
     let shown = next.elapse(
-      pending.minutes,
+      max(
+        pending.minutes, pending.travelled
+      ),
       with: try save.spelling(
         pending.effects
       ),
@@ -325,6 +327,7 @@ struct TurnRunner {
       place.folded != next.world.spot {
       next.lose(place, with: pending.met)
     }
+    next.unfold(after: pending, from: save)
     next.calm(after: pending)
     next.journal = next.journal.noting(
       ending.met ?? []

@@ -65,8 +65,8 @@ extension Save {
       world.lay(
         place, behind: door, instead: old
       )
-    case let .went(name, minutes):
-      try go(to: name, minutes)
+    case let .went(name, minutes, foot):
+      try go(to: name, foot ?? minutes)
     case .settled(let name):
       try world.arrive(name)
       settle()
@@ -175,7 +175,7 @@ extension Setting {
   /// at: The crypt"; the rest isn't shown.
   var receipt: String {
     switch self {
-    case .went(let name, _):
+    case .went(let name, _, _):
       String(localized: "Now at: \(name)")
     case .laid(let place, _, _):
       place.name

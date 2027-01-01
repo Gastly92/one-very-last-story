@@ -13,7 +13,7 @@ struct Save: Codable, Equatable, Sendable {
     case party, pools, traits, limit
     case style, flagged, conditions
     case upkeep, others, lives, world
-    case mischief
+    case mischief, plot
   }
 
   /// Keys only older saves have: 0.2.0's
@@ -84,6 +84,9 @@ struct Save: Codable, Equatable, Sendable {
   /// What the Joker is up to (since
   /// 0.15.0).
   var mischief = Mischief()
+  /// What the character may take up, and did
+  /// (since 0.16.0).
+  var plot = Plot()
 
   init(
     layers: [Layer],
@@ -145,6 +148,7 @@ struct Save: Codable, Equatable, Sendable {
     world = try keys.maybe(.world) ?? .init()
     mischief = try keys.maybe(.mischief)
       ?? .init()
+    plot = try keys.maybe(.plot) ?? .init()
     guard keys.contains(.log) else {
       let turns = try decoder
         .container(keyedBy: Legacy.self)

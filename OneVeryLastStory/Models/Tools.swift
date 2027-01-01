@@ -42,7 +42,8 @@ enum ToolError: Error, Equatable {
 ///   With `spot` in place of `of`, a spot of
 ///   the place at hand.
 /// - `travel`: takes the character somewhere
-///   else, `{action, to}` (see `Trip`).
+///   else, `{action, to, pace?}` (see
+///   `Trip`).
 /// - `change`: an action's changes to the
 ///   character, `{action, effects}`.
 /// - `finish`: ends the turn, `{suggestions,
@@ -96,7 +97,8 @@ enum ToolError: Error, Equatable {
 /// one) and `holds` (how much more the
 /// character can carry with it), and
 /// `limit` sets what they can carry by
-/// themselves, as `weight`.
+/// themselves, as `weight`. `quest` is what
+/// they do about one (`ToolDeed`).
 /// Only the engine rolls and writes the
 /// save; the ledger checks every
 /// change (see `Save.applying`).
@@ -198,6 +200,7 @@ struct ToolEffect: Codable {
   var condition: ToolCondition?
   var need: Want?
   var refill: Refill?
+  var quest: ToolDeed?
   /// On `describe`: which of `weight` and
   /// `holds` are meant as zero (`Zero`).
   var zero: String?
@@ -218,13 +221,9 @@ struct ToolEffect: Codable {
   init(_ effect: Effect) {
     switch effect {
     case let .add(item, count):
-      kind = "add"
-      amount = count
-      self.item = item
+      self = Self("add", count, of: item)
     case let .use(item, count):
-      kind = "use"
-      amount = count
-      self.item = item
+      self = Self("use", count, of: item)
     case .hurt(let amount):
       self = Self("hurt", by: amount)
     case .heal(let amount):
@@ -265,6 +264,8 @@ struct ToolEffect: Codable {
       self = Self(noting: setting)
     case .soul(let soul):
       self = Self(raising: soul)
+    case .quest(let deed):
+      self = Self(doing: deed)
     }
   }
 
@@ -356,6 +357,8 @@ struct ToolEffect: Codable {
       try relieved()
     case ("need", nil, nil):
       try needed()
+    case ("quest", nil, nil):
+      .quest(try pursued())
     case ("limit", nil, nil):
       try capped()
     default:

@@ -1,7 +1,8 @@
 import SwiftUI
 
-/// The journal: the people, animals and
-/// important things the character met, by
+/// The journal: the quests the character
+/// took up, as far as they know; the people,
+/// animals and important things they met, by
 /// kind, newest first, each with the
 /// narrator's note on it and what they
 /// are to the character; then every d20
@@ -21,13 +22,15 @@ struct JournalView: View {
     List {
       Section {
         Text("""
-          The people, animals and important \
+          The quests you take up, the \
+          people, animals and important \
           things you meet, and every roll \
           of the dice, are noted here as \
           the story goes.
           """)
           .foregroundStyle(.secondary)
       }
+      quests
       ForEach(save.journal.groups) { group in
         Section(group.kind.title) {
           ForEach(
@@ -35,13 +38,7 @@ struct JournalView: View {
           )
         }
       }
-      Section {
-        ForEach(save.rolls, content: roll)
-      } header: {
-        Text("Rolls")
-      } footer: {
-        Text(save.rollSummary)
-      }
+      rolls
       Section {
         NavigationLink {
           TurnsView(campaign: campaign)
@@ -51,6 +48,27 @@ struct JournalView: View {
       }
     }
     .navigationTitle("Journal")
+  }
+
+  /// The quests, by how they stand.
+  private var quests: some View {
+    ForEach(save.quests) { group in
+      Section(group.title) {
+        ForEach(
+          group.quests, content: quest
+        )
+      }
+    }
+  }
+
+  private var rolls: some View {
+    Section {
+      ForEach(save.rolls, content: roll)
+    } header: {
+      Text("Rolls")
+    } footer: {
+      Text(save.rollSummary)
+    }
   }
 
   /// A roll: what it was for, and how it
@@ -63,6 +81,30 @@ struct JournalView: View {
       Text(roll.detail)
         .font(.footnote)
         .foregroundStyle(.secondary)
+    }
+    .accessibilityElement(children: .combine)
+  }
+
+  /// A quest: who asked, what's known of it
+  /// and the time there is, if any is known.
+  private func quest(
+    _ quest: QuestRow
+  ) -> some View {
+    VStack(alignment: .leading) {
+      Text(quest.name)
+      Group {
+        if let giver = quest.giver {
+          Text("Asked by \(giver)")
+        }
+        ForEach(quest.notes, id: \.self) {
+          Text($0)
+        }
+        if let time = quest.time {
+          Text(time)
+        }
+      }
+      .font(.footnote)
+      .foregroundStyle(.secondary)
     }
     .accessibilityElement(children: .combine)
   }

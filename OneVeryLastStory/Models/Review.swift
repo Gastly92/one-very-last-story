@@ -145,6 +145,13 @@ protocol Reviewer: Sendable {
     _ site: Site
   ) async throws -> [Made]
 
+  /// The Keeper's quests for `save`'s story.
+  /// Fails as `Refused` if they can't be
+  /// used.
+  func plotting(
+    _ save: Save
+  ) async throws -> [Quest]
+
   /// What the Guardian asks the Joker for,
   /// when the player is in trouble between
   /// turns. Fails as `Refused` if it can't
@@ -198,6 +205,11 @@ extension Reviewer {
     _ casting: Casting
   ) -> [Companion] {
     Sample.sheets(casting)
+  }
+
+  /// The sample's quest.
+  func plotting(_ save: Save) -> [Quest] {
+    [Sample.quest(save)]
   }
 
   /// Nothing much: the sample's.

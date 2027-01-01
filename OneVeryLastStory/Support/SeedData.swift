@@ -163,6 +163,7 @@ enum SeedData {
       break
     }
     save.journal = journal
+    save.plot = plot(at: save.upkeep.clock)
     save.party = party
     save.pools = pools
     save.traits = traits

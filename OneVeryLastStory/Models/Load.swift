@@ -218,12 +218,14 @@ extension Save {
 extension Effect {
   /// Whether it only notes an item's
   /// details, a need, or someone who came
-  /// in or whose sheet was made: the story
+  /// in or whose sheet was made, or adds to
+  /// what's known of a quest: the story
   /// shows no receipt for it.
   var isNote: Bool {
     switch self {
     case .detail, .need, .enter, .sheet,
-      .search, .ally(_, .detail):
+      .search, .ally(_, .detail),
+      .quest(.learn):
       true
     case .place:
       !isGoing

@@ -190,6 +190,8 @@ final class Backstage {
   /// waits for it either.
   private(set) var antic: Task<Void, Never>?
   private var trick: Trick?
+  /// Quests made while a turn was played.
+  private var yarn: Yarn?
 
   /// Starts `job`, given up on after
   /// `patience`.
@@ -229,6 +231,10 @@ final class Backstage {
       runner.land(trick, in: campaign)
     }
     trick = nil
+    if let yarn {
+      runner.land(yarn, in: campaign)
+    }
+    yarn = nil
     explore(with: runner, in: campaign)
     play(with: runner, in: campaign)
     return problem
@@ -246,8 +252,10 @@ final class Backstage {
     }
   }
 
-  /// Has the Joker stir once the places are
-  /// made, and then what it opened.
+  /// Has the Keeper make quests once the
+  /// places are made, if it's time; then has
+  /// the Joker stir, and the Keeper make
+  /// what it opened.
   private func play(
     with runner: TurnRunner,
     in campaign: Campaign
@@ -257,6 +265,7 @@ final class Backstage {
     }
     antic = Task {
       await survey?.value
+      yarn = await runner.weave(campaign)
       trick = await runner.trick(campaign)
       antic = nil
       if !campaign.isGone,

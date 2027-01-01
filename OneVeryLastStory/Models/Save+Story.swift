@@ -118,6 +118,8 @@ extension Effect {
       setting.receipt
     case .soul(let soul):
       soul.receipt
+    case .quest(let deed):
+      deed.receipt
     case let .ally(who, trade):
       Self.receipt(trade.own.receipt, who)
     case .power(let power):

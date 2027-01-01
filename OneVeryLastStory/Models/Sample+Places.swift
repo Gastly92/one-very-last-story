@@ -65,6 +65,29 @@ extension Sample {
     )
   }
 
+  /// What's going on, for whoever asks.
+  static func quest(_ save: Save) -> Quest {
+    var made = Quest(
+      name: String(
+        localized: "The bell in the tower"
+      ),
+      truth: String(localized: """
+        The wind rings it, through a broken \
+        shutter.
+        """)
+    )
+    made.hook = String(localized: """
+      People on the road ask who rings the \
+      bell at night.
+      """)
+    made.site = Quest.Site(
+      place: top.name,
+      minutes: 1,
+      origin: save.world.whereabouts
+    )
+    return made
+  }
+
   /// What its Joker does, wherever they are.
   static var prank: Prank {
     Prank(

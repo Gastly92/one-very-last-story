@@ -49,7 +49,12 @@ extension ChatGPT {
     on as it's listed, a place they know, \
     or where they're headed if no way \
     listed \
-    leads there. The place comes back as \
+    leads there. The minutes beside a way \
+    are on foot; if they ride, drive or \
+    fly, give `pace`, how many times \
+    faster that is. The app counts the \
+    time, so never tell a way shorter than \
+    it is. The place comes back as \
     Place, with who's there; tell their \
     arrival by it. Those with them come \
     along, and everyone else stays. Don't \
@@ -139,7 +144,13 @@ extension ChatGPT {
     this turn."},
     "to": {"type": "string",
     "description": "the way on, as it's \
-    listed; or the name of a place."}},
+    listed; or the name of a place."},
+    "pace": {"type": "integer",
+    "minimum": 1,
+    "description": "how many times faster \
+    than on foot they go: 1 on foot, 2 on \
+    horseback, 3 by bicycle, 12 by car. \
+    Leave out on foot."}},
     "required": ["action", "to"]}}
     """
 }

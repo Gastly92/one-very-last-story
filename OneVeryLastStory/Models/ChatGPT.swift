@@ -118,6 +118,8 @@ enum ChatGPT {
 
     \(roaming)
 
+    \(questing)
+
     \(returning)
 
     \(money)
@@ -230,6 +232,8 @@ enum ChatGPT {
       \(journal(context.save.journal))
 
       \(manner(context.save.style))
+
+      \(quests(context))
 
       The player: \(context.message)
       \(faded(context.save.upkeep.gone))

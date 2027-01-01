@@ -84,10 +84,10 @@ extension TurnRunner {
       )
     }
     var steps: [Setting] = []
-    let isMade = world.place(goal) != nil
-      && (exit?.goal != nil
-        || world.knows(goal))
-    if !isMade {
+    let isOpen = exit?.goal != nil
+      || world.knows(goal)
+      || save.plot.tells(of: goal)
+    if !isOpen || world.place(goal) == nil {
       steps = try await lay(
         exit.map { .beyond([$0]) }
           ?? .toward(goal),
@@ -97,11 +97,11 @@ extension TurnRunner {
       )
       goal = steps.last?.receipt ?? goal
     }
-    steps.append(
-      .went(
-        goal, minutes: exit?.minutes ?? 0
-      )
-    )
+    let foot = exit?.minutes
+      ?? save.at(world)
+      .distance(to: trip.goal)
+      ?? steps.last?.away ?? 0
+    steps.append(trip.step(to: goal, foot))
     turn.stages.append(
       Stage(
         action: trip.action,

@@ -147,8 +147,8 @@ extension TurnRunner {
   /// The turn with `effects` staged for
   /// `action`, or `nil` if it already has
   /// changes staged. What it notes of the
-  /// place stands, whatever becomes of the
-  /// rest.
+  /// place, or does about a quest, stands,
+  /// whatever becomes of the rest.
   private func staging(
     _ action: String,
     _ effects: [Effect],
@@ -159,11 +159,17 @@ extension TurnRunner {
       return nil
     }
     var next = pending
+    let deeds = effects.filter(\.isDeed)
+    _ = try save.applying(pending.effects)
+      .taking(deeds, for: "`change`")
     let notes = effects.filter(\.isInner)
+      + deeds
     if !notes.isEmpty {
       next.meet(notes, for: action)
     }
-    let own = effects.filter { !$0.isInner }
+    let own = effects.filter {
+      !$0.isInner && !$0.isDeed
+    }
     try pending.check(on: save, taking: own)
     _ = try save.applying(next.effects)
       .taking(own, for: "`change`")
