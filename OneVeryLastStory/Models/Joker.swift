@@ -87,6 +87,9 @@ extension Save {
       isLate(after: way.minutes / 4) {
       return .late
     }
+    if isPressed {
+      return .late
+    }
     let recent = log.suffix(Self.dry)
     let isStuck = recent.count == Self.dry
       && !recent.flatMap(\.effects)
@@ -118,7 +121,8 @@ private extension Effect {
   var isProgress: Bool {
     switch self {
     case .add, .ally(_, .add), .join,
-      .enter, .soul:
+      .enter, .soul, .quest(.take),
+      .quest(.learn), .quest(.finish):
       true
     case .search(let found):
       !found.items.isEmpty
@@ -133,6 +137,18 @@ extension Save {
   /// Whether `words` name something hidden,
   /// or a place no one has told of.
   func givesAway(_ words: String) -> Bool {
+    let told = self.words
+    return hides(words) || world.places
+      .filter { !$0.isSeen }
+      .map(\.name)
+      .contains {
+        !told.names($0) && words.names($0)
+      }
+  }
+
+  /// Whether `words` name a thing that's
+  /// hidden.
+  func hides(_ words: String) -> Bool {
     let known = world.places
       .filter(\.isSeen).flatMap(\.spots)
     let people = party + others
@@ -143,17 +159,13 @@ extension Save {
     .map(\.item.folded)
     let spots = world.places
       .flatMap(\.spots)
-    let things = (people + spots)
+    return (people + spots)
       .flatMap(\.secrets)
       .map(\.stack.item)
-      .filter { !seen.contains($0.folded) }
-    let told = self.words
-    let places = world.places
-      .filter { !$0.isSeen }
-      .map(\.name)
-      .filter { !told.names($0) }
-    return (things + places)
-      .contains(where: words.names)
+      .contains {
+        !seen.contains($0.folded)
+          && words.names($0)
+      }
   }
 
   /// Why `prank` can't be done to the story

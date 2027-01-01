@@ -171,12 +171,23 @@ extension Effect {
 
   /// Whether it says who's here and what
   /// they have, before anything is done
-  /// about it.
+  /// about it. So does what they do about a
+  /// quest: it stands, whatever becomes of
+  /// the turn's other changes.
   var isMeeting: Bool {
-    if case .enter = self {
+    switch self {
+    case .enter, .quest:
+      true
+    default:
+      isInner && !isGoing
+    }
+  }
+
+  var isDeed: Bool {
+    if case .quest = self {
       return true
     }
-    return isInner && !isGoing
+    return false
   }
 }
 

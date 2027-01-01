@@ -5,6 +5,14 @@
 struct Trip: Equatable, Sendable {
   let action: String
   let goal: String
+  /// How many times faster than on foot they
+  /// go (since 0.16.0): a horse, a car.
+  var pace = 1
+
+  /// What `foot` minutes' walk takes them.
+  func minutes(for foot: Int) -> Int {
+    (foot + pace - 1) / pace
+  }
 }
 
 /// What the Keeper is asked when the story
@@ -132,13 +140,18 @@ extension Site {
     _ free: inout [Place],
     behind door: Door? = nil
   ) throws -> Setting {
-    guard made.place.key != save.world.spot
+    var place = made.place
+    // A quest's place goes by its name.
+    if case .toward(let goal) = need,
+      save.plot.tells(of: goal) {
+      place.name = goal
+    }
+    guard place.key != save.world.spot
     else {
       throw Refused(
         site: "the place they're in again"
       )
     }
-    var place = made.place
     let slot = free.firstIndex {
       $0.key == made.instead?.folded
     }

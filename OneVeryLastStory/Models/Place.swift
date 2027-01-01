@@ -11,7 +11,7 @@ struct Place: Codable, Equatable, Sendable {
   static let most = 8
   static let lookLength = 400
 
-  let name: String
+  var name: String
   /// What anyone there would see.
   var look = ""
   var spots: [Companion] = []
@@ -26,6 +26,11 @@ struct Place: Codable, Equatable, Sendable {
   /// What's really there, if the Joker said
   /// (since 0.15.0): only the Keeper hears.
   var truth: String?
+  /// How far it was on foot, in minutes,
+  /// from where the character set out for
+  /// it (since 0.16.0), if no way led
+  /// there.
+  var away: Int?
 
   /// What places match by, in any case.
   var key: String { name.folded }
@@ -64,8 +69,13 @@ enum Setting: Codable, Equatable, Sendable {
     behind: Door? = nil,
     instead: String? = nil
   )
-  /// The character goes there.
-  case went(String, minutes: Int)
+  /// The character goes there, which takes
+  /// `minutes`; `foot`: what it takes on
+  /// foot, if they went faster (since
+  /// 0.16.0).
+  case went(
+    String, minutes: Int, foot: Int? = nil
+  )
   /// The character is there already.
   case settled(String)
   /// The character is somewhere the app has

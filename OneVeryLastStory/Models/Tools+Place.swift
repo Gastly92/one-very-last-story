@@ -4,14 +4,20 @@ struct GoCall: Codable {
     CodingKey {
     case action
     case goal = "to"
+    case pace
   }
+
+  /// The fastest anyone goes: a rocket.
+  static let paces = 1...1000
 
   let action: String
   let goal: String
+  var pace: Int?
 
   init(_ trip: Trip) {
     action = trip.action
     goal = trip.goal
+    pace = trip.pace > 1 ? trip.pace : nil
   }
 
   /// The way they go, or
@@ -25,7 +31,11 @@ struct GoCall: Codable {
         Tools.Name.travel.rawValue
       )
     }
-    return Trip(action: action, goal: place)
+    return Trip(
+      action: action,
+      goal: place,
+      pace: (pace ?? 1).held(to: Self.paces)
+    )
   }
 }
 
@@ -48,6 +58,7 @@ struct ToolPlace: Decodable {
   let look: String
   var exit: String?
   var instead: String?
+  var minutes: Int?
   var spots: [ToolSpot]?
   var exits: [Way]?
   var people: [Folk]?
@@ -60,6 +71,9 @@ struct ToolPlace: Decodable {
     var place = Place(
       name: short,
       look: look.cut(to: Place.lookLength)
+    )
+    place.away = minutes?.held(
+      to: 0...Exit.longest
     )
     place.spots = (spots ?? [])
       .compactMap(\.sheet)

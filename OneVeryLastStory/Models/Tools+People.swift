@@ -73,6 +73,17 @@ extension ToolEffect {
     layer = cover.name
   }
 
+  /// Things gained or spent.
+  init(
+    _ kind: String,
+    _ count: Int,
+    of item: String
+  ) {
+    self.kind = kind
+    amount = count
+    self.item = item
+  }
+
   /// Harm or mending.
   init(_ kind: String, by amount: Int) {
     self.kind = kind

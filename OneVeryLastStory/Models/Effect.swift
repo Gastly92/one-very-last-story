@@ -34,6 +34,8 @@
 /// `soul` brings the player's character
 /// back from death, by the way back the
 /// save has (`Way`), or lets them go.
+/// `quest` is what the character does about
+/// a quest the Keeper made (`Deed`).
 enum Effect: Codable, Equatable, Sendable {
   case add(item: String, count: Int)
   case use(item: String, count: Int)
@@ -56,6 +58,7 @@ enum Effect: Codable, Equatable, Sendable {
   case search(Found)
   case place(Setting)
   case soul(Soul)
+  case quest(Deed)
 
   init(from decoder: any Decoder) throws {
     self = try Stored(from: decoder).effect
@@ -95,6 +98,7 @@ private enum Stored: Codable {
   case search(Found)
   case place(Setting)
   case soul(Soul)
+  case quest(Deed)
 
   init(_ effect: Effect) {
     switch effect {
@@ -142,6 +146,8 @@ private enum Stored: Codable {
       self = .place(setting)
     case .soul(let soul):
       self = .soul(soul)
+    case .quest(let deed):
+      self = .quest(deed)
     }
   }
 
@@ -194,6 +200,8 @@ private enum Stored: Codable {
       .place(setting)
     case .soul(let soul):
       .soul(soul)
+    case .quest(let deed):
+      .quest(deed)
     }
   }
 }

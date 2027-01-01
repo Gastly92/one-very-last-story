@@ -9,8 +9,9 @@ own words on each idea are in
 
 Steps 1 (0.8.0), 2 (0.9.0), 3 (0.10.0),
 4 (0.11.0), 5 (0.12.0), 6 (0.13.0), 7
-(0.14.0) and 8 (0.15.0) are built, not
-played yet; nothing else here is.
+(0.14.0), 8 (0.15.0) and 9 (0.16.0) are
+built, not played yet; nothing else here
+is.
 "Decided" is agreed. What a section marks
 as proposed is Claude's way of doing it,
 open to change when its step is built or
@@ -21,17 +22,7 @@ end.
 
 A new one goes here before it's asked.
 
-- [ ] **Times of peace** (G32, step 10):
-  whether a game with companions can earn
-  anything, and who judges it. Claude's
-  recommendation: a stronger bond and an
-  easier rest, never things, money or
-  skills, so nobody plays riddles for
-  loot; the narrator plays the companion
-  and says how it went, with no roll and
-  no judge, as nothing much hangs on it.
-  To be settled before step 10 is built;
-  steps 8 and 9 don't wait for it.
+None right now.
 
 ## Decided
 
@@ -314,7 +305,8 @@ A new one goes here before it's asked.
 - [x] **G32. Word games with companions
   in times of peace** (the maintainer,
   2026-12-29: "we could add"). An
-  idea to design later, after quests.
+  idea to design later, after quests:
+  see G48.
 
 - [x] **G31. The Keeper makes the
   quests, and every one is optional**
@@ -571,6 +563,18 @@ A new one goes here before it's asked.
   replaces playing each step before the
   next.
 
+- [x] **G48. What a game earns comes from
+  the story** (the maintainer,
+  2027-01-01): "Stronger bond with
+  friends. Gold from the inn keeper. Cast
+  lots with strangers. It should be
+  dynamic and based on the story". So it
+  depends on who plays and what fits
+  there, with no fixed reward, and games
+  aren't for companions only. Turned
+  down: Claude's "never things, money or
+  skills".
+
 ## Who does what
 
 Agreed (G17, G18, G35, G39 to G41), in
@@ -744,12 +748,12 @@ open to change:
   quarter or less left in the layers, a
   harm that lasts, a critical need, a way
   back with a quarter of its time left,
-  or five turns with nothing gained. Then
+  a quest whose time they know with a
+  quarter of it left (since 0.16.0), or
+  five turns with nothing gained. Then
   the Guardian asks first, in a request
   of its own, and the Joker answers it or
-  refuses. Outside of a way back, no
-  clock counts yet: step 9's events may
-  add one.
+  refuses.
 - **Help has a price**, or the app won't
   take it. What's really behind a new way
   on, its catch included, goes to the
@@ -1781,14 +1785,97 @@ confirmed:
   new line appears as the character
   learns something.
 
+Built in 0.16.0. Chosen while building,
+open to change:
+
+- **When they're made**: between turns, in
+  a request of its own, one or two at a
+  time. It's asked at most every five
+  turns, and every fifteen while the
+  character is on one or two are waiting
+  to be found. What the story has offered
+  already is made first. Up to four wait;
+  past that the oldest one not heard of
+  goes.
+- **What the narrator hears**: how word of
+  it could reach the character, one quest
+  at a time and where it can be heard, to
+  tell once in passing. What's really
+  behind a quest goes only to the Keeper,
+  who makes its place by it, under the
+  name the quest gave.
+- **What the character knows** is what
+  reached them. Someone who walks into it
+  knows what they saw, not who was asking
+  about it elsewhere, or until when.
+- **Three at once** at most. One let go may
+  be taken up again until its time is up.
+  What they do about a quest isn't
+  something the Keeper's check argues
+  over, so a corrected turn keeps it.
+- **Signs** show from two hours before.
+  What happens is told once, on arriving
+  or when its time comes. It finds someone
+  who stayed there even if they slept
+  through it, or who came early and
+  waited; coming too late doesn't count.
+- **A quest they're on** doesn't end around
+  them while they're at its place, if they
+  came in time. Once they leave after its
+  time, it ends. What came of it is told
+  the turn after, and only then does the
+  Journal say so.
+- **The Journal's time** is how long until
+  it starts, or how long is left: the
+  story's clock isn't shown anywhere.
+- **Getting there** takes at least the way
+  on foot: what an exit says, the shortest
+  known way, or the Keeper's word for a
+  new place. The narrator says how many
+  times faster they go on a horse or by
+  car, and the app divides.
+- **What the app refuses**: a quest that
+  could never be come across, one with a
+  time and no ending, a name used before,
+  and words that name a hidden thing.
+- **Going on as someone else**: a companion
+  who was there keeps the quests. For
+  anyone else they're open again, and
+  still to be heard of or walked into.
+- **The story may still offer something**
+  the Keeper hasn't made. It can be done,
+  but it's in the Journal's quests only
+  once the Keeper has made it one.
+
 ## Times of peace
 
-G32, not designed. Riddles, a story
-told a line each, guessing games: a
-companion plays as who they are, and
-time passes. To settle then: whether a
-game can earn anything (a stronger
-bond, rest), and who judges it.
+Agreed: G32, G48. Riddles, a story told a
+line each, guessing games, casting lots:
+whoever plays does it as who they are,
+and time passes. Proposed, to be
+confirmed by playing:
+
+- **Who plays sets what it can earn.** A
+  friend: a stronger bond. An innkeeper:
+  some gold, or a meal. Strangers: what
+  each of them puts in. Or something else
+  the story suggests, or only a good
+  evening.
+- **Nothing comes from nowhere.** What's
+  won is something the other one has, and
+  passes through the ledger like any
+  hand-over. The player can lose what
+  they put in.
+- **The stake is said before the game**,
+  in the story, and is the player's to
+  take or leave.
+- **Chance is rolled by the app**: lots,
+  dice and cards. A game of wits goes by
+  what the player says: the narrator
+  settles the answer before they guess,
+  and keeps to it.
+- **It can't be milked.** Someone who lost
+  enough, or has had their fun, stops.
 
 ## Exits and backrooms
 
@@ -1940,14 +2027,13 @@ Version
    taken by the player, kept in the
    Journal; the narrator told what to
    nudge toward, and to be calm with
-   none.
-10. **Times of peace** (G32), once
-   designed.
+   none. Built in 0.16.0, not played yet.
+10. **Times of peace** (G32, G48): games
+   with whoever is there, for what the
+   story makes of them.
 
 Decided later, when its step comes:
 
-- Times of peace (G32): see Open
-  decisions.
 - A full sheet for everyone in a crowd
   (G22): maybe a setting.
 - The numbers (how long a need lasts,

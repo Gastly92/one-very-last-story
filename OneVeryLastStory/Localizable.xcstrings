@@ -158,6 +158,7 @@
     "Animals": {
       "comment": "The journal’s heading for animals the character met."
     },
+    "Asked by %@": {},
     "At the top, a stranger sits by a candle. “Stay,” they say. “Let me tell you one very last story.”": {},
     "Begin": {},
     "Brief": {
@@ -215,6 +216,7 @@
     },
     "Discard turn": {},
     "Draw your dagger": {},
+    "Ended without you": {},
     "Fine": {
       "comment": "A need that's met, if the story gave no word for it."
     },
@@ -224,7 +226,14 @@
     "Needs": {
       "comment": "Heading: what the character must see to as time passes, e.g. hunger."
     },
+    "People on the road ask who rings the bell at night.": {},
     "Pick their pocket": {},
+    "Quest done: %@": {},
+    "Quest let go: %@": {},
+    "Quest taken: %@": {},
+    "Quests": {},
+    "Quests done": {},
+    "Quests let go": {},
     "Rolled %@, needed %lld: unnoticed, found %@": {
       "comment": "A search in the journal: the die or its sum, how hard it was to do unnoticed, and what turned up."
     },
@@ -240,6 +249,8 @@
     "silver button": {
       "comment": "A thing found in the sample adventure."
     },
+    "Starts in %@": {},
+    "The bell in the tower": {},
     "The Keeper checks each turn’s changes against its story, and the Guardian says what you have against harm. The Joker stirs things up now and then. Counted from the turns played since version 0.7.0.": {},
     "Easygoing": {
       "comment": "How other characters take the player’s ideas."
@@ -409,18 +420,19 @@
     "Suggested actions": {},
     "Surprise me": {},
     "Tap + to write one from your idea.": {},
+    "The quests you take up, the people, animals and important things you meet, and every roll of the dice, are noted here as the story goes.": {},
     "The Watchtower": {},
     "The last baker in a city under siege": {
       "comment": "An example idea for an adventure."
     },
     "The lock clicks open. Inside are five gold coins and a coil of rope. You take them and climb the stairs.": {},
     "The narrator is writing…": {},
-    "The people, animals and important things you meet, and every roll of the dice, are noted here as the story goes.": {},
     "The stranger": {
       "comment": "The sample story: whom the dagger hits, before what it was, e.g. The stranger · Your dagger: harm 3."
     },
     "The stranger laughs, blows out the candle, and is gone.": {},
     "The tower is quiet. Only the rain is left.": {},
+    "The wind rings it, through a broken shutter.": {},
     "They bite the coin, smile, and press a lucky charm into your hand. Then they are gone.": {},
     "They grow as the story’s time passes. Left too long, they wear at you.": {
       "comment": "Under the character's needs."
@@ -433,6 +445,7 @@
     "This story has ended. Tap + in the list to start a new one.": {
       "comment": "An adventure: under the story once it has ended."
     },
+    "Time left: %@": {},
     "Tone": {},
     "Turn %lld: %@": {
       "comment": "A roll's turn and what was tried."

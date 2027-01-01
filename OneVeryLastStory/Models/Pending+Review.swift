@@ -17,7 +17,9 @@ extension Pending {
     _ time: Int,
     _ asides: Asides
   ) {
-    minutes = time.held(to: Upkeep.spans)
+    // No way is shorter than it is.
+    minutes = max(time, travelled)
+      .held(to: Upkeep.spans)
     wards = asides.wards
     way = asides.way?.kept
     strayed = asides.place?.filled(

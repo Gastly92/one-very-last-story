@@ -179,7 +179,8 @@ extension ChatGPT {
     "spend",
     "restore", "grow", "learn",
     "forget", "rate", "describe",
-    "limit", "need", "revive", "spot"]},
+    "limit", "need", "revive", "spot",
+    "quest"]},
     "amount": {"type": "integer",
     "minimum": 1, "description": "for \
     add, use, heal, shield, spend, \
@@ -243,6 +244,7 @@ extension ChatGPT {
     restore a need, the need's."},
     "need": \(need),
     "refill": \(refill),
+    "quest": \(deed),
     "skill": \(skill)},
     "required": ["kind"]}
     """

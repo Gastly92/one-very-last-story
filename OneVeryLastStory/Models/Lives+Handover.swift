@@ -89,6 +89,7 @@ extension Save {
       where !lives.fallen[other].isOver {
         lives.fallen[other].close()
       }
+      plot.forget()
     }
     party.removeAll { $0.key == heir.key }
     others.removeAll { $0.key == heir.key }

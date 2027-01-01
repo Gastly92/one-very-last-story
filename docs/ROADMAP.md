@@ -752,6 +752,15 @@ As of 2026-12-19:
   help, which has a price. Before a ruling
   on a life it may step in, or offer a
   darker way back. Not uploaded.
+- PR 7i: 0.16.0. Step 9 of
+  [More game](GAME.md): quests (G30, G31,
+  G33). The Keeper makes what's going on,
+  with a place, a time and what comes of
+  it if nobody acts. The player takes one
+  up or doesn't, and the Journal keeps
+  what they know of it. Going somewhere
+  takes at least as long as the way is.
+  Not uploaded.
 
 ### Next (proposed order)
 
@@ -960,7 +969,7 @@ each finished turn over the same route
 (`Models/ChatGPTCorrection.swift`); the
 scripted sample keeps the turn.
 
-### More game (agreed; 8 steps built)
+### More game (agreed; 9 steps built)
 
 The maintainer, playing build 25
 (2026-12-27, in their words in
@@ -984,13 +993,14 @@ strengths and rolls for several at once
 sheets for companions and foes (0.11.0),
 step 5, death and after (0.12.0), step 6,
 what people hide (0.13.0), step 7, places
-(0.14.0), and step 8, the Joker (0.15.0),
-are built and not played yet. The maintainer
+(0.14.0), step 8, the Joker (0.15.0), and
+step 9, quests (0.16.0), are built and not
+played yet. The maintainer
 (2026-12-31) wants every step built
 before playing any, one pull request at
 a time, then one playtest of it all
-(G47): so 9 and 10 follow, and no
-TestFlight build until asked for.
+(G47): so 10, times of peace, follows, and
+no TestFlight build until asked for.
 
 ### Faster turns (to try)
 
@@ -1195,6 +1205,15 @@ Only 1 applies there.
     meddles; help has a catch and can be
     missed; nothing hidden is given away;
     and a dark bargain feels like one.
+  - [ ] On 0.16.0: quests fit the story
+    and come up without being pushed; the
+    Journal says only what the character
+    knows; with none the story stays calm;
+    what happens at its time finds them or
+    goes on without them, and the news of
+    it arrives; ways take as long as they
+    should; and turns still feel quick
+    with the extra request.
   - [ ] Seen in a build 25 screenshot,
     not asked for: the story shows a
     line's `**` as typed ("**You got

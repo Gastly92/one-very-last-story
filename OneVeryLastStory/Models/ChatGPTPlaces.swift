@@ -121,6 +121,14 @@ extension ChatGPT {
     catch too, but never say it in what \
     can be seen.
 
+    Under Afoot is what's going on in the \
+    world, which the player may not know. \
+    If a place is where one of those \
+    happens, call it by that very name and \
+    make it fit: who'd be there, what \
+    they'd have, what they'd hide. Never \
+    say in what can be seen what it means.
+
     Unseen places were made before, and \
     the player knows nothing of them. If \
     one fits what's asked for, use it: \
@@ -158,6 +166,8 @@ extension ChatGPT {
       Unseen places: \
       \(fitting(unseen, in: sheetShare)
         .joined(separator: "; "))
+
+      \(afoot(save))
 
       \(need(site))
       """
@@ -208,7 +218,9 @@ extension ChatGPT {
       return """
         The character is on the way to \
         \(name). Make that place. Give only \
-        what can be seen, nothing hidden.
+        what can be seen, nothing hidden, \
+        and in `minutes` how far it is on \
+        foot from where they are.
         """
     }
   }
@@ -232,6 +244,10 @@ extension ChatGPT {
     unseen place it was, if it was one."},
     "name": {"type": "string"},
     "look": {"type": "string"},
+    "minutes": {"type": "integer",
+    "minimum": 0,
+    "description": "only if asked: how far \
+    it is on foot."},
     "spots": {"type": "array",
     "maxItems": \(Place.most),
     "items": \(spot)},

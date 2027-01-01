@@ -299,11 +299,12 @@ struct TurnRunner {
     in campaign: Campaign,
     as outcome: Mark.Outcome
   ) throws {
-    var next = try save.applying(
-      pending.effects
-    )
+    var next = try save.hearing(pending)
+      .applying(pending.effects)
     let shown = next.elapse(
-      pending.minutes,
+      max(
+        pending.minutes, pending.travelled
+      ),
       with: try save.spelling(
         pending.effects
       ),
@@ -325,6 +326,7 @@ struct TurnRunner {
       place.folded != next.world.spot {
       next.lose(place, with: pending.met)
     }
+    next.unfold(after: pending, from: save)
     next.calm(after: pending)
     next.journal = next.journal.noting(
       ending.met ?? []

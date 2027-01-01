@@ -55,7 +55,9 @@ extension ChatGPTModel {
     guard let fix else {
       throw ToolError.invalid(call.name)
     }
+    // What they did about a quest stands.
     let effects = try fix.effects.read()
+      .filter { !$0.isDeed }
     let kept = Correction(
       effects: effects,
       text: Correction.keeping(context).text,
@@ -313,7 +315,8 @@ extension ChatGPT {
     let encoder = JSONEncoder()
     encoder.outputFormatting = .sortedKeys
     let data = try encoder.encode(
-      effects.filter { !$0.isInner }
+      effects
+        .filter { !$0.isInner && !$0.isDeed }
         .map(ToolEffect.init)
     )
     return String(

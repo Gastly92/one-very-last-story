@@ -44,8 +44,9 @@ extension ChatGPT {
     aren't yours to report either (no \
     `spend`, `grow`, `learn`, `forget` \
     or `rate`), nor are items' details, \
-    the carrying limit or new needs (no \
-    `describe`, `limit` or `need`). A \
+    the carrying limit, new needs or \
+    quests (no `describe`, `limit`, \
+    `need` or `quest`). A \
     roll that starts with \
     someone's name is theirs, not the \
     character's. Don't judge the \
