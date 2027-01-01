@@ -74,6 +74,10 @@ left without reading the whole chat.
   taking or leaving something moves it
   between a spot and a person, as between
   two people.
+- What the Joker hides (since 0.15.0) is
+  a hidden thing in a spot no one has gone
+  through, like the Keeper's own: found by
+  a search, and never money.
 - A character who dies (`Save.lives`)
   leaves their things where they fell, on
   a sheet of their own in `Save.others`.

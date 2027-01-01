@@ -743,6 +743,15 @@ As of 2026-12-19:
   keeps the unseen ones to use again. The
   app searches spots, moves the character
   and sets off traps. Not uploaded.
+- PR 7h: 0.15.0. Step 8 of
+  [More game](GAME.md): the Joker (G35 to
+  G37, G39), and the dark bargain (G46).
+  Now and then, between turns, it does one
+  small thing to what nobody has seen yet.
+  In trouble, the Guardian asks it for
+  help, which has a price. Before a ruling
+  on a life it may step in, or offer a
+  darker way back. Not uploaded.
 
 ### Next (proposed order)
 
@@ -951,7 +960,7 @@ each finished turn over the same route
 (`Models/ChatGPTCorrection.swift`); the
 scripted sample keeps the turn.
 
-### More game (agreed; 7 steps built)
+### More game (agreed; 8 steps built)
 
 The maintainer, playing build 25
 (2026-12-27, in their words in
@@ -974,13 +983,13 @@ strengths and rolls for several at once
 (0.9.0), step 3, needs (0.10.0), step 4,
 sheets for companions and foes (0.11.0),
 step 5, death and after (0.12.0), step 6,
-what people hide (0.13.0), and step 7,
-places (0.14.0), are built and not
-played yet. The maintainer
+what people hide (0.13.0), step 7, places
+(0.14.0), and step 8, the Joker (0.15.0),
+are built and not played yet. The maintainer
 (2026-12-31) wants every step built
 before playing any, one pull request at
 a time, then one playtest of it all
-(G47): so 8 to 10 follow, and no
+(G47): so 9 and 10 follow, and no
 TestFlight build until asked for.
 
 ### Faster turns (to try)
@@ -1179,6 +1188,13 @@ Only 1 applies there.
     moves the character with "Now at:";
     and what the extra requests between
     turns take of the plan's usage.
+  - [ ] On 0.15.0: what the Joker does is
+    fun, fits the story and isn't
+    explained; it comes up often enough to
+    notice and not so often that it
+    meddles; help has a catch and can be
+    missed; nothing hidden is given away;
+    and a dark bargain feels like one.
   - [ ] Seen in a build 25 screenshot,
     not asked for: the story shows a
     line's `**` as typed ("**You got
