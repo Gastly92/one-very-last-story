@@ -14,7 +14,7 @@ final class LocalizationTests: XCTestCase {
   /// item's name and note, the signed-in
   /// account's email address, and its
   /// models' names.
-  private let words = [
+  private let words: Set<String> = [
     "Which pouch holds the coins?",
     "A stolen queen bee",
     "Iron chest",

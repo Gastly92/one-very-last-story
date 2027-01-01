@@ -106,7 +106,6 @@ struct JournalView: View {
       .font(.footnote)
       .foregroundStyle(.secondary)
     }
-    .accessibilityElement(children: .combine)
   }
 
   /// An entry: its name, what it is to
