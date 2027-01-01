@@ -64,7 +64,7 @@ extension Pending {
   func judged(_ asked: Blow?) -> Blow? {
     guard toll == nil, var blow = asked
     else { return nil }
-    if let first = rolls.first {
+    if let first = judging {
       blow.play = first.play ?? 0
     }
     return blow

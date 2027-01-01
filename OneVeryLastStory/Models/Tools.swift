@@ -44,6 +44,10 @@ enum ToolError: Error, Equatable {
 /// - `travel`: takes the character somewhere
 ///   else, `{action, to, pace?}` (see
 ///   `Trip`).
+/// - `game`: sets a game, plays it out or
+///   calls it off, `{action, what, game?,
+///   with?, stakes?, chance?, answer?,
+///   agreed?, winner?}` (see `Bid`).
 /// - `change`: an action's changes to the
 ///   character, `{action, effects}`.
 /// - `finish`: ends the turn, `{suggestions,
@@ -106,7 +110,7 @@ enum Tools {
   /// The tools' names.
   enum Name: String {
     case roll, search, travel, change
-    case finish
+    case game, finish
   }
 
   /// The step `call` asks for. A finish
@@ -151,6 +155,11 @@ enum Tools {
         GoCall.self, from: json
       )
       return .travel(try trip.trip())
+    case .game:
+      let game = try decoder.decode(
+        GameCall.self, from: json
+      )
+      return .game(try game.bid())
     case .change:
       let change = try decoder.decode(
         ChangeCall.self, from: json
@@ -266,6 +275,8 @@ struct ToolEffect: Codable {
       self = Self(raising: soul)
     case .quest(let deed):
       self = Self(doing: deed)
+    case .game(let play):
+      self = Self("game", play.receipt)
     }
   }
 

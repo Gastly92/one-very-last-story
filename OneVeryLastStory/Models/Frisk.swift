@@ -47,12 +47,7 @@ struct Sweep: Codable, Equatable, Sendable {
 
   /// E.g. "brass key, coins ×3".
   var things: String {
-    let taken = found.map {
-      $0.count > 1
-        ? "\($0.name) ×\($0.count)"
-        : $0.name
-    }
-    return (taken + (noticed ?? []))
+    (found.map(\.told) + (noticed ?? []))
       .joined(separator: ", ")
   }
 }
@@ -124,11 +119,18 @@ extension Roll {
 }
 
 extension Pending {
+  /// The turn's first roll that took the
+  /// narrator's view of the play: a draw
+  /// for a game has none.
+  var judging: Roll? {
+    rolls.first { $0.game == nil }
+  }
+
   /// The narrator's view of the play: the
   /// one its first roll had, or `view` if
   /// nothing is rolled yet.
   func play(or view: Int) -> Int {
-    rolls.first.map { $0.play ?? 0 } ?? view
+    judging.map { $0.play ?? 0 } ?? view
   }
 
   /// Throws `Refused` if `searcher` went
@@ -295,7 +297,14 @@ extension TurnRunner {
     )
     var turn = pending
     let one = try await meet(
-      frisk, &turn, save, in: campaign
+      Errand(
+        who: frisk.who,
+        action: action,
+        tool: "`search`"
+      ),
+      &turn,
+      save,
+      in: campaign
     )
     try pending.allow(one, by: backing.who)
     turn.settle(
@@ -333,65 +342,5 @@ extension TurnRunner {
         isOpen: frisk.target == nil
       )
     )
-  }
-
-  /// Whom `frisk` is of, on their sheet as
-  /// `turn` finds them; brought in, and
-  /// their sheet made, if that's still to
-  /// do.
-  private func meet(
-    _ frisk: Frisk,
-    _ turn: inout Pending,
-    _ save: Save,
-    in campaign: Campaign
-  ) async throws -> Companion {
-    let staged = try save.applying(
-      turn.effects
-    )
-    let known = staged.person(frisk.who)
-    let start = try save.applying(
-      turn.arrival
-    )
-    var met: [Effect] = []
-    if start.person(frisk.who)?.isAway
-      != false {
-      met = [
-        .enter(
-          Newcomer(
-            name: known?.name ?? frisk.who,
-            count: known?.count ?? 1,
-            note: known?.note ?? ""
-          )
-        ),
-      ]
-    }
-    let here = try start.taking(
-      met, for: "`search`"
-    )
-    let seat = try here.seated(frisk.who)
-    var one = here[keyPath: seat]
-    if !one.isMade {
-      let began = now()
-      let casting = Casting(
-        save: save, people: [one]
-      )
-      let drawn = try await draw(casting)
-      guard campaign.save == save else {
-        throw TurnError.stale
-      }
-      turn.waited.reviewing += since(began)
-      turn.refused += drawn.notes
-      for made in drawn.made {
-        one.fill(from: made)
-        met.append(.sheet(made))
-      }
-    }
-    if !met.isEmpty {
-      turn.meet(met, for: frisk.action)
-    }
-    _ = try save.taking(
-      turn.effects, for: "`search`"
-    )
-    return one
   }
 }

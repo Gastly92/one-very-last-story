@@ -13,7 +13,7 @@ struct Save: Codable, Equatable, Sendable {
     case party, pools, traits, limit
     case style, flagged, conditions
     case upkeep, others, lives, world
-    case mischief, plot
+    case mischief, plot, games
   }
 
   /// Keys only older saves have: 0.2.0's
@@ -87,6 +87,8 @@ struct Save: Codable, Equatable, Sendable {
   /// What the character may take up, and did
   /// (since 0.16.0).
   var plot = Plot()
+  /// What's played for (since 0.17.0).
+  var games = Games()
 
   init(
     layers: [Layer],
@@ -136,9 +138,8 @@ struct Save: Codable, Equatable, Sendable {
     pools = try Self.list(keys, .pools)
     traits = try Self.list(keys, .traits)
     flagged = try Self.list(keys, .flagged)
-    conditions = try Self.list(
-      keys, .conditions
-    )
+    conditions = try keys
+      .maybe(.conditions) ?? []
     limit = try keys.maybe(.limit)
     style = try keys.maybe(.style)
     upkeep = try keys.maybe(.upkeep)
@@ -149,6 +150,7 @@ struct Save: Codable, Equatable, Sendable {
     mischief = try keys.maybe(.mischief)
       ?? .init()
     plot = try keys.maybe(.plot) ?? .init()
+    games = try keys.maybe(.games) ?? .init()
     guard keys.contains(.log) else {
       let turns = try decoder
         .container(keyedBy: Legacy.self)

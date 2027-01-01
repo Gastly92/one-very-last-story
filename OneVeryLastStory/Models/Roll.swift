@@ -37,6 +37,10 @@ struct Roll: Codable, Equatable, Sendable {
   /// (since 0.13.0); `target` is then how
   /// hard it was to do unnoticed.
   var search: Sweep?
+  /// What it drew, if it was for a game
+  /// (since 0.17.0); `result` is then the
+  /// character's number, with no target.
+  var game: Draw?
 
   /// The die with all that's added.
   var total: Int {
@@ -47,7 +51,11 @@ struct Roll: Codable, Equatable, Sendable {
   /// always does: what it finds is another
   /// matter.
   var passed: Bool {
-    search?.isOpen == true
+    if let game {
+      return game.winner(against: result)
+        == .hero
+    }
+    return search?.isOpen == true
       || total >= target
   }
 
@@ -120,6 +128,9 @@ extension Roll {
   /// E.g. "Pick the lock: rolled 14, needed
   /// 10: success".
   var summary: String {
+    if let game {
+      return told(game)
+    }
     if passed, let search {
       return told(search)
     }
@@ -161,6 +172,9 @@ struct RollRow: Identifiable, Equatable {
   var detail: String {
     let sum = roll.sum
     let target = roll.target
+    if let game = roll.game {
+      return roll.noted(game)
+    }
     if roll.passed,
       let search = roll.search {
       return roll.noted(search)

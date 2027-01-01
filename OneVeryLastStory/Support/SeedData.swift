@@ -285,8 +285,8 @@ enum SeedData {
       message: entry.message
     )
     pending.rolls = entry.rolls
-    pending.rolls += [beside, frisk]
-    for slot in pending.rolls.indices {
+    pending.rolls += [beside, frisk, straws]
+    for slot in 0...2 {
       pending.rolls[slot].play = 2
     }
     pending.told = [entry.text[0]]

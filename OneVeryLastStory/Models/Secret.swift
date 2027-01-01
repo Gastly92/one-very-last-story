@@ -183,8 +183,19 @@ extension Effect {
     }
   }
 
+  /// Whether it's about a quest or a game:
+  /// nothing for a correction to change.
   var isDeed: Bool {
-    if case .quest = self {
+    switch self {
+    case .quest, .game:
+      true
+    default:
+      false
+    }
+  }
+
+  var isGame: Bool {
+    if case .game = self {
       return true
     }
     return false

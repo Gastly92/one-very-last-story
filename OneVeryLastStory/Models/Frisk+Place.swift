@@ -211,7 +211,7 @@ extension TurnRunner {
   /// turn with the note, so the place stays
   /// as made. The words written with it are
   /// dropped.
-  private static func keeping(
+  static func keeping(
     _ turn: Pending,
     over before: Pending,
     _ save: Save,

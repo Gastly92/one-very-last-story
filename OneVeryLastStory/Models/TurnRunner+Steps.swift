@@ -30,6 +30,10 @@ extension TurnRunner {
       return try await going(
         trip, turn, save, in: campaign
       )
+    case .game(let bid):
+      return try await game(
+        bid, turn, save, in: campaign
+      )
     case .search(let frisk):
       return try await search(
         frisk, turn, save, in: campaign

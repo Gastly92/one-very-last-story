@@ -271,7 +271,7 @@ final class RollTests: XCTestCase {
       tools?.map { $0["name"] as? String },
       [
         "roll", "search", "travel",
-        "change", "finish",
+        "game", "change", "finish",
       ]
     )
     XCTAssertTrue(

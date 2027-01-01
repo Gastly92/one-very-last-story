@@ -49,7 +49,9 @@ extension ChatGPT {
     `need` or `quest`). A \
     roll that starts with \
     someone's name is theirs, not the \
-    character's. Don't judge the \
+    character's. In a game, what's put \
+    in is still whose it was until the \
+    game is over. Don't judge the \
     story or the rules, and don't count \
     what the text only plans or imagines.
 

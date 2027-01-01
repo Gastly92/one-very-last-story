@@ -62,6 +62,8 @@ extension Save {
       try apply(soul)
     case .quest(let deed):
       try apply(deed)
+    case .game(let play):
+      apply(play)
     case let .ally(who, trade):
       try change(who, trade)
     case .power(let power):

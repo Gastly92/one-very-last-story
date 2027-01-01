@@ -322,11 +322,14 @@ extension TurnRunner {
 
   /// Whether `slot` is a roll cost with
   /// changes by the narrator on both sides.
+  /// A game set or called off costs nothing.
   private static func splits(
     _ stages: [Stage],
     at slot: Int
   ) -> Bool {
     stages[slot].isCost
+      && !stages[slot].effects
+        .allSatisfy(\.isGame)
       && stages[..<slot].contains(
         where: \.changes
       )

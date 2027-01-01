@@ -39,6 +39,12 @@ extension Refused {
         the turn on `blows`, or `afflict` \
         what lasts
         """
+    case .invalid(Tools.Name.game.rawValue):
+      // They may hold the answer, which no
+      // screen shows.
+      note = """
+        `\(name)`: its arguments don't fit
+        """
     case .invalid(name):
       note = """
         `\(name)`: its arguments don't \

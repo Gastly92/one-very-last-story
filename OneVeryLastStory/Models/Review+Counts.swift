@@ -17,7 +17,7 @@ extension Effect {
     case .move, .join, .leave, .ally,
       .teach, .detail, .limit, .afflict,
       .need, .enter, .sheet, .search,
-      .place, .quest:
+      .place, .quest, .game:
       false
     case .power:
       restored != nil
@@ -49,7 +49,7 @@ extension Effect {
       .ally, .power, .teach, .detail,
       .limit, .afflict, .relieve, .need,
       .enter, .sheet, .search, .place,
-      .soul, .quest:
+      .soul, .quest, .game:
       false
     }
   }

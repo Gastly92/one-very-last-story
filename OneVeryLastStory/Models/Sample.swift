@@ -23,6 +23,9 @@ struct Option {
   var search: String?
   /// The spot it goes through.
   var spot: String?
+  /// What it's played for, if it's a game.
+  /// It isn't among the suggestions either.
+  var game: Table?
 
   /// What happens with this roll (`nil`
   /// when there was no check).
@@ -99,7 +102,9 @@ enum Sample {
     _ index: Int
   ) -> [String] {
     beat(index).options
-      .filter { $0.search == nil }
+      .filter {
+        $0.search == nil && $0.game == nil
+      }
       .map(\.label)
   }
 
@@ -119,17 +124,12 @@ enum Sample {
     guard let option = beat(here).options
       .first(where: { $0.matches(message) })
     else { return .finish(stuck(here)) }
-    var result: Roll?
-    if let check = option.check {
-      guard let roll = context.pending.roll(
-        for: option.id
-      ) else {
-        return asking(
-          option, check, context.staged
-        )
-      }
-      result = roll
+    if let first = opening(
+      option, context
+    ) {
+      return first
     }
+    let result = rolled(option, context)
     let outcome = option.outcome(result)
     let effects = outcome.effects
     let staged = context.pending.isStaged(
@@ -155,6 +155,40 @@ enum Sample {
       )
     }
     return .finish(ending(outcome))
+  }
+
+  /// What `option` takes before it comes to
+  /// anything, if it does: its roll, or its
+  /// game.
+  private static func opening(
+    _ option: Option,
+    _ context: TurnContext
+  ) -> Step? {
+    guard let check = option.check,
+      rolled(option, context) == nil
+    else { return nil }
+    if let table = option.game {
+      return bidding(
+        table, option.id, context
+      )
+    }
+    return asking(
+      option, check, context.staged
+    )
+  }
+
+  /// The roll `option` took, if it did.
+  private static func rolled(
+    _ option: Option,
+    _ context: TurnContext
+  ) -> Roll? {
+    let bid = Bid(
+      action: option.id, move: .settle(nil)
+    )
+    return context.pending.roll(
+      for: option.game == nil
+        ? option.id : bid.key
+    )
   }
 
   /// The roll `option` takes, or the search
@@ -280,7 +314,7 @@ enum Sample {
 
   /// For an option the character can't
   /// afford.
-  private static func unable(
+  static func unable(
     _ here: Int
   ) -> Ending {
     Ending(

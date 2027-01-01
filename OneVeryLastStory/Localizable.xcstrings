@@ -55,6 +55,9 @@
     "%@: %@": {
       "comment": "An item the story moved, or a need it met, e.g. Dagger: in your hand; Hunger: Well fed."
     },
+    "%@: %@ won": {
+      "comment": "How a game came out: the game, then who won it, e.g. Riddles: Hobb won."
+    },
     "%@: %lld of %lld": {
       "comment": "A crowd's name as a heading, with how many still stand, e.g. Hounds: 3 of 4."
     },
@@ -63,6 +66,9 @@
     },
     "%@: holds less for now": {
       "comment": "Under a pool: a need weighs on it, e.g. Peckish: holds less for now."
+    },
+    "%@: no one won": {
+      "comment": "How a game came out, e.g. Riddles: no one won."
     },
     "%@: noted": {
       "comment": "An item’s details were noted (shown to the narrator only), e.g. Rope: noted."
@@ -84,6 +90,12 @@
     },
     "%@: rolled %@: nothing found": {
       "comment": "A search in the story: the action (with whose it is), the die or its sum, how hard it was to do unnoticed, and what turned up, e.g. Mira · Go through the coat: rolled 9 + 4 (Nimble) = 13: found brass key."
+    },
+    "%@: set up": {
+      "comment": "A game offered or agreed on, before it’s played, e.g. Riddles: set up."
+    },
+    "%@: you won": {
+      "comment": "How a game came out, e.g. Riddles: you won."
     },
     "%lld %@": {
       "comment": "What one use of an ability takes: how much, of which pool, e.g. 2 Mana."
@@ -215,6 +227,12 @@
       "comment": "How long each reply is."
     },
     "Discard turn": {},
+    "Short straw": {
+      "comment": "A game in the sample story."
+    },
+    "Play short straw": {
+      "comment": "A choice in the sample story."
+    },
     "Draw your dagger": {},
     "Ended without you": {},
     "Fine": {
@@ -251,6 +269,9 @@
     },
     "Starts in %@": {},
     "The bell in the tower": {},
+    "The game is off": {
+      "comment": "A game that was called off before it was played."
+    },
     "The Keeper checks each turn’s changes against its story, and the Guardian says what you have against harm. The Joker stirs things up now and then. Counted from the turns played since version 0.7.0.": {},
     "Easygoing": {
       "comment": "How other characters take the player’s ideas."
@@ -497,6 +518,18 @@
     "You come away with nothing. The stranger smiles as if they knew, and is gone.": {},
     "You don’t have what that takes.": {},
     "You doze by the hearth until the rain eases, then climb the stairs.": {},
+    "You drew %lld, %@: lost %@": {
+      "comment": "A draw for a game: the player’s number, the others’, and what was lost, e.g. You drew 4, Hobb 9: lost Gold ×3."
+    },
+    "You drew %lld, %@: won %@": {
+      "comment": "A draw for a game: the player’s number, the others’, and what was won, e.g. You drew 14, Hobb 9: won Gold ×3."
+    },
+    "You drew %lld, %@: you lost": {
+      "comment": "A draw for a game: the player’s number, then the others’, highest wins, e.g. You drew 4, Hobb 9: you lost."
+    },
+    "You drew %lld, %@: you won": {
+      "comment": "A draw for a game: the player’s number, then the others’, highest wins, e.g. You drew 14, Hobb 9: you won."
+    },
     "You leave the chest and climb the creaking stairs.": {},
     "You lunge, slip on the top step and fall hard. When you get up, the stranger is gone.": {},
     "You step back out into the rain and leave the stranger to their candle.": {},
@@ -523,6 +556,12 @@
     },
     "your play": {
       "comment": "Why a roll is better or worse: how the player played the turn, e.g. 9 + 2 (your play)."
+    },
+    "Yours is the longer straw. The stranger laughs, slides a coin across to you, and is gone.": {
+      "comment": "The sample story."
+    },
+    "Yours is the shorter straw. The stranger pockets your coin, tips their hat, and is gone.": {
+      "comment": "The sample story."
     },
     "You’re signed in. Close this page to go back to One Very Last Story.": {
       "comment": "The web page the browser shows once ChatGPT’s sign-in is done."
