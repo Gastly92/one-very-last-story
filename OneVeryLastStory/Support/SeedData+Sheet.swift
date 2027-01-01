@@ -164,7 +164,7 @@ extension SeedData {
   /// for a coin.
   static let straws = Roll(
     action: "straws",
-    label: Sample.straws.game?.game ?? "",
+    label: Sample.shortStraw,
     target: 0,
     result: 17,
     game: Draw(

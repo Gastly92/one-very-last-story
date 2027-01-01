@@ -1,14 +1,16 @@
 /// The scripted sample's game: straws with
 /// the stranger, for a coin each.
 extension Sample {
+  static var shortStraw: String {
+    String(localized: "Short straw")
+  }
+
   static var straws: Option {
     let who = String(
       localized: "The stranger"
     )
     var table = Table(
-      game: String(
-        localized: "Short straw"
-      ),
+      game: shortStraw,
       others: [who]
     )
     let coin = Gear.gold.rawValue
