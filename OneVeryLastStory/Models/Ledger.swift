@@ -56,6 +56,8 @@ extension Save {
       fill(from: made)
     case .search(let found):
       reveal(found)
+    case .place(let setting):
+      try apply(setting)
     case .soul(let soul):
       try apply(soul)
     case let .ally(who, trade):
@@ -85,10 +87,14 @@ extension Save {
     _ trade: Trade
   ) throws {
     if case .add = trade,
-      seat(of: who) == nil {
+      sheet(of: who, for: trade) == nil {
       try joining(who)
     }
-    let seat = try seated(who)
+    let spot = spot(of: who, for: trade)
+    guard let seat = spot ?? seat(of: who)
+    else {
+      throw LedgerError.missing(who)
+    }
     guard !self[keyPath: seat].isAway else {
       throw LedgerError.missing(who)
     }
@@ -104,6 +110,16 @@ extension Save {
     case .layer(let cover):
       guard self[keyPath: seat].isMade else {
         throw LedgerError.missing(cover.name)
+      }
+      if case .lose(let name) = cover,
+        spot != nil,
+        let slot = self[keyPath: seat]
+          .layers.slot(of: name) {
+        // All that's in the way of a spot
+        // can go.
+        self[keyPath: seat].layers
+          .remove(at: slot)
+        return
       }
       try self[keyPath: seat].layers
         .apply(cover)

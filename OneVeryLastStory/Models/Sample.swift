@@ -21,6 +21,8 @@ struct Option {
   /// Whose things it goes through, if it's a
   /// search. It isn't among the suggestions.
   var search: String?
+  /// The spot it goes through.
+  var spot: String?
 
   /// What happens with this roll (`nil`
   /// when there was no check).
@@ -144,6 +146,14 @@ enum Sample {
         effects: effects
       )
     }
+    if here == 0, outcome.next == 1,
+      !context.pending.effects.contains(
+        where: \.isGoing
+      ) {
+      return .travel(
+        Trip(action: "climb", goal: stair)
+      )
+    }
     return .finish(ending(outcome))
   }
 
@@ -154,15 +164,18 @@ enum Sample {
     _ check: Check,
     _ sheet: Save
   ) -> Step {
-    if let who = option.search {
+    if let who = option.spot
+      ?? option.search {
+      let isSpot = option.spot != nil
       return .search(
         Frisk(
           action: option.id,
           who: who,
+          isSpot: isSpot,
           attempt: Request.Try(
             label: option.label
           ),
-          target: check.target
+          target: isSpot ? nil : check.target
         )
       )
     }

@@ -6,7 +6,10 @@
 /// search finds it (`Frisk`).
 struct Secret: Codable, Equatable, Sendable {
   /// How hard one can be to find.
-  static let bounds = 2...25
+  static let bounds = 1...25
+  /// How much easier it is to see that
+  /// something's off than to find it.
+  static let hint = 5
 
   /// What it is, with where they keep it.
   let stack: Stack
@@ -16,6 +19,20 @@ struct Secret: Codable, Equatable, Sendable {
   /// in the order they're searched. `nil`:
   /// whoever is searched.
   var holder: Int?
+  /// The die it hurts with, if it's a trap
+  /// (since 0.14.0): not to be taken, and
+  /// whoever misses it sets it off.
+  var die: Int?
+  /// What one who looks round carefully sees
+  /// of it: scratches by the hearth.
+  var sign: String?
+
+  /// Whether a look round that comes to
+  /// `total` shows its sign.
+  func shows(at total: Int) -> Bool {
+    sign != nil
+      && total + Self.hint >= target
+  }
 }
 
 /// What came of a search, as the ledger
@@ -24,8 +41,18 @@ struct Secret: Codable, Equatable, Sendable {
 /// crowd were gone through.
 struct Found: Codable, Equatable, Sendable {
   let who: String
+  /// The key of the place it's a spot of,
+  /// if it is one: a person, or a spot
+  /// elsewhere, may share its name.
+  var place: String?
   var items: [String] = []
   var members = 1
+  /// The traps that are no longer hidden:
+  /// noticed, or gone off.
+  var traps: [String] = []
+  /// What can be told by looking, from now
+  /// on.
+  var signs: [String] = []
 }
 
 extension Companion {
@@ -38,6 +65,14 @@ extension Companion {
     secrets.filter {
       total >= $0.target
         && isReached($0, by: members)
+    }
+  }
+
+  /// The first trap that a search coming to
+  /// `total` misses.
+  func missed(at total: Int) -> Secret? {
+    secrets.first {
+      $0.die != nil && total < $0.target
     }
   }
 
@@ -79,9 +114,19 @@ extension Companion {
         items.append(stack)
       }
     }
+    let known = found.items + found.traps
     secrets.removeAll {
-      found.items.contains($0.stack.item)
+      known.contains($0.stack.item)
     }
+    for slot in secrets.indices
+    where found.signs.contains(
+      secrets[slot].sign ?? ""
+    ) {
+      secrets[slot].sign = nil
+    }
+    note = ([note] + found.signs)
+      .filter { !$0.isEmpty }
+      .joined(separator: "; ")
   }
 
   /// The sheet with nothing hidden: what
@@ -102,7 +147,10 @@ extension Save {
   /// Applies a search; dropped if they've
   /// gone meanwhile.
   mutating func reveal(_ found: Found) {
-    if let seat = seat(of: found.who) {
+    let seat = found.place.map {
+      nook(found.who, in: $0)
+    } ?? seat(of: found.who)
+    if let seat {
       self[keyPath: seat].reveal(found)
     }
   }
@@ -114,7 +162,7 @@ extension Effect {
   /// or to argue over.
   var isInner: Bool {
     switch self {
-    case .sheet, .search:
+    case .sheet, .search, .place:
       true
     default:
       false
@@ -128,7 +176,7 @@ extension Effect {
     if case .enter = self {
       return true
     }
-    return isInner
+    return isInner && !isGoing
   }
 }
 

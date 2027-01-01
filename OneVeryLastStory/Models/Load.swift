@@ -225,6 +225,8 @@ extension Effect {
     case .detail, .need, .enter, .sheet,
       .search, .ally(_, .detail):
       true
+    case .place:
+      !isGoing
     default:
       false
     }

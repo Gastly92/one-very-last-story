@@ -5,9 +5,16 @@ import Foundation
 /// app looks it up on their sheet, rolls,
 /// and says only what's found.
 struct Frisk: Equatable, Sendable {
+  /// What a look round the whole place is
+  /// asked for with.
+  static let around = "here"
+
   let action: String
-  /// Whose things they are.
+  /// Whose things they are; or the spot, if
+  /// `isSpot`: with `around`, or the place's
+  /// name, all of it.
   let who: String
+  var isSpot = false
   /// Who searches, and how.
   let attempt: Request.Try
   /// How hard it is to do unnoticed; `nil`
@@ -22,6 +29,9 @@ struct Frisk: Equatable, Sendable {
 struct Sweep: Codable, Equatable, Sendable {
   /// Whose things they are.
   let who: String
+  /// The key of the place it's a spot of;
+  /// `nil` if it's a person.
+  var place: String?
   var found: [Stack] = []
   /// Whether it was open: nothing to do
   /// unnoticed.
@@ -29,15 +39,21 @@ struct Sweep: Codable, Equatable, Sendable {
   /// What the turn had anyone gain or give
   /// up before it, if anything (`Loot`).
   var prior: [Trading]?
+  /// The traps and signs it showed, if any
+  /// (since 0.14.0).
+  var noticed: [String]?
+  /// The trap it set off.
+  var sprung: String?
 
   /// E.g. "brass key, coins ×3".
   var things: String {
-    found.map {
+    let taken = found.map {
       $0.count > 1
         ? "\($0.name) ×\($0.count)"
         : $0.name
     }
-    .joined(separator: ", ")
+    return (taken + (noticed ?? []))
+      .joined(separator: ", ")
   }
 }
 
@@ -49,6 +65,12 @@ extension Roll {
   /// said.
   func told(_ search: Sweep) -> String {
     let things = search.things
+    if let trap = search.sprung {
+      return String(localized: """
+        \(title): rolled \(sum): set off \
+        \(trap)
+        """)
+    }
     if search.isOpen {
       return things.isEmpty
         ? String(localized: """
@@ -75,6 +97,11 @@ extension Roll {
   /// A search's line in the dice history.
   func noted(_ search: Sweep) -> String {
     let things = search.things
+    if let trap = search.sprung {
+      return String(localized: """
+        Rolled \(sum): set off \(trap)
+        """)
+    }
     if search.isOpen {
       return things.isEmpty
         ? String(localized: """
@@ -105,15 +132,20 @@ extension Pending {
   }
 
   /// Throws `Refused` if `searcher` went
-  /// through `person` in this turn already:
-  /// no rolling until it's found.
+  /// through `person` (or a spot of `place`)
+  /// in this turn already: no rolling until
+  /// it's found. So it does once a trap
+  /// went off on them.
   func allow(
     _ person: Companion,
-    by searcher: String?
+    by searcher: String?,
+    in place: String? = nil
   ) throws {
+    try spared(searcher)
     let isDone = rolls.contains {
       $0.who == searcher
         && $0.search?.who == person.name
+        && $0.search?.place == place
     }
     guard isDone, person.count == 1 else {
       return
@@ -129,19 +161,36 @@ extension Pending {
   }
 
   /// Notes `die`, a search of `members` of
-  /// `one`, with what it finds.
+  /// `one`, with what it finds, and what
+  /// the turn traded before it.
   mutating func settle(
     _ die: Roll,
     of one: Companion,
-    _ members: Int
+    _ members: Int,
+    after trades: [Trading]
   ) {
     let many = members.held(
       to: 1...one.count
     )
-    let found = die.passed ? one.hidden(
+    if die.passed,
+      let trap = one.missed(at: die.total) {
+      spring(
+        trap,
+        on: one.name,
+        in: die.search?.place,
+        by: die
+      )
+      return
+    }
+    let seen = die.passed ? one.hidden(
       within: die.total, of: many
     ) : []
+    let found = seen.filter { $0.die == nil }
+    let traps = seen.filter { $0.die != nil }
+      .map(\.stack.item)
     var kept = die
+    kept.search?.noticed = traps.isEmpty
+      ? nil : traps
     kept.search?.found = found.map(\.stack)
     kept.search?.prior = trades.isEmpty
       ? nil : trades
@@ -151,8 +200,11 @@ extension Pending {
         .search(
           Found(
             who: one.name,
+            place: die.search?.place,
             items: found.map(\.stack.item),
-            members: many
+            members: many,
+            traps: traps,
+            signs: traps
           )
         ),
       ],
@@ -168,18 +220,33 @@ extension Pending {
     _ effects: [Effect],
     for action: String
   ) {
-    let slot = stages.prefix(
-      while: \.isMeeting
-    )
-    .count
     stages.insert(
       Stage(
         action: action,
         effects: effects,
         isCost: true
       ),
-      at: slot
+      at: opening
     )
+  }
+
+  /// How many stages come before anything is
+  /// done where the character is now: those
+  /// up to the last way they went, and those
+  /// that say who's there.
+  var opening: Int {
+    let gone = stages.lastIndex {
+      $0.effects.contains(where: \.isGoing)
+    }
+    let start = gone.map { $0 + 1 } ?? 0
+    return start + stages[start...]
+      .prefix(while: \.isMeeting)
+      .count
+  }
+
+  /// What those stages change.
+  var arrival: [Effect] {
+    stages[..<opening].flatMap(\.effects)
   }
 }
 
@@ -207,9 +274,22 @@ extension TurnRunner {
     let action = frisk.action
     guard pending.roll(for: action) == nil
     else { return nil }
+    guard !frisk.isSpot else {
+      return try await comb(
+        frisk, pending, save, in: campaign
+      )
+    }
     let staged = try save.applying(
       pending.effects
     )
+    if staged.seat(of: frisk.who) == nil,
+      staged.nook(frisk.who) != nil {
+      var spot = frisk
+      spot.isSpot = true
+      return try await comb(
+        spot, pending, save, in: campaign
+      )
+    }
     let backing = try staged.backing(
       frisk.attempt
     )
@@ -218,10 +298,27 @@ extension TurnRunner {
       frisk, &turn, save, in: campaign
     )
     try pending.allow(one, by: backing.who)
-    let play = pending.play(or: frisk.play)
-    let isOpen = frisk.target == nil
-    let die = Roll(
-      action: action,
+    turn.settle(
+      die(frisk, backing, turn, one.name),
+      of: one,
+      frisk.members,
+      after: turn.trades(on: save)
+    )
+    return turn
+  }
+
+  /// The die for `frisk`, of what's called
+  /// `name`: a spot, if it's in `place`.
+  func die(
+    _ frisk: Frisk,
+    _ backing: (who: String?, skill: Trait?),
+    _ turn: Pending,
+    _ name: String,
+    in place: String? = nil
+  ) -> Roll {
+    let play = turn.play(or: frisk.play)
+    return Roll(
+      action: frisk.action,
       label: frisk.attempt.label,
       target: frisk.target ?? 0,
       result: roll(),
@@ -231,18 +328,17 @@ extension TurnRunner {
       bonus: backing.skill?.bonus,
       play: play == 0 ? nil : play,
       search: Sweep(
-        who: one.name, isOpen: isOpen
+        who: name,
+        place: place,
+        isOpen: frisk.target == nil
       )
     )
-    turn.settle(
-      die, of: one, frisk.members
-    )
-    return turn
   }
 
   /// Whom `frisk` is of, on their sheet as
-  /// `turn` begins; brought in, and their
-  /// sheet made, if that's still to do.
+  /// `turn` finds them; brought in, and
+  /// their sheet made, if that's still to
+  /// do.
   private func meet(
     _ frisk: Frisk,
     _ turn: inout Pending,
@@ -253,8 +349,11 @@ extension TurnRunner {
       turn.effects
     )
     let known = staged.person(frisk.who)
+    let start = try save.applying(
+      turn.arrival
+    )
     var met: [Effect] = []
-    if save.person(frisk.who)?.isAway
+    if start.person(frisk.who)?.isAway
       != false {
       met = [
         .enter(
@@ -266,9 +365,6 @@ extension TurnRunner {
         ),
       ]
     }
-    let start = try save.applying(
-      turn.effects.filter(\.isMeeting)
-    )
     let here = try start.taking(
       met, for: "`search`"
     )

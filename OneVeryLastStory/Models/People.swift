@@ -106,6 +106,19 @@ extension Companion {
   }
 }
 
+extension Pending {
+  /// Whom the story brought in, by key.
+  var met: [String] {
+    effects.compactMap {
+      if case .enter(let one) = $0 {
+        one.sheet?.key
+      } else {
+        nil
+      }
+    }
+  }
+}
+
 extension Save {
   /// The most kept who aren't with the
   /// character, here or gone: past it, the
@@ -215,6 +228,7 @@ extension Save {
       }
       arrival = others.remove(at: slot)
       arrival.isAway = false
+      arrival.haunt = nil
     }
     guard here.count < Companion.most else {
       throw LedgerError.tooMany(sheet.name)
@@ -233,6 +247,7 @@ extension Save {
     let seat = try seated(who)
     var gone = self[keyPath: seat]
     gone.isAway = true
+    gone.haunt = nil
     party.removeAll { $0.key == gone.key }
     others.removeAll { $0.key == gone.key }
     let blank = !gone.isMade

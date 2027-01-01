@@ -48,12 +48,14 @@ extension ChatGPT {
   /// `reviewing`.
   static let hushing = """
     What others have on them is listed, \
+    and what the spots of a place hold, \
     with what a search this turn found. \
     Under Hidden is what no one in the \
     story has found; only you see it. If \
     the turn has someone find, take, see \
     or be told of a thing of that kind on \
-    a person who isn't listed with it, it \
+    a person, or in a spot, that isn't \
+    listed with it, it \
     isn't so: leave it out of the changes, \
     and let `evidence` say only that it \
     wasn't found. Ordinary things of no \
@@ -108,7 +110,8 @@ extension ChatGPT {
     "description": "have the character or \
     someone with them go through what \
     someone has on them. The app says \
-    what they find.",
+    what they find. The same for a spot of \
+    the place they're in.",
     "parameters": {"type": "object",
     "properties": {
     "action": {"type": "string",
@@ -116,7 +119,13 @@ extension ChatGPT {
     this turn."},
     "of": {"type": "string",
     "description": "whose things they \
-    are, by the name on their sheet."},
+    are, by the name on their sheet. \
+    Leave out for a spot."},
+    "spot": {"type": "string",
+    "description": "the spot searched, by \
+    its name if it's listed; \
+    \(Frisk.around) for a careful look \
+    round the whole place."},
     "label": {"type": "string",
     "description": "what's attempted, in \
     the player's language."},
@@ -140,7 +149,7 @@ extension ChatGPT {
     "minimum": -5, "maximum": 5,
     "description": "your view of how the \
     player plays this turn: 0 is plain."}},
-    "required": ["action", "of", "label",
+    "required": ["action", "label",
     "play"]}}
     """
 }

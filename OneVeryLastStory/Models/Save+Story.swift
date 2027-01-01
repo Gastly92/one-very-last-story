@@ -114,6 +114,8 @@ extension Effect {
       made.name
     case .search(let found):
       found.who
+    case .place(let setting):
+      setting.receipt
     case .soul(let soul):
       soul.receipt
     case let .ally(who, trade):

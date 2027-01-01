@@ -12,7 +12,7 @@ struct Companion: Codable, Equatable,
   enum CodingKeys: String, CodingKey {
     case name, items, traits
     case layers, count, note, isAway
-    case secrets, searched
+    case secrets, searched, haunt
   }
 
   /// The most companions at once, and the
@@ -41,6 +41,10 @@ struct Companion: Codable, Equatable,
   var secrets: [Secret] = []
   /// How many of a crowd were searched.
   var searched = 0
+  /// The key of the place they were left
+  /// behind in: they're there when the
+  /// character comes back.
+  var haunt: String?
 
   var id: String { name }
 
@@ -74,6 +78,7 @@ extension Companion {
       ?? false
     secrets = try keys.maybe(.secrets) ?? []
     searched = try keys.maybe(.searched) ?? 0
+    haunt = try keys.maybe(.haunt)
   }
 }
 

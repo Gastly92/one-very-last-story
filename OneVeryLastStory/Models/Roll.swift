@@ -53,7 +53,11 @@ struct Roll: Codable, Equatable, Sendable {
 
   /// Whether it came to anything.
   var worked: Bool {
-    passed && search?.found.isEmpty != true
+    guard let search else {
+      return passed
+    }
+    return passed && search.sprung == nil
+      && !search.things.isEmpty
   }
 
   /// What was tried, and who by if it

@@ -57,6 +57,7 @@ struct Ending: Codable, Equatable,
 enum Step: Equatable, Sendable {
   case roll(Request)
   case search(Frisk)
+  case travel(Trip)
   case stage(
     action: String,
     effects: [Effect]

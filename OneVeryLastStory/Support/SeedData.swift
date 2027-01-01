@@ -104,7 +104,7 @@ enum SeedData {
   )
 
   /// The sample after picking the chest's
-  /// lock.
+  /// lock, up in the top room.
   static func played() -> Save {
     var save = Save.start()
     let turn = Turn(
@@ -119,6 +119,11 @@ enum SeedData {
       refused: 0,
       waited: Wait(telling: 9, reviewing: 4)
     )
+    let top = Sample.top
+    entry.effects += [
+      .place(.laid(top)),
+      .place(.went(top.name, minutes: 1)),
+    ]
     save = (try? save.applying(
       entry.effects
     )) ?? save

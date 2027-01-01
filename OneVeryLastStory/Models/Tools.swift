@@ -39,6 +39,10 @@ enum ToolError: Error, Equatable {
 ///   someone has on them, `{action, of,
 ///   label, who?, strength?, target?,
 ///   amount?, play?}` (see `Frisk`).
+///   With `spot` in place of `of`, a spot of
+///   the place at hand.
+/// - `travel`: takes the character somewhere
+///   else, `{action, to}` (see `Trip`).
 /// - `change`: an action's changes to the
 ///   character, `{action, effects}`.
 /// - `finish`: ends the turn, `{suggestions,
@@ -76,7 +80,9 @@ enum ToolError: Error, Equatable {
 /// someone else, with `amount` how many
 /// and `note` who they are (`Newcomer`).
 /// `revive` brings `who` back from death
-/// (`Way`).
+/// (`Way`). `spot` notes a spot (`who`) of
+/// the place at hand, with what's true of it
+/// now as `note`.
 /// `spend`, `restore` and `grow` take a
 /// `pool` and an `amount`; `learn`,
 /// `forget` and `rate` take a `skill` (see
@@ -97,7 +103,8 @@ enum ToolError: Error, Equatable {
 enum Tools {
   /// The tools' names.
   enum Name: String {
-    case roll, search, change, finish
+    case roll, search, travel, change
+    case finish
   }
 
   /// The step `call` asks for. A finish
@@ -137,6 +144,11 @@ enum Tools {
         SearchCall.self, from: json
       )
       return .search(try search.frisk())
+    case .travel:
+      let trip = try decoder.decode(
+        GoCall.self, from: json
+      )
+      return .travel(try trip.trip())
     case .change:
       let change = try decoder.decode(
         ChangeCall.self, from: json
@@ -236,9 +248,7 @@ struct ToolEffect: Codable {
     case .limit(let most):
       self = Self(limit: most)
     case .layer(let cover):
-      kind = cover.kind
-      amount = cover.amount
-      layer = cover.name
+      self = Self(covering: cover)
     case .afflict(let condition):
       self = Self(starting: condition)
     case .relieve(let name):
@@ -251,6 +261,8 @@ struct ToolEffect: Codable {
       self = Self(making: made)
     case .search(let found):
       self = Self("search", found.who)
+    case .place(let setting):
+      self = Self(noting: setting)
     case .soul(let soul):
       self = Self(raising: soul)
     }
@@ -299,6 +311,12 @@ struct ToolEffect: Codable {
       return .leave(name)
     case "enter":
       return entering(name)
+    case "spot":
+      return .place(
+        .spotted(
+          Nook(name: name, note: note ?? "")
+        )
+      )
     case "revive":
       return .soul(.back(name))
     default:

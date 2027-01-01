@@ -28,6 +28,9 @@
 /// app's own, never a model's to ask for.
 /// `search` tells what a search of someone
 /// found (`Found`), the app's own too.
+/// `place` moves the character, and tells
+/// what the app knows of places (`Setting`),
+/// the app's own too.
 /// `soul` brings the player's character
 /// back from death, by the way back the
 /// save has (`Way`), or lets them go.
@@ -51,6 +54,7 @@ enum Effect: Codable, Equatable, Sendable {
   case enter(Newcomer)
   case sheet(Companion)
   case search(Found)
+  case place(Setting)
   case soul(Soul)
 
   init(from decoder: any Decoder) throws {
@@ -89,6 +93,7 @@ private enum Stored: Codable {
   case enter(Newcomer)
   case sheet(Companion)
   case search(Found)
+  case place(Setting)
   case soul(Soul)
 
   init(_ effect: Effect) {
@@ -133,6 +138,8 @@ private enum Stored: Codable {
       self = .sheet(made)
     case .search(let found):
       self = .search(found)
+    case .place(let setting):
+      self = .place(setting)
     case .soul(let soul):
       self = .soul(soul)
     }
@@ -183,6 +190,8 @@ private enum Stored: Codable {
       .sheet(made)
     case .search(let found):
       .search(found)
+    case .place(let setting):
+      .place(setting)
     case .soul(let soul):
       .soul(soul)
     }

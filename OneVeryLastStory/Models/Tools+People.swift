@@ -43,6 +43,18 @@ extension ToolEffect {
     weight = most
   }
 
+  /// A spot, or the app's own word on where
+  /// they are, which no tool takes.
+  init(noting setting: Setting) {
+    guard case .spotted(let nook) = setting
+    else {
+      self.init("place", setting.receipt)
+      return
+    }
+    self.init("spot", nook.name)
+    note = nook.note
+  }
+
   /// The app's own: no tool takes it.
   init(making made: Companion) {
     kind = "sheet"
@@ -53,6 +65,12 @@ extension ToolEffect {
   init(_ kind: String, _ who: String) {
     self.kind = kind
     self.who = who
+  }
+
+  init(covering cover: Cover) {
+    kind = cover.kind
+    amount = cover.amount
+    layer = cover.name
   }
 
   /// Harm or mending.

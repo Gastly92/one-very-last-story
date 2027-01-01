@@ -29,11 +29,11 @@ final class SaveTests: XCTestCase {
       [
         .narration, .player, .detail,
         .narration, .narration,
-        .detail, .detail,
+        .detail, .detail, .detail,
       ]
     )
     XCTAssertEqual(
-      story.map(\.id), Array(0..<7)
+      story.map(\.id), Array(0..<8)
     )
     XCTAssertEqual(
       story[2].text,
@@ -43,7 +43,10 @@ final class SaveTests: XCTestCase {
     )
     XCTAssertEqual(
       story[5...].map(\.text),
-      ["Gold +5", "Rope +1"]
+      [
+        "Gold +5", "Rope +1",
+        "Now at: The top room",
+      ]
     )
   }
 

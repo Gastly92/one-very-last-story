@@ -269,7 +269,10 @@ final class RollTests: XCTestCase {
       as? [[String: Any]]
     XCTAssertEqual(
       tools?.map { $0["name"] as? String },
-      ["roll", "search", "change", "finish"]
+      [
+        "roll", "search", "travel",
+        "change", "finish",
+      ]
     )
     XCTAssertTrue(
       ChatGPT.prompt(context).contains(

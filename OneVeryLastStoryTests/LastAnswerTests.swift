@@ -246,7 +246,10 @@ final class LastAnswerTests: XCTestCase {
     )
     XCTAssertEqual(
       try names(context),
-      ["roll", "search", "change", "finish"]
+      [
+        "roll", "search", "travel",
+        "change", "finish",
+      ]
     )
     XCTAssertEqual(
       ChatGPT.asked(context),

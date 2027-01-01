@@ -93,6 +93,16 @@ extension Save {
     party.removeAll { $0.key == heir.key }
     others.removeAll { $0.key == heir.key }
     others.append(body)
+    if heir.isAway {
+      // Where they were left, if the app
+      // knows: not here.
+      let left = world.spot
+      world.spot = heir.haunt
+      world.lead = nil
+      if world.here != nil {
+        leave(left)
+      }
+    }
     lives.name = heir.name
     layers = heir.layers
     items = heir.opened.items

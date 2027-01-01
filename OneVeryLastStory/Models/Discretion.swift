@@ -6,14 +6,21 @@ extension ReviewRequest {
   /// What the narrator is told instead of
   /// evidence that names a hidden thing.
   static let discreet = """
-    Nothing is found on anyone but what \
-    their sheet lists or a `search` found.
+    Nothing is found on anyone, or in the \
+    place, but what the sheets list or a \
+    `search` found.
     """
 
-  /// What people hide that isn't known from
-  /// anywhere else, by name.
+  /// Everyone's sheet but the character's,
+  /// and those of the place's spots.
+  var sheets: [Companion] {
+    party + others + spots
+  }
+
+  /// What people and places hide that isn't
+  /// known from anywhere else, by name.
   private var hushed: [String] {
-    let all = party + others
+    let all = sheets
     let seen = items + all.flatMap(\.items)
     let names = seen.map(\.item.folded)
     return all.flatMap(\.secrets)
@@ -66,6 +73,7 @@ extension ReviewRequest {
       leaks(question)
     case let .changes(effects, _, _, asides):
       leaks(asides.way)
+        || leaks(asides.place ?? "")
         || effects.contains(where: leaks)
     }
   }
@@ -85,6 +93,9 @@ extension ReviewRequest {
       var kept = asides
       if leaks(kept.way) {
         kept.way = nil
+      }
+      if leaks(kept.place ?? "") {
+        kept.place = nil
       }
       return .changes(
         effects.filter { !leaks($0) },

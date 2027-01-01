@@ -115,9 +115,30 @@ extension Sample {
           gold coins. Then you climb the \
           stairs.
           """),
-        effects: [.coins(2)],
+        effects: [
+          .ally(
+            ashes,
+            .use(
+              item: Gear.gold.rawValue,
+              count: 2
+            )
+          ),
+          .coins(2),
+        ],
         next: 1
-      )
+      ),
+      check: Check(
+        target: 0,
+        fail: Outcome(
+          text: String(localized: """
+            There’s nothing but ash. You \
+            wipe your hands and climb the \
+            stairs.
+            """),
+          next: 1
+        )
+      ),
+      spot: ashes
     )
   }
 

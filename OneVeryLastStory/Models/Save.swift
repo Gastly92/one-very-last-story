@@ -12,7 +12,7 @@ struct Save: Codable, Equatable, Sendable {
     case revision, pending, journal
     case party, pools, traits, limit
     case style, flagged, conditions
-    case upkeep, others, lives
+    case upkeep, others, lives, world
   }
 
   /// Keys only older saves have: 0.2.0's
@@ -77,6 +77,9 @@ struct Save: Codable, Equatable, Sendable {
   /// Whom the player has played, and those
   /// of them who died (since 0.12.0).
   var lives = Lives()
+  /// The places the Keeper made, and where
+  /// the character is (since 0.14.0).
+  var world = World()
 
   init(
     layers: [Layer],
@@ -120,9 +123,7 @@ struct Save: Codable, Equatable, Sendable {
       keys, from: decoder
     )
     items = try Self.items(from: decoder)
-    scene = try keys.decode(
-      Int.self, forKey: .scene
-    )
+    scene = try keys.need(.scene)
     journal = try Self.list(keys, .journal)
     party = try Self.list(keys, .party)
     pools = try Self.list(keys, .pools)
@@ -137,6 +138,7 @@ struct Save: Codable, Equatable, Sendable {
       ?? Upkeep()
     others = try Self.list(keys, .others)
     lives = try keys.maybe(.lives) ?? .init()
+    world = try keys.maybe(.world) ?? .init()
     guard keys.contains(.log) else {
       let turns = try decoder
         .container(keyedBy: Legacy.self)
@@ -159,9 +161,7 @@ struct Save: Codable, Equatable, Sendable {
     suggestions = try keys.decode(
       [String].self, forKey: .suggestions
     )
-    revision = try keys.decode(
-      Int.self, forKey: .revision
-    )
+    revision = try keys.need(.revision)
     pending = try keys.maybe(.pending)
   }
 
@@ -240,6 +240,14 @@ struct Save: Codable, Equatable, Sendable {
 }
 
 extension KeyedDecodingContainer {
+  /// What's saved under `key`, in every
+  /// save.
+  func need<Kept: Decodable>(
+    _ key: Key
+  ) throws -> Kept {
+    try decode(Kept.self, forKey: key)
+  }
+
   /// What's saved under `key`, or `nil` in a
   /// save from before it was kept.
   func maybe<Kept: Decodable>(
@@ -291,6 +299,7 @@ struct Pending: Codable, Equatable,
     case corrected, refused, waited, fixed
     case revised, minutes, guarded, toll
     case sighted, made, wards, way
+    case sprung, strayed
   }
 
   let id: String
@@ -353,6 +362,13 @@ struct Pending: Codable, Equatable,
   /// The way back the Keeper names, if the
   /// turn kills them (since 0.12.0).
   var way: Way?
+  /// The traps that went off, each as the
+  /// blow the turn ends on (since 0.14.0).
+  var sprung: [Blow] = []
+  /// Where the Keeper last read that the
+  /// character ended up, if the app doesn't
+  /// have them there.
+  var strayed: String?
 
   /// Every staged change, in order, the
   /// sheets made, then the harm rolled.
@@ -361,34 +377,4 @@ struct Pending: Codable, Equatable,
       + made.map(Effect.sheet)
       + (toll?.effects ?? [])
   }
-
-  /// Whether the turn can be dropped: not
-  /// once a die is saved, or a blow is
-  /// told.
-  var canDrop: Bool {
-    rolls.isEmpty && toll == nil
-      && draft?.blows.isEmpty != false
-  }
-
-  /// The roll that settled `action`, if any.
-  func roll(for action: String) -> Roll? {
-    rolls.first { $0.action == action }
-  }
-
-  /// Whether `action`'s changes are staged.
-  /// A roll's cost doesn't count: it's paid
-  /// with the roll, apart from them.
-  func isStaged(_ action: String) -> Bool {
-    stages.contains {
-      $0.action == action && !$0.isCost
-    }
-  }
-}
-
-/// Changes staged for one action, or the
-/// cost of its roll.
-struct Stage: Codable, Equatable, Sendable {
-  let action: String
-  let effects: [Effect]
-  var isCost = false
 }

@@ -8,51 +8,28 @@ extension Pending {
   /// before 0.7.0 timed the wait, before
   /// 0.7.5 kept what a correction changed,
   /// before 0.9.0 rolled harm, before
-  /// 0.11.0 gave others sheets, or before
-  /// 0.12.0 had a way back.
+  /// 0.11.0 gave others sheets, before
+  /// 0.12.0 had a way back, or before 0.14.0
+  /// had places.
   init(from decoder: any Decoder) throws {
     let keys = try decoder.container(
       keyedBy: CodingKeys.self
     )
-    id = try keys.decode(
-      String.self, forKey: .id
-    )
-    start = try keys.decode(
-      Int.self, forKey: .start
-    )
-    message = try keys.decode(
-      String.self, forKey: .message
-    )
-    rolls = try keys.decode(
-      [Roll].self, forKey: .rolls
-    )
-    stages = try keys.decode(
-      [Stage].self, forKey: .stages
-    )
-    told = try keys.decodeIfPresent(
-      [String].self, forKey: .told
-    ) ?? []
-    draft = try keys.decodeIfPresent(
-      Ending.self, forKey: .draft
-    )
-    question = try keys.decodeIfPresent(
-      String.self, forKey: .question
-    )
-    answers = try keys.decodeIfPresent(
-      [String].self, forKey: .answers
-    ) ?? []
-    corrected = try keys.decodeIfPresent(
-      Bool.self, forKey: .corrected
-    ) ?? false
-    refused = try keys.decodeIfPresent(
-      [String].self, forKey: .refused
-    ) ?? []
-    waited = try keys.decodeIfPresent(
-      Wait.self, forKey: .waited
-    ) ?? Wait()
-    fixed = try keys.decodeIfPresent(
-      Bool.self, forKey: .fixed
-    ) ?? false
+    id = try keys.need(.id)
+    start = try keys.need(.start)
+    message = try keys.need(.message)
+    rolls = try keys.need(.rolls)
+    stages = try keys.need(.stages)
+    told = try keys.maybe(.told) ?? []
+    draft = try keys.maybe(.draft)
+    question = try keys.maybe(.question)
+    answers = try keys.maybe(.answers) ?? []
+    corrected = try keys.maybe(.corrected)
+      ?? false
+    refused = try keys.maybe(.refused) ?? []
+    waited = try keys.maybe(.waited)
+      ?? Wait()
+    fixed = try keys.maybe(.fixed) ?? false
     revised = try keys.maybe(.revised)
     minutes = try keys.maybe(.minutes) ?? 0
     guarded = try keys.maybe(.guarded)
@@ -61,5 +38,7 @@ extension Pending {
     made = try keys.maybe(.made) ?? []
     wards = try keys.maybe(.wards) ?? []
     way = try keys.maybe(.way)
+    sprung = try keys.maybe(.sprung) ?? []
+    strayed = try keys.maybe(.strayed)
   }
 }

@@ -68,6 +68,12 @@ left without reading the whole chat.
   it's found, the app refuses anyone more
   of it than was taken from whoever had
   it (`Loot`).
+- The spots of the place at hand
+  (`World`, since 0.14.0) hold things on
+  sheets of their own, hidden ones too:
+  taking or leaving something moves it
+  between a spot and a person, as between
+  two people.
 - A character who dies (`Save.lives`)
   leaves their things where they fell, on
   a sheet of their own in `Save.others`.

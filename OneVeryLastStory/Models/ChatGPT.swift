@@ -116,6 +116,8 @@ enum ChatGPT {
 
     \(searching)
 
+    \(roaming)
+
     \(returning)
 
     \(money)
@@ -207,7 +209,7 @@ enum ChatGPT {
     let pending = context.pending
     let rolls = pending.rolls.map(\.summary)
     let changes = pending.effects
-      .filter { !$0.isInner }
+      .filter { !$0.isInner || $0.isGoing }
       .map(\.receipt)
     let told = pending.told
       .joined(separator: "\n\n")
@@ -239,6 +241,7 @@ enum ChatGPT {
       Rolls: \(rolls.joined(separator: "; "))
       Changes: \
       \(changes.joined(separator: "; "))
+      \(trapped(pending.sprung))
       Refused: \(refused)
       You wrote: \
       \(told)
@@ -251,7 +254,7 @@ extension ChatGPT {
   /// lasting harm, needs and the clock,
   /// who's with them and who else is there,
   /// what they can do and how much they
-  /// carry.
+  /// carry, and the place they're in.
   static func sheet(_ save: Save) -> String {
     """
     layers \(layers(save.layers)), items: \
@@ -263,6 +266,7 @@ extension ChatGPT {
     Others here: \(party(save.here))
     Met before, not here now: \
     \(gone(save.others))
+    \(place(save.world))
     \(skills(save))
     \(load(save))
     """

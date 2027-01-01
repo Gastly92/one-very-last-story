@@ -3,12 +3,13 @@ struct SearchCall: Codable {
   private enum CodingKeys: String,
     CodingKey {
     case action, label, who, strength
-    case target, amount, play
+    case target, amount, play, spot
     case whose = "of"
   }
 
   let action: String
-  let whose: String
+  var whose: String?
+  var spot: String?
   let label: String
   var who: String?
   var strength: String?
@@ -18,7 +19,8 @@ struct SearchCall: Codable {
 
   init(_ frisk: Frisk) {
     action = frisk.action
-    whose = frisk.who
+    whose = frisk.isSpot ? nil : frisk.who
+    spot = frisk.isSpot ? frisk.who : nil
     label = frisk.attempt.label
     who = frisk.attempt.who
     strength = frisk.attempt.strength
@@ -28,11 +30,14 @@ struct SearchCall: Codable {
   }
 
   /// The search, or `ToolError.invalid` if
-  /// it doesn't say of whom. A `target` no
-  /// die can miss is none (a model fills it
-  /// in).
+  /// it doesn't say of whom or what. A
+  /// `target` no die can miss is none (a
+  /// model fills it in).
   func frisk() throws -> Frisk {
-    guard let owner = whose.filled(
+    let place = spot?.filled(
+      Companion.nameLength
+    )
+    guard let owner = place ?? whose?.filled(
       Companion.nameLength
     ) else {
       throw ToolError.invalid(
@@ -42,6 +47,7 @@ struct SearchCall: Codable {
     return Frisk(
       action: action,
       who: owner,
+      isSpot: place != nil,
       attempt: Request.Try(
         who: who?.filled(
           Companion.nameLength
@@ -65,7 +71,7 @@ struct SearchCall: Codable {
 struct ToolThing: Decodable {
   private enum CodingKeys: String,
     CodingKey {
-    case hidden, one
+    case hidden, one, die, sign
   }
 
   let stack: Stack
@@ -81,13 +87,17 @@ struct ToolThing: Decodable {
     let target: Int? = try keys.maybe(
       .hidden
     )
+    let die: Int? = try keys.maybe(.die)
+    let sign: String? = try keys.maybe(.sign)
     let isOne = try keys.maybe(.one) ?? false
     // A model fills in 0 for what isn't.
     secret = target.flatMap {
       $0 < 1 ? nil : Secret(
         stack: thing,
         target: $0.held(to: Secret.bounds),
-        holder: isOne ? 0 : nil
+        holder: isOne ? 0 : nil,
+        die: Dice.size(die),
+        sign: sign?.filled(Detail.noteLength)
       )
     }
   }
