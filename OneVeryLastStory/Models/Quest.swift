@@ -63,8 +63,9 @@ struct Quest: Codable, Equatable, Sendable {
   var notes: [String] = []
   /// The clock when it was taken.
   var taken: Int?
-  /// Whether the narrator was given its
-  /// hook, and its scene.
+  /// Whether its hook reached the character,
+  /// and whether they were at its place in
+  /// time.
   var isHeard = false
   var isMet = false
   /// Whether what came of it is still to be
@@ -72,6 +73,24 @@ struct Quest: Codable, Equatable, Sendable {
   var isNews = false
 
   var key: String { name.folded }
+
+  /// Who asked, if they asked the character.
+  var asker: String? {
+    isHeard ? giver : nil
+  }
+
+  /// Where it is, if the character heard, or
+  /// has been there.
+  var whereabouts: Site? {
+    isMet || isHeard && site?.isKnown == true
+      ? site : nil
+  }
+
+  /// When it is, if the character heard.
+  var hours: Span? {
+    isHeard && span?.isKnown == true
+      ? span : nil
+  }
 
   /// Whether it's still going on, taken or
   /// not.
@@ -140,12 +159,13 @@ struct Plot: Codable, Equatable, Sendable {
   /// oldest past the most kept: of those not
   /// taken, the unheard first.
   mutating func add(_ made: [Quest]) {
-    quests += made.filter {
-      slot(of: $0.name) == nil
+    for quest in made
+    where slot(of: quest.name) == nil {
+      quests.append(quest)
     }
-    let idle = at(.open)
-      .filter { !$0.isHeard }
-      + at(.open).filter(\.isHeard)
+    let free = at(.open)
+    let idle = free.filter(\.notes.isEmpty)
+      + free.filter { !$0.notes.isEmpty }
     let old = at(.dropped) + quests
       .filter { !$0.isLive }
     let gone = idle
@@ -200,9 +220,10 @@ enum Deed: Codable, Equatable, Sendable {
 }
 
 extension Save {
-  /// Does `deed`. Only a quest the character
-  /// could know of can be taken, and only a
-  /// taken one done or dropped.
+  /// Does `deed`. Only a taken quest can be
+  /// done or dropped. Taking one tells
+  /// nothing new: what's known of it is what
+  /// the narrator was given to tell.
   mutating func apply(
     _ deed: Deed
   ) throws {
@@ -226,10 +247,6 @@ extension Save {
       }
       quest.stage = .active
       quest.taken = upkeep.clock
-      quest.note(
-        quest.hook.isEmpty
-          ? quest.scene : quest.hook
-      )
     case .learn(_, let note):
       guard quest.isLive else {
         throw LedgerError.missing(quest.name)
@@ -249,7 +266,7 @@ extension Save {
   }
 }
 
-private extension Quest {
+extension Quest {
   /// Adds `line` to what's known, once.
   mutating func note(_ line: String) {
     let kept = line.cut(to: Self.length)

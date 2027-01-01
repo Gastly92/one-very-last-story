@@ -50,10 +50,19 @@ extension ChatGPT {
   static func quests(
     _ context: TurnContext
   ) -> String {
-    let save = context.staged
+    let old = context.save
+    let turn = context.pending
+    var save = context.staged
+    let told = try? old.hearing(turn)
+      .applying(turn.effects)
+    save.plot = told?.plot ?? save.plot
     let free = save.plot.at(.open)
     let open = free.map(\.name)
-    let heard = free.filter(\.isHeard)
+    // What's new is told as such below.
+    let heard = old.plot.quests.filter {
+      open.contains($0.name)
+        && !$0.notes.isEmpty
+    }
     let lines = [
       listed(
         "They're on",
@@ -62,25 +71,20 @@ extension ChatGPT {
       ),
       listed(
         "Heard of, not taken",
-        heard.map { quest in
-          let told = quest.isMet
-            ? quest.scene : quest.hook
-          return "\(quest.name): \(told)"
-        }
+        heard.map(known)
       ),
       listed(
         "Let go",
         save.plot.at(.dropped).map(\.name)
       ),
     ]
-    + context.pending
-      .cues(from: context.save)
+    + turn.cues(from: old)
       .filter {
         // Taken this turn: it's listed.
         $0.cue != .hook
           || open.contains($0.quest.name)
       }
-      .map(told)
+      .map(line)
     let all = lines.filter { !$0.isEmpty }
     return """
       Quests: \(all.isEmpty
@@ -99,19 +103,26 @@ extension ChatGPT {
       """
   }
 
+  /// What they know of one.
+  private static func known(
+    _ quest: Quest
+  ) -> String {
+    let notes = quest.notes
+      .joined(separator: " ")
+    return "\(quest.name): \(notes)"
+  }
+
   /// One they're on, as they know it, and
   /// how far it is.
   private static func taken(
     _ quest: Quest,
     on save: Save
   ) -> String {
-    let known = quest.notes
-      .joined(separator: " ")
-    var facts = ["\(quest.name): \(known)"]
-    if let giver = quest.giver {
+    var facts = [known(quest)]
+    if let giver = quest.asker {
       facts.append("Asked by \(giver).")
     }
-    if let site = quest.site, site.isKnown {
+    if let site = quest.whereabouts {
       facts.append("At \(site.place).")
       if let far = save.distance(
         to: site.place
@@ -119,14 +130,14 @@ extension ChatGPT {
         facts.append("\(far) min on foot.")
       }
     }
-    if let span = quest.span, span.isKnown {
+    if let span = quest.hours {
       facts.append(hours(span))
     }
     return facts.joined(separator: " ")
   }
 
   /// What the app gives to tell now.
-  private static func told(
+  private static func line(
     _ tip: Tip
   ) -> String {
     let quest = tip.quest

@@ -299,9 +299,8 @@ struct TurnRunner {
     in campaign: Campaign,
     as outcome: Mark.Outcome
   ) throws {
-    var next = try save.applying(
-      pending.effects
-    )
+    var next = try save.hearing(pending)
+      .applying(pending.effects)
     let shown = next.elapse(
       max(
         pending.minutes, pending.travelled

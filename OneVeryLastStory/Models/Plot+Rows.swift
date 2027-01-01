@@ -63,7 +63,7 @@ extension Save {
   ) -> QuestRow {
     QuestRow(
       name: quest.name,
-      giver: quest.giver,
+      giver: quest.asker,
       notes: quest.notes,
       time: quest.time(at: upkeep.clock)
     )
@@ -78,8 +78,8 @@ private extension Quest {
   }
 
   func time(at clock: Int) -> String? {
-    guard shown == .active, let span,
-      span.isKnown, clock < span.until
+    guard shown == .active,
+      let span = hours, clock < span.until
     else { return nil }
     guard span.from > clock else {
       let left = Way.time(

@@ -123,6 +123,9 @@ final class WayThereTests: XCTestCase {
       QuestKit.rumor("d"),
     ]
     save.plot.quests[2].isHeard = true
+    save.plot.quests[2].notes = [
+      "Talk of c.",
+    ]
     save.plot.quests[3].stage = .dropped
     let first = try kit.prompt(save)
     for line in [

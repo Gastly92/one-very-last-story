@@ -196,6 +196,7 @@ extension Plot {
       quests[slot].notes = []
       quests[slot].taken = nil
       quests[slot].isHeard = false
+      quests[slot].isMet = false
     }
   }
 }

@@ -1804,6 +1804,10 @@ open to change:
   behind a quest goes only to the Keeper,
   who makes its place by it, under the
   name the quest gave.
+- **What the character knows** is what
+  reached them. Someone who walks into it
+  knows what they saw, not who was asking
+  about it elsewhere, or until when.
 - **Three at once** at most. One let go may
   be taken up again until its time is up.
   What they do about a quest isn't
@@ -1813,8 +1817,8 @@ open to change:
   What happens is told once, on arriving
   or when its time comes. It finds someone
   who stayed there even if they slept
-  through it; coming too late doesn't
-  count.
+  through it, or who came early and
+  waited; coming too late doesn't count.
 - **A quest they're on** doesn't end around
   them while they're at its place, if they
   came in time. Once they leave after its
@@ -1837,7 +1841,7 @@ open to change:
 - **Going on as someone else**: a companion
   who was there keeps the quests. For
   anyone else they're open again, and
-  still to be heard of.
+  still to be heard of or walked into.
 - **The story may still offer something**
   the Keeper hasn't made. It can be done,
   but it's in the Journal's quests only

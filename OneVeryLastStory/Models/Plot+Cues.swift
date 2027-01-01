@@ -92,9 +92,9 @@ extension Plot {
     }
   }
 
-  /// Notes that the narrator was given
-  /// `tips`, and what the character was in
-  /// time for.
+  /// Notes what the narrator was given to
+  /// tell, `tips`, as what the character
+  /// knows, and what they were in time for.
   mutating func tell(
     _ tips: [Tip],
     at views: [Vantage]
@@ -105,8 +105,11 @@ extension Plot {
       )
       else { continue }
       switch tip.cue {
-      case .hook, .scene:
+      case .hook:
         quests[slot].isHeard = true
+        quests[slot].note(tip.quest.hook)
+      case .scene:
+        quests[slot].note(tip.quest.scene)
       case .news:
         quests[slot].isNews = false
       case .sign:
@@ -122,15 +125,16 @@ extension Plot {
   }
 
   /// Lets the clock pass what has a time, up
-  /// to `view`. What began where the
-  /// character `stayed` all along finds them
-  /// there, however long the turn was. One
+  /// to `view`, where the character has been
+  /// since `arrival`. What began meanwhile
+  /// finds them there, however long the turn
+  /// was; coming too late doesn't count. One
   /// they're on doesn't end around them if
   /// they came in time. Anything else does,
   /// and is news.
   mutating func pass(
     to view: Vantage,
-    stayed: Bool
+    since arrival: Int
   ) {
     for slot in quests.indices {
       let quest = quests[slot]
@@ -139,7 +143,8 @@ extension Plot {
         view.clock >= span.until
       else { continue }
       let isHere = quest.isHere(view)
-      if isHere, stayed, !quest.isMet {
+      if isHere, !quest.isMet,
+        arrival < span.until {
         quests[slot].span?.from = view.clock
         quests[slot].span?.until
           += view.clock - span.from
@@ -199,26 +204,36 @@ extension Pending {
 }
 
 extension Save {
-  /// Once `turn`, begun in `old`, is told:
-  /// what the narrator was given is known,
-  /// and the clock passes what was to
-  /// happen.
+  /// The story with what the narrator was
+  /// given to tell in `turn` known, before
+  /// anything was done about it.
+  func hearing(_ turn: Pending) -> Self {
+    var next = self
+    next.plot.tell(
+      turn.cues(from: self),
+      at: turn.views(from: self)
+    )
+    return next
+  }
+
+  /// Once `turn`, begun in `old`, is over:
+  /// the clock passes what was to happen.
   mutating func unfold(
     after turn: Pending,
     from old: Self
   ) {
-    let views = turn.views(from: old)
-    plot.tell(
-      turn.cues(from: old), at: views
-    )
     let now = Vantage(
       spot: world.whereabouts,
       clock: upkeep.clock
     )
+    // Moved by the story alone, they're
+    // there only now.
+    let last = turn.views(from: old).last
     plot.pass(
       to: now,
-      stayed: views.count == 1
-        && views[0].spot == now.spot
+      since: last.flatMap {
+        $0.spot == now.spot ? $0.clock : nil
+      } ?? now.clock
     )
   }
 
@@ -226,7 +241,7 @@ extension Save {
   /// they know, has a quarter of it left.
   var isPressed: Bool {
     plot.at(.active).contains {
-      guard let span = $0.span, span.isKnown,
+      guard let span = $0.hours,
         let taken = $0.taken
       else { return false }
       let left = span.until - upkeep.clock

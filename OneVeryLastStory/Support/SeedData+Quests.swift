@@ -11,6 +11,7 @@ extension SeedData {
       "There are fresh steps on the stair.",
     ])
     bell.giver = "The innkeeper"
+    bell.isHeard = true
     bell.span = Quest.Span(
       from: clock + 3 * 60,
       until: clock + 5 * 60,

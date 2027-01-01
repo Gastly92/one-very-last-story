@@ -20,8 +20,7 @@ final class PlotTests: XCTestCase {
     }
   }
 
-  /// Taken, learned more of, and done; what
-  /// it began with is what they were told.
+  /// Taken, learned more of, and done.
   func testDeeds() throws {
     let name = "The cave raid"
     let open = try kit.save()
@@ -41,7 +40,7 @@ final class PlotTests: XCTestCase {
     ])
     XCTAssertEqual(
       save.plot.quests[0].notes,
-      ["Tam asks for help.", "Two boats."]
+      ["Two boats."]
     )
     refuses(
       .take(name), on: save, .missing(name)
@@ -66,21 +65,15 @@ final class PlotTests: XCTestCase {
     )
   }
 
-  /// Three at once at most; one that just
-  /// found them begins with what they saw.
+  /// Three at once at most.
   func testMost() throws {
     var save = try kit.place.save()
     save.plot.quests = ["a", "b", "c", "d"]
       .map { QuestKit.rumor($0) }
-    save.plot.quests[0].hook = ""
-    save.plot.quests[0].scene = "A fight."
     save = try save.applying(
       ["a", "b", "c"].map {
         .quest(.take($0))
       }
-    )
-    XCTAssertEqual(
-      save.plot.quests[0].notes, ["A fight."]
     )
     refuses(
       .take("d"), on: save, .tooMany("d")
@@ -112,7 +105,8 @@ final class PlotTests: XCTestCase {
   }
 
   /// The oldest not heard of make room for
-  /// new ones; what's on stays.
+  /// new ones, each name once, even in one
+  /// answer; what's on stays.
   func testRoom() {
     var plot = Plot()
     plot.add(
@@ -120,10 +114,11 @@ final class PlotTests: XCTestCase {
         QuestKit.rumor($0)
       }
     )
-    plot.quests[0].isHeard = true
+    plot.quests[0].notes = ["Heard."]
     plot.add([
       QuestKit.rumor("A"),
       QuestKit.rumor("e"),
+      QuestKit.rumor("E"),
     ])
     XCTAssertEqual(
       plot.quests.map(\.name),
@@ -213,7 +208,7 @@ final class PlotTests: XCTestCase {
   /// all anew.
   func testHeir() throws {
     var save = try kit.save(taken: true)
-    save.plot.quests[0].isHeard = true
+    save.plot.quests[0].isMet = true
     var done = QuestKit.rumor("old")
     done.stage = .done
     save.plot.quests.append(done)
@@ -222,6 +217,7 @@ final class PlotTests: XCTestCase {
     XCTAssertEqual(raid.stage, .open)
     XCTAssertEqual(raid.notes, [])
     XCTAssertFalse(raid.isHeard)
+    XCTAssertFalse(raid.isMet)
     XCTAssertNil(raid.taken)
     XCTAssertEqual(
       save.plot.quests[1].stage, .done

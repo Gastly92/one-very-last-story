@@ -104,8 +104,8 @@ struct QuestKit {
     return made
   }
 
-  /// In the crypt, the raid to come, taken
-  /// if `isTaken`.
+  /// In the crypt, the raid to come, heard
+  /// of and taken if `isTaken`.
   func save(
     taken isTaken: Bool = false,
     _ from: Int = 120,
@@ -115,10 +115,21 @@ struct QuestKit {
     save.plot.quests = [
       Self.raid(save, from, until),
     ]
-    return isTaken
-      ? try save.applying([
-        .quest(.take("the cave raid")),
-      ]) : save
+    guard isTaken else {
+      return save
+    }
+    save.plot.tell(
+      [
+        Tip(
+          quest: save.plot.quests[0],
+          cue: .hook
+        ),
+      ],
+      at: []
+    )
+    return try save.applying([
+      .quest(.take("the cave raid")),
+    ])
   }
 
   func view(
