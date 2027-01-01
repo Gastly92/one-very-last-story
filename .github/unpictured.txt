@@ -107,7 +107,8 @@ CampaignView.swift
   access: chatGPT, defaults: defaults
   reviewer: Narrators.reviewer(
   store: context,
-  telling: telling
+  telling: telling,
+  prank: Dice.d20
   private func send() {
   let text = draft
   run {
