@@ -20,36 +20,55 @@ final class PaidTests: XCTestCase {
     )
   }
 
-  /// Thirty promised, on someone, and ten in
-  /// the coffin, with a trap of that name.
+  /// Two here hide thirty gold each, the
+  /// second with a trap of that name, and
+  /// so does a spot.
   private func ready() throws -> Save {
     var save = try kit.save()
+    var first = Companion(
+      name: "First", items: []
+    )
+    first.secrets = [secret("gold", 30)]
     var payer = Companion(
       name: "Payer", items: []
     )
     payer.secrets = [
+      secret("gold", 9, die: 4),
       secret("gold", 30), secret("key", 1),
     ]
-    var gone = Companion(
-      name: "Gone", items: []
-    )
-    gone.secrets = payer.secrets
-    gone.isAway = true
-    save.others = [gone, payer]
+    save.others = [first, payer]
     let slot = try XCTUnwrap(
       save.world.slot(of: "Crypt")
     )
     save.world.places[slot].spots[0]
-      .secrets = [
-        secret("gold", 9, die: 4),
-        secret("Gold", 10),
-      ]
+      .secrets = [secret("gold", 30)]
     return save
   }
 
+  /// How many of each are still hidden once
+  /// `effects` are settled, with `count`
+  /// gold given by `giver`.
   private func left(
-    _ save: Save
+    _ effects: [Effect],
+    from giver: String,
+    _ count: Int
   ) throws -> [[Int]] {
+    var save = try ready()
+    var pending = Pending(
+      id: "t", start: 0, message: "Go"
+    )
+    pending.stages = [
+      Stage(action: "pay", effects: effects),
+    ]
+    pending.paid = [
+      Payment(
+        giver: giver,
+        getter: "",
+        item: "Gold",
+        count: count
+      ),
+    ]
+    save.settle(pending)
     let slot = try XCTUnwrap(
       save.world.slot(of: "Crypt")
     )
@@ -60,62 +79,108 @@ final class PaidTests: XCTestCase {
     }
   }
 
-  private func paid(
-    _ effects: [Effect]
-  ) throws -> [[Int]] {
-    var save = try ready()
-    save.settle(effects)
-    return try left(save)
-  }
-
+  /// It comes off whoever paid, as much as
+  /// was gained, and off no one else.
   func testPaidOnce() throws {
-    XCTAssertEqual(
-      try paid([
-        .add(item: "Gold", count: 30),
-      ]),
-      [[30, 1], [1], [9, 10]]
+    let gain = Effect.add(
+      item: "gold", count: 30
     )
     XCTAssertEqual(
-      try paid([
-        .add(item: "gold", count: 35),
-      ]),
-      [[30, 1], [1], [9, 5]]
-    )
-    // Given up by someone, or gained by a
-    // stranger: nothing hidden was paid.
-    let kept = [[30, 1], [30, 1], [9, 10]]
-    XCTAssertEqual(
-      try paid([
-        .ally(
-          "Payer",
-          .use(item: "gold", count: 30)
-        ),
-        .add(item: "gold", count: 30),
-      ]),
-      kept
+      try left([gain], from: "payer", 30),
+      [[30], [9, 1], [30]]
     )
     XCTAssertEqual(
-      try paid([
-        .ally(
-          "Payer",
-          .add(item: "gold", count: 30)
-        ),
-      ]),
-      kept
+      try left([gain], from: "Payer", 12),
+      [[30], [9, 18, 1], [30]]
+    )
+    let all = [[30], [9, 30, 1], [30]]
+    // Someone the app doesn't know, a gain
+    // the review left out, or of something
+    // else: nothing is taken.
+    XCTAssertEqual(
+      try left([gain], from: "Nobody", 30),
+      all
+    )
+    XCTAssertEqual(
+      try left([], from: "Payer", 30), all
+    )
+    XCTAssertEqual(
+      try left(
+        [.add(item: "rope", count: 30)],
+        from: "Payer",
+        30
+      ),
+      all
+    )
+    // Twenty were on their sheet, and the
+    // turn took those.
+    XCTAssertEqual(
+      try left(
+        [
+          .ally(
+            "Payer",
+            .use(item: "gold", count: 20)
+          ),
+          gain,
+        ],
+        from: "Payer",
+        30
+      ),
+      [[30], [9, 20, 1], [30]]
     )
   }
 
-  /// With the story nowhere the app knows,
-  /// only people are looked at.
-  func testNowhere() throws {
-    var save = try ready()
-    save.world = World()
-    save.settle([
-      .add(item: "gold", count: 40),
-    ])
+  /// The narrator says who gave it on the
+  /// `add`, and the turn keeps that until
+  /// it's told.
+  func testNamesGiver() async throws {
+    let sent = """
+      {"action": "pay", "effects": [ \
+      {"kind": "add", "item": "gold", \
+      "amount": 30, "from": " Payer "}, \
+      {"kind": "add", "item": "rope", \
+      "amount": 1}, \
+      {"kind": "use", "item": "gold", \
+      "amount": 1, "from": "Payer"}]}
+      """
+    let step = try Tools.step(
+      for: ToolCall(
+        name: "change",
+        arguments: Data(sent.utf8)
+      ),
+      scene: 0
+    )
+    guard case let .stage(_, _, paid) = step
+    else {
+      XCTFail("\(step)")
+      return
+    }
     XCTAssertEqual(
-      save.others.map(\.secrets.count),
-      [2, 1]
+      paid,
+      [
+        Payment(
+          giver: "Payer",
+          getter: "",
+          item: "gold",
+          count: 30
+        ),
+      ]
+    )
+    let turn = TurnKit()
+    let game = turn.campaign()
+    game.keep(try ready())
+    try await turn.runner(
+      ScriptNarrator([
+        step, .finish(turn.done),
+      ])
+    )
+    .play("Go", in: game)
+    let save = try XCTUnwrap(game.save)
+    XCTAssertEqual(
+      save.others.map {
+        $0.secrets.map(\.stack.count)
+      },
+      [[30], [9, 1]]
     )
   }
 

@@ -123,7 +123,7 @@ enum SeedData {
       )
       // It stopped: one that was only cut
       // off goes on by itself.
-      save.note("TurnError.stale")
+      save.pending?.isHalted = true
     case .telling:
       save.pending = telling(save)
     case .question:

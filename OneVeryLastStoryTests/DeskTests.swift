@@ -86,6 +86,36 @@ final class DeskTests: XCTestCase {
     )
   }
 
+  /// An answer to the reviewer that couldn't
+  /// be saved goes back in the box; one that
+  /// was doesn't, whatever happens next.
+  func testKeepsAnswer() async throws {
+    for (failing, left) in [
+      (Set([1]), "Bram"), (Set(), ""),
+    ] {
+      let game = kit.turn.campaign()
+      try begin(game, question: "Who?")
+      kit.turn.store.saves = 0
+      kit.turn.store.failing = failing
+      let play = kit.desk().turn(of: game)
+      play.draft = "Bram"
+      play.send(
+        with: kit.runner(
+          DropNarrator(9, then: kit.ending)
+        )
+      )
+      await play.work?.value
+      XCTAssertNotNil(play.problem)
+      XCTAssertEqual(play.draft, left)
+      let again = kit.desk().turn(of: game)
+      XCTAssertEqual(again.draft, left)
+      XCTAssertEqual(
+        game.save?.pending?.answers,
+        left.isEmpty ? ["Bram"] : []
+      )
+    }
+  }
+
   /// A dropped turn's words go back in the
   /// box, but never over others.
   func testDiscard() throws {
@@ -123,9 +153,34 @@ final class DeskTests: XCTestCase {
     game.keep(save)
   }
 
+  /// Closed while it tried again, a turn
+  /// still goes on, as does one that says
+  /// what a stopped one did; one that keeps
+  /// being cut off, in the end, waits.
+  func testCutOffAgain() throws {
+    let game = kit.turn.campaign()
+    try begin(game)
+    var save = try XCTUnwrap(game.save)
+    save.note("URLError.-1005")
+    XCTAssertTrue(save.isCutOff)
+    for _ in 0..<Mishap.cuts {
+      XCTAssertTrue(save.isCutOff)
+      save.note(Mishap.cut)
+    }
+    XCTAssertFalse(save.isCutOff)
+    save.pending = Pending(
+      id: "new",
+      start: save.revision,
+      message: "Wait"
+    )
+    XCTAssertTrue(save.isCutOff)
+    save.pending?.isHalted = true
+    XCTAssertFalse(save.isCutOff)
+  }
+
   /// A turn cut off as the app closed goes
-  /// on by itself, once; one that stopped,
-  /// or waits for an answer, waits.
+  /// on by itself; one that stopped, or
+  /// waits for an answer, waits.
   func testReopens() async throws {
     let game = kit.turn.campaign()
     let play = kit.desk().turn(of: game)
@@ -152,6 +207,9 @@ final class DeskTests: XCTestCase {
     )
     play.reopen(with: down)
     XCTAssertFalse(play.isBusy)
+    let save = try XCTUnwrap(game.save)
+    let left = try XCTUnwrap(save.pending)
+    XCTAssertTrue(left.isHalted)
     // Finishing it is the player's to ask.
     play.resume(
       with: kit.runner(

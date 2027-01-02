@@ -18,7 +18,7 @@ extension Tools {
       call(.travel, GoCall(trip))
     case .game(let bid):
       call(.game, GameCall(bid))
-    case let .stage(action, effects):
+    case let .stage(action, effects, _):
       call(
         .change,
         ChangeCall(

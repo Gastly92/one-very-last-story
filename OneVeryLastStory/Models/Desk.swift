@@ -13,6 +13,9 @@ final class Desk {
     let presence: Presence
     /// Asks for time in the background.
     var hold: Lease?
+    /// Returns once the phone is online, or
+    /// it's cancelled.
+    var online: Online?
     var drafts: Drafts
     var patience = Patience()
   }

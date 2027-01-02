@@ -50,13 +50,20 @@ enum TurnProblem: Equatable {
   var isLost: Bool {
     let codes: [URLError.Code] = [
       .networkConnectionLost, .timedOut,
+      .notConnectedToInternet,
+      .dataNotAllowed, .cannotFindHost,
+      .cannotConnectToHost,
+      .dnsLookupFailed,
     ]
-    return detail == Diagnosis.stalled
-      || codes.contains {
-        detail == Diagnosis.code(
-          URLError($0)
-        )
-      }
+    let errors: [any Error] =
+      codes.map { URLError($0) }
+      + [
+        ChatGPTError.cutOff,
+        CancellationError(),
+      ]
+    return errors.contains {
+      detail == Diagnosis.code($0)
+    }
   }
 
   /// What the screen shows.

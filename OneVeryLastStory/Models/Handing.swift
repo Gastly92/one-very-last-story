@@ -17,44 +17,9 @@ extension Save {
     var next = self
     for stage in pending.stages {
       next = try next.handing(stage.effects)
-      next.settle(stage.effects)
     }
+    next.settle(pending)
     return try next.applying(pending.closing)
-  }
-
-  /// Takes off what's hidden here the things
-  /// `effects` has the character, or someone
-  /// with them, gain with no one giving them
-  /// up: a reward paid was on whoever paid
-  /// it, and can't be found there again.
-  mutating func settle(_ effects: [Effect]) {
-    var due: [String: Int] = [:]
-    let trades = owned(effects)
-      .compactMap(\.trading)
-    for trade in trades {
-      let isOurs = trade.who.isEmpty
-        || isAlly(trade.who)
-      if !trade.isGain {
-        due[trade.item, default: 0] -=
-          trade.count
-      } else if isOurs {
-        due[trade.item, default: 0] +=
-          trade.count
-      }
-    }
-    for other in others.indices
-      where !others[other].isAway {
-      others[other].pay(&due)
-    }
-    guard let slot = world.spot.flatMap(
-      world.slot
-    ) else { return }
-    let spots = world.places[slot].spots
-    for spot in spots.indices {
-      world.places[slot].spots[spot].pay(
-        &due
-      )
-    }
   }
 
   /// The save after `effects`, made
@@ -234,28 +199,6 @@ extension Effect {
       item
     default:
       nil
-    }
-  }
-}
-
-private extension Companion {
-  /// Takes what's still `due` off what's
-  /// hidden on them.
-  mutating func pay(
-    _ due: inout [String: Int]
-  ) {
-    for slot in secrets.indices
-      where secrets[slot].die == nil {
-      let stack = secrets[slot].stack
-      let key = stack.item.folded
-      let paid = min(
-        max(due[key] ?? 0, 0), stack.count
-      )
-      due[key, default: 0] -= paid
-      secrets[slot].stack.count -= paid
-    }
-    secrets.removeAll {
-      !$0.stack.isCounted
     }
   }
 }

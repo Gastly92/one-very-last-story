@@ -78,6 +78,7 @@ extension Desk {
       Ways(
         presence: presence,
         hold: Stay.begin,
+        online: Reach.online,
         drafts: Drafts(defaults: defaults)
       ),
       pose: Pose(

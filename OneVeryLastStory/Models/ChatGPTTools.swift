@@ -242,6 +242,10 @@ extension ChatGPT {
     move and shed. Leave out for the \
     character's own, and on spend, \
     restore and grow."},
+    "from": {"type": "string",
+    "description": "only for add: who \
+    gave it of their own accord, if it \
+    wasn't on their sheet."},
     "pool": {"type": "string",
     "description": "for spend, restore \
     and grow: the pool's name, or to \

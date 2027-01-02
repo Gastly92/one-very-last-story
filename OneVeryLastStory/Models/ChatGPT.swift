@@ -156,7 +156,11 @@ enum ChatGPT {
     character's own. To hand something \
     over, take it from someone or loot \
     it, `use` it from one and `add` it to \
-    the other in one `change`.
+    the other in one `change`. When \
+    someone gives or pays of their own \
+    accord with what isn't on their sheet, \
+    only `add` it, with who gave it in \
+    `from`: the app takes it off them.
 
     \(growth)
 

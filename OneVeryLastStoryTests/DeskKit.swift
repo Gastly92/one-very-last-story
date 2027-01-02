@@ -19,14 +19,18 @@ struct DeskKit {
   @MainActor
   func desk(
     _ presence: Presence? = nil,
-    patience: Patience = Patience(),
-    pose: Desk.Pose = Desk.Pose(),
-    hold: Lease? = nil
+    hold: Lease? = nil,
+    online: Online? = nil,
+    patience: Patience = Patience(
+      tick: .milliseconds(20), ticks: 9999
+    ),
+    pose: Desk.Pose = Desk.Pose()
   ) -> Desk {
     Desk(
       Desk.Ways(
         presence: presence ?? Presence(),
         hold: hold,
+        online: online,
         drafts: Drafts(defaults: defaults),
         patience: patience
       ),
@@ -46,10 +50,18 @@ struct DeskKit {
 /// answers.
 actor DropNarrator: Narrator {
   private var drops: Int
+  private let error: any Error
   private let step: Step
 
-  init(_ drops: Int, then step: Step) {
+  init(
+    _ drops: Int,
+    then step: Step,
+    by error: any Error = URLError(
+      .networkConnectionLost
+    )
+  ) {
     self.drops = drops
+    self.error = error
     self.step = step
   }
 
@@ -58,7 +70,7 @@ actor DropNarrator: Narrator {
   ) throws -> Step {
     guard drops == 0 else {
       drops -= 1
-      throw URLError(.networkConnectionLost)
+      throw error
     }
     return step
   }

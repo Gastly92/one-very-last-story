@@ -164,12 +164,7 @@ enum Tools {
       let change = try decoder.decode(
         ChangeCall.self, from: json
       )
-      return .stage(
-        action: change.action,
-        effects: try change.effects.map {
-          try $0.effect()
-        }
-      )
+      return try change.step()
     case .finish:
       let finish = try decoder.decode(
         FinishCall.self, from: json
@@ -200,6 +195,8 @@ struct ToolEffect: Codable {
   var item: String?
   var place: String?
   var who: String?
+  /// On `add`: who gave it (`Payment`).
+  var from: String?
   var pool: String?
   var skill: ToolTrait?
   var note: String?
@@ -382,4 +379,15 @@ struct ToolEffect: Codable {
 struct ChangeCall: Codable {
   let action: String
   let effects: [ToolEffect]
+
+  /// The step, with who gave what.
+  func step() throws -> Step {
+    .stage(
+      action: action,
+      effects: try effects.map {
+        try $0.effect()
+      },
+      paid: effects.compactMap(\.payment)
+    )
+  }
 }

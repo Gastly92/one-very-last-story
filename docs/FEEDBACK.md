@@ -31,7 +31,9 @@ end. How:
   twice at most, from the last saved step.
   Away from the app, it waits for the
   return. A turn cut off as the app closed
-  goes on, once, when its story opens.
+  goes on when its story opens, three
+  times at most; offline, it waits up to
+  two minutes for the connection.
 - The story, its other screens and the
   list say what a turn is waiting for, and
   the report has it too.

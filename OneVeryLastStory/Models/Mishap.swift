@@ -13,6 +13,10 @@ struct Mishap: Codable, Equatable,
   /// The code of a turn cut off as the app
   /// closed (since 0.18.1).
   static let cut = "cut"
+  /// How often a turn cut off goes on by
+  /// itself, in case it's what closes the
+  /// app.
+  static let cuts = 3
 
   /// What stopped it (`Diagnosis`).
   let code: String
@@ -30,7 +34,9 @@ struct Mishap: Codable, Equatable,
   var waited = 0.0
   /// Whether it had its draft already.
   var isDrafted = false
-  /// When it was (since 0.18.1).
+  /// Which turn it was (`Pending.id`), and
+  /// when (since 0.18.1).
+  var turn: String?
   var date: Date?
 }
 
@@ -42,6 +48,7 @@ extension Save {
     )
     made.date = Date()
     if let pending {
+      made.turn = pending.id
       made.message = pending.message
       made.refused = pending.refused
       made.steps = pending.stages.count

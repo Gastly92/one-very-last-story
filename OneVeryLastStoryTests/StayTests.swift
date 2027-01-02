@@ -14,6 +14,11 @@ final class StayTests: XCTestCase {
     release()
   }
 
+  /// The Mac that runs the tests is online.
+  func testOnline() async {
+    await Reach.online()
+  }
+
   func testFollows() async {
     let center = NotificationCenter()
     let presence = Presence()

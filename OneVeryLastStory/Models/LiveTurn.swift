@@ -7,6 +7,9 @@ import Observation
 typealias Lease = @MainActor ()
   -> @MainActor () -> Void
 
+/// Waits until the phone is online.
+typealias Online = @Sendable () async -> Void
+
 /// One story's turn as it's played (since
 /// 0.18.1). It belongs to the app (`Desk`),
 /// not to a screen: it goes on while the
@@ -150,6 +153,7 @@ final class LiveTurn {
     let text = draft
     run(
       { [self] in
+        let before = stored
         draft = ""
         do {
           try await runner.submit(
@@ -157,7 +161,7 @@ final class LiveTurn {
           )
         } catch {
           if !campaign.isGone,
-            campaign.save?.pending == nil {
+            stored == before {
             draft = text
           }
           throw error
@@ -171,14 +175,15 @@ final class LiveTurn {
   func resume(with runner: TurnRunner) {
     run(
       { [campaign] in
+        runner.halt(campaign, false)
         try await runner.resume(campaign)
       },
       with: runner
     )
   }
 
-  /// Finishes, once, a turn that was cut
-  /// off as the app closed.
+  /// Finishes a turn that was cut off as the
+  /// app closed.
   func reopen(with runner: TurnRunner) {
     guard !isBusy,
       campaign.save?.isCutOff == true
@@ -221,6 +226,8 @@ final class LiveTurn {
       canResume {
       isRetrying = true
       await desk.presence.back()
+      await reconnect()
+      await desk.presence.back()
       tries += 1
       heard = Date()
       isRetrying = false
@@ -231,7 +238,32 @@ final class LiveTurn {
         with: runner
       )
     }
+    if stop != nil {
+      runner.halt(campaign, true)
+    }
     return stop
+  }
+
+  /// Waits a moment, then until the phone is
+  /// online, as long as a silent turn is
+  /// waited for.
+  private func reconnect() async {
+    let patience = desk.patience
+    try? await Task.sleep(
+      for: patience.tick
+    )
+    guard let online = desk.online else {
+      return
+    }
+    let waiting = Task { await online() }
+    let clock = Task {
+      try? await Task.sleep(
+        for: patience.tick * patience.ticks
+      )
+      waiting.cancel()
+    }
+    await waiting.value
+    clock.cancel()
   }
 
   /// Whether there's a turn to go on with.
@@ -290,33 +322,11 @@ final class LiveTurn {
   /// What changes as a turn goes on: its
   /// words, and its save.
   private var trace: [Data] {
-    [
-      Data(telling.words.utf8),
-      campaign.isGone
-        ? Data() : campaign.data,
-    ]
+    [Data(telling.words.utf8), stored]
   }
-}
 
-/// How long a silent turn is waited for: so
-/// many looks at it, so far apart. Time the
-/// app is asleep counts as one look.
-struct Patience {
-  var tick: Duration = .seconds(5)
-  var ticks = 24
-}
-
-private extension Save {
-  /// Whether the unfinished turn stopped
-  /// with no word why: the app was closed.
-  /// A question waits for the player.
-  var isCutOff: Bool {
-    guard let pending,
-      pending.question == nil
-    else { return false }
-    return !mishaps.contains {
-      $0.revision == pending.start
-        && $0.message == pending.message
-    }
+  /// The story as it's saved.
+  private var stored: Data {
+    campaign.isGone ? Data() : campaign.data
   }
 }

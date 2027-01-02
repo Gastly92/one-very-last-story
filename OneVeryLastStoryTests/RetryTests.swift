@@ -45,6 +45,77 @@ final class RetryTests: XCTestCase {
     }
   }
 
+  /// No Wi-Fi, or an answer that stopped
+  /// short, is tried again; a limit or a
+  /// sign-in isn't.
+  func testWhatIsLost() async {
+    let errors: [(any Error, Int)] = [
+      (URLError(.notConnectedToInternet), 1),
+      (ChatGPTError.cutOff, 1),
+      (ChatGPTError.usageLimit, 0),
+      (ChatGPTError.signedOut, 0),
+    ]
+    for (error, turns) in errors {
+      let game = kit.turn.campaign()
+      let play = kit.desk().turn(of: game)
+      play.draft = "Wait"
+      play.send(
+        with: kit.runner(
+          DropNarrator(
+            1, then: kit.ending, by: error
+          )
+        )
+      )
+      await play.work?.value
+      XCTAssertEqual(
+        game.save?.log.count, turns
+      )
+      XCTAssertEqual(play.tries, turns)
+    }
+  }
+
+  /// Offline, the next try waits for the
+  /// connection, but not for ever.
+  func testWaitsForConnection() async {
+    let gate = Gate()
+    for isBack in [true, false] {
+      let desk = kit.desk(
+        online: {
+          if isBack {
+            await gate.pass()
+          } else {
+            try? await Task.sleep(
+              for: .seconds(600)
+            )
+          }
+        },
+        patience: Patience(
+          tick: .milliseconds(20),
+          ticks: isBack ? 9999 : 10
+        )
+      )
+      let game = kit.turn.campaign()
+      let play = desk.turn(of: game)
+      play.draft = "Wait"
+      play.send(
+        with: kit.runner(
+          DropNarrator(1, then: kit.ending)
+        )
+      )
+      if isBack {
+        await gate.reached()
+        XCTAssertEqual(play.step, .retrying)
+        XCTAssertEqual(play.tries, 0)
+        await gate.open()
+      }
+      await play.work?.value
+      XCTAssertEqual(play.tries, 1)
+      XCTAssertEqual(
+        game.save?.log.count, 1
+      )
+    }
+  }
+
   /// With the app away, the next try waits
   /// until it's back.
   func testWaitsForReturn() async {
