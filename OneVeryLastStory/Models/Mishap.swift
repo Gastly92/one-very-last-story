@@ -10,6 +10,13 @@ struct Mishap: Codable, Equatable,
   static let most = 20
   /// The code of a dropped turn.
   static let dropped = "dropped"
+  /// The code of a turn cut off as the app
+  /// closed (since 0.18.1).
+  static let cut = "cut"
+  /// How often a turn cut off goes on by
+  /// itself, in case it's what closes the
+  /// app.
+  static let cuts = 3
 
   /// What stopped it (`Diagnosis`).
   let code: String
@@ -27,6 +34,10 @@ struct Mishap: Codable, Equatable,
   var waited = 0.0
   /// Whether it had its draft already.
   var isDrafted = false
+  /// Which turn it was (`Pending.id`), and
+  /// when (since 0.18.1).
+  var turn: String?
+  var date: Date?
 }
 
 extension Save {
@@ -35,7 +46,9 @@ extension Save {
     var made = Mishap(
       code: code, revision: revision
     )
+    made.date = Date()
     if let pending {
+      made.turn = pending.id
       made.message = pending.message
       made.refused = pending.refused
       made.steps = pending.stages.count

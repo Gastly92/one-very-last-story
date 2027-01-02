@@ -44,6 +44,28 @@ enum TurnProblem: Equatable {
     return nil
   }
 
+  /// Whether the connection was lost, or
+  /// nothing came over it: worth another
+  /// try.
+  var isLost: Bool {
+    let codes: [URLError.Code] = [
+      .networkConnectionLost, .timedOut,
+      .notConnectedToInternet,
+      .dataNotAllowed, .cannotFindHost,
+      .cannotConnectToHost,
+      .dnsLookupFailed,
+    ]
+    let errors: [any Error] =
+      codes.map { URLError($0) }
+      + [
+        ChatGPTError.cutOff,
+        CancellationError(),
+      ]
+    return errors.contains {
+      detail == Diagnosis.code($0)
+    }
+  }
+
   /// What the screen shows.
   var message: String {
     switch self {

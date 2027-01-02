@@ -61,7 +61,8 @@ enum Step: Equatable, Sendable {
   case game(Bid)
   case stage(
     action: String,
-    effects: [Effect]
+    effects: [Effect],
+    paid: [Payment] = []
   )
   case finish(Ending)
 

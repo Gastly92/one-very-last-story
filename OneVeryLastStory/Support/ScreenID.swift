@@ -18,6 +18,7 @@
 enum ScreenID: String, CaseIterable,
   Sendable {
   case campaigns, campaignsEmpty
+  case campaignsWriting
   case pitch, pitchIdea, pitchWriting
   case pitchFailed, pitchSignedOut
   case pitchPlanNotice
@@ -30,7 +31,7 @@ enum ScreenID: String, CaseIterable,
   case campaignSignedOutPending
   case campaignPlanNotice
   case character, characterSeeking
-  case skills, journal
+  case skills, journal, journalWriting
   case style, turns
   case settings, settingsSignedIn
   case settingsSignInFailed

@@ -7,6 +7,137 @@ what was decided and where it stands.
 The order of work is in
 [the roadmap](ROADMAP.md).
 
+## Build 27 (2027-01-02)
+
+Played on `v0.18.0`, a new story. The
+maintainer agreed to all of it
+(2027-01-02), in two pull requests:
+0.18.1 for turns that can be relied on
+(3, 4, 9 to 13 and the faults at the
+end), then 0.19.0 for how it looks (1, 2
+and 5 to 8). A player's report never goes
+in this repo, which is public, nor do
+details of their story: only the app's
+faults are noted here. Built in 0.18.1:
+3, 4 and 9 to 13, and the faults at the
+end. How:
+- A turn belongs to the app, not its
+  screen (`Desk`, `LiveTurn`): it goes on
+  while the player looks elsewhere, each
+  story has its own, and each keeps what
+  was typed.
+- A lost connection, or two minutes with
+  nothing heard, is tried again by itself,
+  twice at most, from the last saved step.
+  Away from the app, it waits for the
+  return. A turn cut off as the app closed
+  goes on when its story opens, three
+  times at most; offline, it waits up to
+  two minutes for the connection.
+- The story, its other screens and the
+  list say what a turn is waiting for, and
+  the report has it too.
+
+1. **Rename a story.** Proposed: Rename
+   next to Delete, on a long press in
+   the list.
+2. **See a story's prompt**, "whether my
+   own or surprise me". The app doesn't
+   keep it once the story begins.
+   Proposed: keep the idea (or that it
+   was a surprise, and what it drew on)
+   with the story, from then on.
+3. **Turns screen.** "Doesn't need to
+   mention 0.7.0." Proposed: drop it.
+4. **Leaving the app mid-turn.** "I
+   imagine it fails? Does it get queued
+   back up on re-entry?" It fails once
+   iOS suspends the app, and waits for
+   Finish turn. Proposed: ask iOS for
+   background time, and finish the turn
+   by itself on return.
+5. **Layers as bars.** Proposed: a bar
+   each, with the number kept.
+6. **Skills and character together**,
+   better looking, "less explanations I
+   think". Proposed: one screen, the
+   footers gone or behind an info
+   button.
+7. **Journal and settings from the
+   character page**, without going back.
+   Proposed: the story's toolbar stays
+   on all of its screens.
+8. **Rolls, kills and arrows.** Rolls
+   and checks "could be animated, and
+   more aesthetically pleasing". "It
+   also wasn't clear whether a kill
+   happened, I had to ask", but "maybe
+   that's giving away too much info?"
+   The app knew: the target had nothing
+   left in any layer. Proposed: a card
+   per roll, and a line for a foe who
+   falls: dead if the character can
+   tell, down if not. "Would it be
+   possible to recover arrows? Or do
+   they get 'damaged' on hit?" Nothing
+   covers it: a shot arrow is gone.
+   Proposed: it stays where it landed;
+   a miss is mostly whole, a hit may
+   break it, and the app rolls for it.
+9. **Backing out of a story stops the
+   turn.** "Can it just continue writing
+   in the background while the app is
+   open?" It does go on, but the screen
+   that comes back doesn't know and
+   offers Finish turn, which starts a
+   second try beside the first.
+   Proposed: turns belong to the app, not
+   the screen, one at a time per story.
+10. **Debug info for a turn that isn't
+    done.** "It felt like the app got
+    stuck. I tried it again and it took
+    52 seconds." A finished turn's wait is
+    in the report, but one still waiting
+    shows nothing. The Joker
+    works between turns, and no turn
+    waits for it. A new turn can wait up
+    to 30 seconds for the Keeper's
+    sheets, and the screen says nothing
+    then. Proposed: keep when a request
+    was sent and last heard from, say
+    what's being waited for, and give up
+    on a silent one and try again.
+11. **The last turn got stuck.** "It would
+    be nice to see that the narrator is
+    still writing while in the sub
+    menus", and for a failed turn's
+    words to persist, "independently for
+    each story". Proposed: both, with
+    the box's words kept per story too.
+12. **Two stories at once.** "If turns
+    take a while to write it would be
+    cool to be able to jump across
+    them." Proposed: comes with 9, and
+    the list shows which is writing.
+
+13. **Fewer suggestions than asked for.**
+    "My setting is at 3 but at some point
+    it only started showing 2." The
+    narrator is never told how many to
+    give, only four at most, and the app
+    shows what it gets. Proposed: ask for
+    four every turn.
+
+Faults found besides, to fix:
+- **Paid twice.** A reward handed over can
+  stay with its giver or in the place, so
+  a search could find it again.
+- **A garbled name.** The app takes an
+  item's name with stray machine text in
+  it. It should refuse names like that.
+- **A cut name.** A layer's name was cut
+  mid-word at 40 characters. To fix.
+
 ## Build 26 (2027-01-01)
 
 Played on `v0.17.0`, all ten steps of

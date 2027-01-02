@@ -121,6 +121,9 @@ enum SeedData {
         start: save.revision,
         message: Sample.labels(1)[1]
       )
+      // It stopped: one that was only cut
+      // off goes on by itself.
+      save.pending?.isHalted = true
     case .telling:
       save.pending = telling(save)
     case .question:

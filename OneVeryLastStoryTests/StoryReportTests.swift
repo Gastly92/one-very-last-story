@@ -44,7 +44,10 @@ final class StoryReportTests: XCTestCase {
     )
     XCTAssertEqual(
       Set(all.keys),
-      ["app", "system", "title", "save"]
+      [
+        "app", "system", "title", "save",
+        "shared", "turn",
+      ]
     )
     let save = try JSONSerialization.data(
       withJSONObject: XCTUnwrap(all["save"])

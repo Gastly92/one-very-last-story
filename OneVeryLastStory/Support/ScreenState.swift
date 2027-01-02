@@ -8,7 +8,8 @@ extension ScreenID {
   /// campaign; the rest show an empty app.
   var isSeeded: Bool {
     switch self {
-    case .campaigns, .campaign,
+    case .campaigns, .campaignsWriting,
+      .campaign,
       .campaignFailed, .campaignPending,
       .campaignTelling, .campaignQuestion,
       .campaignUnreadable, .campaignEnded,
@@ -17,7 +18,8 @@ extension ScreenID {
       .campaignSignedOutPending,
       .campaignPlanNotice, .character,
       .characterSeeking,
-      .skills, .journal, .style, .turns:
+      .skills, .journal, .journalWriting,
+      .style, .turns:
       true
     default:
       false
@@ -30,7 +32,8 @@ extension ScreenID {
     case .campaignPending,
       .campaignSignedOutPending:
       .pending
-    case .campaignTelling:
+    case .campaignTelling,
+      .campaignsWriting, .journalWriting:
       .telling
     case .campaignQuestion:
       .question
@@ -49,10 +52,10 @@ extension ScreenID {
     }
   }
 
-  /// Whether the campaign screen shows a
-  /// turn being played.
+  /// Whether the screen shows a turn being
+  /// played.
   var isPlaying: Bool {
-    self == .campaignTelling
+    seed == .telling
   }
 
   /// The problem the campaign screen shows.

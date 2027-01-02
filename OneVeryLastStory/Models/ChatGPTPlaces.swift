@@ -82,34 +82,38 @@ extension ChatGPT {
     what's hidden included, never saying \
     what they mean. In `items` goes what's \
     on it or in it, few things, most of \
-    them ordinary. If something is in the \
-    way (a lock, a stuck lid, a ward, ice \
-    over a lake), give it as `layers` with \
-    how much it takes: 2 for a rusty \
-    latch, 6 for a good door, 15 for a \
-    vault.
+    them ordinary. Money is an item of its \
+    own, with how much as its `count`, and \
+    what someone here has to give is on \
+    them, not in a spot. If something is \
+    in the way (a lock, a stuck lid, a \
+    ward, ice over a lake), give it as \
+    `layers` with how much it takes: 2 for \
+    a rusty latch, 6 for a good door, 15 \
+    for a vault.
 
     Mark what can't be seen with `hidden`: \
     how hard it is to find for someone who \
     goes through that spot, from 2 to 25. \
     Under a cushion is 5, behind a loose \
     brick 12, where no one would think to \
-    look 20. A trap is hidden too, with a \
-    `die`: the harm it does whoever goes \
-    through the spot and misses it, 4 for \
-    a scratch to 12 for what kills. Few \
-    places have one, only where someone \
-    had a reason to set it. Give what's \
-    hidden a `sign` if a careful look \
-    round would show that something's off \
-    there (scratches by the hearth, a \
-    clean patch in the dust). Most spots \
-    hide nothing, and most places nothing \
-    that matters. What the story can't go \
-    on without is never hidden in one \
-    place only: leave a second way to it. \
-    Don't make it easy or hard for the \
-    player: put things where they'd be.
+    look 20. A trap is hidden too, with \
+    `trap` true and a `die`: the harm it \
+    does whoever goes through the spot and \
+    misses it, 4 for a scratch to 12 for \
+    what kills. Few places have one, only \
+    where someone had a reason to set it. \
+    Give what's hidden a `sign` if a \
+    careful look round would show that \
+    something's off there (scratches by \
+    the hearth, a clean patch in the \
+    dust). Most spots hide nothing, and \
+    most places nothing that matters. What \
+    the story can't go on without is never \
+    hidden in one place only: leave a \
+    second way to it. Don't make it easy \
+    or hard for the player: put things \
+    where they'd be.
 
     An exit's `sign` is what can be told \
     of it from this side (a damp stair \
@@ -300,6 +304,9 @@ extension ChatGPT {
     "minimum": 2, "maximum": 25,
     "description": "how hard it is to \
     find. Leave out if it can be seen."},
+    "trap": {"type": "boolean",
+    "description": "true only for a trap, \
+    which hurts whoever misses it."},
     "die": {"type": "integer",
     "enum": [4, 6, 8, 10, 12, 20],
     "description": "for a trap: its harm \

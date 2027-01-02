@@ -138,8 +138,7 @@ extension TurnRunner {
           pending.stages, fixed: fixed
         )
       else { return nil }
-      var turn = pending
-      turn.stages = staged
+      let turn = pending.restaged(staged)
       let fits = (try? save.applying(
         turn.effects
       )) != nil

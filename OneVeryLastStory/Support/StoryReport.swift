@@ -12,6 +12,9 @@ struct StoryReport: Equatable, Sendable {
 
   let title: String
   let save: Save
+  /// How the turn being played stands, if
+  /// one is (`LiveTurn.facts`).
+  var turn: [String: String] = [:]
 
   /// The file's name: the story's title,
   /// with what a name can't hold left out.
@@ -48,6 +51,8 @@ struct StoryReport: Equatable, Sendable {
         "system": ProcessInfo.processInfo
           .operatingSystemVersionString,
         "title": title,
+        "shared": Date().ISO8601Format(),
+        "turn": turn,
         "save": whole,
       ] as [String: Any],
       options: [

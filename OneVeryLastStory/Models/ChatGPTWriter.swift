@@ -389,6 +389,8 @@ extension ChatGPT {
     "maxItems": 30, "items": \(skill)},
     "suggestions": {"type": "array",
     "items": {"type": "string"},
+    "description": "four different things \
+    the player might do first.",
     "minItems": 1, "maxItems": 4}},
     "required": ["title", "intro",
     "layers", "items", "needs", "time",

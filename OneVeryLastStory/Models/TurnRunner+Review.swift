@@ -241,7 +241,8 @@ extension TurnRunner {
         fixed: correction.effects
       )
     else { return false }
-    turn.stages = staged
+    turn = turn.restaged(staged)
+    turn.paid = correction.paid ?? turn.paid
     guard
       (try? turn.check(on: save)) != nil
     else { return false }

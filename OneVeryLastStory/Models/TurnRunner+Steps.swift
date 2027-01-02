@@ -38,7 +38,7 @@ extension TurnRunner {
       return try await search(
         frisk, turn, save, in: campaign
       )
-    case let .stage(action, effects):
+    case let .stage(action, effects, paid):
       return try await touching(
         Stage(
           action: action, effects: effects
@@ -47,9 +47,11 @@ extension TurnRunner {
         save,
         in: campaign
       ) {
-        try staging(
+        var next = try staging(
           action, effects, $0, on: save
         )
+        next?.paid += paid
+        return next
       }
     case .finish(let ending):
       return try drafting(

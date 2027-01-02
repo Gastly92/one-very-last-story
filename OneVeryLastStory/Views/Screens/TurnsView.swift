@@ -9,6 +9,9 @@ import SwiftUI
 /// for one the story got wrong anyway; and
 /// a report of the story to share.
 struct TurnsView: View {
+  @Environment(Desk.self)
+  private var desk
+
   let campaign: Campaign
 
   init(campaign: Campaign) {
@@ -39,6 +42,7 @@ struct TurnsView: View {
     }
     .navigationTitle("Turns")
     .toolbar { sharing }
+    .showsWriting(campaign)
   }
 
   /// How the turns went, counted.
@@ -55,9 +59,7 @@ struct TurnsView: View {
         changes against its story, and \
         the Guardian says what you have \
         against harm. The Joker stirs \
-        things up now and then. Counted \
-        from the \
-        turns played since version 0.7.0.
+        things up now and then.
         """)
     }
   }
@@ -68,7 +70,9 @@ struct TurnsView: View {
   private var sharing: some View {
     if let save = campaign.save {
       let report = StoryReport(
-        title: campaign.title, save: save
+        title: campaign.title,
+        save: save,
+        turn: desk.turn(of: campaign).facts
       )
       ShareLink(
         item: report,

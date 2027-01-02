@@ -5,10 +5,13 @@ import SwiftUI
 /// a new one from the player's idea (or
 /// its own) and opens it, a tap
 /// opens one, and a long-press offers
-/// Delete. The gear opens Settings.
+/// Delete. One whose turn is being played
+/// says so. The gear opens Settings.
 struct CampaignListView: View {
   @Environment(\.modelContext)
   private var context
+  @Environment(Desk.self)
+  private var desk
   @Query(sort: \Campaign.created)
   private var campaigns: [Campaign]
   @State private var path: [Campaign] = []
@@ -71,8 +74,16 @@ struct CampaignListView: View {
   private func row(
     _ campaign: Campaign
   ) -> some View {
-    NavigationLink(value: campaign) {
-      Text(campaign.title)
+    let play = desk.turn(of: campaign)
+    return NavigationLink(value: campaign) {
+      VStack(alignment: .leading) {
+        Text(campaign.title)
+        if play.isBusy {
+          Text(play.note)
+            .font(.footnote)
+            .foregroundStyle(.secondary)
+        }
+      }
     }
     .contextMenu {
       Button(
@@ -80,6 +91,7 @@ struct CampaignListView: View {
         systemImage: "trash",
         role: .destructive
       ) {
+        desk.close(campaign)
         context.delete(campaign)
       }
     }

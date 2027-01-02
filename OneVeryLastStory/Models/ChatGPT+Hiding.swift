@@ -74,7 +74,10 @@ extension ChatGPT {
     from 2 to 25. A plain pocket is 5, an \
     inner pocket or a boot 10, sewn into a \
     hem 15, where no one would think to \
-    look 20. Say where in `place`. The \
+    look 20. Money is an item of its own, \
+    named for what it is, with how many as \
+    its `count`: never part of a purse's \
+    name. Say where in `place`. The \
     storyteller sees only what isn't \
     marked, so mark all that a stranger \
     wouldn't see: what's in pockets, and \

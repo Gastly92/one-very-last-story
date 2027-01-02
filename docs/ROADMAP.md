@@ -778,7 +778,18 @@ As of 2026-12-19:
   text, what runs out says how long it
   lasts, and the Turns screen counts the
   tries that stopped and shares a report.
-  Not uploaded.
+  Uploaded 2027-01-02 as
+  `v0.18.0-build27`; its
+  [feedback](FEEDBACK.md) is agreed:
+  0.18.1, then 0.19.0.
+- PR 7l: 0.18.1. Turns to rely on, from
+  [build 27](FEEDBACK.md): a turn goes on
+  when its screen closes and tries again
+  by itself, two stories can play at once,
+  what's typed is kept for each, the
+  narrator is asked for four ideas every
+  turn, what's paid is paid once, and
+  only what's called a trap is one.
 
 ### Next (proposed order)
 
@@ -1255,6 +1266,16 @@ Only 1 applies there.
     from the start; working on a weakness
     raises it; and a report shares from
     the Turns screen.
+  - [ ] On 0.18.1: a turn goes on with the
+    story closed, with another story
+    played, and for a while with the app
+    away; left away longer, it finishes on
+    return; with Wi-Fi turned off mid-turn
+    it says it's trying again; text typed
+    in two stories stays in each; as many
+    ideas as Settings asks for, every
+    turn; and money paid isn't on the
+    payer too.
   - [x] "Typical wait" and "Typical
     review": 19 and 4 seconds over 12
     turns on build 25 (2026-12-27). A

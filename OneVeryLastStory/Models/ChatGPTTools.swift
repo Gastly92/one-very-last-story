@@ -139,6 +139,9 @@ extension ChatGPT {
     "properties": {
     "suggestions": {"type": "array",
     "maxItems": 4,
+    "description": "always four different \
+    things the player might do next, \
+    unless you're told to give none.",
     "items": {"type": "string"}},
     "summary": {"type": "string",
     "description": "the turn in a \
@@ -239,6 +242,11 @@ extension ChatGPT {
     move and shed. Leave out for the \
     character's own, and on spend, \
     restore and grow."},
+    "from": {"type": "string",
+    "description": "only for add: who \
+    gave it of their own accord, if it \
+    wasn't on their sheet. What was there \
+    takes a `use` and an add of its own."},
     "pool": {"type": "string",
     "description": "for spend, restore \
     and grow: the pool's name, or to \

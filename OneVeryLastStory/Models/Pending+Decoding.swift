@@ -9,8 +9,9 @@ extension Pending {
   /// 0.7.5 kept what a correction changed,
   /// before 0.9.0 rolled harm, before
   /// 0.11.0 gave others sheets, before
-  /// 0.12.0 had a way back, or before 0.14.0
-  /// had places.
+  /// 0.12.0 had a way back, before 0.14.0
+  /// had places, or before 0.18.1 noted what
+  /// was given and whether it had stopped.
   init(from decoder: any Decoder) throws {
     let keys = try decoder.container(
       keyedBy: CodingKeys.self
@@ -41,5 +42,8 @@ extension Pending {
     sprung = try keys.maybe(.sprung) ?? []
     strayed = try keys.maybe(.strayed)
     jest = try keys.maybe(.jest)
+    paid = try keys.maybe(.paid) ?? []
+    isHalted = try keys.maybe(.isHalted)
+      ?? false
   }
 }

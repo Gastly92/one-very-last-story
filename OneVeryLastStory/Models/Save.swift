@@ -305,6 +305,7 @@ struct Pending: Codable, Equatable,
     case revised, minutes, guarded, toll
     case sighted, made, wards, way
     case sprung, strayed, jest
+    case paid, isHalted
   }
 
   let id: String
@@ -377,6 +378,13 @@ struct Pending: Codable, Equatable,
   /// What the Joker did before the ruling,
   /// once it had its chance (since 0.15.0).
   var jest: Jest?
+  /// What others gave (since 0.18.1).
+  var paid: [Payment] = []
+  /// Whether its last try stopped for good,
+  /// and it waits for the player (since
+  /// 0.18.1). Unfinished without it, it was
+  /// cut off (`isCutOff`).
+  var isHalted = false
 
   /// Every staged change, in order, the
   /// sheets made, then the harm rolled.

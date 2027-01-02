@@ -239,7 +239,9 @@ final class CorrectionEdgeTests: XCTestCase {
     XCTAssertEqual(
       fix,
       Correction(
-        effects: [], text: ["Done."]
+        effects: [],
+        text: ["Done."],
+        paid: []
       )
     )
   }

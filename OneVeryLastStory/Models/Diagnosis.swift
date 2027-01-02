@@ -10,6 +10,9 @@ import Foundation
 enum Diagnosis {
   /// For an error this doesn't know.
   static let unknown = "unknown"
+  /// For a try given up on: nothing came of
+  /// it (`LiveTurn`).
+  static let stalled = "stalled"
 
   /// The provider's error codes that show.
   static let provider: Set<String> = [
@@ -39,6 +42,9 @@ enum Diagnosis {
       chatGPT(error)
     case is ReviewError:
       "ReviewError.noCall"
+    case is CancellationError,
+      URLError.cancelled:
+      stalled
     case let error as URLError:
       "URLError.\(error.code.rawValue)"
     case is DecodingError:

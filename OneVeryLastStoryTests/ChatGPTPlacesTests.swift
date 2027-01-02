@@ -20,6 +20,7 @@ final class ChatGPTPlacesTests: XCTestCase {
     "sign": ""}, \
     {"item": "wire", "count": 1, \
     "hidden": 12, "die": 7, \
+    "trap": true, \
     "sign": "a glint"}, \
     {"item": "dust", "count": 1}]}, \
     {"name": "safe"}, {"name": " "}], \
