@@ -25,13 +25,13 @@ extension Campaign {
   }
 
   /// The campaign's state, or `nil` if it
-  /// can't be read (damaged, or from a
-  /// newer version). An unreadable save is
-  /// never written over.
+  /// can't be read (damaged, from a newer
+  /// version, or deleted as its turn was
+  /// played). An unreadable save is never
+  /// written over.
   var save: Save? {
-    try? JSONDecoder().decode(
-      Save.self, from: data
-    )
+    isGone ? nil : try? JSONDecoder()
+      .decode(Save.self, from: data)
   }
 
   /// Has the story told in `style` from

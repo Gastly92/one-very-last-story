@@ -21,7 +21,7 @@ struct DeskKit {
     _ presence: Presence? = nil,
     patience: Patience = Patience(),
     pose: Desk.Pose = Desk.Pose(),
-    hold: Hold? = nil
+    hold: Lease? = nil
   ) -> Desk {
     Desk(
       Desk.Ways(

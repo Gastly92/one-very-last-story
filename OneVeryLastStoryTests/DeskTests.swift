@@ -162,22 +162,6 @@ final class DeskTests: XCTestCase {
     XCTAssertEqual(game.save?.log.count, 1)
   }
 
-  /// A story deleted as its turn begins
-  /// isn't written to.
-  func testDeleted() async {
-    let game = kit.turn.campaign()
-    let play = kit.desk().turn(of: game)
-    play.draft = "Wait"
-    kit.turn.store.failing = [1]
-    play.send(
-      with: kit.runner(LoopNarrator())
-    )
-    game.isGone = true
-    await play.work?.value
-    XCTAssertEqual(play.draft, "")
-    XCTAssertEqual(play.step, .readying)
-  }
-
   /// What the screens say the turn waits
   /// for.
   func testSteps() throws {

@@ -12,7 +12,7 @@ final class Desk {
   struct Ways {
     let presence: Presence
     /// Asks for time in the background.
-    var hold: Hold?
+    var hold: Lease?
     var drafts: Drafts
     var patience = Patience()
   }

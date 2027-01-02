@@ -4,7 +4,7 @@ import Observation
 /// Work that goes on for a while, held open
 /// if the app leaves the screen: gives what
 /// to call once it's done.
-typealias Hold = @MainActor ()
+typealias Lease = @MainActor ()
   -> @MainActor () -> Void
 
 /// One story's turn as it's played (since
@@ -54,7 +54,11 @@ final class LiveTurn {
   /// it's sent.
   var draft: String {
     didSet {
-      desk.drafts.keep(draft, for: campaign)
+      if !campaign.isGone {
+        desk.drafts.keep(
+          draft, for: campaign
+        )
+      }
     }
   }
 
