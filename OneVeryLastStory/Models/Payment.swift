@@ -111,26 +111,58 @@ extension Save {
   }
 }
 
-private extension Companion {
+extension Pending {
+  /// What `who` gave so far in the turn.
+  /// `nil` if nothing.
+  func given(by who: String) -> [Stack]? {
+    let all = paid.filter {
+      $0.giver.folded == who.folded
+    }
+    return all.isEmpty ? nil : all.map {
+      Stack(item: $0.item, count: $0.count)
+    }
+  }
+}
+
+extension Companion {
+  /// The sheet with what they gave (`given`)
+  /// taken off what they hide.
+  func without(_ given: [Stack]?) -> Self {
+    var rest = self
+    for stack in given ?? [] {
+      rest.give(
+        stack.item, count: stack.count
+      )
+    }
+    return rest
+  }
+
   /// Gives up `count` of `item` from what
-  /// they hide, as far as they have it.
+  /// they hide, as far as they have it: what
+  /// they gave, as they hid it.
+  @discardableResult
   mutating func give(
     _ item: String,
     count: Int
-  ) {
+  ) -> [Secret] {
     var left = count
+    var gone: [Secret] = []
     for slot in secrets.indices
       where secrets[slot].die == nil
       && secrets[slot].stack.item.folded
       == item.folded {
-      let some = min(
-        left, secrets[slot].stack.count
+      var some = secrets[slot]
+      some.stack.count = min(
+        left, some.stack.count
       )
-      left -= some
-      secrets[slot].stack.count -= some
+      left -= some.stack.count
+      secrets[slot].stack.count -=
+        some.stack.count
+      gone.append(some)
     }
     secrets.removeAll {
       !$0.stack.isCounted
     }
+    return gone.filter(\.stack.isCounted)
   }
 }

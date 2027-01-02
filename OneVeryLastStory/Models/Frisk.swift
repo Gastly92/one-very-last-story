@@ -214,14 +214,16 @@ extension Pending {
   }
 
   /// Notes `die`, a search of `members` of
-  /// `one`, with what it finds, and what
+  /// `person`, with what it finds, and what
   /// the turn traded before it.
   mutating func settle(
     _ die: Roll,
-    of one: Companion,
+    of person: Companion,
     _ members: Int,
     after trades: [Trading]
   ) {
+    let gone = given(by: person.name)
+    let one = person.without(gone)
     let many = members.held(
       to: 1...one.count
     )
@@ -257,7 +259,8 @@ extension Pending {
             items: found.map(\.stack.item),
             members: many,
             traps: traps,
-            signs: traps
+            signs: traps,
+            given: gone
           )
         ),
       ],

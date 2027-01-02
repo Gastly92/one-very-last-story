@@ -53,6 +53,12 @@ struct Found: Codable, Equatable, Sendable {
   /// What can be told by looking, from now
   /// on.
   var signs: [String] = []
+  /// What they gave earlier in the turn
+  /// (since 0.18.1), which wasn't there to
+  /// find: it stays hidden until the turn
+  /// is over and it's taken off them
+  /// (`Save.settle`).
+  var given: [Stack]?
 }
 
 extension Companion {
@@ -95,6 +101,9 @@ extension Companion {
   /// can be seen on them.
   mutating func reveal(_ found: Found) {
     searched += found.members
+    let held = (found.given ?? []).flatMap {
+      give($0.item, count: $0.count)
+    }
     for secret in secrets
     where found.items.contains(
       secret.stack.item
@@ -118,6 +127,7 @@ extension Companion {
     secrets.removeAll {
       known.contains($0.stack.item)
     }
+    secrets += held
     for slot in secrets.indices
     where found.signs.contains(
       secrets[slot].sign ?? ""
