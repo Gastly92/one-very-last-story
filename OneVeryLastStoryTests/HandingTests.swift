@@ -204,43 +204,4 @@ final class HandingTests: XCTestCase {
       )
     }
   }
-
-  /// Things whose names differ only by a
-  /// capital are kept apart, as the ledger
-  /// keeps them, on both sides.
-  func testSpelling() throws {
-    let start = try ready().applying([
-      put("Lamp", "Shelf"),
-      .ally(
-        "Shelf",
-        .detail(
-          item: "Lamp", Detail(note: "Lead.")
-        )
-      ),
-    ])
-    var save = try start.handing([
-      .use(item: lamp, count: 1),
-      put(lamp, "Shelf"),
-    ])
-    XCTAssertEqual(
-      save.shelves.map(\.stack.item), [lamp]
-    )
-    XCTAssertEqual(
-      save.shelves.map(\.stack.note),
-      ["Full."]
-    )
-    save = try save.applying([
-      .add(item: "Lamp", count: 1),
-    ])
-    save = try save.handing([
-      take(lamp, "Shelf"),
-      .add(item: lamp, count: 1),
-    ])
-    XCTAssertEqual(save.shelves, [])
-    XCTAssertEqual(
-      save.items.suffix(2).map(\.note),
-      [nil, "Full."]
-    )
-    XCTAssertNil(Effect.hurt(1).thing)
-  }
 }

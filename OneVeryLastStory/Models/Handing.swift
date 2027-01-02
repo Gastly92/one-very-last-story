@@ -63,7 +63,9 @@ extension Save {
   }
 
   /// Each thing given up in `effects` with
-  /// who, or which spot, gets it there.
+  /// who, or which spot, gets it there: by
+  /// its exact name first, then, of what's
+  /// left, by one spelled another way.
   private func handings(
     in effects: [Effect]
   ) -> [Handing] {
@@ -71,25 +73,29 @@ extension Save {
       .map(\.trading)
     var left = trades.map { $0?.count ?? 0 }
     var pairs: [Handing] = []
-    for use in trades.indices {
-      for add in trades.indices {
-        guard let giver = trades[use],
-          let getter = trades[add],
-          !giver.isGain, getter.isGain,
-          giver.item == getter.item,
-          giver.who != getter.who
-        else { continue }
-        let count = min(left[use], left[add])
-        guard count > 0 else { continue }
-        left[use] -= count
-        left[add] -= count
-        pairs.append(
-          Handing(
-            use: use,
-            add: add,
-            count: count
+    for isExact in [true, false] {
+      for use in trades.indices {
+        for add in trades.indices {
+          guard let giver = trades[use],
+            giver.isHanding(to: trades[add]),
+            !isExact || effects[use].thing
+            == effects[add].thing
+          else { continue }
+          let count = min(
+            left[use], left[add]
           )
-        )
+          guard count > 0
+          else { continue }
+          left[use] -= count
+          left[add] -= count
+          pairs.append(
+            Handing(
+              use: use,
+              add: add,
+              count: count
+            )
+          )
+        }
       }
     }
     return pairs
@@ -164,6 +170,19 @@ extension Save {
     guard case .ally(let who, _) = effect
     else { return true }
     return !isInSpot(effect) && isAlly(who)
+  }
+}
+
+private extension Trading {
+  /// Whether this gives up what `other`, of
+  /// someone else or another spot, gains.
+  func isHanding(to other: Self?) -> Bool {
+    guard let other else {
+      return false
+    }
+    return !isGain && other.isGain
+      && item == other.item
+      && who != other.who
   }
 }
 
