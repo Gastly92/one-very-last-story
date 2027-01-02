@@ -83,13 +83,13 @@ final class SaveTests: XCTestCase {
       "Turn 2: Draw your dagger"
     )
     XCTAssertEqual(
-      rows[0].detail,
-      "Rolled 3, needed 12: failure"
+      rows[0].card.detail,
+      "Rolled 3, needed 12"
     )
     XCTAssertEqual(
-      rows[1].detail,
+      rows[1].card.detail,
       "Rolled 14 + 2 (Lockpicking) = 16, "
-        + "needed 10: success"
+        + "needed 10"
     )
     XCTAssertEqual(
       save.rollSummary, "2 rolls"

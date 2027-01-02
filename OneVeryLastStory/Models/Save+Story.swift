@@ -38,6 +38,27 @@ struct Line: Identifiable, Equatable {
   let id: Int
   let text: String
   let kind: Kind
+  /// How a roll, harm or a fall is drawn
+  /// (since 0.19.0); `text` says the same.
+  var card: Card?
+}
+
+/// A roll or harm, with the paragraph it
+/// comes before.
+private struct Told {
+  let place: Int
+  let text: String
+  let card: Card
+
+  init(
+    _ place: Int,
+    _ text: String,
+    _ card: Card
+  ) {
+    self.place = place
+    self.text = text
+    self.card = card
+  }
 }
 
 extension [Line] {
@@ -164,14 +185,16 @@ extension Save {
     var lines: [Line] = []
     func add(
       _ text: String,
-      _ kind: Line.Kind
+      _ kind: Line.Kind,
+      _ card: Card? = nil
     ) {
       lines.append(
         Line(
           id: lines.count,
           text: kind == .narration
             ? text.unmarked : text,
-          kind: kind
+          kind: kind,
+          card: card
         )
       )
     }
@@ -187,20 +210,20 @@ extension Save {
       _ text: [String]
     ) {
       let dice = rolls.map {
-        (place: $0.place, line: $0.summary)
+        Told($0.place, $0.summary, $0.card)
       } + hits.map {
-        (place: $0.after, line: $0.summary)
+        Told($0.after, $0.summary, $0.card)
       }
       for place in text.indices {
         for die in dice
         where die.place == place {
-          add(die.line, .detail)
+          add(die.text, .detail, die.card)
         }
         add(text[place], .narration)
       }
       for die in dice
       where die.place >= text.count {
-        add(die.line, .detail)
+        add(die.text, .detail, die.card)
       }
     }
     for entry in log {
@@ -210,6 +233,9 @@ extension Save {
         entry.hits ?? [],
         entry.text
       )
+      for one in entry.downed ?? [] {
+        add(one.summary, .detail, one.card)
+      }
       for effect in entry.effects
       where !effect.isNote {
         add(effect.receipt, .detail)

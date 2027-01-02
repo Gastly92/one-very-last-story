@@ -7,7 +7,12 @@ import Foundation
 /// the same adventure every time (it has
 /// nothing random to start from), so the
 /// app rolls for it.
-struct Spark {
+struct Spark: Codable, Equatable,
+  Sendable {
+  /// Words to translate: they're shown with
+  /// the story (`Pitch`).
+  typealias Words = String.LocalizationValue
+
   let kind: String
   let place: String
   let hero: String
@@ -21,19 +26,29 @@ struct Spark {
       Int.random(in: 0..<$0)
     }
   ) {
-    kind = Self.kinds[pick(Self.kinds.count)]
-    place = Self.places[
-      pick(Self.places.count)
-    ]
-    hero = Self.heroes[
-      pick(Self.heroes.count)
-    ]
-    trouble = Self.troubles[
-      pick(Self.troubles.count)
-    ]
+    kind = Self.one(
+      of: Self.kinds, pick
+    )
+    place = Self.one(
+      of: Self.places, pick
+    )
+    hero = Self.one(
+      of: Self.heroes, pick
+    )
+    trouble = Self.one(
+      of: Self.troubles, pick
+    )
   }
 
-  static let kinds = [
+  /// One of `list`, in the app's language.
+  private static func one(
+    of list: [Words],
+    _ pick: (Int) -> Int
+  ) -> String {
+    String(localized: list[pick(list.count)])
+  }
+
+  static let kinds: [Words] = [
     "a heist",
     "a ghost story",
     "a murder mystery",
@@ -60,7 +75,7 @@ struct Spark {
     "an expedition",
   ]
 
-  static let places = [
+  static let places: [Words] = [
     "in a desert caravan town",
     "on a generation starship",
     "in a 1920s jazz city",
@@ -93,7 +108,7 @@ struct Spark {
     "in a swamp of talking animals",
   ]
 
-  static let heroes = [
+  static let heroes: [Words] = [
     "a disgraced cook",
     "a young cartographer",
     "an ageing prizefighter",
@@ -126,7 +141,7 @@ struct Spark {
     "a night-shift janitor",
   ]
 
-  static let troubles = [
+  static let troubles: [Words] = [
     "a wedding that must not happen",
     "a debt due at dawn",
     "a stranger with their face",

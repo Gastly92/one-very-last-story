@@ -29,6 +29,17 @@ extension ChatGPT {
     Tell what happens to each as their own \
     line under Rolls says.
 
+    When something is shot or thrown, put \
+    it in `cost` and say in `shot` what it \
+    is, who or what it's aimed at and where \
+    a miss would end up. The app rolls for \
+    whether it's still whole and puts it \
+    there: on the one it hit, or in that \
+    spot. Don't add it yourself. The \
+    character can take it back like \
+    anything else there. What's listed as \
+    broken is gone.
+
     `play` is your view of how the player \
     plays this turn, from -5 to 5, and \
     the app adds it to every die of the \
@@ -158,7 +169,28 @@ extension ChatGPT {
     "description": "your view of how the \
     player plays this turn: 0 is plain."},
     "cost": {"type": "array",
-    "items": \(change)}},
+    "items": \(change)},
+    "shot": {"type": "object",
+    "description": "only when something in \
+    cost is shot or thrown and could be \
+    picked up again (an arrow, a knife, a \
+    stone). Leave out for bullets and the \
+    like.",
+    "properties": {
+    "item": {"type": "string",
+    "description": "the item, by its name \
+    in cost."},
+    "target": {"type": "string",
+    "description": "who it's aimed at, by \
+    the name on their sheet, or the spot."},
+    "past": {"type": "string",
+    "description": "where a miss ends up: \
+    a spot of the place, or the place."},
+    "sturdy": {"type": "string",
+    "enum": ["no", "yes"],
+    "description": "yes for what doesn't \
+    break (a knife, a stone)."}},
+    "required": ["item"]}},
     "required": ["action", "target",
     "tries", "play"]}}
     """

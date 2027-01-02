@@ -53,6 +53,8 @@ final class LiveTurn {
   /// The turn being played, for tests to
   /// wait for.
   private(set) var work: Task<Void, Never>?
+  /// Which of its cards are new.
+  let cards = FreshCards()
   /// What's in the turn box, kept until
   /// it's sent.
   var draft: String {
@@ -134,6 +136,7 @@ final class LiveTurn {
       return
     }
     isBusy = true
+    cards.begin(campaign.save)
     problem = nil
     tries = 0
     began = Date()

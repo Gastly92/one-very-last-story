@@ -33,6 +33,17 @@ struct Blow: Codable, Equatable, Sendable {
   /// judge finds the plan wasn't enough to
   /// end them outright.
   var spare: Int?
+  /// For a foe (since 0.19.0): what it would
+  /// be, should it leave them nothing, if
+  /// the character could tell.
+  var end: End?
+
+  enum End: String, Codable, Sendable {
+    case death
+  }
+
+  /// Whether it would kill, in plain sight.
+  var kills: Bool { end == .death }
 
   /// The blow with its spare die.
   var spared: Self {
@@ -106,7 +117,7 @@ struct Hit: Codable, Equatable, Sendable {
   /// What it was, as a line starts, after
   /// whom it hit if it wasn't the
   /// character.
-  private var title: String {
+  var title: String {
     let blow = what.prefix(1).uppercased()
       + what.dropFirst()
     return who.map {
@@ -140,33 +151,37 @@ struct Hit: Codable, Equatable, Sendable {
     return parts
   }
 
+  /// What came of it, e.g. "harm 6 − 3
+  /// (Mail) = 3".
+  var outcome: String {
+    if stopped {
+      let name = layer ?? ""
+      return String(
+        localized: "\(name) stops it"
+      )
+    }
+    guard !dice.isEmpty else {
+      return String(localized: "deadly")
+    }
+    let parts = sum
+    guard total > 0 else {
+      return String(
+        localized: "harm \(parts), so none"
+      )
+    }
+    return parts == "\(total)"
+      ? String(localized: "harm \(parts)")
+      : String(
+        localized: "harm \(parts) = \(total)"
+      )
+  }
+
   /// The story's line for it, e.g. "An
   /// arrow from the dark: harm 6 − 3
   /// (Mail) = 3".
   var summary: String {
-    if stopped {
-      let name = layer ?? ""
-      return String(localized: """
-        \(title): \(name) stops it
-        """)
-    }
-    guard !dice.isEmpty else {
-      return String(
-        localized: "\(title): deadly"
-      )
-    }
-    let parts = sum
-    guard total > 0 else {
-      return String(localized: """
-        \(title): harm \(parts), so none
-        """)
-    }
-    return parts == "\(total)"
-      ? String(localized: """
-        \(title): harm \(parts)
-        """)
-      : String(localized: """
-        \(title): harm \(parts) = \(total)
-        """)
+    String(
+      localized: "\(title): \(outcome)"
+    )
   }
 }

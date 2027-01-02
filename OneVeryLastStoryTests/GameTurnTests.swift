@@ -42,7 +42,7 @@ final class GameTurnTests: XCTestCase {
         roll.summary
       )
       XCTAssertEqual(
-        next.rolls.first?.detail,
+        next.rolls.first?.card.detail,
         roll.game.map(roll.noted)
       )
       XCTAssertNil(next.games.table)

@@ -320,7 +320,10 @@ struct TurnRunner {
         effects: shown,
         gist: ending.gist?.brief,
         mark: pending.mark(outcome),
-        hits: pending.toll?.struck
+        hits: pending.toll?.struck,
+        downed: next.downed(
+          since: save, by: ending
+        )
       )
     )
     if let place = pending.strayed,

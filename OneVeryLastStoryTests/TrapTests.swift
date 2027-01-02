@@ -39,7 +39,7 @@ final class TrapTests: XCTestCase {
       )
       XCTAssertFalse(entry.rolls[0].worked)
       XCTAssertEqual(
-        game.save?.rolls[0].detail,
+        game.save?.rolls[0].card.detail,
         "Rolled 14: set off needle"
       )
       XCTAssertEqual(

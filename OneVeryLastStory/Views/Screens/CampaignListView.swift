@@ -5,8 +5,9 @@ import SwiftUI
 /// a new one from the player's idea (or
 /// its own) and opens it, a tap
 /// opens one, and a long-press offers
-/// Delete. One whose turn is being played
-/// says so. The gear opens Settings.
+/// Rename and Delete. One whose turn is
+/// being played says so. The gear opens
+/// Settings.
 struct CampaignListView: View {
   @Environment(\.modelContext)
   private var context
@@ -16,6 +17,11 @@ struct CampaignListView: View {
   private var campaigns: [Campaign]
   @State private var path: [Campaign] = []
   @State private var pitching = false
+  /// The story being renamed, and its new
+  /// name as it's typed.
+  @State private var renamed: Campaign?
+  @State private var isRenaming = false
+  @State private var name = ""
 
   let defaults: UserDefaults
   let account: ChatGPTAccount
@@ -69,6 +75,19 @@ struct CampaignListView: View {
       )
     }
     .toolbar { toolbar }
+    .alert(
+      "Rename story",
+      isPresented: $isRenaming,
+      presenting: renamed
+    ) { campaign in
+      TextField("Name", text: $name)
+      Button("Save") {
+        campaign.rename(name)
+      }
+      Button("Cancel", role: .cancel) {
+        isRenaming = false
+      }
+    }
   }
 
   private func row(
@@ -86,6 +105,13 @@ struct CampaignListView: View {
       }
     }
     .contextMenu {
+      Button(
+        "Rename", systemImage: "pencil"
+      ) {
+        name = campaign.title
+        renamed = campaign
+        isRenaming = true
+      }
       Button(
         "Delete",
         systemImage: "trash",

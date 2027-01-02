@@ -99,31 +99,11 @@ struct ScreenHost: View {
         }
       }
     case .character, .characterSeeking:
-      NavigationStack {
-        FirstCampaign {
-          if let save = $0.save {
-            CharacterView(save: save)
-          }
-        }
-      }
-    case .skills:
-      NavigationStack {
-        FirstCampaign {
-          if let save = $0.save {
-            SkillsView(save: save)
-          }
-        }
-      }
+      toolbarPage(.character)
+    case .help:
+      NavigationStack { HelpView() }
     case .journal, .journalWriting:
-      NavigationStack {
-        FirstCampaign { campaign in
-          if let save = campaign.save {
-            JournalView(
-              save: save, in: campaign
-            )
-          }
-        }
-      }
+      toolbarPage(.journal)
     case .turns:
       NavigationStack {
         FirstCampaign {
@@ -131,13 +111,7 @@ struct ScreenHost: View {
         }
       }
     case .style:
-      NavigationStack {
-        FirstCampaign {
-          if let save = $0.save {
-            StyleView(save: save)
-          }
-        }
-      }
+      toolbarPage(.style)
     case .settings, .settingsSignedIn,
       .settingsSignInFailed:
       NavigationStack {
@@ -150,6 +124,25 @@ struct ScreenHost: View {
       }
     case .storeError:
       StoreErrorView(details: Self.error)
+    }
+  }
+
+  /// One of the screens an adventure's
+  /// toolbar opens: `CharacterView`,
+  /// `JournalView` or `StyleView`.
+  private func toolbarPage(
+    _ page: ToolbarPage
+  ) -> some View {
+    NavigationStack {
+      FirstCampaign { campaign in
+        if let save = campaign.save {
+          ToolbarPageView(
+            page: page,
+            save: save,
+            in: campaign
+          )
+        }
+      }
     }
   }
 }

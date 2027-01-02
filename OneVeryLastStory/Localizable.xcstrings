@@ -423,12 +423,6 @@
     "Keeper disagreed": {
       "comment": "Count: turns whose review read other changes than the narrator."
     },
-    "Rolled %@, needed %lld: failure": {
-      "comment": "A roll in the journal: the die or its sum, and the target."
-    },
-    "Rolled %@, needed %lld: success": {
-      "comment": "A roll in the journal: the die or its sum, and the target."
-    },
     "Rolls": {},
     "Rope": {},
     "Search the hearth": {},
@@ -542,7 +536,6 @@
       "comment": "What all of an item weighs, e.g. Weighs 4."
     },
     "What do you do?": {},
-    "What your character can do is noted here as the story goes. Some abilities draw on a pool, which comes back in its own way and grows as the story earns it. A number is added to the die when a roll leans on that skill, and it rises and falls with the story. A weakness can be worked on: say how you practice, or find someone to teach you.": {},
     "Writing the opening and your character": {},
     "Writing your story": {},
     "You can change these inside the story, under How it’s told.": {},
@@ -638,21 +631,6 @@
     },
     "Narrator revised only the summary, journal or where rolls show": {
       "comment": "What the narrator’s correction of a turn changed."
-    },
-    "%@: %@ stops it": {
-      "comment": "A layer that is immune to harm, e.g. Freezing: Heated suit stops it."
-    },
-    "%@: deadly": {
-      "comment": "Harm no die fits, e.g. The drop to the street: deadly."
-    },
-    "%@: harm %@": {
-      "comment": "The harm rolled, e.g. An arrow from the dark: harm 6."
-    },
-    "%@: harm %@ = %lld": {
-      "comment": "The harm rolled, less what met it, e.g. An arrow from the dark: harm 6 − 3 (Mail) = 3."
-    },
-    "%@: harm %@, so none": {
-      "comment": "Harm that was all stopped, e.g. An arrow from the dark: harm 2 − 3 (Mail), so none."
     },
     "%@ sets in": {
       "comment": "Harm that lasts begins, e.g. Frostbite sets in."
@@ -833,7 +811,386 @@
     },
     "×%lld": {
       "comment": "How many of an item the character has, e.g. ×3."
-    }
+    },
+    "%@ stops it": {
+      "comment": "A layer that is immune to harm, after the harm's name, e.g. Freezing: Heated suit stops it."
+    },
+    "%@: dead": {
+      "comment": "Someone the turn killed, e.g. Guard: dead. For one or a crowd."
+    },
+    "%@: down": {
+      "comment": "Someone out of the fight, dead or not, e.g. Guard: down. For one or a crowd."
+    },
+    "A surprise": {
+      "comment": "Heading over what the app drew for a story the player asked to be surprised with."
+    },
+    "Broken: %@": {
+      "comment": "What broke of what was shot or thrown, e.g. Broken: Arrow ×2."
+    },
+    "Dead": {
+      "comment": "On the card of someone a turn killed, under their name."
+    },
+    "Down": {
+      "comment": "On the card of someone out of the fight, dead or not, under their name."
+    },
+    "Failure": {
+      "comment": "A roll's card: it didn't come off."
+    },
+    "Rolled %@, needed %lld": {
+      "comment": "A roll's card: the die or its sum, and the target."
+    },
+    "Success": {
+      "comment": "A roll's card: it came off."
+    },
+    "a beekeeper": {
+      "comment": "What a surprise story starts from, e.g. a heist, on a floating market, about a midwife, with a debt due at dawn."
+    },
+    "a bet they cannot afford to lose": {
+      "comment": "What a surprise story starts from, e.g. a heist, on a floating market, about a midwife, with a debt due at dawn."
+    },
+    "a border about to close": {
+      "comment": "What a surprise story starts from, e.g. a heist, on a floating market, about a midwife, with a debt due at dawn."
+    },
+    "a bounty hunter": {
+      "comment": "What a surprise story starts from, e.g. a heist, on a floating market, about a midwife, with a debt due at dawn."
+    },
+    "a comedy of errors": {
+      "comment": "What a surprise story starts from, e.g. a heist, on a floating market, about a midwife, with a debt due at dawn."
+    },
+    "a court intrigue": {
+      "comment": "What a surprise story starts from, e.g. a heist, on a floating market, about a midwife, with a debt due at dawn."
+    },
+    "a courtroom drama": {
+      "comment": "What a surprise story starts from, e.g. a heist, on a floating market, about a midwife, with a debt due at dawn."
+    },
+    "a creature that follows them": {
+      "comment": "What a surprise story starts from, e.g. a heist, on a floating market, about a midwife, with a debt due at dawn."
+    },
+    "a cure that costs too much": {
+      "comment": "What a surprise story starts from, e.g. a heist, on a floating market, about a midwife, with a debt due at dawn."
+    },
+    "a death nobody is mourning": {
+      "comment": "What a surprise story starts from, e.g. a heist, on a floating market, about a midwife, with a debt due at dawn."
+    },
+    "a debt collector": {
+      "comment": "What a surprise story starts from, e.g. a heist, on a floating market, about a midwife, with a debt due at dawn."
+    },
+    "a debt due at dawn": {
+      "comment": "What a surprise story starts from, e.g. a heist, on a floating market, about a midwife, with a debt due at dawn."
+    },
+    "a deep-sea diver": {
+      "comment": "What a surprise story starts from, e.g. a heist, on a floating market, about a midwife, with a debt due at dawn."
+    },
+    "a disaster story": {
+      "comment": "What a surprise story starts from, e.g. a heist, on a floating market, about a midwife, with a debt due at dawn."
+    },
+    "a disgraced cook": {
+      "comment": "What a surprise story starts from, e.g. a heist, on a floating market, about a midwife, with a debt due at dawn."
+    },
+    "a door that should stay shut": {
+      "comment": "What a surprise story starts from, e.g. a heist, on a floating market, about a midwife, with a debt due at dawn."
+    },
+    "a failed poet": {
+      "comment": "What a surprise story starts from, e.g. a heist, on a floating market, about a midwife, with a debt due at dawn."
+    },
+    "a fairy tale": {
+      "comment": "What a surprise story starts from, e.g. a heist, on a floating market, about a midwife, with a debt due at dawn."
+    },
+    "a false accusation": {
+      "comment": "What a surprise story starts from, e.g. a heist, on a floating market, about a midwife, with a debt due at dawn."
+    },
+    "a festival about to go wrong": {
+      "comment": "What a surprise story starts from, e.g. a heist, on a floating market, about a midwife, with a debt due at dawn."
+    },
+    "a field medic": {
+      "comment": "What a surprise story starts from, e.g. a heist, on a floating market, about a midwife, with a debt due at dawn."
+    },
+    "a first-contact story": {
+      "comment": "What a surprise story starts from, e.g. a heist, on a floating market, about a midwife, with a debt due at dawn."
+    },
+    "a friend who has stopped writing": {
+      "comment": "What a surprise story starts from, e.g. a heist, on a floating market, about a midwife, with a debt due at dawn."
+    },
+    "a ghost story": {
+      "comment": "What a surprise story starts from, e.g. a heist, on a floating market, about a midwife, with a debt due at dawn."
+    },
+    "a goblin locksmith": {
+      "comment": "What a surprise story starts from, e.g. a heist, on a floating market, about a midwife, with a debt due at dawn."
+    },
+    "a gravedigger": {
+      "comment": "What a surprise story starts from, e.g. a heist, on a floating market, about a midwife, with a debt due at dawn."
+    },
+    "a harvest that has failed": {
+      "comment": "What a surprise story starts from, e.g. a heist, on a floating market, about a midwife, with a debt due at dawn."
+    },
+    "a heist": {
+      "comment": "What a surprise story starts from, e.g. a heist, on a floating market, about a midwife, with a debt due at dawn."
+    },
+    "a horror story": {
+      "comment": "What a surprise story starts from, e.g. a heist, on a floating market, about a midwife, with a debt due at dawn."
+    },
+    "a job that pays far too well": {
+      "comment": "What a surprise story starts from, e.g. a heist, on a floating market, about a midwife, with a debt due at dawn."
+    },
+    "a junior diplomat": {
+      "comment": "What a surprise story starts from, e.g. a heist, on a floating market, about a midwife, with a debt due at dawn."
+    },
+    "a letter meant for someone else": {
+      "comment": "What a surprise story starts from, e.g. a heist, on a floating market, about a midwife, with a debt due at dawn."
+    },
+    "a machine that has woken": {
+      "comment": "What a surprise story starts from, e.g. a heist, on a floating market, about a midwife, with a debt due at dawn."
+    },
+    "a map drawn wrong on purpose": {
+      "comment": "What a surprise story starts from, e.g. a heist, on a floating market, about a midwife, with a debt due at dawn."
+    },
+    "a midwife": {
+      "comment": "What a surprise story starts from, e.g. a heist, on a floating market, about a midwife, with a debt due at dawn."
+    },
+    "a missing child": {
+      "comment": "What a surprise story starts from, e.g. a heist, on a floating market, about a midwife, with a debt due at dawn."
+    },
+    "a monster hunt": {
+      "comment": "What a surprise story starts from, e.g. a heist, on a floating market, about a midwife, with a debt due at dawn."
+    },
+    "a murder mystery": {
+      "comment": "What a surprise story starts from, e.g. a heist, on a floating market, about a midwife, with a debt due at dawn."
+    },
+    "a night-shift janitor": {
+      "comment": "What a surprise story starts from, e.g. a heist, on a floating market, about a midwife, with a debt due at dawn."
+    },
+    "a nun with a past": {
+      "comment": "What a surprise story starts from, e.g. a heist, on a floating market, about a midwife, with a debt due at dawn."
+    },
+    "a pilgrimage": {
+      "comment": "What a surprise story starts from, e.g. a heist, on a floating market, about a midwife, with a debt due at dawn."
+    },
+    "a promise made to the dead": {
+      "comment": "What a surprise story starts from, e.g. a heist, on a floating market, about a midwife, with a debt due at dawn."
+    },
+    "a rescue": {
+      "comment": "What a surprise story starts from, e.g. a heist, on a floating market, about a midwife, with a debt due at dawn."
+    },
+    "a retired general": {
+      "comment": "What a surprise story starts from, e.g. a heist, on a floating market, about a midwife, with a debt due at dawn."
+    },
+    "a revenge story": {
+      "comment": "What a surprise story starts from, e.g. a heist, on a floating market, about a midwife, with a debt due at dawn."
+    },
+    "a rival who was once a friend": {
+      "comment": "What a surprise story starts from, e.g. a heist, on a floating market, about a midwife, with a debt due at dawn."
+    },
+    "a road trip": {
+      "comment": "What a surprise story starts from, e.g. a heist, on a floating market, about a midwife, with a debt due at dawn."
+    },
+    "a robot gardener": {
+      "comment": "What a surprise story starts from, e.g. a heist, on a floating market, about a midwife, with a debt due at dawn."
+    },
+    "a romance": {
+      "comment": "What a surprise story starts from, e.g. a heist, on a floating market, about a midwife, with a debt due at dawn."
+    },
+    "a rookie detective": {
+      "comment": "What a surprise story starts from, e.g. a heist, on a floating market, about a midwife, with a debt due at dawn."
+    },
+    "a runaway heir": {
+      "comment": "What a surprise story starts from, e.g. a heist, on a floating market, about a midwife, with a debt due at dawn."
+    },
+    "a sea voyage": {
+      "comment": "What a surprise story starts from, e.g. a heist, on a floating market, about a midwife, with a debt due at dawn."
+    },
+    "a shepherd": {
+      "comment": "What a surprise story starts from, e.g. a heist, on a floating market, about a midwife, with a debt due at dawn."
+    },
+    "a ship's cat": {
+      "comment": "What a surprise story starts from, e.g. a heist, on a floating market, about a midwife, with a debt due at dawn."
+    },
+    "a slice of life": {
+      "comment": "What a surprise story starts from, e.g. a heist, on a floating market, about a midwife, with a debt due at dawn."
+    },
+    "a smuggler pilot": {
+      "comment": "What a surprise story starts from, e.g. a heist, on a floating market, about a midwife, with a debt due at dawn."
+    },
+    "a spy thriller": {
+      "comment": "What a surprise story starts from, e.g. a heist, on a floating market, about a midwife, with a debt due at dawn."
+    },
+    "a stable hand": {
+      "comment": "What a surprise story starts from, e.g. a heist, on a floating market, about a midwife, with a debt due at dawn."
+    },
+    "a stage magician": {
+      "comment": "What a surprise story starts from, e.g. a heist, on a floating market, about a midwife, with a debt due at dawn."
+    },
+    "a stolen recipe": {
+      "comment": "What a surprise story starts from, e.g. a heist, on a floating market, about a midwife, with a debt due at dawn."
+    },
+    "a storm three days away": {
+      "comment": "What a surprise story starts from, e.g. a heist, on a floating market, about a midwife, with a debt due at dawn."
+    },
+    "a stranger with their face": {
+      "comment": "What a surprise story starts from, e.g. a heist, on a floating market, about a midwife, with a debt due at dawn."
+    },
+    "a street musician": {
+      "comment": "What a surprise story starts from, e.g. a heist, on a floating market, about a midwife, with a debt due at dawn."
+    },
+    "a survival story": {
+      "comment": "What a surprise story starts from, e.g. a heist, on a floating market, about a midwife, with a debt due at dawn."
+    },
+    "a tax inspector": {
+      "comment": "What a surprise story starts from, e.g. a heist, on a floating market, about a midwife, with a debt due at dawn."
+    },
+    "a translator": {
+      "comment": "What a surprise story starts from, e.g. a heist, on a floating market, about a midwife, with a debt due at dawn."
+    },
+    "a village witch": {
+      "comment": "What a surprise story starts from, e.g. a heist, on a floating market, about a midwife, with a debt due at dawn."
+    },
+    "a war orphan": {
+      "comment": "What a surprise story starts from, e.g. a heist, on a floating market, about a midwife, with a debt due at dawn."
+    },
+    "a war story": {
+      "comment": "What a surprise story starts from, e.g. a heist, on a floating market, about a midwife, with a debt due at dawn."
+    },
+    "a wedding that must not happen": {
+      "comment": "What a surprise story starts from, e.g. a heist, on a floating market, about a midwife, with a debt due at dawn."
+    },
+    "a western": {
+      "comment": "What a surprise story starts from, e.g. a heist, on a floating market, about a midwife, with a debt due at dawn."
+    },
+    "a young cartographer": {
+      "comment": "What a surprise story starts from, e.g. a heist, on a floating market, about a midwife, with a debt due at dawn."
+    },
+    "an ageing prizefighter": {
+      "comment": "What a surprise story starts from, e.g. a heist, on a floating market, about a midwife, with a debt due at dawn."
+    },
+    "an apprentice alchemist": {
+      "comment": "What a surprise story starts from, e.g. a heist, on a floating market, about a midwife, with a debt due at dawn."
+    },
+    "an expedition": {
+      "comment": "What a surprise story starts from, e.g. a heist, on a floating market, about a midwife, with a debt due at dawn."
+    },
+    "an inheritance with a catch": {
+      "comment": "What a surprise story starts from, e.g. a heist, on a floating market, about a midwife, with a debt due at dawn."
+    },
+    "an order they cannot obey": {
+      "comment": "What a surprise story starts from, e.g. a heist, on a floating market, about a midwife, with a debt due at dawn."
+    },
+    "an underdog sports story": {
+      "comment": "What a surprise story starts from, e.g. a heist, on a floating market, about a midwife, with a debt due at dawn."
+    },
+    "deadly": {
+      "comment": "Harm no die fits, after what it was, e.g. The drop to the street: deadly."
+    },
+    "harm %@": {
+      "comment": "The harm rolled, after what did it, e.g. An arrow from the dark: harm 6."
+    },
+    "harm %@ = %lld": {
+      "comment": "The harm rolled, less what met it, e.g. An arrow from the dark: harm 6 − 3 (Mail) = 3."
+    },
+    "harm %@, so none": {
+      "comment": "Harm that was all stopped, e.g. An arrow from the dark: harm 2 − 3 (Mail), so none."
+    },
+    "in a 1920s jazz city": {
+      "comment": "What a surprise story starts from, e.g. a heist, on a floating market, about a midwife, with a debt due at dawn."
+    },
+    "in a Victorian hospital": {
+      "comment": "What a surprise story starts from, e.g. a heist, on a floating market, about a midwife, with a debt due at dawn."
+    },
+    "in a bronze-age river kingdom": {
+      "comment": "What a surprise story starts from, e.g. a heist, on a floating market, about a midwife, with a debt due at dawn."
+    },
+    "in a cyberpunk night market": {
+      "comment": "What a surprise story starts from, e.g. a heist, on a floating market, about a midwife, with a debt due at dawn."
+    },
+    "in a deep-sea research habitat": {
+      "comment": "What a surprise story starts from, e.g. a heist, on a floating market, about a midwife, with a debt due at dawn."
+    },
+    "in a desert caravan town": {
+      "comment": "What a surprise story starts from, e.g. a heist, on a floating market, about a midwife, with a debt due at dawn."
+    },
+    "in a dream that keeps shifting": {
+      "comment": "What a surprise story starts from, e.g. a heist, on a floating market, about a midwife, with a debt due at dawn."
+    },
+    "in a farm commune after the fall": {
+      "comment": "What a surprise story starts from, e.g. a heist, on a floating market, about a midwife, with a debt due at dawn."
+    },
+    "in a flooded megacity": {
+      "comment": "What a surprise story starts from, e.g. a heist, on a floating market, about a midwife, with a debt due at dawn."
+    },
+    "in a frontier mining camp": {
+      "comment": "What a surprise story starts from, e.g. a heist, on a floating market, about a midwife, with a debt due at dawn."
+    },
+    "in a giant's abandoned house": {
+      "comment": "What a surprise story starts from, e.g. a heist, on a floating market, about a midwife, with a debt due at dawn."
+    },
+    "in a grand hotel's kitchens": {
+      "comment": "What a surprise story starts from, e.g. a heist, on a floating market, about a midwife, with a debt due at dawn."
+    },
+    "in a jungle of ruined temples": {
+      "comment": "What a surprise story starts from, e.g. a heist, on a floating market, about a midwife, with a debt due at dawn."
+    },
+    "in a medieval plague year": {
+      "comment": "What a surprise story starts from, e.g. a heist, on a floating market, about a midwife, with a debt due at dawn."
+    },
+    "in a mountain monastery": {
+      "comment": "What a surprise story starts from, e.g. a heist, on a floating market, about a midwife, with a debt due at dawn."
+    },
+    "in a present-day small town": {
+      "comment": "What a surprise story starts from, e.g. a heist, on a floating market, about a midwife, with a debt due at dawn."
+    },
+    "in a samurai-era castle town": {
+      "comment": "What a surprise story starts from, e.g. a heist, on a floating market, about a midwife, with a debt due at dawn."
+    },
+    "in a stone-age valley": {
+      "comment": "What a surprise story starts from, e.g. a heist, on a floating market, about a midwife, with a debt due at dawn."
+    },
+    "in a suburban high school": {
+      "comment": "What a surprise story starts from, e.g. a heist, on a floating market, about a midwife, with a debt due at dawn."
+    },
+    "in a swamp of talking animals": {
+      "comment": "What a surprise story starts from, e.g. a heist, on a floating market, about a midwife, with a debt due at dawn."
+    },
+    "in a walled city of mages": {
+      "comment": "What a surprise story starts from, e.g. a heist, on a floating market, about a midwife, with a debt due at dawn."
+    },
+    "on a dwarven deep road": {
+      "comment": "What a surprise story starts from, e.g. a heist, on a floating market, about a midwife, with a debt due at dawn."
+    },
+    "on a floating market": {
+      "comment": "What a surprise story starts from, e.g. a heist, on a floating market, about a midwife, with a debt due at dawn."
+    },
+    "on a generation starship": {
+      "comment": "What a surprise story starts from, e.g. a heist, on a floating market, about a midwife, with a debt due at dawn."
+    },
+    "on a half-terraformed moon": {
+      "comment": "What a surprise story starts from, e.g. a heist, on a floating market, about a midwife, with a debt due at dawn."
+    },
+    "on a pirate archipelago": {
+      "comment": "What a surprise story starts from, e.g. a heist, on a floating market, about a midwife, with a debt due at dawn."
+    },
+    "on a traveling circus train": {
+      "comment": "What a surprise story starts from, e.g. a heist, on a floating market, about a midwife, with a debt due at dawn."
+    },
+    "on an orbital shipyard": {
+      "comment": "What a surprise story starts from, e.g. a heist, on a floating market, about a midwife, with a debt due at dawn."
+    },
+    "on the steppe among horse clans": {
+      "comment": "What a surprise story starts from, e.g. a heist, on a floating market, about a midwife, with a debt due at dawn."
+    },
+    "under the polar ice": {
+      "comment": "What a surprise story starts from, e.g. a heist, on a floating market, about a midwife, with a debt due at dawn."
+    },
+    "Rename": {},
+    "Rename story": {},
+    "Name": {
+      "comment": "The box for a story's new name."
+    },
+    "Save": {
+      "comment": "The button that keeps a story's new name."
+    },
+    "How this works": {
+      "comment": "The button and title of the screen that says what the character screen shows."
+    },
+    "Some abilities draw on a pool. It comes back in its own way, and grows as the story earns it.": {},
+    "A number is added to the die when a roll leans on that skill. It rises and falls with the story. To work on a weakness, say how you practice, or find a teacher.": {}
   },
   "version": "1.0"
 }

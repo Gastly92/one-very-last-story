@@ -15,6 +15,7 @@ extension TurnRunner {
         Stage(
           action: request.action,
           effects: request.cost
+            + request.leaving(on: staged)
         ),
         turn,
         save,
@@ -89,14 +90,13 @@ extension TurnRunner {
     return drafted
   }
 
-  /// The turn with `request` rolled, a die
-  /// for each who tries (its cost, if any,
-  /// staged with it), or `nil` if it was
-  /// already rolled. The narrator's view of
-  /// the play is the turn's first, given
-  /// before any die. Its cost is
-  /// always paid: changes staged for the
-  /// same action don't stand in for it.
+  /// The turn with `request` rolled
+  /// (`dice`), its cost, if any, staged with
+  /// it, and what was shot or thrown come
+  /// down, or
+  /// `nil` if it was already rolled. Its
+  /// cost is always paid: changes staged for
+  /// the same action don't stand in for it.
   private func rolling(
     _ request: Request,
     _ pending: Pending,
@@ -110,44 +110,65 @@ extension TurnRunner {
     )
     let backed = try request.tries
       .map(staged.backing)
-    let play = pending.play(
-      or: request.play
-    )
-    var next = pending
     let cost = request.cost
     if !cost.isEmpty {
       try pending.check(
         on: save, taking: cost
       )
-      _ = try staged.taking(
-        cost, for: "the cost of `roll`"
-      )
+    }
+    let paid = try staged.taking(
+      cost, for: "the cost of `roll`"
+    )
+    var rolls = dice(
+      request, backed, pending
+    )
+    let landed = paid.landing(
+      request, rolls, cast: cast
+    )
+    rolls[0].broke = landed.broken
+    var next = pending
+    next.rolls += rolls
+    if !cost.isEmpty {
       next.stages.append(
         Stage(
           action: action,
-          effects: cost,
+          effects: cost + landed.effects,
           isCost: true
         )
       )
     }
-    for (attempt, backing) in zip(
-      request.tries, backed
-    ) {
-      next.rolls.append(
+    return next
+  }
+
+  /// A die for each who tries `request`,
+  /// with the skill each leans on
+  /// (`backed`). The narrator's view of the
+  /// play is the turn's first, given before
+  /// any die.
+  private func dice(
+    _ request: Request,
+    _ backed: [
+      (who: String?, skill: Trait?)
+    ],
+    _ pending: Pending
+  ) -> [Roll] {
+    let play = pending.play(
+      or: request.play
+    )
+    return zip(request.tries, backed)
+      .map { attempt, backing in
         Roll(
-          action: action,
+          action: request.action,
           label: attempt.label,
           target: request.target,
           result: roll(),
-          after: next.told.count,
+          after: pending.told.count,
           who: backing.who,
           strength: backing.skill?.name,
           bonus: backing.skill?.bonus,
           play: play == 0 ? nil : play
         )
-      )
-    }
-    return next
+      }
   }
 
   /// The turn with `effects` staged for

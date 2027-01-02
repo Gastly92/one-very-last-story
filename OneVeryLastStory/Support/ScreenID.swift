@@ -31,7 +31,7 @@ enum ScreenID: String, CaseIterable,
   case campaignSignedOutPending
   case campaignPlanNotice
   case character, characterSeeking
-  case skills, journal, journalWriting
+  case help, journal, journalWriting
   case style, turns
   case settings, settingsSignedIn
   case settingsSignInFailed

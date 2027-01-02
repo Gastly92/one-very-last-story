@@ -32,7 +32,7 @@ final class SearchTests: XCTestCase {
       telling: Telling()
     )
     let shown = save.story.map(\.text)
-      + save.rolls.map(\.detail)
+      + save.rolls.compactMap(\.card.detail)
       + save.log.flatMap(\.effects)
         .map(\.receipt)
       + save.journal.map(\.note)
@@ -109,7 +109,7 @@ final class SearchTests: XCTestCase {
         + "found brass key"
     )
     XCTAssertEqual(
-      second.rolls[0].detail,
+      second.rolls[0].card.detail,
       "Rolled 10: found brass key"
     )
     XCTAssertEqual(
@@ -144,7 +144,7 @@ final class SearchTests: XCTestCase {
       )
       lines.append(
         save.log[0].rolls[0].summary
-          + save.rolls[0].detail
+          + (save.rolls[0].card.detail ?? "")
       )
       XCTAssertFalse(
         known(save).names("brass key")
@@ -180,14 +180,15 @@ final class SearchTests: XCTestCase {
       )
       let roll = save.log[0].rolls[0]
       XCTAssertEqual(roll.worked, die > 11)
-      XCTAssertEqual(
-        roll.summary,
-        "Go through the coat: rolled "
-          + "\(die), \(end)"
+      XCTAssertTrue(
+        roll.summary.hasSuffix(
+          ": rolled \(die), \(end)"
+        )
       )
       XCTAssertEqual(
-        save.rolls[0].detail,
-        "Rolled \(die), \(end)"
+        save.rolls[0].card.detail,
+        "Rolled \(die), " + end
+          .replacing(": failure", with: "")
       )
     }
     let empty = try await kit.play(
@@ -198,7 +199,7 @@ final class SearchTests: XCTestCase {
     )
     let line = empty.log[0].rolls[0].summary
     XCTAssertEqual(
-      empty.rolls[0].detail,
+      empty.rolls[0].card.detail,
       "Rolled 12, needed 2: unnoticed, "
         + "nothing found"
     )

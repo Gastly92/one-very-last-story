@@ -142,12 +142,14 @@ extension ChatGPT {
     Fights end fast. Anyone may flee, \
     yield or bargain when it goes badly, \
     and most do. Someone with nothing left \
-    in any layer is out of the fight: \
-    tell how, dead or not, as the story \
-    has it (only the character's life is \
-    the judge's). When the player's plan \
-    has left a foe no defense at all \
-    (unseen, unhurried, sure of it), \
+    in any layer is out of the fight: the \
+    app's line says dead or down, by what \
+    the blow was marked (`mortal`), and \
+    you tell how (only the character's \
+    life is the judge's). When the \
+    player's plan has left a foe no \
+    defense at all (unseen, unhurried, \
+    sure of it), \
     don't wear them down: end it with one \
     blow marked `deadly`. The same can \
     happen to the character, but only \

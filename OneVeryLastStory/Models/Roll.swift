@@ -41,6 +41,9 @@ struct Roll: Codable, Equatable, Sendable {
   /// (since 0.17.0); `result` is then the
   /// character's number, with no target.
   var game: Draw?
+  /// What broke of what was shot or thrown
+  /// with it (since 0.19.0).
+  var broke: Stack?
 
   /// The die with all that's added.
   var total: Int {
@@ -146,6 +149,23 @@ extension Roll {
   }
 }
 
+extension Roll {
+  /// E.g. "Broken: Arrow ×2".
+  var loss: String? {
+    broke.map { stack in
+      String(
+        localized: "Broken: \(stack.told)"
+      )
+    }
+  }
+
+  /// What the narrator is told of it.
+  var report: String {
+    [summary, loss].compactMap(\.self)
+      .joined(separator: ". ")
+  }
+}
+
 /// A roll for the dice history.
 struct RollRow: Identifiable, Equatable {
   let turn: Int
@@ -168,26 +188,11 @@ struct RollRow: Identifiable, Equatable {
     )
   }
 
-  /// E.g. "Rolled 14, needed 10: success".
-  var detail: String {
-    let sum = roll.sum
-    let target = roll.target
-    if let game = roll.game {
-      return roll.noted(game)
-    }
-    if roll.passed,
-      let search = roll.search {
-      return roll.noted(search)
-    }
-    return roll.passed
-      ? String(localized: """
-        Rolled \(sum), needed \(target): \
-        success
-        """)
-      : String(localized: """
-        Rolled \(sum), needed \(target): \
-        failure
-        """)
+  /// The roll's card, by that title.
+  var card: Card {
+    var named = roll.card
+    named.title = title
+    return named
   }
 }
 
@@ -219,6 +224,9 @@ struct Request: Equatable, Sendable {
   let tries: [Try]
   var play = 0
   var cost: [Effect] = []
+  /// Where what's shot or thrown with it
+  /// comes down (since 0.19.0).
+  var landing: Landing?
 }
 
 extension Request {
