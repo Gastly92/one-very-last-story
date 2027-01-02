@@ -92,6 +92,48 @@ unless it says so.
    typical check 5 (19 and 4 on build
    25).
 
+9. **Time between turns.** "I find myself
+   reading and sorting through inventory,
+   and it's lots of fun! So there's a lot
+   of dead time it seems between turns."
+   The background work starts as soon as
+   a turn ends. No change proposed: more
+   of it would use more of the plan.
+10. **An error.** A suggestion stopped
+   with an error once; discarded, and the
+   next turns worked. "Is it worth adding
+   some more debug info while the app is
+   still in development? Maybe something
+   to export that you could look at?" The
+   cause isn't known: a discarded turn
+   leaves no trace, and the Turns screen
+   doesn't count it. A suggestion is sent
+   the same way as typed text. Proposed:
+   keep each failed or discarded turn's
+   code and refused steps, and share a
+   report of the story from the Turns
+   screen, with no sign-in in it. It
+   holds the story and its secrets, so it
+   never goes in the repo, and the
+   privacy page says what it is.
+11. **Home and storage.** "I made my
+   character 'go home' and found myself
+   there." "Does that also mean I can
+   generate extra inventory for myself
+   that way?" "'home' might be a good
+   place to be able to store inventory
+   items safely." Things can be left in a
+   place's spot already, but two things
+   are missing: the app keeps the 24
+   places last made that were visited and
+   forgets older ones with what's in
+   them, and no screen shows what was
+   left where. Proposed: first, never
+   forget a place that holds the
+   player's things; then storage as a
+   step of its own, with a list of what's
+   stored where.
+
 Seen in a screenshot, not asked for: a
 look round's line runs whole sentences
 together ("found A strip of pink tape
