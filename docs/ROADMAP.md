@@ -778,7 +778,10 @@ As of 2026-12-19:
   text, what runs out says how long it
   lasts, and the Turns screen counts the
   tries that stopped and shares a report.
-  Not uploaded.
+  Uploaded 2027-01-02 as
+  `v0.18.0-build27`; its
+  [feedback](FEEDBACK.md) is agreed:
+  0.18.1, then 0.19.0.
 
 ### Next (proposed order)
 
