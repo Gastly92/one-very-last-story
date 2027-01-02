@@ -12,7 +12,7 @@ struct Secret: Codable, Equatable, Sendable {
   static let hint = 5
 
   /// What it is, with where they keep it.
-  let stack: Stack
+  var stack: Stack
   /// What a search of them must reach.
   let target: Int
   /// Who in a crowd has it, counted from 0

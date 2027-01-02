@@ -71,7 +71,7 @@ struct SearchCall: Codable {
 struct ToolThing: Decodable {
   private enum CodingKeys: String,
     CodingKey {
-    case hidden, one, die, sign
+    case hidden, one, trap, die, sign
   }
 
   let stack: Stack
@@ -87,6 +87,10 @@ struct ToolThing: Decodable {
     let target: Int? = try keys.maybe(
       .hidden
     )
+    // It fills in `die` for a loaf of bread
+    // too, so only what it calls a trap is.
+    let isTrap = try keys.maybe(.trap)
+      ?? false
     let die: Int? = try keys.maybe(.die)
     let sign: String? = try keys.maybe(.sign)
     let isOne = try keys.maybe(.one) ?? false
@@ -96,7 +100,7 @@ struct ToolThing: Decodable {
         stack: thing,
         target: $0.held(to: Secret.bounds),
         holder: isOne ? 0 : nil,
-        die: Dice.size(die),
+        die: isTrap ? Dice.size(die) : nil,
         sign: sign?.filled(Detail.noteLength)
       )
     }

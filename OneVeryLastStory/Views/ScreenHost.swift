@@ -19,6 +19,8 @@ struct ScreenHost: View {
   /// the narrator. A jump swaps in the
   /// new screen's own.
   @State private var chatGPT: ChatGPTAccount
+  /// Every story's turns.
+  @State private var desk: Desk
   /// For UI tests: hidden buttons, one a
   /// screen, that show it afresh without
   /// relaunching the app (`screenJumps`,
@@ -37,12 +39,18 @@ struct ScreenHost: View {
     _screen = State(initialValue: screen)
     self.defaults = defaults
     _chatGPT = State(initialValue: chatGPT)
+    _desk = State(
+      initialValue: Desk(
+        for: screen, defaults: defaults
+      )
+    )
     self.jumpable = jumpable
   }
 
   var body: some View {
     page
       .environment(\.chatGPT, chatGPT)
+      .environment(desk)
       .screenJumps(
         jumpable,
         screen: $screen
@@ -53,13 +61,17 @@ struct ScreenHost: View {
           for: target
         )
         chatGPT = target.account()
+        desk = Desk(
+          for: target, defaults: defaults
+        )
       }
   }
 
   @ViewBuilder
   private var page: some View {
     switch screen {
-    case .campaigns, .campaignsEmpty:
+    case .campaigns, .campaignsEmpty,
+      .campaignsWriting:
       CampaignListView(
         defaults: defaults,
         account: chatGPT
@@ -82,9 +94,7 @@ struct ScreenHost: View {
         FirstCampaign {
           CampaignView(
             campaign: $0,
-            defaults: defaults,
-            problem: screen.problem,
-            playing: screen.isPlaying
+            defaults: defaults
           )
         }
       }
@@ -104,7 +114,7 @@ struct ScreenHost: View {
           }
         }
       }
-    case .journal:
+    case .journal, .journalWriting:
       NavigationStack {
         FirstCampaign { campaign in
           if let save = campaign.save {

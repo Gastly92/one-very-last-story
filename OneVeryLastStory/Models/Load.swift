@@ -167,10 +167,11 @@ extension Stack {
   }
 
   /// The stack as kept from a model's
-  /// list: its details trimmed and
-  /// bounded.
+  /// list: its name without stray words,
+  /// its details trimmed and bounded.
   var tidy: Self {
     var next = self
+    next.item = item.spoken
     let safe = detail.kept
     next.note = safe.note
     next.weight = safe.weight

@@ -61,6 +61,9 @@ struct ModelNarrator: Narrator {
         )
       }
     }
+    // Given up on, it just ends: that's no
+    // answer.
+    try Task.checkCancellation()
     return .finish(
       Ending(
         text: [],

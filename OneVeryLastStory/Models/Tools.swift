@@ -342,7 +342,7 @@ struct ToolEffect: Codable {
 
   /// The change to the character.
   private func own() throws -> Effect {
-    switch (kind, item, amount) {
+    switch (kind, item?.spoken, amount) {
     case let ("add", item?, count?):
       .add(item: item, count: count)
     case let ("use", item?, count?):

@@ -258,6 +258,7 @@ struct PitchView: View {
       defaults: defaults,
       style: style
     ) { step = $0 }
+    let release = Stay.begin()
     Task {
       problem = await Opening.write(
         pitch,
@@ -272,6 +273,7 @@ struct PitchView: View {
         begin($0)
       }
       writing = false
+      release()
     }
   }
 }

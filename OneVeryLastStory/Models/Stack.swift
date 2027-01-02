@@ -12,7 +12,7 @@ struct Stack: Codable, Equatable,
 
   /// A `Gear` raw value, or the narrator's
   /// own name for the item.
-  let item: String
+  var item: String
   var count: Int
   /// Where it is, as the story tells it,
   /// if it's out of the pack: "in your

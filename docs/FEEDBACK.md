@@ -18,7 +18,23 @@ end), then 0.19.0 for how it looks (1, 2
 and 5 to 8). A player's report never goes
 in this repo, which is public, nor do
 details of their story: only the app's
-faults are noted here.
+faults are noted here. Built in 0.18.1:
+3, 4 and 9 to 13, and the faults at the
+end. How:
+- A turn belongs to the app, not its
+  screen (`Desk`, `LiveTurn`): it goes on
+  while the player looks elsewhere, each
+  story has its own, and each keeps what
+  was typed.
+- A lost connection, or two minutes with
+  nothing heard, is tried again by itself,
+  twice at most, from the last saved step.
+  Away from the app, it waits for the
+  return. A turn cut off as the app closed
+  goes on, once, when its story opens.
+- The story, its other screens and the
+  list say what a turn is waiting for, and
+  the report has it too.
 
 1. **Rename a story.** Proposed: Rename
    next to Delete, on a long press in

@@ -206,12 +206,20 @@ enum Power: Codable, Equatable, Sendable {
 
 extension String {
   /// Trimmed, and cut to `length`
-  /// characters.
+  /// characters, after a whole word if
+  /// there's one.
   func cut(to length: Int) -> String {
     let trimmed = trimmingCharacters(
       in: .whitespacesAndNewlines
     )
-    return String(trimmed.prefix(length))
+    let kept = trimmed.prefix(length)
+    let rest = trimmed.dropFirst(length)
+    guard rest.first?.isWhitespace == false,
+      let end = kept.lastIndex(
+        where: \.isWhitespace
+      )
+    else { return String(kept) }
+    return String(kept[..<end])
   }
 }
 

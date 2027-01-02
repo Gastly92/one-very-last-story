@@ -12,6 +12,8 @@ import SwiftUI
 /// that ChatGPT plays on their plan.
 /// The story is written out as it's told,
 /// and each roll shows once it's saved.
+/// Turns belong to the app (`LiveTurn`), so
+/// one goes on when this screen closes.
 /// Each step of a turn is saved as it
 /// happens; an unfinished turn can be
 /// finished, or dropped if nothing was
@@ -26,18 +28,14 @@ struct CampaignView: View {
   private var context
   @Environment(\.chatGPT)
   private var chatGPT
+  @Environment(Desk.self)
+  private var desk
   @Environment(\.defaultMinListRowHeight)
   private var minRow
   @AppStorage private var count: Int
   /// Whether the plan notice was read (see
   /// `Narrators.needsNotice`).
   @AppStorage private var told: Bool
-  @State private var draft = ""
-  @State private var busy: Bool
-  @State private var problem: TurnProblem?
-  @State private var telling = Telling()
-  /// The Keeper's work between turns.
-  @State private var stage = Backstage()
   /// The screen open from the toolbar.
   @State private var page: ToolbarPage?
   /// Whether the story's end is in view.
@@ -48,13 +46,9 @@ struct CampaignView: View {
   /// `Narrators`).
   private let defaults: UserDefaults
 
-  /// `playing`: a turn is being played (for
-  /// screenshots of one).
   init(
     campaign: Campaign,
-    defaults: UserDefaults,
-    problem: TurnProblem? = nil,
-    playing: Bool = false
+    defaults: UserDefaults
   ) {
     self.campaign = campaign
     _count = AppStorage(
@@ -67,8 +61,6 @@ struct CampaignView: View {
       Narrators.noticeKey,
       store: defaults
     )
-    _problem = State(initialValue: problem)
-    _busy = State(initialValue: playing)
     self.defaults = defaults
   }
 
@@ -81,13 +73,24 @@ struct CampaignView: View {
       }
     }
     .navigationTitle(campaign.title)
+    .task(id: isReady) {
+      if isReady {
+        play.reopen(with: runner)
+      }
+    }
+  }
+
+  /// The story's turn, which goes on when
+  /// this screen closes.
+  private var play: LiveTurn {
+    desk.turn(of: campaign)
   }
 
   private func playing(
     _ save: Save
   ) -> some View {
     let lines = save.story(
-      writing: telling.words
+      writing: play.telling.words
     )
     let ideas = shown(save)
     return ScrollViewReader { proxy in
@@ -141,7 +144,7 @@ struct CampaignView: View {
         CrossroadsView(
           roads: roads, choose: take
         )
-        .disabled(busy)
+        .disabled(play.isBusy)
       }
       StoryEnd(isShown: $isAtEnd)
     }
@@ -164,13 +167,13 @@ struct CampaignView: View {
             Button(
               "Edit", systemImage: "pencil"
             ) {
-              draft = idea
+              play.draft = idea
             }
           }
           .frame(minHeight: rowHeight)
       }
     }
-    .disabled(busy)
+    .disabled(play.isBusy)
   }
 
   /// Pinned under the story: a problem, if
@@ -181,11 +184,11 @@ struct CampaignView: View {
     _ save: Save
   ) -> some View {
     VStack(spacing: 0) {
-      if let problem {
+      if let problem = play.problem {
         TurnNotice(problem: problem)
       }
-      if busy, save.pending != nil {
-        writing
+      if play.isBusy {
+        WritingBar(play: play)
       } else if save.pending != nil
         || !save.isOver
         || save.waiting != nil && !isReady {
@@ -198,13 +201,14 @@ struct CampaignView: View {
     _ prompt: LocalizedStringKey,
     _ save: Save
   ) -> some View {
-    TurnBox(
+    @Bindable var play = play
+    return TurnBox(
       prompt: prompt,
-      text: $draft,
-      canSend: save.canSend(draft),
-      send: send
-    )
-    .disabled(busy)
+      text: $play.draft,
+      canSend: save.canSend(play.draft)
+    ) {
+      play.send(with: runner)
+    }
   }
 
   /// The reviewer's question, and the box
@@ -232,22 +236,10 @@ struct CampaignView: View {
     page = next
   }
 
-  /// Sends the box: a turn, or the answer
-  /// to the reviewer's question.
-  private func send() {
-    let text = draft
-    run {
-      try await runner.submit(
-        text, in: campaign
-      )
-      draft = ""
-    }
-  }
-
   /// Plays a suggestion as it is.
   private func pick(_ idea: String) {
     run {
-      try await runner.submit(
+      try await $0.submit(
         idea, in: campaign
       )
     }
@@ -257,47 +249,35 @@ struct CampaignView: View {
   /// chose.
   private func take(_ path: Path) {
     run {
-      try await runner.choose(
+      try await $0.choose(
         path, in: campaign
       )
     }
   }
 
   private func resume() {
-    run { try await runner.resume(campaign) }
+    play.resume(with: runner)
   }
 
   private func discard() {
-    run { try runner.discard(campaign) }
+    play.discard(with: runner)
   }
 
-  /// Runs a turn's work, showing a problem
-  /// if it fails.
+  /// Plays a turn's work.
   private func run(
-    _ work: @escaping @MainActor ()
-      async throws -> Void
+    _ work: @escaping @MainActor (
+      TurnRunner
+    ) async throws -> Void
   ) {
-    busy = true
-    Task {
-      problem = await stage.run(
-        work, with: runner, in: campaign
-      )
-      busy = false
-    }
+    let runner = runner
+    play.run(
+      { try await work(runner) },
+      with: runner
+    )
   }
 }
 
 private extension CampaignView {
-  /// While a turn plays, written out above.
-  var writing: some View {
-    Text("The narrator is writing…")
-      .foregroundStyle(.secondary)
-      .wrapsText()
-      .padding()
-      .fullWidth()
-      .background(.bar)
-  }
-
   /// The player's next step: signing in,
   /// reading the plan notice, finishing an
   /// unfinished turn, answering the
@@ -309,7 +289,6 @@ private extension CampaignView {
         pending: save.pending,
         discard: discard
       )
-      .disabled(busy)
     } else if needsNotice {
       PlanNotice {
         Narrators.agree(defaults)
@@ -322,7 +301,6 @@ private extension CampaignView {
         resume: resume,
         discard: discard
       )
-      .disabled(busy)
     } else if let question = save.pending?
       .question {
       asking(question, save)
@@ -391,7 +369,7 @@ private extension CampaignView {
         access: chatGPT, defaults: defaults
       ),
       store: context,
-      telling: telling,
+      telling: play.telling,
       prank: Dice.d20
     )
   }

@@ -16,14 +16,17 @@ struct ToolbarPageView: View {
     switch page {
     case .character:
       CharacterView(save: save)
+        .showsWriting(campaign)
     case .skills:
       SkillsView(save: save)
+        .showsWriting(campaign)
     case .journal:
       JournalView(save: save, in: campaign)
     case .style:
       StyleView(save: save) {
         campaign.restyle($0)
       }
+      .showsWriting(campaign)
     }
   }
 

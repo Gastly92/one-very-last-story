@@ -15,6 +15,7 @@
 CampaignListView.swift
   CampaignView(
   campaign: $0, defaults: defaults
+  desk.close(campaign)
   context.delete(campaign)
   pitching = true
   NavigationStack {
@@ -45,6 +46,7 @@ PitchView.swift
   defaults: defaults,
   style: style
   ) { step = $0 }
+  let release = Stay.begin()
   Task {
   problem = await Opening.write(
   pitch,
@@ -56,6 +58,7 @@ PitchView.swift
   context.insert($0)
   begin($0)
   writing = false
+  release()
 
 # Taps: the jump buttons scroll the story
 # (UI test).
@@ -101,40 +104,28 @@ ScreenHost.swift
 # box; a toolbar button opens its screen
 # with the keyboard put away (UI tests).
 CampaignView.swift
-  draft = idea
+  play.draft = idea
   ToolbarPageView(
   page: $0, save: save, in: campaign
+  play.send(with: runner)
   private func open(_ next: ToolbarPage) {
   Keyboard.dismiss()
   page = next
-  var runner: TurnRunner {
-  TurnRunner(
-  narrator: Narrators.make(
-  access: chatGPT, defaults: defaults
-  reviewer: Narrators.reviewer(
-  store: context,
-  telling: telling,
-  prank: Dice.d20
-  private func send() {
-  let text = draft
-  run {
-  try await runner.submit(
-  text, in: campaign
-  draft = ""
   private func pick(_ idea: String) {
+  run {
+  try await $0.submit(
   idea, in: campaign
   private func take(_ path: Path) {
-  try await runner.choose(
+  try await $0.choose(
   path, in: campaign
   private func resume() {
-  run { try await runner.resume(campaign) }
+  play.resume(with: runner)
   private func discard() {
-  run { try runner.discard(campaign) }
-  busy = true
-  Task {
-  problem = await stage.run(
-  work, with: runner, in: campaign
-  busy = false
+  play.discard(with: runner)
+  let runner = runner
+  play.run(
+  { try await work(runner) },
+  with: runner
 
 # Taps: a choice after a death, and the
 # question before the end (UI tests).
@@ -161,6 +152,7 @@ ToolbarPage.swift
   case .style:
   StyleView(save: save) {
   campaign.restyle($0)
+  .showsWriting(campaign)
   self.page = page
   self.save = save
   self.campaign = campaign

@@ -48,6 +48,7 @@ struct JournalView: View {
       }
     }
     .navigationTitle("Journal")
+    .showsWriting(campaign)
   }
 
   /// The quests, by how they stand.

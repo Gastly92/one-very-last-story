@@ -31,6 +31,19 @@ final class Telling {
 }
 
 extension String {
+  /// A name without what now and then leaks
+  /// into a model's words: from the first
+  /// word with an underscore on.
+  var spoken: String {
+    let words = split(separator: " ")
+    let good = words.prefix {
+      !$0.contains("_")
+    }
+    return good.isEmpty
+      || good.count == words.count
+      ? self : good.joined(separator: " ")
+  }
+
   /// The text with no marks for bold or
   /// italics, which the story doesn't draw.
   var unmarked: String {

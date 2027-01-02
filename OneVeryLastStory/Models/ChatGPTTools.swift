@@ -139,6 +139,9 @@ extension ChatGPT {
     "properties": {
     "suggestions": {"type": "array",
     "maxItems": 4,
+    "description": "always four different \
+    things the player might do next, \
+    unless you're told to give none.",
     "items": {"type": "string"}},
     "summary": {"type": "string",
     "description": "the turn in a \
