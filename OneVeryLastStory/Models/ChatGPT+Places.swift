@@ -29,7 +29,8 @@ extension ChatGPT {
     whoever takes it, in one `change`, \
     one spot in each; to leave it there, \
     the other way round, `use` from who has \
-    it and `add` to the spot. With no spot \
+    it and `add` to the spot in the same \
+    `change`. With no spot \
     that fits, the place's own name will do \
     as `who`. A place or a spot is never \
     someone: don't `join` or `enter` it. \

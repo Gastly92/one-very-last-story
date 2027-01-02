@@ -381,8 +381,12 @@ struct Pending: Codable, Equatable,
   /// Every staged change, in order, the
   /// sheets made, then the harm rolled.
   var effects: [Effect] {
-    stages.flatMap(\.effects)
-      + made.map(Effect.sheet)
+    stages.flatMap(\.effects) + closing
+  }
+
+  /// What comes after the staged changes.
+  var closing: [Effect] {
+    made.map(Effect.sheet)
       + (toll?.effects ?? [])
   }
 }

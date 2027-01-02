@@ -89,6 +89,22 @@ final class PlainTextTests: XCTestCase {
         roll.search.map(roll.noted),
         "R" + end
       )
+      // With something found as well.
+      var lucky = roll
+      lucky.search?.found = [
+        Stack(item: "key", count: 1),
+      ]
+      let found = needed.isEmpty
+        ? ":" : needed + ","
+      let both = "olled 9\(found) found "
+        + "key. A thread. Wet wax."
+      XCTAssertEqual(
+        lucky.summary, "Look: r" + both
+      )
+      XCTAssertEqual(
+        lucky.search.map(lucky.noted),
+        "R" + both
+      )
     }
   }
 }

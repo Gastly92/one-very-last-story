@@ -52,6 +52,9 @@
     "%@ −%lld": {
       "comment": "An item used or a pool spent, e.g. Arrow −1."
     },
+    "%@. %@": {
+      "comment": "A search's line in the story or the journal that found things and noticed something: the line for the things, then what was noticed, in sentences, e.g. Look: rolled 9: found brass key. The dust is disturbed."
+    },
     "%@: %@": {
       "comment": "An item the story moved, or a need it met, e.g. Dagger: in your hand; Hunger: Well fed."
     },

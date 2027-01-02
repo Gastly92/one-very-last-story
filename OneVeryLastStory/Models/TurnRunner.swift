@@ -301,7 +301,7 @@ struct TurnRunner {
     as outcome: Mark.Outcome
   ) throws {
     var next = try save.hearing(pending)
-      .applying(pending.effects)
+      .played(pending)
     let shown = next.elapse(
       max(
         pending.minutes, pending.travelled
@@ -330,7 +330,6 @@ struct TurnRunner {
     next.unfold(after: pending, from: save)
     next.calm(after: pending)
     next.tidy()
-    next.stow(pending.effects, from: save)
     next.journal = next.journal.noting(
       ending.met ?? []
     )

@@ -37,11 +37,8 @@ extension SeedData {
         chest, .add(item: pick, count: 1)
       ),
     ]
-    guard var next = try? save
-      .applying(moves)
-    else { return save }
-    next.stow(moves, from: save)
-    return next
+    return (try? save.handing(moves))
+      ?? save
   }
 
   private static func noted(
