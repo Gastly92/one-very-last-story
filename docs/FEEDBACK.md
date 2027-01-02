@@ -7,6 +7,143 @@ what was decided and where it stands.
 The order of work is in
 [the roadmap](ROADMAP.md).
 
+## Build 26 (2027-01-01)
+
+Played on `v0.17.0`, all ten steps of
+[the plan](GAME.md) at once: 11 turns of
+"The Big Dip", on a boardwalk. The
+maintainer agreed to everything proposed
+below, in one pull request: 0.18.0
+([roadmap](ROADMAP.md), PR 7k).
+
+1. **The arrows.** "Arrows are working
+   correctly!" One thing left: at the
+   very bottom, opening the keyboard
+   hides the suggestions until down is
+   tapped. "Whether or not the keyboard
+   is open shouldn't impact the scroll."
+   Proposed: a story at its bottom stays
+   there as the keyboard opens.
+2. **A place on the sheet.** The cotton
+   candy stand's roof had a section on
+   the Skills screen (High ground +2, Tin
+   drum −2) and on the character's (Sheet
+   metal, Wood frame, an earpiece). "Is
+   that expected? What happens to these
+   after you leave?" And its layers are
+   "extraneous unless I try to attack it
+   or destroy it". Not expected. Both
+   screens list who travels with the
+   character, and the app's own ledger
+   put it there: whoever had no sheet
+   and was given a thing joined the
+   party, the roof too (most likely when
+   the earpiece was left on it), and the
+   Keeper then made it a sheet. The
+   maintainer saw it go on leaving.
+   Proposed: nobody joins by being given
+   a thing, the app refuses `join` and
+   `enter` for a place or a spot, and
+   the narrator is told that only people
+   and animals have sheets; what's left
+   somewhere stays with the place's spot.
+   To check: whether the earpiece is
+   still there on going back.
+3. **A weakness.** Terrible poker face,
+   −2. "Is there any way to 'work on it'
+   or improve it?" Yes: the narrator can
+   raise any number, a weakness's too, a
+   point or two at a time, for practice,
+   a teacher or a hard lesson. Nothing
+   in the app says so. Proposed: the
+   Skills screen says it, and the
+   narrator is told that working on a
+   weakness counts.
+4. **The judge.** "I'm not sure the
+   character should know about the
+   'judge'?" The character screen's text
+   under Layers names it. Proposed: say
+   it in the story's terms there. The
+   Turns screen, which shows how the app
+   works, keeps the word.
+5. **Load.** "Could be shown as a
+   circular progress bar? Like in one
+   hundo? Individual line items could be
+   more aesthetically pleasing." Wanted;
+   the look of the rows is to be drawn
+   and shown to the maintainer.
+6. **The asterisks.** "What do the double
+   asterix mean around places? Like known
+   exits?" Nothing: the narrator marks
+   words as bold, and the app shows the
+   marks. Seen on build 25 too. Proposed:
+   the narrator writes plain text, and
+   the app drops any marks left.
+7. **How long a thing lasts.** An
+   invisibility cloak said it takes ten
+   minutes plugged in to recharge, but
+   perhaps not how long it lasts, until
+   the character asked. The rules for
+   notes don't ask for it. Proposed: a
+   thing that runs out says in its note
+   how long it lasts and how it comes
+   back, from the start.
+8. **Turns.** "Not much disagreement with
+   the keeper! And turn latency is pretty
+   good!" 0 of 11 disagreed, none
+   refused; typical wait 20 seconds,
+   typical check 5 (19 and 4 on build
+   25).
+
+9. **Time between turns.** "I find myself
+   reading and sorting through inventory,
+   and it's lots of fun! So there's a lot
+   of dead time it seems between turns."
+   The background work starts as soon as
+   a turn ends. No change proposed: more
+   of it would use more of the plan.
+10. **An error.** A suggestion stopped
+   with an error once; discarded, and the
+   next turns worked. "Is it worth adding
+   some more debug info while the app is
+   still in development? Maybe something
+   to export that you could look at?" The
+   cause isn't known: a discarded turn
+   leaves no trace, and the Turns screen
+   doesn't count it. A suggestion is sent
+   the same way as typed text. Proposed:
+   keep each failed or discarded turn's
+   code and refused steps, and share a
+   report of the story from the Turns
+   screen, with no sign-in in it. It
+   holds the story and its secrets, so it
+   never goes in the repo, and the
+   privacy page says what it is.
+11. **Home and storage.** "I made my
+   character 'go home' and found myself
+   there." "Does that also mean I can
+   generate extra inventory for myself
+   that way?" "'home' might be a good
+   place to be able to store inventory
+   items safely." Things can be left in a
+   place's spot already, but two things
+   are missing: the app keeps the 24
+   places last made that were visited and
+   forgets older ones with what's in
+   them, and no screen shows what was
+   left where. Proposed: first, never
+   forget a place that holds the
+   player's things; then storage as a
+   step of its own, with a list of what's
+   stored where.
+
+Seen in a screenshot, not asked for: a
+look round's line runs whole sentences
+together ("found A strip of pink tape
+curls out from behind the sign., A soggy
+cardboard corner…"). Proposed: each sign
+reads as a sentence of its own.
+
 ## Build 25 (2026-12-27)
 
 Played on `v0.7.8`: 12 turns of one

@@ -31,10 +31,34 @@ final class Telling {
 }
 
 extension String {
+  /// The text with no marks for bold or
+  /// italics, which the story doesn't draw.
+  var unmarked: String {
+    replacing("**", with: "").replacing(
+      /\*(\S|\S[^*\n]*\S)\*/
+    ) { String($0.output.1) }
+  }
+
+  /// The text as a sentence of its own: a
+  /// capital first, and a mark to end it.
+  var sentence: String {
+    let text = trimmingCharacters(
+      in: .whitespacesAndNewlines
+    )
+    guard let last = text.last else {
+      return text
+    }
+    let whole = text.prefix(1).uppercased()
+      + text.dropFirst()
+    return ".!?…\"”".contains(last)
+      ? whole : whole + "."
+  }
+
   /// The paragraphs, split at blank lines
-  /// and trimmed, leaving out empty ones.
+  /// and trimmed, leaving out empty ones
+  /// and marks (`unmarked`).
   var paragraphs: [String] {
-    components(separatedBy: "\n\n")
+    unmarked.components(separatedBy: "\n\n")
       .map {
         $0.trimmingCharacters(
           in: .whitespacesAndNewlines

@@ -169,7 +169,8 @@ extension Save {
       lines.append(
         Line(
           id: lines.count,
-          text: text,
+          text: kind == .narration
+            ? text.unmarked : text,
           kind: kind
         )
       )

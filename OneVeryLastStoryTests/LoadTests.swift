@@ -104,6 +104,47 @@ final class LoadTests: XCTestCase {
     XCTAssertFalse(Save.start().isEncumbered)
   }
 
+  /// The ring fills with the load, and is
+  /// full at the most and over it.
+  func testRing() throws {
+    var held = try save
+    XCTAssertEqual(held.burden, 5.0 / 16)
+    XCTAssertEqual(held.loadTitle, "Load")
+    held.limit = 0
+    held.items.removeAll {
+      $0.item == "bag"
+    }
+    XCTAssertEqual(held.burden, 1)
+    XCTAssertEqual(
+      held.loadTitle, "Encumbered"
+    )
+    held.items = []
+    XCTAssertEqual(held.burden, 0)
+    held.items = try save.items
+    held.limit = -9
+    XCTAssertEqual(held.burden, 1)
+  }
+
+  /// The small print under an item.
+  func testFacts() {
+    let bag = Stack(
+      item: "bag", count: 1, place: "slung"
+    )
+    let held = bag.noting(
+      Detail(weight: 1, holds: 10)
+    )
+    XCTAssertEqual(
+      held.facts.map(\.text),
+      [
+        "slung", "Weighs 1",
+        "Carries 10 more",
+      ]
+    )
+    XCTAssertEqual(
+      Stack(item: "nail", count: 1).facts, []
+    )
+  }
+
   /// A limit runs from nothing to
   /// `Detail.most`, whatever is asked; a
   /// companion's things take details too.
@@ -123,6 +164,7 @@ final class LoadTests: XCTestCase {
     )
     let given = try Save.start().applying(
       [
+        .join("Bram"),
         .ally(
           "Bram",
           .add(item: rope, count: 1)

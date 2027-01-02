@@ -218,6 +218,7 @@ extension Save {
     if isAlly(sheet.name) {
       return
     }
+    try checkSomeone(sheet.name)
     var arrival = sheet
     let key = sheet.key
     if let slot = others.firstIndex(

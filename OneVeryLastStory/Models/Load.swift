@@ -82,6 +82,13 @@ extension Double {
   }
 }
 
+/// Something in an item's small print, and
+/// the symbol before it.
+struct StackFact: Equatable {
+  let text: String
+  let symbol: String
+}
+
 extension Stack {
   /// The item's details.
   var detail: Detail {
@@ -135,6 +142,20 @@ extension Stack {
     )
   }
 
+  /// The small print under its name.
+  var facts: [StackFact] {
+    [
+      (place, "hand.point.right"),
+      (heft, "scalemass"),
+      (bonus, "bag"),
+    ]
+    .compactMap { text, symbol in
+      text.map {
+        StackFact(text: $0, symbol: symbol)
+      }
+    }
+  }
+
   /// The stack with `detail` set: only
   /// what it gives.
   func noting(_ detail: Detail) -> Self {
@@ -182,6 +203,25 @@ extension Save {
   /// and the narrator makes it matter.
   var isEncumbered: Bool {
     room.map { load > $0 } ?? false
+  }
+
+  /// How much of what they can carry they
+  /// do, from 0 to 1 (over it, still 1);
+  /// with no strength at all, anything is
+  /// all of it.
+  var burden: Double {
+    guard let room, room > 0 else {
+      return load > 0 ? 1 : 0
+    }
+    return min(load / room, 1)
+  }
+
+  /// What the load is called, and whether
+  /// it's too much.
+  var loadTitle: String {
+    isEncumbered
+      ? String(localized: "Encumbered")
+      : String(localized: "Load")
   }
 
   /// E.g. "12 of 30", or "34 of 30:

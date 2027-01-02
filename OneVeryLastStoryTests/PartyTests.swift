@@ -13,8 +13,7 @@ final class PartyTests: XCTestCase {
   )
 
   /// A companion joins once, whatever the
-  /// name's case; being given a thing
-  /// joins them too; their things are
+  /// name's case; their things are
   /// used and moved like the character's;
   /// leaving takes it all.
   func testLedger() throws {
@@ -23,6 +22,7 @@ final class PartyTests: XCTestCase {
         .join("Bram"),
         .join("bram"),
         .ally("BRAM", rope),
+        .join("Mara"),
         .ally("Mara", rope),
         .ally(
           "Bram",
@@ -69,18 +69,23 @@ final class PartyTests: XCTestCase {
   }
 
   /// What the ledger refuses, changing
-  /// nothing: a stranger's things, more
+  /// nothing: a gift to a stranger, a
+  /// stranger's things, more
   /// than they have, a thirteenth
   /// companion, a count of none.
   func testRefused() throws {
     let save = try Save.start().applying(
-      [.ally("Bram", rope)]
+      [.join("Bram"), .ally("Bram", rope)]
     )
     let stranger = LedgerError.missing(
       "Mara"
     )
     let refused: [(Effect, LedgerError)] = [
       (.leave("Mara"), stranger),
+      (
+        .ally("Mara", rope),
+        .stranger("Mara")
+      ),
       (
         .ally(
           "Mara",
@@ -125,7 +130,7 @@ final class PartyTests: XCTestCase {
   /// refused.
   func testCrowd() throws {
     let save = try Save.start().applying(
-      [.ally("Bram", rope)]
+      [.join("Bram"), .ally("Bram", rope)]
     )
     let crowd = (1..<Companion.most).map {
       Effect.join("c\($0)")
@@ -227,6 +232,7 @@ final class PartyTests: XCTestCase {
   func testTurn() async throws {
     let game = kit.campaign()
     let give: [Effect] = [
+      .join("Bram"),
       .use(item: "arrow", count: 2),
       .ally(
         "Bram", .add(item: "arrow", count: 2)
@@ -242,10 +248,9 @@ final class PartyTests: XCTestCase {
         evidence: "You hand Bram two."
       ),
     ])
-    try await kit.runner(
-      narrator, reviewer: reviewer
-    )
-    .play("Give Bram arrows", in: game)
+    try await kit
+      .runner(narrator, reviewer: reviewer)
+      .play("Give", in: game)
     let save = try XCTUnwrap(game.save)
     XCTAssertEqual(
       save.log.last?.effects, give

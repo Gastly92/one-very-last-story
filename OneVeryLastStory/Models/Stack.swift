@@ -5,7 +5,7 @@ struct Stack: Codable, Equatable,
   private enum CodingKeys: String,
     CodingKey {
     case item, count, place
-    case note, weight, holds
+    case note, weight, holds, stored
     /// 0.2.0's name for `item`.
     case gear
   }
@@ -24,6 +24,10 @@ struct Stack: Codable, Equatable,
   var note: String?
   var weight: Double?
   var holds: Double?
+  /// How many of them the character, or
+  /// someone with them, left in this spot
+  /// (since 0.18.0; `nil`: none).
+  var stored: Int?
 
   var id: String { item }
 
@@ -88,6 +92,7 @@ struct Stack: Codable, Equatable,
     holds = try keys.decodeIfPresent(
       Double.self, forKey: .holds
     )
+    stored = try keys.maybe(.stored)
   }
 
   func encode(
@@ -109,6 +114,9 @@ struct Stack: Codable, Equatable,
     )
     try keys.encodeIfPresent(
       holds, forKey: .holds
+    )
+    try keys.encodeIfPresent(
+      stored, forKey: .stored
     )
   }
 

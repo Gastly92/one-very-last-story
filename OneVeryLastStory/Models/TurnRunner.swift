@@ -280,6 +280,7 @@ struct TurnRunner {
     guard pending.canDrop else {
       throw TurnError.rolled
     }
+    save.note(Mishap.dropped)
     save.pending = nil
     try keep(save, in: campaign)
   }
@@ -300,7 +301,7 @@ struct TurnRunner {
     as outcome: Mark.Outcome
   ) throws {
     var next = try save.hearing(pending)
-      .applying(pending.effects)
+      .played(pending)
     let shown = next.elapse(
       max(
         pending.minutes, pending.travelled

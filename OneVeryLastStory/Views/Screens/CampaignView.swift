@@ -40,6 +40,8 @@ struct CampaignView: View {
   @State private var stage = Backstage()
   /// The screen open from the toolbar.
   @State private var page: ToolbarPage?
+  /// Whether the story's end is in view.
+  @State private var isAtEnd = false
 
   let campaign: Campaign
   /// Where the picked model is kept (see
@@ -90,11 +92,17 @@ struct CampaignView: View {
     let ideas = shown(save)
     return ScrollViewReader { proxy in
       story(save, lines, ideas)
+        .modifier(
+          EndKeeper(
+            isAtEnd: isAtEnd,
+            jump: proxy.show
+          )
+        )
         .safeAreaInset(edge: .bottom) {
           VStack(spacing: 0) {
-            StoryJumps(lines: lines) {
-              proxy.show($0)
-            }
+            StoryJumps(
+              lines: lines, jump: proxy.show
+            )
             bar(save)
           }
         }
@@ -135,7 +143,7 @@ struct CampaignView: View {
         )
         .disabled(busy)
       }
-      StoryEnd()
+      StoryEnd(isShown: $isAtEnd)
     }
     .thinRows()
     .defaultScrollAnchor(.bottom)

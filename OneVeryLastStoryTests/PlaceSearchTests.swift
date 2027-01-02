@@ -210,14 +210,14 @@ final class PlaceSearchTests: XCTestCase {
     )
     XCTAssertEqual(
       line(save),
-      "Look: rolled 7: found a clean patch "
-        + "in the dust, a clean patch in "
-        + "the dust"
+      "Look: rolled 7. A clean patch in "
+        + "the dust. A clean patch in the "
+        + "dust."
     )
     XCTAssertEqual(
       line(save, 1),
-      "Bram · Look: rolled 10: found a "
-        + "bead of wax"
+      "Bram · Look: rolled 10. A bead "
+        + "of wax."
     )
     let sheet = ChatGPT.sheet(save)
     XCTAssertTrue(

@@ -132,6 +132,21 @@ extension Refused {
       \(name) is the last layer: `shield` \
       another before it goes
       """
+    case .stranger(let name):
+      """
+      no one and no spot here is called \
+      \(name): `enter` them first if \
+      they're a person or an animal, or \
+      `spot` it first if it's part of this \
+      place
+      """
+    case .notSomeone(let name):
+      """
+      \(name) is a place, not someone: \
+      only people and animals `join` or \
+      `enter`. To leave a thing there, \
+      `use` it and `add` it to \(name)
+      """
     }
     note = "\(call) (\(asked)): \(why)"
   }

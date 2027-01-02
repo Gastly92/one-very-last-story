@@ -1,56 +1,76 @@
 import SwiftUI
 
-/// An item: its name, where it is if it's
-/// out of the pack, what's known about it
-/// (its note, what it weighs and lets them
-/// carry), and how many, which stays
-/// beside the name however long the rest
-/// runs.
+/// An item: its name, with how many if
+/// there's more than one, the note on it,
+/// then in small print where it is if it's
+/// out of the pack, what it weighs and what
+/// it lets them carry.
 struct ItemRow: View {
   let stack: Stack
 
+  init(stack: Stack) {
+    self.stack = stack
+  }
+
   var body: some View {
-    HStack(alignment: .firstTextBaseline) {
-      VStack(
-        alignment: .leading, spacing: 2
+    VStack(alignment: .leading, spacing: 4) {
+      HStack(
+        alignment: .firstTextBaseline
       ) {
         Text(stack.name)
-        details
-          .font(.footnote)
+          .fontWeight(.medium)
+          .fullWidth(.leading)
+        if stack.count > 1 {
+          count
+        }
+      }
+      if let note = stack.note {
+        Text(note)
+          .font(.subheadline)
           .foregroundStyle(.secondary)
       }
-      .fullWidth(.leading)
-      Text(stack.count, format: .number)
-        .foregroundStyle(.secondary)
-        .fixedSize()
+      if !facts.isEmpty {
+        smallPrint
+      }
+    }
+    .padding(.vertical, 2)
+  }
+
+  private var count: some View {
+    Text("×\(stack.count)")
+      .font(.subheadline)
+      .fontWeight(.semibold)
+      .monospacedDigit()
+      .padding(.horizontal, 8)
+      .padding(.vertical, 2)
+      .background(.quaternary, in: .capsule)
+      .fixedSize()
+  }
+
+  /// Side by side, or one under the other
+  /// if that's too wide.
+  private var smallPrint: some View {
+    ViewThatFits(in: .horizontal) {
+      HStack(spacing: 12) { rows }
+      VStack(
+        alignment: .leading, spacing: 2
+      ) { rows }
+    }
+    .font(.footnote)
+    .foregroundStyle(.secondary)
+  }
+
+  private var rows: some View {
+    ForEach(facts, id: \.symbol) { fact in
+      HStack(spacing: 4) {
+        Image(systemName: fact.symbol)
+          .accessibilityHidden(true)
+        Text(fact.text)
+      }
     }
   }
 
-  @ViewBuilder
-  private var details: some View {
-    if let place = stack.place {
-      Text(place)
-    }
-    if let note = stack.note {
-      Text(note)
-    }
-    if let heft = stack.heft {
-      fact(heft, "scalemass")
-    }
-    if let bonus = stack.bonus {
-      fact(bonus, "bag")
-    }
-  }
-
-  /// A line about an item, after its icon.
-  private func fact(
-    _ text: String,
-    _ symbol: String
-  ) -> some View {
-    HStack(spacing: 4) {
-      Image(systemName: symbol)
-        .accessibilityHidden(true)
-      Text(text)
-    }
+  private var facts: [StackFact] {
+    stack.facts
   }
 }

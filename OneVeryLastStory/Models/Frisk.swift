@@ -47,8 +47,33 @@ struct Sweep: Codable, Equatable, Sendable {
 
   /// E.g. "brass key, coins ×3".
   var things: String {
-    (found.map(\.told) + (noticed ?? []))
+    found.map(\.told)
       .joined(separator: ", ")
+  }
+
+  /// The line for what it found, as `line`
+  /// says it, then the signs; `nil` unless
+  /// it showed both.
+  func both(
+    _ line: (Self) -> String
+  ) -> String? {
+    guard !found.isEmpty, let signs
+    else { return nil }
+    var plain = self
+    plain.noticed = nil
+    let loot = line(plain)
+    return String(
+      localized: "\(loot). \(signs)"
+    )
+  }
+
+  /// The signs it showed, a sentence each;
+  /// `nil` with none.
+  var signs: String? {
+    noticed.map {
+      $0.map(\.sentence)
+        .joined(separator: " ")
+    }
   }
 }
 
@@ -65,6 +90,19 @@ extension Roll {
         \(title): rolled \(sum): set off \
         \(trap)
         """)
+    }
+    if let both = search.both(told) {
+      return both
+    }
+    if let signs = search.signs {
+      return search.isOpen
+        ? String(localized: """
+          \(title): rolled \(sum). \(signs)
+          """)
+        : String(localized: """
+          \(title): rolled \(sum), needed \
+          \(target): unnoticed. \(signs)
+          """)
     }
     if search.isOpen {
       return things.isEmpty
@@ -96,6 +134,19 @@ extension Roll {
       return String(localized: """
         Rolled \(sum): set off \(trap)
         """)
+    }
+    if let both = search.both(noted) {
+      return both
+    }
+    if let signs = search.signs {
+      return search.isOpen
+        ? String(localized: """
+          Rolled \(sum). \(signs)
+          """)
+        : String(localized: """
+          Rolled \(sum), needed \(target): \
+          unnoticed. \(signs)
+          """)
     }
     if search.isOpen {
       return things.isEmpty

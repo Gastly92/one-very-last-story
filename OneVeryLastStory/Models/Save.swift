@@ -13,7 +13,7 @@ struct Save: Codable, Equatable, Sendable {
     case party, pools, traits, limit
     case style, flagged, conditions
     case upkeep, others, lives, world
-    case mischief, plot, games
+    case mischief, plot, games, mishaps
   }
 
   /// Keys only older saves have: 0.2.0's
@@ -89,6 +89,10 @@ struct Save: Codable, Equatable, Sendable {
   var plot = Plot()
   /// What's played for (since 0.17.0).
   var games = Games()
+  /// The tries at a turn that stopped or
+  /// were dropped (since 0.18.0), oldest
+  /// first.
+  var mishaps: [Mishap] = []
 
   init(
     layers: [Layer],
@@ -151,10 +155,10 @@ struct Save: Codable, Equatable, Sendable {
       ?? .init()
     plot = try keys.maybe(.plot) ?? .init()
     games = try keys.maybe(.games) ?? .init()
+    mishaps = try Self.list(keys, .mishaps)
     guard keys.contains(.log) else {
-      let turns = try decoder
-        .container(keyedBy: Legacy.self)
-        .decode([Turn].self, forKey: .turns)
+      let turns = try Self
+        .turns(from: decoder)
       intro = [Sample.beat(0).text]
       log = turns.enumerated().compactMap {
         Sample.entry(for: $1, id: "v1-\($0)")
@@ -175,6 +179,15 @@ struct Save: Codable, Equatable, Sendable {
     )
     revision = try keys.need(.revision)
     pending = try keys.maybe(.pending)
+  }
+
+  /// 0.2.0's turns.
+  private static func turns(
+    from decoder: any Decoder
+  ) throws -> [Turn] {
+    try decoder
+      .container(keyedBy: Legacy.self)
+      .decode([Turn].self, forKey: .turns)
   }
 
   /// The layers, or the one a save from
@@ -247,26 +260,6 @@ struct Save: Codable, Equatable, Sendable {
       scene: 0,
       suggestions: Sample.labels(0),
       revision: 0
-    )
-  }
-}
-
-extension KeyedDecodingContainer {
-  /// What's saved under `key`, in every
-  /// save.
-  func need<Kept: Decodable>(
-    _ key: Key
-  ) throws -> Kept {
-    try decode(Kept.self, forKey: key)
-  }
-
-  /// What's saved under `key`, or `nil` in a
-  /// save from before it was kept.
-  func maybe<Kept: Decodable>(
-    _ key: Key
-  ) throws -> Kept? {
-    try decodeIfPresent(
-      Kept.self, forKey: key
     )
   }
 }
@@ -388,8 +381,12 @@ struct Pending: Codable, Equatable,
   /// Every staged change, in order, the
   /// sheets made, then the harm rolled.
   var effects: [Effect] {
-    stages.flatMap(\.effects)
-      + made.map(Effect.sheet)
+    stages.flatMap(\.effects) + closing
+  }
+
+  /// What comes after the staged changes.
+  var closing: [Effect] {
+    made.map(Effect.sheet)
       + (toll?.effects ?? [])
   }
 }

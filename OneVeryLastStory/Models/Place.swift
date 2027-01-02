@@ -312,7 +312,8 @@ extension World {
   }
 
   /// Lets go of the oldest past the most
-  /// kept, never the place at hand.
+  /// kept, never the place at hand, nor one
+  /// that holds what the character left.
   private mutating func forget() {
     let counts = [
       (isSeen: true, most: Self.known),
@@ -320,7 +321,9 @@ extension World {
     ]
     for (isSeen, most) in counts {
       let old = places.filter {
-        $0.isSeen == isSeen && $0.key != spot
+        $0.isSeen == isSeen
+          && $0.key != spot
+          && $0.shelves.isEmpty
       }
       for place in old.dropLast(most) {
         places.removeAll {

@@ -80,7 +80,13 @@ extension ChatGPT {
     dagger or a pistol, 2 for a laptop, 4 \
     for a coil of rope, 20 for a suit of \
     mail or a full toolbox), a note if \
-    there's something to remember. \
+    there's something to remember. If it \
+    runs out, wears off or needs charging \
+    (a cloak that hides them, a lantern, a \
+    drug, a phone), the note always says \
+    how long it lasts or how many uses it \
+    has, and how it comes back, before the \
+    character first uses it; keep to it. \
     `describe` again when the story \
     shows more about a thing. Details \
     don't travel with a thing handed \

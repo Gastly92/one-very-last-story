@@ -71,8 +71,8 @@ final class TurnsTests: XCTestCase {
       played().tally.map(\.value),
       [
         "2 of 3", "1", "1", "0", "0", "0",
-        "0", "1", "2", "1", "20 seconds",
-        "10 seconds",
+        "0", "1", "2", "1", "0",
+        "20 seconds", "10 seconds",
       ]
     )
     var more = played()

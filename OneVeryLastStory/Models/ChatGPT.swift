@@ -95,7 +95,9 @@ enum ChatGPT {
     The player writes what their character \
     does; tell what happens next, in the \
     second person and the player's \
-    language, in a paragraph or two. Keep \
+    language, in a paragraph or two of \
+    plain text, with no asterisks or other \
+    marks for bold, italics or lists. Keep \
     to the story so far and the \
     character's sheet.
 
@@ -276,6 +278,7 @@ extension ChatGPT {
     Met before, not here now: \
     \(gone(save.others))
     \(place(save.world))
+    \(stored(save))
     \(skills(save))
     \(load(save))
     """

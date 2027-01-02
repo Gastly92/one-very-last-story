@@ -60,6 +60,10 @@ enum Diagnosis {
       "LedgerError.tooMany"
     case .lastLayer:
       "LedgerError.lastLayer"
+    case .stranger:
+      "LedgerError.stranger"
+    case .notSomeone:
+      "LedgerError.notSomeone"
     }
   }
 

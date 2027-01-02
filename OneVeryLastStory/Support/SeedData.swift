@@ -52,36 +52,6 @@ enum SeedData {
     ),
   ]
 
-  /// What's known of the seeded
-  /// character's things, and how much
-  /// they can carry. The satchel's name
-  /// and the note stand for what an AI
-  /// wrote.
-  static let kit: [Effect] = [
-    .afflict(chill),
-    .limit(30),
-    .add(item: "satchel", count: 1),
-    .detail(
-      item: "satchel",
-      Detail(weight: 1, holds: 10)
-    ),
-    .detail(
-      item: Gear.lantern.rawValue,
-      noted("Burns for six hours.", 2)
-    ),
-    .detail(
-      item: Gear.gold.rawValue,
-      Detail(weight: 0.01)
-    ),
-  ]
-
-  private static func noted(
-    _ note: String,
-    _ weight: Double
-  ) -> Detail {
-    Detail(note: note, weight: weight)
-  }
-
   private static func figure(
     _ name: String,
     _ kind: Figure.Kind,
@@ -169,6 +139,7 @@ enum SeedData {
     save.traits = traits
     save.upkeep.needs = needs
     save = (try? save.applying(kit)) ?? save
+    save = stocked(save)
     save.items = detailedFirst(save.items)
     if kind == .fallen || kind == .seeking {
       save = mourned(save)

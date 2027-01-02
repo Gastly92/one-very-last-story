@@ -193,7 +193,9 @@ struct Trading:
   }
 }
 
-private extension Owned {
+extension Owned {
+  /// What the change has someone gain or
+  /// give up, if it does.
   var trading: Trading? {
     let owner = spot.map {
       Trading.owner($0, in: place)

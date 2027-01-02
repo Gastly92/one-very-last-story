@@ -13,6 +13,12 @@ enum LedgerError: Error, Equatable {
   /// The character's last layer: there's
   /// always one for harm to meet.
   case lastLayer(String)
+  /// No one and no spot here is called
+  /// this (since 0.18.0).
+  case stranger(String)
+  /// A place or a spot, where only someone
+  /// will do (since 0.18.0).
+  case notSomeone(String)
 }
 
 extension Save {
@@ -81,18 +87,20 @@ extension Save {
   }
 
   /// Changes what `who` carries, or their
-  /// layers. A stranger with no sheet who's
-  /// given a thing joins the party; for
-  /// anything else they need a sheet, and
-  /// to be here. A layer of theirs only
-  /// changes once the Keeper has made them.
+  /// layers. They need a sheet, and to be
+  /// here; a thing can also be left in the
+  /// place at hand, by its name. (Until
+  /// 0.17.0 whoever was given a thing joined
+  /// the party, so a roof did too.) A layer
+  /// of theirs only changes once the Keeper
+  /// has made them.
   private mutating func change(
     _ who: String,
     _ trade: Trade
   ) throws {
     if case .add = trade,
       sheet(of: who, for: trade) == nil {
-      try joining(who)
+      try lay(down: who)
     }
     let spot = spot(of: who, for: trade)
     guard let seat = spot ?? seat(of: who)
@@ -142,6 +150,7 @@ extension Save {
     if isAlly(who) {
       return
     }
+    try checkSomeone(who)
     guard party.count < Companion.most else {
       throw LedgerError.tooMany(who)
     }
@@ -253,6 +262,10 @@ extension [Stack] {
       throw LedgerError.missing(item)
     }
     self[slot].count -= count
+    // What was left there goes first.
+    let left = (self[slot].stored ?? 0)
+      - count
+    self[slot].stored = left > 0 ? left : nil
     removeAll { $0.count < 1 }
   }
 }
