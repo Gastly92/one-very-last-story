@@ -7,17 +7,17 @@ import SwiftUI
 struct EndKeeper: ViewModifier {
   /// Whether the story's end is in view.
   private let isAtEnd: Bool
-  private let scroll: () -> Void
+  private let jump: StoryJumps.Jump
   /// Whether it was as the keyboard began
   /// to open.
   @State private var wasAtEnd: Bool
 
   init(
     isAtEnd: Bool,
-    scroll: @escaping () -> Void
+    jump: @escaping StoryJumps.Jump
   ) {
     self.isAtEnd = isAtEnd
-    self.scroll = scroll
+    self.jump = jump
     _wasAtEnd = State(initialValue: false)
   }
 
@@ -38,7 +38,7 @@ struct EndKeeper: ViewModifier {
         )
       ) { _ in
         if wasAtEnd {
-          withAnimation { scroll() }
+          withAnimation { jump(.end) }
         }
         wasAtEnd = false
       }

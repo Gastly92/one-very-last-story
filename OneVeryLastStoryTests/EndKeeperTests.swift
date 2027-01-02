@@ -6,13 +6,13 @@ import XCTest
 /// keyboard opens, if it was before.
 @MainActor
 final class EndKeeperTests: XCTestCase {
-  /// How often it scrolled as the keyboard
+  /// Where it scrolled as the keyboard
   /// opened, with the story's end in view or
   /// not.
   private func scrolls(
     isAtEnd: Bool
-  ) throws -> Int {
-    var count = 0
+  ) throws -> [Spot] {
+    var spots: [Spot] = []
     let scene = try XCTUnwrap(
       UIApplication.shared.connectedScenes
         .compactMap { $0 as? UIWindowScene }
@@ -24,7 +24,7 @@ final class EndKeeperTests: XCTestCase {
     let host = UIHostingController(
       rootView: Color.clear.modifier(
         EndKeeper(isAtEnd: isAtEnd) {
-          count += 1
+          spots.append($0)
         }
       )
     )
@@ -48,15 +48,15 @@ final class EndKeeperTests: XCTestCase {
       )
     }
     window.isHidden = true
-    return count
+    return spots
   }
 
   func testScrolls() throws {
     XCTAssertEqual(
-      try scrolls(isAtEnd: true), 1
+      try scrolls(isAtEnd: true), [.end]
     )
     XCTAssertEqual(
-      try scrolls(isAtEnd: false), 0
+      try scrolls(isAtEnd: false), []
     )
   }
 }

@@ -18,13 +18,6 @@ struct TurnsView: View {
   var body: some View {
     List {
       counts
-      if let save = campaign.save {
-        sharing(
-          StoryReport(
-            title: campaign.title, save: save
-          )
-        )
-      }
       Section {
         ForEach(
           campaign.turnRows, content: turn
@@ -35,11 +28,17 @@ struct TurnsView: View {
         Text("""
           Flag a turn the story got wrong \
           anyway, such as a thing you used \
-          and still have.
+          and still have. The share button \
+          makes a file for whoever fixes \
+          the app: the whole story, what \
+          you haven’t found out yet \
+          included, and the tries that \
+          stopped. Your sign-in isn’t in it.
           """)
       }
     }
     .navigationTitle("Turns")
+    .toolbar { sharing }
   }
 
   /// How the turns went, counted.
@@ -63,11 +62,14 @@ struct TurnsView: View {
     }
   }
 
-  /// The report, for whoever fixes the app.
-  private func sharing(
-    _ report: StoryReport
-  ) -> some View {
-    Section {
+  /// Shares the story's report, for whoever
+  /// fixes the app.
+  @ViewBuilder
+  private var sharing: some View {
+    if let save = campaign.save {
+      let report = StoryReport(
+        title: campaign.title, save: save
+      )
       ShareLink(
         item: report,
         preview: SharePreview(report.name)
@@ -77,15 +79,6 @@ struct TurnsView: View {
           systemImage: "square.and.arrow.up"
         )
       }
-    } footer: {
-      Text("""
-        When something went wrong, send \
-        this to whoever fixes the app. \
-        It’s a file with the whole story, \
-        what you haven’t found out yet \
-        included, and the tries that \
-        stopped. Your sign-in isn’t in it.
-        """)
     }
   }
 
@@ -97,11 +90,11 @@ struct TurnsView: View {
     HStack {
       VStack(alignment: .leading) {
         Text(row.title)
-        ForEach(row.notes, id: \.self) {
-          Text($0)
-            .font(.footnote)
-            .foregroundStyle(.secondary)
-        }
+        Text(
+          row.notes.joined(separator: "\n")
+        )
+        .font(.footnote)
+        .foregroundStyle(.secondary)
       }
       .fullWidth(.leading)
       Button {

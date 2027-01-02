@@ -93,15 +93,16 @@ struct CampaignView: View {
     return ScrollViewReader { proxy in
       story(save, lines, ideas)
         .modifier(
-          EndKeeper(isAtEnd: isAtEnd) {
-            proxy.show(.end)
-          }
+          EndKeeper(
+            isAtEnd: isAtEnd,
+            jump: proxy.show
+          )
         )
         .safeAreaInset(edge: .bottom) {
           VStack(spacing: 0) {
-            StoryJumps(lines: lines) {
-              proxy.show($0)
-            }
+            StoryJumps(
+              lines: lines, jump: proxy.show
+            )
             bar(save)
           }
         }

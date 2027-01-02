@@ -40,6 +40,8 @@ struct LoadRing: View {
     }
     .fullWidth()
     .padding(.vertical, 8)
+    // It would start under the text.
+    .listRowSeparator(.hidden)
     .accessibilityElement(children: .ignore)
     .accessibilityLabel(Text("Load"))
     .accessibilityValue(Text(label))

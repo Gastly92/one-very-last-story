@@ -304,7 +304,7 @@
       "comment": "What would end a lasting harm, in the story's words, e.g. a fire and dry clothes."
     },
     "Finish turn": {},
-    "Flag a turn the story got wrong anyway, such as a thing you used and still have.": {},
+    "Flag a turn the story got wrong anyway, such as a thing you used and still have. The share button makes a file for whoever fixes the app: the whole story, what you haven’t found out yet included, and the tries that stopped. Your sign-in isn’t in it.": {},
     "Flag as wrong": {
       "comment": "Button: flags a turn as one the story got wrong."
     },
@@ -537,7 +537,6 @@
     },
     "What do you do?": {},
     "What your character can do is noted here as the story goes. Some abilities draw on a pool, which comes back in its own way and grows as the story earns it. A number is added to the die when a roll leans on that skill, and it rises and falls with the story. A weakness can be worked on: say how you practice, or find someone to teach you.": {},
-    "When something went wrong, send this to whoever fixes the app. It’s a file with the whole story, what you haven’t found out yet included, and the tries that stopped. Your sign-in isn’t in it.": {},
     "Writing the opening and your character": {},
     "Writing your story": {},
     "You can change these inside the story, under How it’s told.": {},
