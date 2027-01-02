@@ -5,8 +5,8 @@ import XCTest
 
 /// The report shared from the Turns screen.
 @MainActor
-final class ReportTests: XCTestCase {
-  private let report = Report(
+final class StoryReportTests: XCTestCase {
+  private let report = StoryReport(
     title: "The Lock/Key: \\One\nTwo",
     save: SeedData.played()
   )
@@ -18,7 +18,7 @@ final class ReportTests: XCTestCase {
       report.name,
       "The Lock Key   One Two report.txt"
     )
-    let long = Report(
+    let long = StoryReport(
       title: String(
         repeating: "n", count: 99
       ),
@@ -26,7 +26,7 @@ final class ReportTests: XCTestCase {
     )
     XCTAssertEqual(
       long.name.count,
-      Report.nameLength + 11
+      StoryReport.nameLength + 11
     )
   }
 

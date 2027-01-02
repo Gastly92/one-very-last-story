@@ -20,7 +20,7 @@ struct TurnsView: View {
       counts
       if let save = campaign.save {
         sharing(
-          Report(
+          StoryReport(
             title: campaign.title, save: save
           )
         )
@@ -65,7 +65,7 @@ struct TurnsView: View {
 
   /// The report, for whoever fixes the app.
   private func sharing(
-    _ report: Report
+    _ report: StoryReport
   ) -> some View {
     Section {
       ShareLink(

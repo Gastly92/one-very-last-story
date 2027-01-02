@@ -6,7 +6,7 @@ import Foundation
 /// saved of it, what the player isn't shown
 /// included, and the tries that stopped. The
 /// sign-in isn't in it: it's kept elsewhere.
-struct Report: Equatable, Sendable {
+struct StoryReport: Equatable, Sendable {
   /// What's in the file.
   private struct Content: Encodable {
     let app: String
@@ -73,7 +73,7 @@ struct Report: Equatable, Sendable {
   }
 }
 
-extension Report: Transferable {
+extension StoryReport: Transferable {
   static var transferRepresentation:
     some TransferRepresentation {
     FileRepresentation(
