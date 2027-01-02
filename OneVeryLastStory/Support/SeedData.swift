@@ -128,7 +128,13 @@ enum SeedData {
       save.pending = telling(save)
     case .question:
       save.pending = drafted(save)
-    case .ended, .fallen, .seeking:
+    case .ended:
+      // Cut to its last turn, so a snapshot
+      // has its harm and who fell.
+      save = fallen(save)
+      save.intro = []
+      save.log = save.log.suffix(1)
+    case .fallen, .seeking:
       save = fallen(save)
     case .long:
       save = lengthy(save)

@@ -58,6 +58,13 @@ struct CardView: View {
       Color(.tertiarySystemFill),
       in: RoundedRectangle(cornerRadius: 12)
     )
+    // The line under it starts where it
+    // does, not at its words.
+    .alignmentGuide(
+      .listRowSeparatorLeading
+    ) {
+      $0[.leading]
+    }
     .accessibilityElement(children: .combine)
     .onAppear(perform: land)
   }
@@ -65,6 +72,7 @@ struct CardView: View {
   private var title: some View {
     Text(card.title)
       .font(.subheadline.bold())
+      .wrapsText()
   }
 
   /// The number on a die, or a picture.
