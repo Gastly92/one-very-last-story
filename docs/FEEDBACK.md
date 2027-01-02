@@ -11,9 +11,10 @@ The order of work is in
 
 Played on `v0.17.0`, all ten steps of
 [the plan](GAME.md) at once: 11 turns of
-"The Big Dip", on a boardwalk. Proposed
-below is Claude's, and not agreed yet
-unless it says so.
+"The Big Dip", on a boardwalk. The
+maintainer agreed to everything proposed
+below, in one pull request: 0.18.0
+([roadmap](ROADMAP.md), PR 7k).
 
 1. **The arrows.** "Arrows are working
    correctly!" One thing left: at the
@@ -33,13 +34,15 @@ unless it says so.
    "extraneous unless I try to attack it
    or destroy it". Not expected. Both
    screens list who travels with the
-   character, and only the narrator's
-   `join` puts anyone there, so it
-   joined the roof as a companion (most
-   likely to leave the earpiece on it),
-   and the Keeper made it a sheet. The
+   character, and the app's own ledger
+   put it there: whoever had no sheet
+   and was given a thing joined the
+   party, the roof too (most likely when
+   the earpiece was left on it), and the
+   Keeper then made it a sheet. The
    maintainer saw it go on leaving.
-   Proposed: the app refuses `join` and
+   Proposed: nobody joins by being given
+   a thing, the app refuses `join` and
    `enter` for a place or a spot, and
    the narrator is told that only people
    and animals have sheets; what's left

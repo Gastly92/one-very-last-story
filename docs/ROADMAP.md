@@ -767,6 +767,17 @@ As of 2026-12-19:
   there. What each puts in is said first,
   the app draws where luck decides, and
   what's won changes hands on the sheets.
+  Uploaded as `v0.17.0-build26`.
+- PR 7k: 0.18.0. The feedback on
+  [build 26](FEEDBACK.md): things left in
+  a place stay there and are listed on the
+  character's screen, a place is never a
+  companion, the load is a ring with new
+  item rows, the keyboard keeps the
+  story's end in view, the story is plain
+  text, what runs out says how long it
+  lasts, and the Turns screen counts the
+  tries that stopped and shares a report.
   Not uploaded.
 
 ### Next (proposed order)
@@ -1233,12 +1244,17 @@ Only 1 applies there.
     the sheet once, not twice; people stop
     in their own way; and a friend's bond
     in the Journal grows.
-  - [ ] Seen in a build 25 screenshot,
-    not asked for: the story shows a
-    line's `**` as typed ("**You got
-    those empties…**"). Either the
-    narrator is told to write plain
-    text or the story draws the bold.
+  - [ ] On 0.18.0: with the story at its
+    bottom, opening the keyboard keeps the
+    suggestions in view; a thing left at
+    home is listed on the character's
+    screen, and is there on going back; no
+    place or spot shows up as a companion;
+    no asterisks in the story; a thing
+    that runs out says how long it lasts
+    from the start; working on a weakness
+    raises it; and a report shares from
+    the Turns screen.
   - [x] "Typical wait" and "Typical
     review": 19 and 4 seconds over 12
     turns on build 25 (2026-12-27). A
