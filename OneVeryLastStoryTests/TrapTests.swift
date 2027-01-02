@@ -117,7 +117,7 @@ final class TrapTests: XCTestCase {
     )
     XCTAssertEqual(
       save.log[0].rolls[0].summary,
-      "Look: rolled 15: found needle"
+      "Look: rolled 15. Needle."
     )
     XCTAssertNil(save.log[0].hits)
     let altar = save.world.here?.spots[1]

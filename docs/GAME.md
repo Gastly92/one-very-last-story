@@ -1991,9 +1991,11 @@ open to change:
   with their sheets, once they're met.
 - **Kept**: 24 places they've been in and
   20 they haven't, the oldest dropped
-  first. An exit to a dropped one is made
-  anew. What's "told of" is a place whose
-  name was in the story or the Journal.
+  first, never one that holds what the
+  character left (since 0.18.0). An exit
+  to a dropped one is made anew. What's
+  "told of" is a place whose name was in
+  the story or the Journal.
 - **If the Keeper's answers can't be
   used** twice, the turn goes on with a
   plain place with nothing in it. If it

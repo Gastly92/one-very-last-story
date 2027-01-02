@@ -68,6 +68,17 @@ StoryJumps.swift
   func show(_ spot: Spot) {
   scrollTo(spot.row, anchor: .top)
 
+# The keyboard opens: the story's end stays
+# in view (unit test).
+EndKeeper.swift
+  wasAtEnd = wasAtEnd || isAtEnd
+  if wasAtEnd {
+  withAnimation { scroll() }
+  wasAtEnd = false
+
+CampaignView.swift
+  proxy.show(.end)
+
 # Taps: a picker restyles the adventure
 # (UI test).
 StyleView.swift

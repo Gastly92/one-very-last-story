@@ -88,6 +88,12 @@ extension Save {
         wrong.formatted()
       ),
       Fact(
+        String(
+          localized: "Tries that stopped"
+        ),
+        stops.formatted()
+      ),
+      Fact(
         String(localized: "Typical wait"),
         Wait.typical(
           marks.map(\.waited.total)

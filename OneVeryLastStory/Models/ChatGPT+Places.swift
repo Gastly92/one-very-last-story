@@ -28,7 +28,15 @@ extension ChatGPT {
     the spot (`who`) and `add` it to \
     whoever takes it, in one `change`, \
     one spot in each; to leave it there, \
-    the other way round. \
+    the other way round, `use` from who has \
+    it and `add` to the spot. With no spot \
+    that fits, the place's own name will do \
+    as `who`. A place or a spot is never \
+    someone: don't `join` or `enter` it. \
+    What the character left somewhere \
+    stays there, safe, until someone goes \
+    there and takes it; Left elsewhere \
+    lists what's in other places. \
     Under Set off are traps that went off \
     this turn: the app has each hurt \
     someone when the turn ends, so end it \
@@ -93,6 +101,31 @@ extension ChatGPT {
       Its spots: \(party(here.spots))
       Ways on: \
       \(ways.joined(separator: "; "))
+      """
+  }
+
+  /// What the character left in places other
+  /// than the one at hand.
+  static func stored(
+    _ save: Save
+  ) -> String {
+    let lines = save.shelves
+      .filter {
+        $0.place.folded != save.world.spot
+      }
+      .map {
+        """
+        \($0.stack.item) ×\($0.stack.count) \
+        (\($0.place), \($0.spot))
+        """
+      }
+    let all = fitting(
+      lines, in: sheetShare
+    )
+    .joined(separator: "; ")
+    return """
+      Left elsewhere: \
+      \(all.isEmpty ? "nothing" : all)
       """
   }
 

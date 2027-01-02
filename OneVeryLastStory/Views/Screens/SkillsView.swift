@@ -50,7 +50,9 @@ struct SkillsView: View {
         A number is added to the die when \
         a roll leans on that skill, and \
         it rises and falls with the \
-        story.
+        story. A weakness can be worked \
+        on: say how you practice, or \
+        find someone to teach you.
         """)
         .foregroundStyle(.secondary)
     }

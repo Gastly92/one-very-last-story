@@ -209,9 +209,10 @@ extension ChatGPT {
     from the player's idea, in the \
     player's language. Give it a short \
     title. Write the story's first one to \
-    three paragraphs, in the second \
-    person, ending where the player can \
-    act.
+    three paragraphs of plain text (no \
+    marks for bold or italics), in the \
+    second person, ending where the player \
+    can act.
 
     The adventure can be anywhere and \
     any time: past, present or future, \

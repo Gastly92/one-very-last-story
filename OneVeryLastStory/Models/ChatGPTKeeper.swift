@@ -99,7 +99,10 @@ extension ChatGPT {
     someone. Name each once, short and \
     lowercase, with how many, its place if \
     it isn't in a pack or a pocket, and \
-    its weight. For a crowd, count for all \
+    its weight. If it runs out or needs \
+    charging, its note says how long it \
+    lasts and how it comes back. For a \
+    crowd, count for all \
     of them. Don't repeat what they're \
     already listed with.
 

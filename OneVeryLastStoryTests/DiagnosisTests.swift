@@ -43,6 +43,14 @@ final class DiagnosisTests: XCTestCase {
         "LedgerError.lastLayer"
       ),
       (
+        LedgerError.stranger(hero),
+        "LedgerError.stranger"
+      ),
+      (
+        LedgerError.notSomeone(hero),
+        "LedgerError.notSomeone"
+      ),
+      (
         ToolError.unknown(hero),
         "ToolError.unknown"
       ),

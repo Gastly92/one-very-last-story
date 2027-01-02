@@ -85,6 +85,12 @@
     "%@: rolled %@, needed %lld: unnoticed, nothing found": {
       "comment": "A search in the story: the action (with whose it is), the die or its sum, how hard it was to do unnoticed, and what turned up, e.g. Mira · Go through the coat: rolled 9 + 4 (Nimble) = 13: found brass key."
     },
+    "%@: rolled %@, needed %lld: unnoticed. %@": {
+      "comment": "A look round in the story: the action (with whose it is), the die or its sum, how hard it was to do unnoticed, and what they noticed, in sentences, e.g. Look around: rolled 9. The dust is disturbed."
+    },
+    "%@: rolled %@. %@": {
+      "comment": "A look round in the story: the action (with whose it is), the die or its sum, how hard it was to do unnoticed, and what they noticed, in sentences, e.g. Look around: rolled 9. The dust is disturbed."
+    },
     "%@: rolled %@: found %@": {
       "comment": "A search in the story: the action (with whose it is), the die or its sum, how hard it was to do unnoticed, and what turned up, e.g. Mira · Go through the coat: rolled 9 + 4 (Nimble) = 13: found brass key."
     },
@@ -227,6 +233,23 @@
       "comment": "How long each reply is."
     },
     "Discard turn": {},
+    "Encumbered": {
+      "comment": "Under the load's ring, when the character carries more than they can."
+    },
+    "Harm comes off the layer that meets it, then the ones under it. With nothing left in any, your life hangs by a thread.": {},
+    "Left at %@": {
+      "comment": "Over the things the character left in a place, e.g. Left at Home."
+    },
+    "of %@": {
+      "comment": "Under what the character carries, in the load's ring: what they can carry, e.g. 12 over of 30."
+    },
+    "Rolled %@, needed %lld: unnoticed. %@": {
+      "comment": "A look round in the journal: the die or its sum, how hard it was to do unnoticed, and what they noticed, in sentences."
+    },
+    "Rolled %@. %@": {
+      "comment": "A look round in the journal: the die or its sum, how hard it was to do unnoticed, and what they noticed, in sentences."
+    },
+    "Share a report": {},
     "Short straw": {
       "comment": "A game in the sample story."
     },
@@ -298,7 +321,6 @@
     "Harm %lld": {
       "comment": "Harm taken, off the character’s layers, e.g. Harm 2."
     },
-    "Harm comes off the layer that meets it, then the ones under it. With nothing left in any, a judge decides whether you live.": {},
     "Health": {},
     "How it’s told": {},
     "How turns went": {
@@ -468,6 +490,9 @@
     },
     "Time left: %@": {},
     "Tone": {},
+    "Tries that stopped": {
+      "comment": "A count on the Turns screen: how often a turn stopped with a problem."
+    },
     "Turn %lld: %@": {
       "comment": "A roll's turn and what was tried."
     },
@@ -511,7 +536,8 @@
       "comment": "What all of an item weighs, e.g. Weighs 4."
     },
     "What do you do?": {},
-    "What your character can do is noted here as the story goes. Some abilities draw on a pool, which comes back in its own way and grows as the story earns it. A number is added to the die when a roll leans on that skill, and it rises and falls with the story.": {},
+    "What your character can do is noted here as the story goes. Some abilities draw on a pool, which comes back in its own way and grows as the story earns it. A number is added to the die when a roll leans on that skill, and it rises and falls with the story. A weakness can be worked on: say how you practice, or find someone to teach you.": {},
+    "When something went wrong, send this to whoever fixes the app. It’s a file with the whole story, what you haven’t found out yet included, and the tries that stopped. Your sign-in isn’t in it.": {},
     "Writing the opening and your character": {},
     "Writing your story": {},
     "You can change these inside the story, under How it’s told.": {},
@@ -799,6 +825,9 @@
     },
     "Somewhere above, a bell rings once.": {
       "comment": "The sample story: something the character notices."
+    },
+    "×%lld": {
+      "comment": "How many of an item the character has, e.g. ×3."
     }
   },
   "version": "1.0"

@@ -222,6 +222,9 @@ final class Backstage {
   ) async -> TurnProblem? {
     await wait()
     let problem = await TurnRunner.run(work)
+    if let problem {
+      runner.note(problem, in: campaign)
+    }
     start { await runner.furnish(campaign) }
     if let plan {
       runner.land(plan, in: campaign)

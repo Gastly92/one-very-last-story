@@ -74,6 +74,19 @@ left without reading the whole chat.
   taking or leaving something moves it
   between a spot and a person, as between
   two people.
+- What the character, or someone with
+  them, leaves in a spot is theirs
+  (`Stack.stored`, since 0.18.0). It
+  keeps its note and weight, the
+  character's screen lists it by place,
+  the narrator is told of it wherever
+  they are, and its place is never
+  forgotten. With no spot that fits, a
+  thing is left under the place's own
+  name. A thing for a name that's
+  neither someone nor a spot here is
+  refused: until 0.17.0 it made them a
+  companion, so a roof became one.
 - What the Joker hides (since 0.15.0) is
   a hidden thing in a spot no one has gone
   through, like the Keeper's own: found by

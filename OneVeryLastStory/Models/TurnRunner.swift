@@ -280,6 +280,7 @@ struct TurnRunner {
     guard pending.canDrop else {
       throw TurnError.rolled
     }
+    save.note(Mishap.dropped)
     save.pending = nil
     try keep(save, in: campaign)
   }
@@ -329,6 +330,7 @@ struct TurnRunner {
     next.unfold(after: pending, from: save)
     next.calm(after: pending)
     next.tidy()
+    next.stow(pending.effects, from: save)
     next.journal = next.journal.noting(
       ending.met ?? []
     )

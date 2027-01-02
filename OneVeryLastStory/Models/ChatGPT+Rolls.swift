@@ -63,7 +63,13 @@ extension ChatGPT {
     skill to set a new number. Up is \
     rare, a point or two at a time, when \
     the story earns it: practice, a \
-    teacher, a hard lesson. Down is an \
+    teacher, a hard lesson. A weakness can \
+    be worked on like that too: when the \
+    player has the character keep at it, \
+    over days and not in one try, `rate` \
+    it up a point, and once it's 0 or \
+    more, `learn` it again with a note of \
+    what it is now. Down is an \
     injury, a curse or the like. A skill \
     that's faded stays on the sheet, low, \
     with a note of what it was (`learn` \

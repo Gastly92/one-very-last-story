@@ -66,6 +66,14 @@ struct StoryJumps: View {
 /// its top or bottom edge is no place to
 /// aim for the story's end.
 struct StoryEnd: View {
+  /// Whether the story is at its end: this
+  /// row is on the screen.
+  @Binding private var isShown: Bool
+
+  init(isShown: Binding<Bool>) {
+    _isShown = isShown
+  }
+
   var body: some View {
     Section {
       ForEach(
@@ -77,6 +85,8 @@ struct StoryEnd: View {
           .listRowSeparator(.hidden)
           .listRowBackground(Color.clear)
           .accessibilityHidden(true)
+          .onAppear { isShown = true }
+          .onDisappear { isShown = false }
       }
     }
     .listSectionSpacing(0)

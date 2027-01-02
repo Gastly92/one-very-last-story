@@ -206,6 +206,7 @@ final class CampaignsTests: XCTestCase {
       app.bar("Turns").appears()
     )
     app.swipeUp()
+    app.swipeUp()
     app.button("Flag as wrong")
       .firstMatch.tap()
     let flagged = app.button("Remove flag")

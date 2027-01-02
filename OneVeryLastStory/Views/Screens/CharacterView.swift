@@ -7,8 +7,9 @@ import SwiftUI
 /// they carry against what they can,
 /// everything they have in one list (each
 /// thing's place under its name, if the
-/// story gave it one), and each companion's
-/// layers and what they carry.
+/// story gave it one), what they left in
+/// places, and each companion's layers and
+/// what they carry.
 struct CharacterView: View {
   let save: Save
 
@@ -25,13 +26,19 @@ struct CharacterView: View {
         needs
       }
       Section("Inventory") {
-        if let load = save.loadLabel {
-          LabeledContent("Load", value: load)
+        if let room = save.room,
+          let label = save.loadLabel {
+          LoadRing(
+            save: save,
+            room: room,
+            label: label
+          )
         }
         ForEach(save.items) {
           ItemRow(stack: $0)
         }
       }
+      ForEach(save.stores, content: left)
       ForEach(save.party) { companion in
         Section(companion.title) {
           shells(companion.layers)
@@ -51,8 +58,8 @@ struct CharacterView: View {
       Text("""
         Harm comes off the layer that \
         meets it, then the ones under it. \
-        With nothing left in any, a judge \
-        decides whether you live.
+        With nothing left in any, your \
+        life hangs by a thread.
         """)
     }
   }
@@ -123,6 +130,17 @@ struct CharacterView: View {
         passes. Left too long, they wear \
         at you.
         """)
+    }
+  }
+
+  /// What the character left in a place.
+  private func left(
+    _ store: Store
+  ) -> some View {
+    Section("Left at \(store.place)") {
+      ForEach(store.shelves) {
+        ItemRow(stack: $0.row)
+      }
     }
   }
 
