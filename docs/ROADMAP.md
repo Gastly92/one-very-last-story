@@ -1130,11 +1130,14 @@ Only 1 applies there.
     the keyboard up: it goes away.
   - [x] On 0.7.8 (build 25): the arrows
     work; two things left, see PR 6g.
-  - [ ] On 0.7.9: up with no message
+  - [x] On 0.7.9: up with no message
     before goes to the story's first
     line; down from the very bottom
     moves nothing; the story's rows
-    look as tall as before.
+    look as tall as before. "Arrows are
+    working correctly!" (build 26). With
+    the keyboard, see
+    [feedback](FEEDBACK.md), build 26.
   - [ ] On 0.8.0: a new adventure's
     skills have numbers that fit; a
     roll's line adds up and names the
