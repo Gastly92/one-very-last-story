@@ -30,8 +30,11 @@ enum ToolError: Error, Equatable {
 /// ending its step of the turn:
 /// - `roll`: a d20 for each who tries an
 ///   action, `{action, target, tries,
-///   play?, cost?}`, each try `{label,
-///   who?, strength?}` (see `Request`).
+///   play?, cost?, shot?}`, each try
+///   `{label, who?, strength?}` (see
+///   `Request`), and `shot` what flies,
+///   `{item, target?, past?, sturdy?}`
+///   (`Landing`).
 ///   The cost is what the action takes
 ///   whatever the rolls, staged before
 ///   rolling.
@@ -59,7 +62,8 @@ enum ToolError: Error, Equatable {
 ///   (`Entry.gist`, `Save.journal`). The
 ///   blows are the harm the turn ends on,
 ///   one each at most, `{who?, what, die,
-///   deadly?}` (no `who`: the character's),
+///   deadly?, mortal?}` (no `who`: the
+///   character's),
 ///   and `play` the view of the play, if
 ///   nothing rolled.
 ///

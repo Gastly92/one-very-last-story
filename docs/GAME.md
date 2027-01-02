@@ -880,7 +880,7 @@ Chosen while building, open to change:
   need that lasts longer than that
   still wears down.
 - **What a low need weighs on** shows on
-  the Skills screen ("Peckish: −2 for
+  the character screen ("Peckish: −2 for
   now"). Two needs on the same thing
   don't add up: the heavier counts.
 - **Left critical**, it's rolled like
@@ -950,8 +950,8 @@ confirmed by playing:
   has today**, with a number added.
   Everyone else with a sheet gets the
   same short list, up to six each, with
-  no pools. The Skills screen shows the
-  character's and their companions'.
+  no pools. The character screen shows
+  the character's and their companions'.
 - **`rate` sets a number** and nothing
   else does by accident: a skill
   learned again without one keeps it.
@@ -989,7 +989,7 @@ confirmed by playing:
   in the story's words, written with
   the pool ("at a shrine to the Moon",
   "with sleep", "at sunrise"), and the
-  Skills screen shows it. A skill used
+  character screen shows it. A skill used
   once a day draws on a pool of one.
 - **With rest**: by the share the
   sleep met (G6, 1 to 20), so a doze

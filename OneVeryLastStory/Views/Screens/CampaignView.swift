@@ -110,7 +110,9 @@ struct CampaignView: View {
           }
         }
     }
-    .toolbar { StoryToolbar(open: open) }
+    .toolbar {
+      StoryToolbar(current: nil, open: open)
+    }
     .navigationDestination(item: $page) {
       ToolbarPageView(
         page: $0, save: save, in: campaign
@@ -127,7 +129,9 @@ struct CampaignView: View {
       Section {
         ForEach(lines) {
           StoryLine(
-            line: $0, height: rowHeight
+            line: $0,
+            height: rowHeight,
+            cards: play.cards
           )
         }
       } header: {

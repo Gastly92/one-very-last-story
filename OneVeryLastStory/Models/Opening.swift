@@ -39,6 +39,9 @@ struct Opening: Decodable, Equatable,
   /// at, in minutes since midnight.
   var needs: [Want]?
   var time: Int?
+  /// What the app drew for a surprise; the
+  /// writer doesn't send it.
+  var spark: Spark?
 
   /// The opening's save. Needs, pools and
   /// skills go through the ledger one by
@@ -97,17 +100,22 @@ struct Opening: Decodable, Equatable,
 
   /// A new adventure that opens this way,
   /// started at `date` and told in
-  /// `style`.
+  /// `style`, written from `idea` (`nil`: a
+  /// surprise).
   @MainActor
   func campaign(
     at date: Date,
-    style: Style? = nil
+    style: Style? = nil,
+    from idea: String? = nil
   ) -> Campaign {
     let campaign = Campaign(
       title: title, created: date
     )
     var begun = save
     begun.style = style
+    begun.pitch = Pitch(
+      idea: idea, drawn: spark?.drawn ?? []
+    )
     campaign.keep(begun)
     return campaign
   }
@@ -126,15 +134,17 @@ struct Opening: Decodable, Equatable,
     at date: Date,
     begin: (Campaign) -> Void
   ) async -> PitchProblem? {
+    let idea = pitch.trimmingCharacters(
+      in: .whitespacesAndNewlines
+    )
     do {
-      let opening = try await writer.open(
-        pitch.trimmingCharacters(
-          in: .whitespacesAndNewlines
-        )
-      )
+      let opening = try await writer
+        .open(idea)
       begin(
         opening.campaign(
-          at: date, style: style
+          at: date,
+          style: style,
+          from: idea.isEmpty ? nil : idea
         )
       )
       return nil

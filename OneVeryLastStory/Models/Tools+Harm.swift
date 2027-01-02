@@ -14,12 +14,14 @@ struct ToolBlow: Codable {
   let what: String
   var die: Int?
   var deadly: String?
+  var mortal: String?
 
   init(_ blow: Blow) {
     who = blow.who
     what = blow.what
     die = blow.die ?? blow.spare
     deadly = blow.die == nil ? Self.yes : nil
+    mortal = blow.kills ? Self.yes : nil
   }
 
   /// The blow, with the narrator's view of
@@ -49,7 +51,9 @@ struct ToolBlow: Codable {
       die: fatal ? nil : size,
       play: (play ?? 0).held(to: Roll.plays),
       who: own ? nil : name,
-      spare: fatal && !own ? size : nil
+      spare: fatal && !own ? size : nil,
+      end: !own && mortal == Self.yes
+        ? .death : nil
     )
   }
 }

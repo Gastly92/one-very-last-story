@@ -46,7 +46,7 @@ extension SeedData {
   static let pools = [
     Pool(
       name: "Mana",
-      now: 4,
+      now: 2,
       full: 6,
       refill: Refill(
         how: "with sleep", need: "Sleep"

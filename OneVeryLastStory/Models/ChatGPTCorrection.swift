@@ -237,7 +237,7 @@ extension ChatGPT {
       paid: pending.paid
     )
     let read = try json(reviewed)
-    let rolls = pending.rolls.map(\.summary)
+    let rolls = pending.rolls.map(\.report)
     let answers = pending.answers
       .joined(separator: "; ")
     let split = parts(pending)

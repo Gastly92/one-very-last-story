@@ -7,11 +7,49 @@ struct RollCall: Codable {
     var strength: String?
   }
 
+  /// What's shot or thrown, for `roll`.
+  struct Shot: Codable {
+    /// What `sturdy` says for a thing that
+    /// doesn't break.
+    static let yes = "yes"
+
+    let item: String
+    var target: String?
+    var past: String?
+    var sturdy: String?
+
+    /// Where it lands; `nil` if it's blank
+    /// (a model fills it in).
+    var landing: Landing? {
+      item.said.map {
+        Landing(
+          item: $0,
+          target: target?.filled(
+            Companion.nameLength
+          ),
+          past: past?.filled(
+            Companion.nameLength
+          ),
+          isSturdy: sturdy == Self.yes
+        )
+      }
+    }
+
+    init(_ landing: Landing) {
+      item = landing.item
+      target = landing.target
+      past = landing.past
+      sturdy = landing.isSturdy
+        ? Self.yes : nil
+    }
+  }
+
   let action: String
   let target: Int
   let tries: [Entry]
   var play: Int?
   var cost: [ToolEffect]?
+  var shot: Shot?
 
   init(_ request: Request) {
     action = request.action
@@ -27,6 +65,7 @@ struct RollCall: Codable {
     cost = request.cost.map(
       ToolEffect.init
     )
+    shot = request.landing.map(Shot.init)
   }
 
   /// The roll, or `ToolError.invalid` if
@@ -66,7 +105,8 @@ struct RollCall: Codable {
       ),
       cost: try (cost ?? []).map {
         try $0.effect()
-      }
+      },
+      landing: shot?.landing
     )
   }
 }

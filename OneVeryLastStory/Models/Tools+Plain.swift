@@ -75,7 +75,7 @@ private extension Double {
   }
 }
 
-private extension String {
+extension String {
   /// The text, or `nil` if it's blank.
   var said: String? {
     let text = trimmingCharacters(

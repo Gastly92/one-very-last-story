@@ -64,26 +64,14 @@ struct JournalView: View {
 
   private var rolls: some View {
     Section {
-      ForEach(save.rolls, content: roll)
+      ForEach(save.rolls) {
+        CardView(card: $0.card)
+      }
     } header: {
       Text("Rolls")
     } footer: {
       Text(save.rollSummary)
     }
-  }
-
-  /// A roll: what it was for, and how it
-  /// came out.
-  private func roll(
-    _ roll: RollRow
-  ) -> some View {
-    VStack(alignment: .leading) {
-      Text(roll.title)
-      Text(roll.detail)
-        .font(.footnote)
-        .foregroundStyle(.secondary)
-    }
-    .accessibilityElement(children: .combine)
   }
 
   /// A quest: who asked, what's known of it

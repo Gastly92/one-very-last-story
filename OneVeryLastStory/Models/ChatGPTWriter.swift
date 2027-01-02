@@ -35,12 +35,14 @@ struct ChatGPTWriter: Writer {
     )
     .pick(preferred)
     await progress?(.writing)
+    let spark = Spark()
     let call = try await ChatGPT.send(
       try ChatGPT.writing(
         pitch,
         model: model,
         token: token,
-        style: style
+        style: style,
+        spark: spark
       ),
       over: transport
     ) { _ in
@@ -49,7 +51,9 @@ struct ChatGPTWriter: Writer {
     guard let call else {
       throw ReviewError.noCall
     }
-    let opening = try Self.opening(call)
+    var opening = try Self.opening(call)
+    opening.spark = pitch.isEmpty
+      ? spark : nil
     await progress?(.checking)
     return await outfitted(
       opening, model: model, token: token
@@ -179,27 +183,6 @@ extension ChatGPT {
         withJSONObject: body
       )
     )
-  }
-
-  /// What the writer is asked when the
-  /// player wants a surprise: an adventure
-  /// from what the app drew, so each one
-  /// differs.
-  static func surprise(
-    _ spark: Spark
-  ) -> String {
-    """
-    The player gave no idea: surprise \
-    them. So that no two surprises are \
-    alike, the app drew these at random: \
-    \(spark.kind), \(spark.place), about \
-    \(spark.hero), with \(spark.trouble). \
-    Invent the adventure from them. Take \
-    them loosely: change one that won't \
-    fit the rest, and make everything \
-    else your own, far from your usual \
-    choices.
-    """
   }
 
   /// What the writer is told, every

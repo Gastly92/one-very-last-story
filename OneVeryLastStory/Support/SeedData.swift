@@ -128,7 +128,13 @@ enum SeedData {
       save.pending = telling(save)
     case .question:
       save.pending = drafted(save)
-    case .ended, .fallen, .seeking:
+    case .ended:
+      // Cut to its last turn, so a snapshot
+      // has its harm and who fell.
+      save = fallen(save)
+      save.intro = []
+      save.log = save.log.suffix(1)
+    case .fallen, .seeking:
       save = fallen(save)
     case .long:
       save = lengthy(save)
@@ -136,6 +142,7 @@ enum SeedData {
       break
     }
     save.journal = journal
+    save.pitch = Pitch(idea: idea)
     save.plot = plot(at: save.upkeep.clock)
     save.party = party
     save.pools = pools
@@ -186,6 +193,9 @@ enum SeedData {
       for: turn, id: "seed-fall"
     ) else { return save }
     entry.hits = [fall, tumble]
+    entry.downed = [
+      Downed(who: journal[2].name),
+    ]
     var next = save
     entry.effects = next.lose(
       fall.harm,

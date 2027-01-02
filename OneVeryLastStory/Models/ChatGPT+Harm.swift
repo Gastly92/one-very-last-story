@@ -141,7 +141,14 @@ extension ChatGPT {
     "description": "yes only for what no \
     die fits, or for a foe the player's \
     plan left no defense. Give the die it \
-    would roll all the same."}},
+    would roll all the same."},
+    "mortal": {"type": "string",
+    "enum": ["no", "yes"],
+    "description": "for a foe: yes if they \
+    would be dead should it leave them \
+    nothing, and the character could tell. \
+    No for someone knocked down, or whose \
+    death they couldn't be sure of."}},
     "required": ["what", "die"]}
     """
 

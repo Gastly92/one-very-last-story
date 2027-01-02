@@ -2,16 +2,16 @@ import SwiftUI
 
 /// How the adventure's story is told
 /// (`StylePickers`), which the player can
-/// change between turns.
+/// change between turns, and what it was
+/// written from (`Pitch`), if that was kept.
 struct StyleView: View {
   let save: Save
-  /// Restyles the adventure; `nil` where
-  /// there's none to change (snapshots).
-  private let restyle: ((Style) -> Void)?
+  /// Restyles the adventure.
+  private let restyle: (Style) -> Void
 
   init(
     save: Save,
-    restyle: ((Style) -> Void)? = nil
+    restyle: @escaping (Style) -> Void
   ) {
     self.save = save
     self.restyle = restyle
@@ -29,6 +29,13 @@ struct StyleView: View {
           """
       )
       .disabled(save.pending != nil)
+      if let pitch = save.pitch {
+        Section(pitch.title) {
+          ForEach(pitch.lines, id: \.self) {
+            Text($0)
+          }
+        }
+      }
     }
     .navigationTitle("How it’s told")
   }
@@ -44,7 +51,7 @@ struct StyleView: View {
     } set: {
       var next = style
       next[keyPath: path] = $0
-      restyle?(next)
+      restyle(next)
     }
   }
 }

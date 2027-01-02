@@ -11,10 +11,19 @@
 # own screen), + and the new-adventure
 # sheet's contents (pictured as their own
 # screens), opening what it begins, and
-# Delete in the long-press menu.
+# Rename (with its alert) and Delete in the
+# long-press menu.
 CampaignListView.swift
   CampaignView(
   campaign: $0, defaults: defaults
+  name = campaign.title
+  renamed = campaign
+  isRenaming = true
+  TextField("Name", text: $name)
+  Button("Save") {
+  campaign.rename(name)
+  Button("Cancel", role: .cancel) {
+  isRenaming = false
   desk.close(campaign)
   context.delete(campaign)
   pitching = true
@@ -84,7 +93,7 @@ EndKeeper.swift
 StyleView.swift
   var next = style
   next[keyPath: path] = $0
-  restyle?(next)
+  restyle(next)
 
 # Taps: a flag marks a turn as wrong
 # (UI test).
@@ -133,29 +142,27 @@ CrossroadsView.swift
   isEnding = true
   choose(.end)
 
-# Taps: a toolbar button opens its screen
-# (pictured as their own screens; UI
-# tests).
+# Taps: a toolbar button opens its screen,
+# or swaps it for another (pictured as their
+# own screens; UI tests), and a picker
+# restyles the adventure (UI test).
 ToolbarPage.swift
   open(.character)
-  open(.skills)
   open(.journal)
   open(.style)
-  var body: some View {
-  switch page {
-  case .character:
-  CharacterView(save: save)
-  case .skills:
-  SkillsView(save: save)
-  case .journal:
-  JournalView(save: save, in: campaign)
-  case .style:
-  StyleView(save: save) {
+  page = $0
   campaign.restyle($0)
-  .showsWriting(campaign)
-  self.page = page
-  self.save = save
-  self.campaign = campaign
+
+# A card that rolls in comes with a turn
+# played (UI tests).
+StoryLine.swift
+  return { cards.show(line.id) }
+CardView.swift
+  show?()
+  withAnimation(
+  isStill ? nil : .spring(
+  duration: 0.9, bounce: 0.3
+  hasLanded = true
 
 # Taps: Continue on the plan notice (UI
 # test).

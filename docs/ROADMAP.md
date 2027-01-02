@@ -790,6 +790,13 @@ As of 2026-12-19:
   narrator is asked for four ideas every
   turn, what's paid is paid once, and
   only what's called a trap is one.
+- PR 7m: 0.19.0. How it looks, from
+  [build 27](FEEDBACK.md): rename a story,
+  see what it was written from, layers and
+  pools as bars, skills on the character
+  screen, the toolbar on every story
+  screen, rolls as cards, a line for a foe
+  who falls, and arrows to pick up again.
 
 ### Next (proposed order)
 

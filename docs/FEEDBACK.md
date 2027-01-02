@@ -38,6 +38,36 @@ end. How:
   list say what a turn is waiting for, and
   the report has it too.
 
+Built in 0.19.0: 1, 2 and 5 to 8. How:
+- The story keeps what it was written from
+  (`Pitch`), shown under How it's told.
+  Stories begun before don't have it.
+- Skills has no screen of its own: layers
+  and pools are bars on the character
+  screen, with the skills under them, and
+  the explanations are behind "How this
+  works" at its end.
+- The toolbar stays on the character,
+  journal and How it's told, and swaps one
+  for another. How turns went, opened from
+  the Journal, has only Back.
+- Rolls, harm and falls are cards, which
+  roll in once as a turn plays (not with
+  Reduce Motion).
+- A foe's line says dead only if the
+  narrator marked the blow as one that
+  would kill in plain sight (`mortal`);
+  otherwise down. A friend is only ever
+  said to be down.
+- What's shot or thrown lands on whoever it
+  hit, or in the spot a miss ends up in
+  (`Landing`). It breaks on 1 in 6 misses
+  and half the hits, never if it's sturdy
+  (a knife), and the card says what broke.
+- Not tried with ChatGPT yet: whether the
+  narrator says where a shot lands, and
+  marks a killing blow.
+
 1. **Rename a story.** Proposed: Rename
    next to Delete, on a long press in
    the list.

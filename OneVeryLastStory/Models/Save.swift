@@ -14,6 +14,7 @@ struct Save: Codable, Equatable, Sendable {
     case style, flagged, conditions
     case upkeep, others, lives, world
     case mischief, plot, games, mishaps
+    case pitch
   }
 
   /// Keys only older saves have: 0.2.0's
@@ -93,6 +94,9 @@ struct Save: Codable, Equatable, Sendable {
   /// were dropped (since 0.18.0), oldest
   /// first.
   var mishaps: [Mishap] = []
+  /// What the story was written from (since
+  /// 0.19.0); `nil` in older ones.
+  var pitch: Pitch?
 
   init(
     layers: [Layer],
@@ -142,12 +146,12 @@ struct Save: Codable, Equatable, Sendable {
     pools = try Self.list(keys, .pools)
     traits = try Self.list(keys, .traits)
     flagged = try Self.list(keys, .flagged)
-    conditions = try keys
-      .maybe(.conditions) ?? []
+    conditions = try Self
+      .list(keys, .conditions)
     limit = try keys.maybe(.limit)
     style = try keys.maybe(.style)
     upkeep = try keys.maybe(.upkeep)
-      ?? Upkeep()
+      ?? .init()
     others = try Self.list(keys, .others)
     lives = try keys.maybe(.lives) ?? .init()
     world = try keys.maybe(.world) ?? .init()
@@ -156,15 +160,15 @@ struct Save: Codable, Equatable, Sendable {
     plot = try keys.maybe(.plot) ?? .init()
     games = try keys.maybe(.games) ?? .init()
     mishaps = try Self.list(keys, .mishaps)
+    pitch = try keys.maybe(.pitch)
     guard keys.contains(.log) else {
-      let turns = try Self
-        .turns(from: decoder)
+      let old = try Self.turns(from: decoder)
       intro = [Sample.beat(0).text]
-      log = turns.enumerated().compactMap {
+      log = old.enumerated().compactMap {
         Sample.entry(for: $1, id: "v1-\($0)")
       }
       suggestions = Sample.labels(scene)
-      revision = turns.count
+      revision = old.count
       pending = nil
       return
     }
@@ -262,33 +266,6 @@ struct Save: Codable, Equatable, Sendable {
       revision: 0
     )
   }
-}
-
-/// A finished turn.
-struct Entry: Codable, Equatable, Sendable {
-  let id: String
-  /// What the player did.
-  let message: String
-  let rolls: [Roll]
-  /// The narration, a paragraph each.
-  let text: [String]
-  /// What changed, as committed.
-  var effects: [Effect]
-  /// The narrator's short summary of the
-  /// turn (since 0.5.11): what the story
-  /// must remember of it once the turn is
-  /// too old to send in full.
-  var gist: String?
-  /// How the turn's review went (since
-  /// 0.7.0); `nil` on turns from before.
-  var mark: Mark?
-  /// The harm rolled at its end (since
-  /// 0.9.0; `nil` with none).
-  var hits: [Hit]?
-
-  /// The longest summary kept, in
-  /// characters.
-  static let gistLength = 400
 }
 
 /// A turn being played: its rolls, the

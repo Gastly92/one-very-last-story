@@ -217,7 +217,7 @@ enum ChatGPT {
     _ context: TurnContext
   ) -> String {
     let pending = context.pending
-    let rolls = pending.rolls.map(\.summary)
+    let rolls = pending.rolls.map(\.report)
     let changes = pending.effects
       .filter { !$0.isInner || $0.isGoing }
       .map(\.receipt)
