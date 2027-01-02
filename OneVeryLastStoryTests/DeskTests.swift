@@ -8,10 +8,6 @@ import XCTest
 final class DeskTests: XCTestCase {
   private let kit = DeskKit()
 
-  override func tearDown() async {
-    kit.clear()
-  }
-
   /// Two stories are played at once; each
   /// keeps its own turn, and a second try at
   /// one that's going does nothing.

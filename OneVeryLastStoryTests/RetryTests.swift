@@ -7,10 +7,6 @@ import XCTest
 final class RetryTests: XCTestCase {
   private let kit = DeskKit()
 
-  override func tearDown() async {
-    kit.clear()
-  }
-
   /// A lost connection is tried again, twice
   /// at most, each try with time of its own
   /// in the background.

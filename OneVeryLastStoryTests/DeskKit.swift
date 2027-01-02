@@ -2,10 +2,11 @@ import Foundation
 @testable import OneVeryLastStory
 
 /// What the desk's tests share: a desk that
-/// keeps what's typed in a suite of its own.
+/// keeps what's typed in a suite of its own,
+/// new for each test.
 struct DeskKit {
   let turn = TurnKit()
-  private let suite = "desk.tests"
+  private let suite = UUID().uuidString
 
   /// The step that ends the turn.
   var ending: Step { .finish(turn.done) }
@@ -38,12 +39,6 @@ struct DeskKit {
     _ narrator: any Narrator
   ) -> TurnRunner {
     turn.runner(narrator)
-  }
-
-  func clear() {
-    defaults.removePersistentDomain(
-      forName: suite
-    )
   }
 }
 
