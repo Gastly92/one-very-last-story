@@ -177,23 +177,70 @@ final class HandingTests: XCTestCase {
     )
   }
 
-  /// Moved from one spot to another, only
-  /// what the character had left counts.
+  /// Moved from one spot to others, only
+  /// what the character had left counts, and
+  /// once, whichever side is listed first.
   func testMoved() throws {
-    var save = try ready().handing([
+    let start = try ready().handing([
       .use(item: "rope", count: 1),
       put("rope", "Shelf"),
     ])
-    save = try save.handing([
-      take("rope", "Shelf", 4),
+    let from = take("rope", "Shelf", 4)
+    let into = [
       put("rope", "Coffin", 2),
       put("rope", "Altar", 2),
+    ]
+    for moves in [
+      [from] + into,
+      into + [from],
+      [into[0], from, into[1]],
+    ] {
+      let save = try start.handing(moves)
+      XCTAssertEqual(
+        save.shelves.map(\.spot), ["Coffin"]
+      )
+      XCTAssertEqual(
+        save.shelves.map(\.stack.count), [1]
+      )
+    }
+  }
+
+  /// Things whose names differ only by a
+  /// capital are kept apart, as the ledger
+  /// keeps them, on both sides.
+  func testSpelling() throws {
+    let start = try ready().applying([
+      put("Lamp", "Shelf"),
+      .ally(
+        "Shelf",
+        .detail(
+          item: "Lamp", Detail(note: "Lead.")
+        )
+      ),
+    ])
+    var save = try start.handing([
+      .use(item: lamp, count: 1),
+      put(lamp, "Shelf"),
     ])
     XCTAssertEqual(
-      save.shelves.map(\.spot), ["Coffin"]
+      save.shelves.map(\.stack.item), [lamp]
     )
     XCTAssertEqual(
-      save.shelves.map(\.stack.count), [1]
+      save.shelves.map(\.stack.note),
+      ["Full."]
     )
+    save = try save.applying([
+      .add(item: "Lamp", count: 1),
+    ])
+    save = try save.handing([
+      take(lamp, "Shelf"),
+      .add(item: lamp, count: 1),
+    ])
+    XCTAssertEqual(save.shelves, [])
+    XCTAssertEqual(
+      save.items.suffix(2).map(\.note),
+      [nil, "Full."]
+    )
+    XCTAssertNil(Effect.hurt(1).thing)
   }
 }

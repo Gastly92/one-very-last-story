@@ -2,8 +2,6 @@
 /// spot, to another: the places of its two
 /// sides among the changes made together.
 private struct Handing {
-  /// The thing's name, folded.
-  let item: String
   let use: Int
   let add: Int
   let count: Int
@@ -41,9 +39,10 @@ extension Save {
       for pair in pairs
         where min(pair.use, pair.add)
         == slot {
-        held[pair.use] = next.parcel(
-          pair.item, by: effects[pair.use]
-        )
+        // Once: what's shared out of it
+        // isn't there for the next getter.
+        held[pair.use] = held[pair.use]
+          ?? next.parcel(effects[pair.use])
       }
       next = try next.applying([effect])
       for pair in pairs
@@ -86,7 +85,6 @@ extension Save {
         left[add] -= count
         pairs.append(
           Handing(
-            item: giver.item,
             use: use,
             add: add,
             count: count
@@ -97,17 +95,16 @@ extension Save {
     return pairs
   }
 
-  /// The `item` `effect` takes, with how
+  /// What `effect` takes from, with how
   /// many of it are the character's
   /// (`stored`): all, from those with them.
   private func parcel(
-    _ item: String,
-    by effect: Effect
+    _ effect: Effect
   ) -> Stack? {
     guard let seat = things(of: effect),
       var stack = self[keyPath: seat]
         .first(where: {
-          $0.item.folded == item
+          $0.item == effect.thing
         })
     else { return nil }
     if isTheirs(effect) {
@@ -128,8 +125,7 @@ extension Save {
     guard let seat = things(of: effect),
       let slot = self[keyPath: seat]
         .firstIndex(where: {
-          $0.item.folded
-            == stack.item.folded
+          $0.item == effect.thing
         })
     else { return }
     let old = self[keyPath: seat][slot]
@@ -168,6 +164,22 @@ extension Save {
     guard case .ally(let who, _) = effect
     else { return true }
     return !isInSpot(effect) && isAlly(who)
+  }
+}
+
+extension Effect {
+  /// The thing it adds or takes, spelled as
+  /// the ledger looks it up.
+  var thing: String? {
+    switch self {
+    case .add(let item, _),
+      .use(let item, _),
+      .ally(_, .add(let item, _)),
+      .ally(_, .use(let item, _)):
+      item
+    default:
+      nil
+    }
   }
 }
 
