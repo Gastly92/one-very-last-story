@@ -7,14 +7,6 @@ import Foundation
 /// included, and the tries that stopped. The
 /// sign-in isn't in it: it's kept elsewhere.
 struct StoryReport: Equatable, Sendable {
-  /// What's in the file.
-  private struct Content: Encodable {
-    let app: String
-    let system: String
-    let title: String
-    let save: Save
-  }
-
   /// The longest file name, in characters.
   static let nameLength = 60
 
@@ -46,19 +38,22 @@ struct StoryReport: Equatable, Sendable {
     ]
     .compactMap { info?[$0] as? String }
     .joined(separator: " build ")
-    let encoder = JSONEncoder()
-    encoder.outputFormatting = [
-      .prettyPrinted, .sortedKeys,
-      .withoutEscapingSlashes,
-    ]
-    let data = try encoder.encode(
-      Content(
-        app: version,
-        system: ProcessInfo.processInfo
-          .operatingSystemVersionString,
-        title: title,
-        save: save
+    let whole = try JSONSerialization
+      .jsonObject(
+        with: JSONEncoder().encode(save)
       )
+    let data = try JSONSerialization.data(
+      withJSONObject: [
+        "app": version,
+        "system": ProcessInfo.processInfo
+          .operatingSystemVersionString,
+        "title": title,
+        "save": whole,
+      ] as [String: Any],
+      options: [
+        .prettyPrinted, .sortedKeys,
+        .withoutEscapingSlashes,
+      ]
     )
     let url = FileManager.default
       .temporaryDirectory

@@ -39,6 +39,14 @@ final class MishapTests: XCTestCase {
       first.refused, ["`change`: no"]
     )
     XCTAssertFalse(first.isDrafted)
+    XCTAssertEqual(
+      [
+        first.revision, first.steps,
+        first.rolls,
+      ],
+      [0, 0, 0]
+    )
+    XCTAssertEqual(first.waited, 0)
   }
 
   /// With no turn begun only the code is
