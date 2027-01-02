@@ -245,7 +245,8 @@ extension ChatGPT {
     "from": {"type": "string",
     "description": "only for add: who \
     gave it of their own accord, if it \
-    wasn't on their sheet."},
+    wasn't on their sheet. What was there \
+    takes a `use` and an add of its own."},
     "pool": {"type": "string",
     "description": "for spend, restore \
     and grow: the pool's name, or to \

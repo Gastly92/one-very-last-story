@@ -33,6 +33,9 @@ struct Correction: Equatable, Sendable {
   /// correction changes them (none drops
   /// them); `nil` keeps the draft's.
   var met: [Figure]?
+  /// What its changes say others gave; `nil`
+  /// keeps what its gains came with.
+  var paid: [Payment]?
 
   /// The turn as the narrator wrote it.
   static func keeping(

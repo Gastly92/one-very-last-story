@@ -18,7 +18,7 @@ extension Save {
     for stage in pending.stages {
       next = try next.handing(stage.effects)
     }
-    next.settle(pending)
+    next.settle(pending.paid)
     return try next.applying(pending.closing)
   }
 

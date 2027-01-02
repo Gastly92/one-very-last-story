@@ -35,72 +35,79 @@ extension ToolEffect {
   }
 }
 
-extension Save {
-  /// Takes what was given in `pending` off
-  /// what its giver hides, so it can't be
-  /// found on them again: only as many as
-  /// its getter did gain, less what the
-  /// turn took from the giver's sheet
-  /// already. No one else's things change.
-  mutating func settle(_ pending: Pending) {
-    var gains: [Trading] = []
-    var uses: [Trading] = []
-    for stage in pending.stages {
-      for effect in stage.effects {
-        let owned = Owned(
-          effect: effect,
-          place: nil,
-          spot: nil
-        )
-        guard let trade = owned.trading
-        else { continue }
-        if trade.isGain {
-          gains.append(trade)
-        } else {
-          uses.append(trade)
-        }
-      }
+extension Payment {
+  /// The gain it came with, as the ledger
+  /// looks it up.
+  private var gain: Trading? {
+    Trading(
+      getter, item, count, isGain: true
+    )
+  }
+
+  /// Whether `effect` is a gain just like
+  /// the one it came with.
+  func matches(_ effect: Effect) -> Bool {
+    let owned = Owned(
+      effect: effect, place: nil, spot: nil
+    )
+    return owned.trading == gain
+  }
+}
+
+extension Pending {
+  /// The turn with `new` stages, as the
+  /// review or a correction has them. What
+  /// was given stays only if its own gain
+  /// surely does: with fewer like it than
+  /// there were, no one can tell which went.
+  func restaged(_ new: [Stage]) -> Self {
+    let old = stages.flatMap(\.effects)
+    let now = new.flatMap(\.effects)
+    var turn = self
+    turn.stages = new
+    turn.paid = paid.filter {
+      now.filter($0.matches).count
+        >= old.filter($0.matches).count
     }
-    for paid in pending.paid {
-      guard let seat = seat(of: paid.giver)
-      else { continue }
-      let gained = gains.claim(
-        paid.item,
-        of: paid.getter,
-        upTo: paid.count
-      )
-      let taken = uses.claim(
-        paid.item,
-        of: paid.giver,
-        upTo: gained
-      )
-      self[keyPath: seat].give(
-        paid.item, count: gained - taken
-      )
+    return turn
+  }
+}
+
+extension ToolEffect {
+  /// `effects` as the tools write them, each
+  /// gain with who gave it, if `paid` says.
+  static func list(
+    _ effects: [Effect],
+    _ paid: [Payment]
+  ) -> [Self] {
+    var left = paid
+    return effects.map { effect in
+      var tool = Self(effect)
+      if let slot = left.firstIndex(
+        where: { $0.matches(effect) }
+      ) {
+        tool.from = left.remove(at: slot)
+          .giver
+      }
+      return tool
     }
   }
 }
 
-private extension [Trading] {
-  /// How many of `item` are `who`'s here, up
-  /// to `most`: each counts once.
-  mutating func claim(
-    _ item: String,
-    of who: String,
-    upTo most: Int
-  ) -> Int {
-    var left = most
-    for slot in indices
-      where self[slot].item == item.folded
-      && self[slot].who
-      == who.lowercased() {
-      let count = Swift.min(
-        left, self[slot].count
-      )
-      left -= count
-      self[slot].count -= count
+extension Save {
+  /// Takes what was given in a turn (`paid`)
+  /// off what its giver hides, so it can't
+  /// be found on them again. No one else's
+  /// things change, nor what was on their
+  /// sheet: a `use` takes that.
+  mutating func settle(_ paid: [Payment]) {
+    for one in paid {
+      if let seat = seat(of: one.giver) {
+        self[keyPath: seat].give(
+          one.item, count: one.count
+        )
+      }
     }
-    return most - left
   }
 }
 

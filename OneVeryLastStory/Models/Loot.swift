@@ -160,7 +160,7 @@ struct Trading:
   Codable, Equatable, Sendable {
   let who: String
   let item: String
-  var count: Int
+  let count: Int
   let isGain: Bool
 
   /// `nil` for an amount the ledger refuses

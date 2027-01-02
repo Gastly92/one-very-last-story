@@ -62,7 +62,8 @@ extension ChatGPTModel {
       effects: effects,
       text: Correction.keeping(context).text,
       gist: fix.summary,
-      met: fix.met?.map(\.figure)
+      met: fix.met?.map(\.figure),
+      paid: fix.paid
     )
     guard let rewrite = fix.text else {
       return kept
@@ -94,7 +95,8 @@ extension ChatGPTModel {
         moved[min($0.place, count)] ?? 0
       },
       gist: fix.summary,
-      met: fix.met?.map(\.figure)
+      met: fix.met?.map(\.figure),
+      paid: fix.paid
     )
   }
 }
@@ -102,6 +104,10 @@ extension ChatGPTModel {
 /// `correct`'s arguments.
 private struct Fix: Decodable {
   let effects: [ToolEffect]
+  /// Who gave what of them.
+  var paid: [Payment] {
+    effects.compactMap(\.payment)
+  }
   var text: [String]?
   var summary: String?
   var met: [ToolFigure]?
@@ -192,7 +198,9 @@ extension ChatGPT {
     costs), and the turn's whole text if \
     you change it: one entry per part, in \
     order, in the player's language, with \
-    a blank line between paragraphs. Leave \
+    a blank line between paragraphs. Where \
+    a gain keeps its giver, keep its \
+    `from`. Leave \
     the text out to keep it as told. If \
     your correction changes what the \
     turn's summary should say, give the \
@@ -225,7 +233,8 @@ extension ChatGPT {
     )
     let own = try json(
       stages.filter { !$0.isCost }
-        .flatMap(\.effects)
+        .flatMap(\.effects),
+      paid: pending.paid
     )
     let read = try json(reviewed)
     let rolls = pending.rolls.map(\.summary)
@@ -310,14 +319,16 @@ extension ChatGPT {
 
   /// `effects` as the tools write them.
   static func json(
-    _ effects: [Effect]
+    _ effects: [Effect],
+    paid: [Payment] = []
   ) throws -> String {
     let encoder = JSONEncoder()
     encoder.outputFormatting = .sortedKeys
+    let own = effects.filter {
+      !$0.isInner && !$0.isDeed
+    }
     let data = try encoder.encode(
-      effects
-        .filter { !$0.isInner && !$0.isDeed }
-        .map(ToolEffect.init)
+      ToolEffect.list(own, paid)
     )
     return String(
       bytes: data, encoding: .utf8
